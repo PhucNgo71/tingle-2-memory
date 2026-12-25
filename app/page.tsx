@@ -69,6 +69,8 @@ export default function Home() {
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link className="button" href="/games">Play now <span aria-hidden="true">→</span></Link>
+              {/* Static page in public/world, so a plain link rather than a client-side route. */}
+              <a className="button button-world" href="/world/index.html">Explore the world map <span aria-hidden="true">→</span></a>
               <a className="text-link" href="#early-access">Join early access <span aria-hidden="true">↓</span></a>
             </div>
             <p className="mt-8 flex items-center gap-3 text-sm font-semibold text-tingle-muted"><span className="tiny-mark">CUE</span> One color. One personal connection. Another way back to the word.</p>

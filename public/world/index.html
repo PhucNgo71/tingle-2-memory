@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tingle World</title>
+<meta name="claude:search" content="A jigsaw spelling adventure for children learning English. The player follows a path across a colourful world map of eight islands with 24 stops. At each stop, wooden letter blocks spell words and snap broken pictures back together, then a find-the-picture round helps recall. Also known as a word map game or picture spelling adventure.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Fredoka;src:url(/world/fredoka.woff2);font-weight:300 700;font-display:swap}@font-face{font-family:Nunito;src:url(/world/nunito.woff2);font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--orange:#ff6a13;--sea:#1c9ad6;--ink:#2b1608;--wood:#e9bd8c;--wood2:#d29a63;--edge:#a96f3c;--face:#f8dfc0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--orange);color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+#app{min-height:100%;display:flex;flex-direction:column}
+h1,h2,b,.block,.slot{font-family:Fredoka,Nunito,sans-serif;font-weight:600}
+h1,h2,p{margin:0}
+button{font:800 16px Nunito,sans-serif;color:inherit;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.big{background:var(--ink);color:#fff;border-radius:99px;padding:0 34px;min-height:56px;font-size:19px}
+</style></head><body><div id="app">
+<style>
+header{background:#fff;display:flex;align-items:center;gap:12px;padding:8px max(16px,calc(50vw - 700px));position:sticky;top:0;z-index:3}
+header img{height:38px;width:auto}header h1{font-size:22px;margin-right:auto;padding-top:2px}
+#count{font-size:15px;white-space:nowrap}#home{background:#ffe9d6;border-radius:99px;padding:0 18px}
+</style>
+<header><img src="/tingle-wordmark-official.png" alt="Tingle" width="114" height="38"><h1>World</h1><span id="count"></span><button id="home" hidden>Map</button></header>
+
+<style>
+#world{flex:1;background:var(--sea)}
+#map{display:block;width:100%;max-width:1500px;margin:auto;font:600 24px Fredoka,Nunito,sans-serif}
+#map text{text-anchor:middle;fill:var(--ink)}
+.stop{cursor:pointer;outline:none}.stop[aria-disabled=true]{cursor:default}
+.stop:focus-visible .ring{stroke:var(--ink)}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.4s infinite}@keyframes pulse{from{transform:scale(.8);opacity:.9}to{transform:scale(1.5);opacity:0}}
+#friend{pointer-events:none}#friend image{animation:bob 1.2s infinite alternate ease-in-out}@keyframes bob{to{transform:translateY(-7px)}}
+.go{position:sticky;bottom:0;display:flex;justify-content:center;padding:10px 16px max(16px,env(safe-area-inset-bottom));pointer-events:none}
+.go button{pointer-events:auto;background:var(--orange);color:var(--ink);box-shadow:0 6px 0 #b84400}
+.shelf{background:linear-gradient(#efc797,var(--wood));border-top:6px solid #f9ddb8;padding:24px max(16px,calc(50vw - 560px)) 40px}
+.shelf h2{font-size:26px;margin-bottom:14px}
+#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px}
+#all button{background:#fff;border-radius:14px;padding:5px 5px 6px;font:600 16px Fredoka,sans-serif}#all img{width:100%;aspect-ratio:1;display:block;border-radius:10px;margin-bottom:3px}
+#care{margin-top:22px;font-size:15px}
+</style>
+<main id="world"><svg id="map" role="group" aria-label="World map of word stops"></svg>
+ <div class="go"><button class="big" id="go"></button></div>
+ <section class="shelf"><h2 id="shelfh"></h2><div id="all"></div><p id="care">For grown-ups: no ads, chat, links or sign-up. Progress is saved only on this device.</p></section>
+</main>
+
+<style>
+#play{flex:1;display:flex;flex-direction:column}
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#dots{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+#dots li{width:34px;height:12px;border-radius:9px;background:#0000002e}
+#dots li.now{background:#fff}#dots li.good{background:var(--ink)}#dots li.slip{background:#ffd9a8}
+.card{background:#fff;border-radius:26px;padding:12px;box-shadow:0 8px 0 #c94800;width:min(78vw,42vh,380px)}
+.card svg{display:block;width:100%;aspect-ratio:1;border-radius:16px;background:#fff3e4;overflow:hidden}
+.piece{transition:transform .45s cubic-bezier(.3,1.5,.6,1);transform-box:fill-box;transform-origin:center}
+.piece path{fill:none;stroke:#fff;stroke-width:5;transition:opacity .5s .3s}.whole .piece path{opacity:0}
+.whole{animation:yay .5s .3s}@keyframes yay{50%{transform:scale(1.05)}}
+.in{animation:in .35s cubic-bezier(.3,1.5,.6,1)}@keyframes in{from{transform:translateY(24px) rotate(-3deg);opacity:0}}
+.tools{display:flex;gap:10px;margin-top:6px}
+.pill{background:#fff;border-radius:99px;padding:0 20px;display:inline-flex;align-items:center;gap:8px}
+.pill:hover{background:#fff1e2}.pill svg{width:20px;height:20px}
+#say{min-height:24px;text-align:center}
+.board{background:linear-gradient(#efc797,var(--wood));border-top:6px solid #f9ddb8;padding:20px 16px max(22px,env(safe-area-inset-bottom));display:grid;gap:20px;justify-items:center}
+#rail{display:flex;gap:6px;justify-content:center;padding:0 8px;border-bottom:14px solid var(--wood2);border-radius:0 0 8px 8px;box-shadow:0 5px 0 var(--edge)}
+#rail .slot,#rail .block{width:min(60px,calc((100vw - 48px - (var(--n) - 1)*6px)/var(--n)));aspect-ratio:1;font-size:min(34px,calc(56vw/var(--n)));min-height:0}
+.slot{border-radius:12px 12px 0 0;background:#a96f3c40}
+.slot.next{background:#ffffff90}
+#tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:440px;min-height:62px}
+.block{width:62px;height:62px;padding:0 0 3px;border-radius:14px;font-size:34px;line-height:1;display:grid;place-items:center;
+ background:radial-gradient(circle at 108% 112%,var(--c) 0 36%,transparent 37%),linear-gradient(135deg,#fff0dc,var(--face) 60%,#eec79b);box-shadow:0 5px 0 var(--edge)}
+#rail .block{height:auto;box-shadow:none}
+button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.block.used{visibility:hidden}
+.drop{animation:drop .22s ease-out}@keyframes drop{from{transform:translateY(40px) scale(1.1)}}
+.no{animation:no .35s}@keyframes no{25%{transform:translateX(-7px) rotate(-5deg)}60%{transform:translateX(7px) rotate(5deg)}}
+.hop{animation:hop .6s 2}@keyframes hop{40%{transform:translateY(-14px)}}
+</style>
+<main id="play" hidden>
+ <section class="stage">
+  <ol id="dots" aria-label="Words at this stop"></ol>
+  <div class="card" id="card"><svg id="pic" viewBox="0 0 400 400" role="img" aria-label="Picture puzzle to spell"></svg></div>
+  <p id="say" role="status"></p>
+  <div class="tools">
+   <button class="pill" id="hear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>Hear it</button>
+   <button class="pill" id="hint">Show a letter</button>
+  </div>
+ </section>
+ <section class="board"><div id="rail" aria-live="polite"></div><div id="tray"></div><button class="big" id="next" hidden></button></section>
+</main>
+
+<style>
+#find,#done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px 16px 32px;text-align:center}
+#find h2,#done h2{font-size:clamp(32px,6vw,48px);line-height:1.08}
+.cards{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;max-width:720px}
+.cards>*{background:#fff;border-radius:18px;padding:8px;width:min(27vw,170px);box-shadow:0 6px 0 #c94800;font:600 18px/1.3 Fredoka,sans-serif}
+#find .cards>*{width:min(28vw,190px);padding:6px}@media(min-width:700px){#find .cards>*{width:190px}}
+.cards img{width:100%;aspect-ratio:1;border-radius:12px;display:block}.cards b{display:block;min-height:28px;margin-top:4px}
+.cards .got{background:#ffe08a}
+#done img.pal{width:min(40vw,24vh,210px);height:auto;animation:hop .7s 3}
+</style>
+<main id="find" hidden><h2 id="ask"></h2><button class="pill" id="hear2">Hear it again</button><div class="cards" id="pics"></div><p id="say2" role="status"></p></main>
+<main id="done" hidden><img class="pal" src="/tingle-adventure-friend.webp" alt="Tingle Friend cheering" width="560" height="570"><h2 id="head"></h2><div class="cards" id="won"></div><p id="msg"></p><button class="big" id="on">Move forward</button></main>
+</div>
+<script>
+{
+// The world: eight islands, three stops each. To add a word, add its picture to the cards folder and its name here (8 letters at most).
+const LANDS=[
+ ['Fruit Island','#86cf5b','fruit',['apple grape melon','cherry orange banana','papaya durian avocado coconut']],
+ ['Animal Island','#b5cf4d','tree',['cat dog pig duck horse','crow owl deer swan rabbit','tiger turkey giraffe elephant']],
+ ['Home Island','#ffb871','house',['bed box sofa lamp','sink soap chair table towel','broom window curtain blanket']],
+ ['Food Island','#ffd55e','candy',['cake rice soup','taco pizza sushi','donut cheese sandwich']],
+ ['Body Island','#ffa9b8','flower',['arm ear eye','nose foot hand','mouth tooth']],
+ ['Ocean Island','#7be0d3','palm',['crab shark whale','turtle shrimp walrus','dolphin octopus penguin starfish']],
+ ['Town Island','#cdb0f2','house',['chef book nurse pencil','singer doctor school dancer','farmer teacher backpack calendar']],
+ ['Nature Island','#52b872','peak',['sun lake cave','river beach desert','forest island volcano mountain']]];
+const STOPS=LANDS.flatMap((l,i)=>l[3].map(w=>({land:i,words:w.split(' ')}))),WORDS=STOPS.flatMap(s=>s.words),END=STOPS.length;
+const COLORS=['#ff6a13','#17935c','#f2b400','#2272d8','#8a4fc4','#e24a8b','#d8342b'];
+const KEY='tingle-daily-v1',$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S={got:{},again:[],done:0,run:null};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const src=w=>`/archive-images/v1/cards/${w}.webp`;
+const view=v=>{for(const k of['world','play','find','done'])$(k).hidden=k!==v;$('home').hidden=v==='world';$('count').hidden=v!=='world';scrollTo(0,0)};
+
+// ---- The map ----
+const smooth=(p,closed)=>{const n=p.length,g=i=>closed?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))],seg=[];
+  for(let i=0;i<(closed?n:n-1);i++){const[a,b,c,d]=[g(i-1),g(i),g(i+1),g(i+2)];seg.push(`C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(d[0]-b[0])/6} ${c[1]-(d[1]-b[1])/6} ${c[0]} ${c[1]}`)}return seg};
+const blob=(x,y,rx,ry,s)=>{const p=[];for(let i=0;i<14;i++){const a=i/14*Math.PI*2,k=1+.05*Math.sin(a*3+s)+.045*Math.sin(a*5+s*2);p.push([x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k])}return`M${p[0]}`+smooth(p,true).join('')+'Z'};
+const round=(c,dots='')=>`<ellipse cy="2" rx="22" ry="6" fill="#0002"/><path d="M-4 0V-20H4V0" fill="#9b6237"/><circle cy="-34" r="21" fill="${c}"/><path d="M-21-34a21 21 0 0 0 42 0a26 26 0 0 1-42 0" fill="#0002"/>${dots}`;
+const PROPS={
+ fruit:round('#3f9e48','<g fill="#ff4b3a"><circle cx="-9" cy="-38" r="4"/><circle cx="7" cy="-44" r="4"/><circle cx="9" cy="-28" r="4"/></g>'),
+ tree:round('#4c9a3a'),candy:round('#ff86b0','<g fill="#fff"><circle cx="-8" cy="-40" r="3"/><circle cx="8" cy="-42" r="3"/><circle cx="2" cy="-29" r="3"/></g>'),
+ house:'<ellipse cy="2" rx="26" ry="6" fill="#0002"/><path d="M-19 0V-28H19V0Z" fill="#fff6e6"/><path d="M7 0V-28H19V0Z" fill="#0001"/><path d="M-26-26L0-50L26-26Z" fill="#e2503a"/><path d="M-6 0V-16H4V0Z" fill="#8c5632"/>',
+ flower:'<path d="M0 2V-24" stroke="#2f8f4b" stroke-width="4"/><g fill="#fff"><circle cx="-9" cy="-30" r="8"/><circle cx="9" cy="-30" r="8"/><circle cy="-39" r="8"/><circle cy="-22" r="8"/></g><circle cy="-30" r="6" fill="#ffb400"/>',
+ palm:'<ellipse cy="2" rx="20" ry="5" fill="#0002"/><path d="M-3 0Q2-22 6-42" stroke="#9b6237" stroke-width="7" fill="none"/><path d="M6-42Q-14-58-26-38Q-10-46 6-42Q30-60 38-36Q24-46 6-42Q-4-26-14-22Q-8-38 6-42Q22-32 24-18Q12-34 6-42" fill="#1f8a56"/>',
+ peak:'<ellipse cy="2" rx="38" ry="6" fill="#0002"/><path d="M-36 0L-4-56L34 0Z" fill="#7d8fa8"/><path d="M-4-56L34 0H4Z" fill="#0002"/><path d="M-4-56L-17-33L-8-38L-2-31L6-39L10-36Z" fill="#fff"/>'};
+const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle cx="-28" cy="4" r="20"/><circle r="28"/><circle cx="30" cy="5" r="19"/><rect x="-46" y="4" width="94" height="20" rx="10"/></g>`;
+let cols,segs,at;
+const wide=()=>innerWidth>=1000?4:innerWidth>=640?2:1;
+function drawMap(){
+  cols=wide();const rows=8/cols,cell=LANDS.map((_,i)=>{const r=Math.floor(i/cols),back=r%2;return{x:(back?cols-1-i%cols:i%cols)*400,y:r*330+45,back}});
+  at=STOPS.map((s,i)=>{const c=cell[s.land],k=i%3,dx=[82,200,318][c.back?2-k:k];return[c.x+dx,c.y+[205,122,205][k]]});
+  const d=smooth(at);segs=d.map((x,i)=>`M${at[i]}`+x);
+  const m=$('map');m.setAttribute('viewBox',`0 0 ${cols*400} ${rows*330+60}`);
+  let h='';
+  for(let i=0;i<cols*rows*3;i++){const x=(i*173)%(cols*400),y=(i*i*61+40)%(rows*330);h+=`<path d="M${x} ${y}q9-9 18 0t18 0" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>`}
+  const open=Math.min(S.done,END-1),openLand=STOPS[open].land;
+  LANDS.forEach((l,i)=>{const c=cell[i],x=c.x+200,y=c.y+165,on=i<=openLand;
+    h+=`<path d="${blob(x,y+6,192,136,i)}" fill="#6fd0ee"/><path d="${blob(x,y+8,178,122,i)}" fill="#d9a55f"/><path d="${blob(x,y,178,120,i)}" fill="#ffe6b0"/><path d="${blob(x,y-4,160,102,i)}" fill="${on?l[1]:'#cfe0dc'}"/>`;
+    if(on)h+=[[104,108],[296,106],[176,232],[236,224]].map(([a,b],k)=>`<g transform="translate(${c.x+a} ${c.y+b}) scale(${k<2?1:.8})">${PROPS[l[2]]}</g>`).join('')});
+  h+=segs.map((d,i)=>`<path d="${d}" fill="none" stroke="${i<S.done?'#ff6a13':'#fff'}" stroke-width="9" stroke-linecap="round" ${i<S.done?'':'stroke-dasharray="1 18"'}/>`).join('');
+  LANDS.forEach((l,i)=>{const c=cell[i],x=c.x+200,y=c.y+272,full=S.done>=i*3+3,w=l[0].length*13+34;
+    if(i>openLand)h+=cloud(c.x+112,c.y+110,1.1)+cloud(c.x+292,c.y+112,1.15)+cloud(c.x+200,c.y+206,1.2);
+    h+=`<rect x="${x-w/2}" y="${y-24}" width="${w}" height="38" rx="19" fill="${full?'#ffd23e':'#fff'}"/><text x="${x}" y="${y+3}">${l[0]}</text>`});
+  STOPS.forEach((s,i)=>{const[x,y]=at[i],done=i<S.done,now=i===S.done,w=s.words[s.words.length-1];
+    h+=`<g class="stop" data-i="${i}" role="button" tabindex="${done||now?0:-1}" aria-disabled="${!(done||now)}" aria-label="Stop ${i+1}, ${LANDS[s.land][0]}${done?', finished':now?', play now':', not open yet'}">${now?`<circle class="pulse" cx="${x}" cy="${y}" r="40" fill="#fff"/>`:''}<circle cx="${x}" cy="${y+5}" r="39" fill="#0003"/><circle class="ring" cx="${x}" cy="${y}" r="36" fill="${now?'#ff6a13':'#fff'}" stroke="${now?'#fff':done?'#ff6a13':'#d5dfe4'}" stroke-width="6"/>`
+     +(done?`<clipPath id="s${i}"><circle cx="${x}" cy="${y}" r="33"/></clipPath><image href="${src(w)}" x="${x-34}" y="${y-34}" width="68" height="68" clip-path="url(#s${i})"/><circle cx="${x+28}" cy="${y+25}" r="13" fill="#17935c" stroke="#fff" stroke-width="3"/><path d="M${x+22} ${y+25}l5 5l8-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`
+       :`<text x="${x}" y="${y+10}" font-size="28" ${now?'':'opacity=".6"'}>${i+1}</text>`)+'</g>'});
+  h+=`<g id="friend"><image href="/tingle-adventure-friend.webp" x="-44" y="-122" width="88" height="90"/></g>`;
+  m.innerHTML=h;stand(at[open]);
+}
+const stand=p=>$('friend').setAttribute('transform',`translate(${p[0]} ${p[1]})`);
+function toMap(from){
+  view('world');drawMap();
+  const n=WORDS.filter(w=>S.got[w]);$('count').textContent=`${S.done} of ${END} stops`;
+  $('shelfh').textContent=n.length?`Words I can build: ${n.length} of ${WORDS.length}`:'Words you build will live here';
+  $('all').innerHTML=n.map(w=>`<button data-w="${w}" aria-label="Hear ${w}"><img src="${src(w)}" alt="" loading="lazy">${w}</button>`).join('');
+  $('go').textContent=S.done>=END?'Play again':S.run?.stop===S.done?'Keep going':`Play stop ${S.done+1}`;
+  const to=Math.min(S.done,END-1),el=document.querySelector(`.stop[data-i="${to}"]`);
+  if(cols<4&&to>0)el.scrollIntoView({block:'center'});
+  if(from!=null&&from<to&&!calm){
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',segs[from]);const L=p.getTotalLength(),t0=performance.now();stand(at[from]);
+    const f=$('friend'),step=t=>{if(!f.isConnected)return;const k=Math.max(0,Math.min(1,(t-t0-300)/1500)),q=p.getPointAtLength(L*k);stand([q.x,q.y-Math.abs(Math.sin(k*Math.PI*4))*16]);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+  }
+}
+$('map').onclick=e=>{const g=e.target.closest('.stop');if(g&&+g.dataset.i<=S.done)start(+g.dataset.i)};
+$('map').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.stop');if(g){e.preventDefault();g.onclick||g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}};
+$('go').onclick=()=>{if(S.done<END)return start(S.done);const w=S.again[0];start(w?STOPS.findIndex(s=>s.words.includes(w)):Math.floor(Math.random()*END))};
+addEventListener('resize',()=>{if(!$('world').hidden&&wide()!==cols)drawMap()});
+
+// ---- A stop: old words to remember first, then the new ones ----
+let R,word,pos,slips,busy;
+function start(i){
+  if(S.run?.stop!==i){
+    const own=STOPS[i].words,slipped=S.again.filter(w=>!own.includes(w)&&WORDS.includes(w)).slice(0,2);
+    const old=slipped.length?slipped:i?[mix(STOPS[Math.max(0,i-1-Math.floor(Math.random()*3))].words)[0]]:[];
+    S.run={stop:i,words:[...old,...own],old:old.length,marks:[]};save();
+  }
+  R=S.run;R.marks.length<R.words.length?show():find();
+}
+function show(){
+  view('play');word=R.words[R.marks.length];pos=0;slips=0;busy=false;
+  puzzle();$('card').classList.remove('in');void $('card').offsetWidth;$('card').classList.add('in');
+  $('say').textContent=R.marks.length<R.old?'Remember this one?':'Spell the word to fix the puzzle.';
+  $('next').hidden=true;$('tray').hidden=false;$('hint').disabled=false;dots();
+  let l=mix(word);for(let i=0;i<9&&l.join('')===word;i++)l=mix(word);
+  $('tray').replaceChildren(...l.map(c=>{const b=block(c,'button');b.onclick=()=>tap(b);return b}));
+  rail();const nx=R.words[R.marks.length+1];if(nx)new Image().src=src(nx);
+}
+// A 3 by 3 jigsaw. Edge signs say which way each tab points.
+const V=[[1,-1,1],[-1,1,-1]],H=[[-1,1,-1],[1,-1,1]],C=400/3;
+let order=[];
+function side(x,y,dx,dy,t){ // one edge from x,y along dx,dy; t = 0 flat, else tab to the left or right
+  const q=(a,b)=>`${(x+dx*C*a-dy*C*b*t).toFixed(1)} ${(y+dy*C*a+dx*C*b*t).toFixed(1)}`;
+  return t?`L${q(.38,0)}C${q(.44,.06)} ${q(.28,.24)} ${q(.5,.24)}C${q(.72,.24)} ${q(.56,.06)} ${q(.62,0)}L${q(1,0)}`:`L${q(1,0)}`;
+}
+function puzzle(){
+  const p=$('pic');p.dataset.w=word;$('card').classList.remove('whole');let h='';
+  for(let i=0;i<9;i++){const c=i%3,r=(i-c)/3,x=c*C,y=r*C;
+    const d=`M${x} ${y}`+side(x,y,1,0,r?H[r-1][c]:0)+side(x+C,y,0,1,c<2?V[c][r]:0)+side(x+C,y+C,-1,0,r<2?-H[r][c]:0)+side(x,y+C,0,-1,c?-V[c-1][r]:0)+'Z';
+    h+=`<clipPath id="k${i}"><path d="${d}"/></clipPath><g class="piece" id="p${i}"><g clip-path="url(#k${i})"><image href="${src(word)}" width="400" height="400"/><path d="${d}"/></g></g>`}
+  p.innerHTML=h;order=mix([0,1,2,3,4,5,6,7,8]);
+  order.forEach((k,i)=>{const s=i%2?1:-1;$('p'+k).style.transform=`translate(${(Math.random()*36-18).toFixed()}px,${(Math.random()*36-18).toFixed()}px) rotate(${s*(18+Math.random()*30).toFixed()}deg) scale(.86)`});
+}
+function snap(){const n=Math.round(9*pos/word.length);order.slice(0,n).forEach(k=>$('p'+k).style.transform='none');if(n===9)$('card').classList.add('whole')}
+function dots(){$('dots').innerHTML=R.words.map((w,i)=>`<li class="${i<R.marks.length?'good':i===R.marks.length?'now':''}"></li>`).join('')}
+function block(c,tag='div'){const b=document.createElement(tag);b.className='block';b.textContent=c;b.dataset.c=c;b.style.setProperty('--c',COLORS[c.charCodeAt(0)%7]);return b}
+function rail(){
+  $('rail').style.setProperty('--n',word.length);
+  $('rail').replaceChildren(...[...word].map((c,i)=>{
+    if(i<pos){const b=block(c);if(i===pos-1)b.classList.add('drop');return b}
+    const s=document.createElement('div');s.className='slot'+(i===pos?' next':'');return s}));
+}
+const right=()=>[...$('tray').children].find(b=>b.dataset.c===word[pos]&&!b.classList.contains('used'));
+function wiggle(b,k){b.classList.remove('no','hop');void b.offsetWidth;b.classList.add(k)}
+function tap(b){
+  if(busy||b.classList.contains('used'))return;
+  if(b.dataset.c!==word[pos]){slips++;click(150);wiggle(b,'no');
+    $('say').textContent=slips>1?'Watch the block that hops.':'Not that one yet. Try another block.';
+    if(slips>1)wiggle(right(),'hop');return}
+  b.classList.add('used');pos++;click(420+pos*50);rail();snap();
+  if(pos===word.length)solved();
+}
+function solved(){
+  busy=true;const ok=slips===0;R.marks.push(ok?1:0);S.got[word]=1;
+  S.again=S.again.filter(w=>w!==word);if(!ok)S.again.push(word);
+  save();dots();
+  $('say').textContent=`Yes, ${word}!`;$('tray').hidden=true;$('hint').disabled=true;$('next').hidden=false;
+  $('next').textContent=R.marks.length<R.words.length?'Next puzzle':'One more game';$('next').focus({preventScroll:true});
+  setTimeout(speak,250);
+}
+// ---- Recall: read or hear a word, find its picture ----
+let left;
+function find(){
+  view('find');left=mix(R.words);
+  $('pics').replaceChildren(...mix(R.words).map(w=>{const b=document.createElement('button');b.dataset.w=w;b.setAttribute('aria-label','Picture');b.innerHTML=`<img src="${src(w)}" alt=""><b></b>`;b.onclick=()=>choose(b);return b}));
+  $('say2').textContent='Tap the right picture.';askNext();
+}
+function askNext(){word=left[0];$('ask').textContent=`Find the ${word}`;setTimeout(speak,350)}
+function choose(b){
+  if(b.classList.contains('got')||!left.length)return;
+  if(b.dataset.w!==word){click(150);wiggle(b,'no');$('say2').textContent='Not that one. Look again.';return}
+  click(620);b.classList.add('got');b.querySelector('b').textContent=word;$('say2').textContent=`Yes, ${word}!`;left.shift();
+  if(left.length)askNext();else setTimeout(finish,900);
+}
+let came;
+function finish(){
+  if(!S.run)return;const i=R.stop,first=i===S.done,land=LANDS[STOPS[i].land][0];came=first?i:null;
+  if(first)S.done++;S.run=null;save();view('done');
+  $('head').textContent=first&&S.done===END?'You went all around the world!':first&&S.done%3===0?`You finished ${land}!`:'You did it!';
+  $('won').innerHTML=R.words.map(w=>`<div><img src="${src(w)}" alt="">${w}</div>`).join('');
+  $('msg').textContent=first&&S.done<END&&S.done%3===0?`Next: ${LANDS[STOPS[S.done].land][0]}.`:'';
+  $('on').textContent=first&&S.done<END?'Move forward':'Back to the map';
+}
+function speak(w){
+  w=typeof w==='string'?w:word;if(!('speechSynthesis'in window))return;
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u);
+}
+let ac;
+function click(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.1)}catch{}}
+if(!('speechSynthesis'in window))$('hear').hidden=$('hear2').hidden=true;
+$('hear').onclick=$('hear2').onclick=()=>speak();
+$('hint').onclick=()=>{if(busy)return;slips++;wiggle(right(),'hop')};
+$('next').onclick=()=>R.marks.length<R.words.length?show():find();
+$('on').onclick=()=>toMap(came);$('home').onclick=()=>toMap();
+$('all').onclick=e=>{const b=e.target.closest('button');if(b)speak(b.dataset.w)};
+addEventListener('keydown',e=>{if($('play').hidden||busy||e.ctrlKey||e.metaKey||e.altKey||!/^[a-z]$/i.test(e.key))return;
+  const c=e.key.toLowerCase(),b=[...$('tray').children].find(x=>x.dataset.c===c&&!x.classList.contains('used'));if(b)tap(b)});
+toMap();
+}
+</script></body></html>
