@@ -97,12 +97,12 @@ export default function Home() {
       <section id="map" className="section-shell pb-0">
         <div className="map-teaser">
           <a href="/map" className="map-teaser-image" aria-label="Open Tingle Map">
-            <Image src="/map/preview.webp" alt="World map with an orange route from Hanoi to Sydney, Auckland and Tokyo, and a small wooden character in Beijing" width={1200} height={630} sizes="(max-width: 1024px) 100vw, 58vw" />
+            <Image src="/map/preview.webp" alt="World map with an orange route from Hanoi to Sydney, Auckland and Tokyo, and a small wooden character in Seoul" width={1200} height={630} sizes="(max-width: 1024px) 100vw, 58vw" />
           </a>
           <div>
-            <h2>Fly from Hanoi to Stockholm, one word at a time.</h2>
-            <p>Every city has its own words: pho in Hanoi, sushi in Tokyo, giraffe in Nairobi. Children play ten small games, collect passport stamps and always move forward.</p>
-            <ul><li><strong>24</strong> cities</li><li><strong>120</strong> words</li><li><strong>10</strong> games</li><li><strong>3</strong> levels</li></ul>
+            <h2>Start near home. Fly on, one word at a time.</h2>
+            <p>The trip begins in the city nearest to you. Every city has its own words: pho in Hanoi, kimbap in Seoul, giraffe in Nairobi. Children play ten small games, collect passport stamps and always move forward.</p>
+            <ul><li><strong>25</strong> cities</li><li><strong>125</strong> words</li><li><strong>10</strong> games</li><li><strong>3</strong> levels</li></ul>
             <a className="button button-map" href="/map">Open Tingle Map <span aria-hidden="true">→</span></a>
             <p className="map-teaser-langs">Help for parents in <a href="/map?lang=ko" lang="ko">한국어</a> and <a href="/map?lang=ja" lang="ja">日本語</a></p>
           </div>
@@ -320,7 +320,7 @@ export default function Home() {
           <h2 className="mt-5 font-serif text-[clamp(3.5rem,7vw,7.4rem)] leading-[0.86] tracking-[-0.06em] text-white">Make words<br /><em className="text-tingle-orange">stay with you.</em></h2>
           <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-white/65">Play free in your browser, at home or in class. No sign-up needed.</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-6">
-            <a className="button" href="/map">Start in Hanoi <span aria-hidden="true">→</span></a>
+            <a className="button" href="/map">Start the trip <span aria-hidden="true">→</span></a>
             <Link className="text-link border-white/30 text-white" href="/learn">Open the word cards <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
