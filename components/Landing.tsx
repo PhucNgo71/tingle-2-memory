@@ -214,7 +214,7 @@ function Puzzle({ copy }: { copy: Copy }) {
               <button ref={nextButton} type="button" className={s.quiet} onClick={next}>{copy.another}</button>
             </div>
           ) : (
-            <div className={s.tray} key={`tray-${round}`}>
+            <div className={s.tray} key={`tray-${round}`} style={{ "--n": item.tray.length } as CSSProperties}>
               {[...item.tray].map((letter, i) => (
                 <button key={`${i}-${wrong?.at === i ? wrong.n : 0}`} type="button" autoFocus={false} aria-label={copy.letter.replace("{x}", letter)} disabled={used.includes(i)}
                   className={`${s.block} ${used.includes(i) ? s.used : ""} ${wrong?.at === i ? s.no : ""}`} style={{ "--c": BLOCK_COLORS[letter.charCodeAt(0) % 7] } as CSSProperties} onClick={() => tap(i)}>{letter}</button>
