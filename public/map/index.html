@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tingle Map</title>
+<link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="Fly to 24 cities and learn English words with ten small games. Free, with no ads or sign-up."><meta property="og:title" content="Tingle Map"><meta property="og:description" content="Fly to 24 cities and learn English words with ten small games."><meta property="og:image" content="https://tingle-2-memory.vercel.app/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A travel game that teaches children English words. The player flies across a map through 24 cities, from Hanoi to Stockholm, and plays ten small games on the way, including jigsaw spelling, bubble pop, memory, word hunt and packing suitcases. Every city has five words that belong to it, such as pho in Hanoi and sushi in Tokyo, and three levels of difficulty. Finished cities add a passport stamp.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -44,11 +45,11 @@ header img{height:38px;width:auto}header h1{font-size:23px;margin-right:auto;pad
 #pass b{display:block;font-size:19px;line-height:1.15}#pass i{font-style:normal;color:var(--ink)}#pass span{display:flex;gap:5px;justify-content:center;margin-top:7px}#pass span{flex-wrap:wrap}#pass img{width:36px;height:36px;border-radius:9px}
 #all{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px}
 #all button{background:#fff;border-radius:14px;padding:5px 5px 6px;font:600 16px Fredoka,sans-serif}#all small{display:block;font:700 13px Nunito,sans-serif;color:#7a5230}#all img{width:100%;aspect-ratio:1;display:block;border-radius:10px;margin-bottom:3px}
-#care{margin-top:22px;font-size:15px}
+#care{margin-top:22px;font-size:15px}#intro{font:600 21px/1.4 Fredoka,sans-serif;max-width:560px}
 </style>
 <main id="world"><div id="sea"><svg id="map" role="group" aria-label="Map with 24 cities to visit"></svg></div>
  <div class="go"><button class="big" id="go"></button></div>
- <section class="shelf"><h2 id="passh"></h2><div id="pass"></div><h2 id="gamesh"></h2><div id="games"></div><h2 id="shelfh"></h2><div id="all"></div><p id="care">For grown-ups: no ads, chat, links or sign-up. Progress is saved only on this device.</p></section>
+ <section class="shelf"><p id="intro">Fly to 24 cities and learn the words that belong there. Finish a city to earn a passport stamp and a new game.</p><div id="mine"><h2 id="passh"></h2><div id="pass"></div><h2 id="gamesh"></h2><div id="games"></div><h2 id="shelfh"></h2><div id="all"></div></div><p id="care">For grown-ups: no ads, chat, links or sign-up. Progress is saved only on this device.</p></section>
 </main>
 
 <style>
@@ -218,6 +219,7 @@ function toMap(from){
   $('all').innerHTML=n.map(w=>`<button data-w="${w}" aria-label="Hear ${w}"><img src="${src(w)}" alt="" loading="lazy">${w}<small>${cityOf(w).city}</small></button>`).join('');
   $('passh').textContent=S.done?`My passport: ${S.done} of ${END} cities`:'My passport is ready for stamps';
   $('pass').innerHTML=STOPS.slice(0,S.done).map((s,i)=>`<div style="--c:${['#b3401a','#17724a','#1b62ad','#7a3fb0'][i%4]}"><b>${s.city}</b>${s.country===s.city?'':s.country+'<br>'}<i>${s.hello}!</i><span>${s.words.filter((w,i)=>i<3||S.got[w]).map(w=>`<img src="${src(w)}" alt="${w}" loading="lazy">`).join('')}</span></div>`).join('');
+  $('mine').hidden=!S.done;$('intro').hidden=S.done>0;
   $('gamesh').textContent=`My games: ${S.met.length} of ${GAMES.length}`;
   $('games').innerHTML=GAMES.map(g=>S.met.includes(g.id)?`<button data-g="${g.id}">${g.name}<small>${g.how}</small></button>`:'<button disabled>?<small>Keep traveling to find this game</small></button>').join('');
   const to=goal(),here=STOPS[to];

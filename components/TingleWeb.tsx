@@ -50,7 +50,7 @@ const CARD_CHECKOUT_URL = process.env.NEXT_PUBLIC_TINGLE_CARD_CHECKOUT_URL;
 
 const topicCollections: { id: TopicId; label: string; terms: string[] }[] = [
   { id: "all", label: "All topics", terms: [] },
-  { id: "fruit", label: "Fruit", terms: ["apple", "avocado", "banana", "cherry", "coconut", "dragonfruit", "durian", "grape", "lime", "melon", "orange", "papaya", "pineapple", "pomegranate", "starfruit", "strawberry", "tamarind", "watermelon"] },
+  { id: "fruit", label: "Fruit", terms: ["apple", "avocado", "banana", "cherry", "coconut", "dragonfruit", "durian", "grape", "melon", "orange", "papaya", "pineapple", "pomegranate", "starfruit", "strawberry", "tamarind", "watermelon"] },
   { id: "animals", label: "Animals", terms: ["bison", "cat", "crab", "crow", "deer", "dog", "dolphin", "duck", "elephant", "giraffe", "horse", "octopus", "owl", "penguin", "pig", "rabbit", "shark", "shrimp", "starfish", "swan", "tiger", "turkey", "turtle", "vulture", "walrus", "whale", "woodpecker"] },
   { id: "food", label: "Food", terms: ["beefsteak", "cake", "cheese", "curry", "donut", "hamburger", "icecream", "pizza", "rice", "sandwich", "sausage", "soup", "spaghetti", "sushi", "taco"] },
   { id: "home", label: "Home", terms: ["bed", "blanket", "bookshelf", "bottle", "box", "broom", "carpet", "chair", "curtain", "desklamp", "lamp", "shampoo", "sink", "soap", "sofa", "table", "television", "toothbrush", "toothpaste", "towel", "trashcan", "window"] },
@@ -313,7 +313,7 @@ export default function TingleWeb({ words, archiveCards }: { words: TingleWord[]
 
   const purchaseUrl = CARD_CHECKOUT_URL
     ? `${CARD_CHECKOUT_URL}${CARD_CHECKOUT_URL.includes("?") ? "&" : "?"}topic=${encodeURIComponent(activeTopic.id)}&format=${purchaseFormat}&quantity=${purchaseQuantity}`
-    : `/?interest=cards&topic=${encodeURIComponent(activeTopic.id)}&format=${purchaseFormat}&quantity=${purchaseQuantity}#early-access`;
+    : null;
 
   const gamePack = topicCollections.find(topic => topic.id === gameTopic) ?? topicCollections[0];
   const gameWords = useMemo(() => {
@@ -722,14 +722,14 @@ export default function TingleWeb({ words, archiveCards }: { words: TingleWord[]
                   </div>
                 </div>
 
-                <a className={styles.checkoutButton} href={purchaseUrl}>
-                  {CARD_CHECKOUT_URL ? "Continue to secure checkout" : "Reserve this card pack"} <span aria-hidden="true">→</span>
-                </a>
+                {purchaseUrl && <a className={styles.checkoutButton} href={purchaseUrl}>
+                  Continue to secure checkout <span aria-hidden="true">→</span>
+                </a>}
                 <button type="button" className={styles.buyPackButton} onClick={() => playCardPack(archiveTopic)}>Preview games with this pack →</button>
                 <p className={styles.checkoutNote}>
                   {CARD_CHECKOUT_URL
                     ? "You will continue to Tingle’s secure payment page."
-                    : "No payment is collected yet. We’ll take you to the early-access form to reserve your selected pack."}
+                    : "Card packs are not on sale yet. You can preview the games now."}
                 </p>
               </section>
             </div>
