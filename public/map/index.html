@@ -15,15 +15,18 @@ h1,h2,p{margin:0}
 button{font:800 16px Nunito,sans-serif;color:inherit;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [hidden]{display:none!important}
+:root:is(:lang(ko),:lang(ja)) body{word-break:keep-all;overflow-wrap:anywhere}:root:lang(ja) #care{word-break:normal}
+.tr{display:block;font:700 15px/1.45 Nunito,system-ui,sans-serif;margin-top:3px;color:#4d3422}.tr b{font:inherit;font-weight:800;background:#ffe08a;border-radius:5px;padding:0 1px}
+.mean{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;color:#7a5230}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .big{background:var(--ink);color:#fff;border-radius:99px;padding:0 34px;min-height:56px;font-size:19px}
 </style></head><body><div id="app">
 <style>
 header{background:#fff;display:flex;align-items:center;gap:12px;padding:8px max(16px,calc(50vw - 700px));position:sticky;top:0;z-index:3}
 header img{height:38px;width:auto}header h1{font-size:23px;margin-right:auto;padding-top:2px}header h1::before{content:"";display:inline-block;width:3px;height:22px;border-radius:2px;background:var(--orange);transform:rotate(16deg);margin:0 13px 0 2px;vertical-align:-4px}
-#count{font-size:15px;white-space:nowrap}#home{background:#ffe9d6;border-radius:99px;padding:0 18px}
+#count{font-size:15px;white-space:nowrap}#lang{font:800 15px Nunito,sans-serif;color:var(--ink);background:#ffe9d6;border:0;border-radius:99px;min-height:44px;padding:0 12px;cursor:pointer}#lang:focus-visible{outline:3px solid var(--ink);outline-offset:2px}@media(max-width:520px){#count{display:none}}#home{background:#ffe9d6;border-radius:99px;padding:0 18px}
 </style>
-<header><img src="/tingle-wordmark-official.png" alt="Tingle" width="114" height="38"><h1>Map</h1><span id="count"></span><button id="home" hidden>Back</button></header>
+<header><img src="/tingle-wordmark-official.png" alt="Tingle" width="114" height="38"><h1>Map</h1><span id="count"></span><select id="lang" aria-label="Help language"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option></select><button id="home" data-t="back" hidden>Back</button></header>
 
 <style>
 #world{flex:1;background:var(--sea)}
@@ -49,7 +52,7 @@ header img{height:38px;width:auto}header h1{font-size:23px;margin-right:auto;pad
 </style>
 <main id="world"><div id="sea"><svg id="map" role="group" aria-label="Map with 24 cities to visit"></svg></div>
  <div class="go"><button class="big" id="go"></button></div>
- <section class="shelf"><p id="intro">Fly to 24 cities and learn the words that belong there. Finish a city to earn a passport stamp and a new game.</p><div id="mine"><h2 id="passh"></h2><div id="pass"></div><h2 id="gamesh"></h2><div id="games"></div><h2 id="shelfh"></h2><div id="all"></div></div><p id="care">For grown-ups: no ads, chat, links or sign-up. Progress is saved only on this device.</p></section>
+ <section class="shelf"><p id="intro" data-t="intro">Fly to 24 cities and learn the words that belong there. Finish a city to earn a passport stamp and a new game.</p><div id="mine"><h2 id="passh"></h2><div id="pass"></div><h2 id="gamesh"></h2><div id="games"></div><h2 id="shelfh"></h2><div id="all"></div></div><p id="care" data-t="care">For grown-ups: no ads, chat, links or sign-up. Progress is saved only on this device.</p></section>
 </main>
 
 <style>
@@ -89,7 +92,7 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
   <div class="card" id="card"><svg id="pic" viewBox="0 0 400 400" role="img" aria-label="Picture to spell"></svg></div>
   <p id="say" role="status"></p>
   <div class="tools">
-   <button class="pill" id="hear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>Hear it</button>
+   <button class="pill" id="hear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span data-t="hear">Hear it</span></button>
    <button class="pill" id="hint">Show a letter</button>
   </div>
  </section>
@@ -103,7 +106,8 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 .cards{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;max-width:720px;margin:0 auto}
 .cards>*{background:#fff;border-radius:18px;padding:8px;width:min(27vw,170px);box-shadow:0 6px 0 #a3cfe4;font:600 18px/1.3 Fredoka,sans-serif}
 #pics.cards>*{width:min(28vw,24vh,190px);padding:6px}
-.cards img{width:100%;aspect-ratio:1;border-radius:12px;display:block}.cards b{display:block;min-height:26px;margin-top:4px}
+.cards .mean{margin-top:0}.cards img{width:100%;aspect-ratio:1;border-radius:12px;display:block}.cards b{display:block;min-height:26px;margin-top:4px}
+#pics.many>*{width:min(26vw,15vh,190px)}.many b{min-height:22px;line-height:1.15}.many .mean{font-size:12px;line-height:1.1}
 .cards .got{background:#ffe08a}
 .memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:min(100%,62vh,500px);margin:0 auto}
 .memo button{aspect-ratio:1;padding:0;border-radius:14px;background:var(--sea);box-shadow:0 5px 0 #126a96;font:600 clamp(13px,3.9vw,21px) Fredoka,sans-serif;overflow:hidden}
@@ -125,7 +129,7 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 #card.small{width:min(60vw,25vh,300px)}
 #done img.pal{width:min(36vw,20vh,200px);height:auto;animation:hop .7s 3}
 </style>
-<main id="party" hidden><div><h2 id="ask"></h2><p id="from"></p></div><button class="pill" id="hear2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>Hear it</button><div id="pics"></div><p id="say2" role="status"></p></main>
+<main id="party" hidden><div><h2 id="ask"></h2><p id="from"></p></div><button class="pill" id="hear2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span data-t="hear">Hear it</span></button><div id="pics"></div><p id="say2" role="status"></p></main>
 <main id="done" hidden><img class="pal" src="/tingle-adventure-friend.webp" alt="Tingle Friend cheering" width="560" height="570"><h2 id="head"></h2><div class="cards" id="won"></div><p id="msg"></p><button class="big" id="on"></button><button class="pill" id="harder"></button></main>
 
 <style>
@@ -134,10 +138,10 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 .lv{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;align-items:center;width:100%;text-align:left;background:#dcf2fc;border-radius:18px;padding:12px 16px;margin-bottom:10px;font-size:15px;line-height:1.35}.lv:hover{background:#c6eafa}.lv:disabled{opacity:.55;cursor:default}
 .lv b{font-size:20px;display:block}.lv i{font:600 24px Fredoka,sans-serif;width:44px;height:44px;border-radius:50%;background:var(--orange);display:grid;place-items:center}.lv.won i{background:#ffd23e}
 </style>
-<dialog id="sheet" aria-labelledby="sheeth"><h2 id="sheeth"></h2><p id="sheetp"></p><div id="lvs"></div><button class="pill" id="shut">Back to the map</button></dialog>
+<dialog id="sheet" aria-labelledby="sheeth"><h2 id="sheeth"></h2><p id="sheetp"></p><div id="lvs"></div><button class="pill" id="shut" data-t="tomap">Back to the map</button></dialog>
 
 </div>
-<script src="/map/map.js"></script>
+<script src="/map/map.js"></script><script src="/map/lang.js"></script>
 <script>
 {
 // The trip: eight regions, three cities each. Regions are in the same order as WORLD_LAND in map.js.
@@ -187,8 +191,18 @@ if(!S.run?.games||!S.run.words.every(w=>WORDS.includes(w)))S.run=null;
 S.again=S.again.filter(w=>WORDS.includes(w));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Help language. Words, sentences and voices stay in English; lang.js adds meanings and instructions.
+let lang='en';
+{let k=new URLSearchParams(location.search).get('lang');try{k??=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(LANG[k])lang=k}
+const t=(k,en,v={})=>{const x=LANG[lang]?.ui[k];return x===undefined?en:x.replace(/\{(\w)\}/g,(_,a)=>v[a])};
+const cityN=s=>LANG[lang]?.city[s.city][0]??s.city,placeN=s=>{const c=LANG[lang]?.city[s.city]??[s.city,s.country];return c[0]===c[1]?c[0]:c.join(', ')};
+const mean=w=>LANG[lang]?`<span class="mean">${LANG[lang].word[w][0]}</span>`:'';
+const inLang=(w,hide)=>LANG[lang]?`<span class="tr">${LANG[lang].word[w][1].replace(/\[(.+?)\]/,hide?'____':'<b>$1</b>')}</span>`:'';
+const fact=(w,hide)=>(hide?blank(w):cityOf(w).why[w])+inLang(w,hide);
+const wide=c=>/[\u3000-\u9fff\uac00-\ud7af]/.test(c);
+function setLang(k){lang=LANG[k]?k:'en';document.documentElement.lang=lang;$('lang').value=lang;for(const e of document.querySelectorAll('[data-t]')){e.dataset.en??=e.textContent;e.textContent=t(e.dataset.t,e.dataset.en)}}
 const src=w=>`/archive-images/v1/cards/${w}.webp`;
-const view=v=>{for(const k of['world','play','party','done'])$(k).hidden=k!==v;$('home').hidden=v==='world';$('count').hidden=v!=='world';scrollTo(0,0)};
+const view=v=>{for(const k of['world','play','party','done'])$(k).hidden=k!==v;$('home').hidden=v==='world';$('count').hidden=$('lang').hidden=v!=='world';scrollTo(0,0)};
 
 // ---- The map ----
 const arc=(a,b)=>{const[x,y]=a,[u,v]=b,d=Math.hypot(u-x,v-y);return`M${x} ${y}Q${(x+u)/2} ${Math.max(14,(y+v)/2-d*.22)} ${u} ${v}`};
@@ -208,22 +222,22 @@ function drawMap(){
   h+=`<g id="tag"></g><g id="friend"><g id="plane"><path d="M-46-22Q-50-32-42-32L-32-24H26Q46-22 46-14Q46-6 26-5H-30Q-44-7-46-22Z" fill="#fff" stroke="#b9ccd6" stroke-width="2"/><path d="M-8-13L10-13L-6 6H-18Z" fill="#ff6a13"/><circle cx="26" cy="-15" r="3.5" fill="#1c9ad6"/></g><image href="/tingle-adventure-friend.webp" x="-29" y="-79" width="58" height="59"/></g>`;
   m.innerHTML=h;stand(STOPS[goal()].at);tag(goal());
 }
-function tag(i){const s=STOPS[i],w=s.city.length*8.6+24,x=Math.max(w/2+4,Math.min(WORLD_W-w/2-4,s.at[0])),y=s.at[1]+28;
-  $('tag').innerHTML=`<rect x="${x-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="#fff" stroke="#ff6a13" stroke-width="2"/><text x="${x}" y="${y+18}">${s.city}</text>`}
+function tag(i){const s=STOPS[i],name=cityN(s),w=name.length*(wide(name)?15.5:8.6)+24,x=Math.max(w/2+4,Math.min(WORLD_W-w/2-4,s.at[0])),y=s.at[1]+28;
+  $('tag').innerHTML=`<rect x="${x-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="#fff" stroke="#ff6a13" stroke-width="2"/><text x="${x}" y="${y+18}">${name}</text>`}
 const stand=p=>$('friend').setAttribute('transform',`translate(${p[0]} ${p[1]})`);
 const look=x=>{const b=$('sea');b.scrollLeft=x*$('map').getBoundingClientRect().width/WORLD_W-b.clientWidth/2};
 function toMap(from){
   hush();  view('world');drawMap();
-  const n=WORDS.filter(w=>S.got[w]);$('count').textContent=`${S.done} of ${END} cities`;
-  $('shelfh').textContent=n.length?`Words I can build: ${n.length} of ${WORDS.length}`:'Words you build will live here';
-  $('all').innerHTML=n.map(w=>`<button data-w="${w}" aria-label="Hear ${w}"><img src="${src(w)}" alt="" loading="lazy">${w}<small>${cityOf(w).city}</small></button>`).join('');
-  $('passh').textContent=S.done?`My passport: ${S.done} of ${END} cities`:'My passport is ready for stamps';
-  $('pass').innerHTML=STOPS.slice(0,S.done).map((s,i)=>`<div style="--c:${['#b3401a','#17724a','#1b62ad','#7a3fb0'][i%4]}"><b>${s.city}</b>${s.country===s.city?'':s.country+'<br>'}<i>${s.hello}!</i><span>${s.words.filter((w,i)=>i<3||S.got[w]).map(w=>`<img src="${src(w)}" alt="${w}" loading="lazy">`).join('')}</span></div>`).join('');
+  const n=WORDS.filter(w=>S.got[w]);$('count').textContent=t('count',`${S.done} of ${END} cities`,{n:S.done,m:END});
+  $('shelfh').textContent=n.length?t('words',`Words I can build: ${n.length} of ${WORDS.length}`,{n:n.length,m:WORDS.length}):t('words0','Words you build will live here');
+  $('all').innerHTML=n.map(w=>`<button data-w="${w}" aria-label="Hear ${w}"><img src="${src(w)}" alt="" loading="lazy">${w}${mean(w)}<small>${cityN(cityOf(w))}</small></button>`).join('');
+  $('passh').textContent=S.done?t('pass',`My passport: ${S.done} of ${END} cities`,{n:S.done,m:END}):t('pass0','My passport is ready for stamps');
+  $('pass').innerHTML=STOPS.slice(0,S.done).map((s,i)=>`<div style="--c:${['#b3401a','#17724a','#1b62ad','#7a3fb0'][i%4]}"><b>${s.city}</b>${lang==='en'?s.country===s.city?'':s.country+'<br>':placeN(s)+'<br>'}<i>${s.hello}!</i><span>${s.words.filter((w,i)=>i<3||S.got[w]).map(w=>`<img src="${src(w)}" alt="${w}" loading="lazy">`).join('')}</span></div>`).join('');
   $('mine').hidden=!S.done;$('intro').hidden=S.done>0;
-  $('gamesh').textContent=`My games: ${S.met.length} of ${GAMES.length}`;
-  $('games').innerHTML=GAMES.map(g=>S.met.includes(g.id)?`<button data-g="${g.id}">${g.name}<small>${g.how}</small></button>`:'<button disabled>?<small>Keep traveling to find this game</small></button>').join('');
+  $('gamesh').textContent=t('games',`My games: ${S.met.length} of ${GAMES.length}`,{n:S.met.length,m:GAMES.length});
+  $('games').innerHTML=GAMES.map(g=>S.met.includes(g.id)?`<button data-g="${g.id}">${nameOf(g.id)}<small>${LANG[lang]?.game[g.id][1]??g.how}</small></button>`:`<button disabled>?<small>${t('lock','Keep traveling to find this game')}</small></button>`).join('');
   const to=goal(),here=STOPS[to];
-  $('go').textContent=S.done>=END?'Travel again':S.run?.stop===S.done&&!S.run.solo?`Keep going in ${here.city}`:`Play in ${here.city}`;
+  $('go').textContent=S.done>=END?t('again','Travel again'):S.run?.stop===S.done&&!S.run.solo?t('keep',`Keep going in ${here.city}`,{c:cityN(here)}):t('playin',`Play in ${here.city}`,{c:cityN(here)});
   look(here.at[0]);
   if(from!=null&&from<to&&!calm){
     const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',legs[from]);
@@ -247,7 +261,7 @@ const GAMES=[
  {id:'find',name:'Find it',how:'Hear a word, tap its picture'},{id:'memory',name:'Memory',how:'Match words and pictures'},
  {id:'story',name:'City story',how:'Finish the sentence'},{id:'peek',name:'Peek',how:'Uncover and guess'},
  {id:'pack',name:'Pack the bags',how:'Which city is it from?'},{id:'hunt',name:'Word hunt',how:'Find words in the letters'}];
-const SPELL=['jigsaw','bubbles','swap','missing'],PLAY=['find','memory','story','peek','pack','hunt'],nameOf=id=>GAMES.find(g=>g.id===id).name;
+const SPELL=['jigsaw','bubbles','swap','missing'],PLAY=['find','memory','story','peek','pack','hunt'],nameOf=id=>LANG[lang]?.game[id][0]??GAMES.find(g=>g.id===id).name;
 const gamesFor=(i,lv)=>[SPELL[(i+lv-1)%4],PLAY[(i+(lv-1)*2)%6]];
 // Levels 2 and 3 are the paid part of the plan. They are open while the game is being tested.
 // Setting this to false only hides them here; real access must be checked on a server once payment exists.
@@ -255,9 +269,9 @@ const PLUS_OPEN=true;
 const LEVELS=[,{name:'Easy',words:3,extra:0,gap:.34},{name:'Medium',words:5,extra:2,gap:.5},{name:'Hard',words:5,extra:4,gap:.7}];
 
 function sheet(i){
-  const s=STOPS[i];$('sheeth').textContent=s.city;$('sheetp').textContent=`${s.hello}! Pick a level.`;
+  const s=STOPS[i];$('sheeth').textContent=cityN(s);$('sheetp').textContent=`${s.hello}! ${t('pick','Pick a level.')}`;
   $('lvs').innerHTML=[1,2,3].map(l=>{const won=(S.lv[i]||(i<S.done?1:0))>=l,shut=l>1&&!PLUS_OPEN;
-    return`<button class="lv${won?' won':''}" data-l="${l}" ${shut?'disabled':''}><i>${l}</i><span><b>${LEVELS[l].name}</b>${shut?'Part of Tingle Plus':`${LEVELS[l].words} words. ${gamesFor(i,l).map(nameOf).join(' and ')}`}</span>${won?'Done':''}</button>`}).join('');
+    return`<button class="lv${won?' won':''}" data-l="${l}" ${shut?'disabled':''}><i>${l}</i><span><b>${t('l'+l,LEVELS[l].name)}</b>${shut?t('plus','Part of Tingle Plus'):t('lvl',`${LEVELS[l].words} words. ${gamesFor(i,l).map(nameOf).join(' and ')}`,{n:LEVELS[l].words,a:nameOf(gamesFor(i,l)[0]),b:nameOf(gamesFor(i,l)[1])})}</span>${won?t('done','Done'):''}</button>`}).join('');
   $('lvs').onclick=e=>{const b=e.target.closest('.lv');if(b&&!b.disabled){$('sheet').close();start(i,+b.dataset.l)}};
   $('sheet').showModal();
 }
@@ -290,9 +304,9 @@ function spell(g){
   need=g==='missing'?mix(all).slice(0,Math.max(1,Math.ceil(word.length*L.gap))).sort((a,b)=>a-b):all;
   const p=$('pic');p.dataset.w=word;$('card').className='card';void $('card').offsetWidth;$('card').classList.add('in');
   if(g==='jigsaw')puzzle();else if(R.lv===3)p.innerHTML='<rect width="400" height="400" fill="#1c9ad6"/><text x="200" y="275" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="220" fill="#fff">?</text>';else whole();
-  const c=STOPS[R.stop],how={jigsaw:'Spell the word to fix the picture.',bubbles:'Pop the letters in order.',swap:'Tap two blocks to swap them.',missing:'Which letters are missing?'}[g];
-  $('say').textContent=R.lv===3?blank(word):R.marks||R.step?how:`${c.hello}! Welcome to ${c.city}. ${how}`;
-  $('next').hidden=true;$('tray').hidden=g==='swap';$('tray').className=g==='bubbles'?'bubbles':'';$('hint').disabled=false;$('hint').textContent=g==='swap'?'Show a swap':'Show a letter';dots();
+  const c=STOPS[R.stop],how={jigsaw:'Spell the word to fix the picture.',bubbles:'Pop the letters in order.',swap:'Tap two blocks to swap them.',missing:'Which letters are missing?'}[g],hint=t('h_'+g,how);
+  $('say').textContent=R.lv===3?blank(word):R.marks||R.step?hint:`${c.hello}! ${t('welcome',`Welcome to ${c.city}.`,{c:cityN(c)})} ${hint}`;
+  $('next').hidden=true;$('tray').hidden=g==='swap';$('tray').className=g==='bubbles'?'bubbles':'';$('hint').disabled=false;$('hint').textContent=g==='swap'?t('shows','Show a swap'):t('showl','Show a letter');dots();
   if(g==='swap'){order2=scramble(word);railSwap()}else{
     const letters=need.map(i=>word[i]),spare=mix([...'abcdefghiklmnoprstuwy'].filter(x=>!word.includes(x))).slice(0,L.extra||(g==='missing'?2:0));
     let t=mix([...letters,...spare]);for(let i=0;i<9&&t.join('')===word;i++)t=mix(t);
@@ -343,7 +357,7 @@ function wiggle(b,k){if(!b)return;b.classList.remove('no','hop');void b.offsetWi
 function tap(b){
   if(busy||b.classList.contains('used'))return;
   if(b.dataset.c!==word[need[pos]]){slips++;click(150);wiggle(b,'no');
-    if(R.lv<3)$('say').textContent=slips>1?'Watch the block that hops.':'Not that one yet. Try another.';
+    if(R.lv<3)$('say').textContent=slips>1?t('hopwatch','Watch the block that hops.'):t('notyet','Not that one yet. Try another.');
     if(slips>1)wiggle(right(),'hop');return}
   b.classList.add('used');pos++;click(420+pos*50);rail();if(G==='jigsaw')snap();
   if(pos===need.length)solved();
@@ -351,8 +365,8 @@ function tap(b){
 function solved(){
   busy=true;R.marks++;S.got[word]=1;S.again=S.again.filter(w=>w!==word);if(slips)S.again.push(word);
   save();dots();if(G!=='jigsaw'){whole();$('card').classList.add('whole')}if(G==='swap'){railSwap()}
-  $('say').textContent=STOPS[R.stop].why[word];$('tray').hidden=true;$('hint').disabled=true;$('next').hidden=false;
-  const last=R.marks>=R.words.length;$('next').textContent=!last?'Next word':R.games[R.step+1]?`Play ${nameOf(R.games[R.step+1])}`:'Finish';$('next').focus({preventScroll:true});
+  $('say').innerHTML=fact(word);$('tray').hidden=true;$('hint').disabled=true;$('next').hidden=false;
+  const last=R.marks>=R.words.length;$('next').textContent=!last?t('nextw','Next word'):R.games[R.step+1]?t('play',`Play ${nameOf(R.games[R.step+1])}`,{g:nameOf(R.games[R.step+1])}):t('finish','Finish');$('next').focus({preventScroll:true});
   const w=word;setTimeout(()=>{if(word===w)say(w,0,1)},250);
 }
 $('next').onclick=()=>R.marks<R.words.length?spell(G):endGame();
@@ -367,35 +381,35 @@ function party(g){
   view('party');G=g;busy=false;left=mix([...R.words,...R.extra]);$('say2').textContent='';$('from').textContent='';$('pics').className='';$('pics').replaceChildren();$('hear2').hidden=true;
   ({find,memory,story,peek,pack,hunt})[g]();
 }
-const say2=t=>$('say2').textContent=t;
-function hit(w){click(620);S.got[w]=1;if(R.extra.includes(w)&&!missed.has(w))S.again=S.again.filter(x=>x!==w);say2(`Yes, ${w}!`)}
-function miss(b,w){click(150);wiggle(b,'no');slip(w);say2('Not that one. Look again.')}
+const say2=x=>$('say2').innerHTML=x;
+function hit(w){click(620);S.got[w]=1;if(R.extra.includes(w)&&!missed.has(w))S.again=S.again.filter(x=>x!==w);say2(LANG[lang]?`${t('yes')} ${w}${mean(w)}`:`Yes, ${w}!`)}
+function miss(b,w){click(150);wiggle(b,'no');slip(w);say2(t('no','Not that one. Look again.'))}
 // Waits for the voice to finish (at most 7 seconds) so that no sentence is cut off.
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const nextOr=async(fn,ms=700,voice)=>{busy=true;const r=R,s=R.step;await Promise.all([wait(ms),Promise.race([voice,wait(7000)])]);if($('party').hidden||r!==R||s!==R.step)return;busy=false;left.length?fn():endGame()};
 const hearOn=(w,k=0)=>{hearAgain=()=>say(w,k);$('hear2').hidden=false;const r=R,f=hearAgain;setTimeout(()=>{if(!$('party').hidden&&r===R&&f===hearAgain)f()},350)};
 
 function find(){
-  const more=R.lv===1?[]:others('',R.lv===2?2:4).filter(w=>!left.includes(w)),b=$('pics');b.className='cards';
+  const more=R.lv===1?[]:others('',R.lv===2?2:4).filter(w=>!left.includes(w)),b=$('pics');b.className=left.length+more.length>6?'cards many':'cards';
   b.replaceChildren(...mix([...left,...more]).map(w=>{const c=el('button','',img(w)+'<b></b>');c.dataset.w=w;c.setAttribute('aria-label','Picture');
-    c.onclick=()=>{if(busy||c.classList.contains('got'))return;if(w!==left[0])return miss(c,left[0]);hit(w);c.classList.add('got');c.querySelector('b').textContent=w;left.shift();left.length?ask():nextOr(ask,900)};return c}));
-  const ask=()=>{const w=left[0];$('ask').textContent=`Find “${w}”`;$('from').textContent=R.extra.includes(w)?`Remember? You met it in ${cityOf(w).city}.`:R.lv===1?`It belongs to ${STOPS[R.stop].city}.`:'';hearOn(w)};ask();
+    c.onclick=()=>{if(busy||c.classList.contains('got'))return;if(w!==left[0])return miss(c,left[0]);hit(w);c.classList.add('got');c.querySelector('b').innerHTML=w+mean(w);left.shift();left.length?ask():nextOr(ask,900)};return c}));
+  const ask=()=>{const w=left[0];$('ask').textContent=t('find',`Find “${w}”`,{w});$('from').textContent=R.extra.includes(w)?t('remember',`Remember? You met it in ${cityOf(w).city}.`,{c:cityN(cityOf(w))}):R.lv===1?t('belongs',`It belongs to ${STOPS[R.stop].city}.`,{c:cityN(STOPS[R.stop])}):'';hearOn(w)};ask();
 }
 function memory(){
-  const pairs=[...left,...(R.lv===3?others('',2).filter(w=>!left.includes(w)):[])];$('ask').textContent='Match the pairs';$('from').textContent='Turn over a word and its picture.';
+  const pairs=[...left,...(R.lv===3?others('',2).filter(w=>!left.includes(w)):[])];$('ask').textContent=t('pairs','Match the pairs');$('from').textContent=t('pairs2','Turn over a word and its picture.');
   const b=$('pics');b.className='memo';let up=[],n=pairs.length;
-  b.replaceChildren(...mix(pairs.flatMap(w=>[[w,0],[w,1]])).map(([w,t])=>{const c=el('button','',t?`<b>${w}</b>`:img(w));c.dataset.w=w;c.setAttribute('aria-label','Hidden card');
+  b.replaceChildren(...mix(pairs.flatMap(w=>[[w,0],[w,1]])).map(([w,text])=>{const c=el('button','',text?`<b>${w}</b>`:img(w));c.dataset.w=w;c.setAttribute('aria-label','Hidden card');
     c.onclick=()=>{if(busy||c.classList.contains('up'))return;c.classList.add('up');c.setAttribute('aria-label',w);click(420);const v=say(w,0);up.push(c);if(up.length<2)return;
       const[a,z]=up;up=[];if(a.dataset.w===w){hit(w);a.classList.add('got');z.classList.add('got');if(!--n){left=[];nextOr(memory,900,v)}}
       else{busy=true;setTimeout(()=>{busy=false;for(const q of[a,z]){q.classList.remove('up');q.setAttribute('aria-label','Hidden card')}},950)}};return c}));
 }
 function story(){
-  const w=left[0],city=cityOf(w).city;$('ask').textContent='Finish the story';$('from').textContent=blank(w);say2('');hearOn(w,2);
+  const w=left[0],city=cityOf(w).city;$('ask').textContent=t('story','Finish the story');$('from').innerHTML=R.lv===3?blank(w):fact(w,true);say2('');hearOn(w,2);
   const b=$('pics');b.className='cards';b.replaceChildren(...mix([w,...others(w,R.lv+1)]).map(x=>{const c=el('button','',img(x)+`<b>${R.lv===3?'':x}</b>`);c.dataset.w=x;c.setAttribute('aria-label',x);
-    c.onclick=()=>{if(busy)return;if(x!==w)return miss(c,w);hit(w);c.classList.add('got');c.querySelector('b').textContent=w;$('from').textContent=cityOf(w).why[w];hearAgain=()=>say(w,1);left.shift();nextOr(story,1200,say(w,1))};return c}));
+    c.onclick=()=>{if(busy)return;if(x!==w)return miss(c,w);hit(w);c.classList.add('got');c.querySelector('b').textContent=w;$('from').innerHTML=fact(w);hearAgain=()=>say(w,1);left.shift();nextOr(story,1200,say(w,1))};return c}));
 }
 function peek(){
-  const w=left[0];$('ask').textContent='What is hiding?';$('from').textContent='Tap the tiles to peek, then pick the word.';say2('');
+  const w=left[0];$('ask').textContent=t('peek','What is hiding?');$('from').textContent=t('peek2','Tap the tiles to peek, then pick the word.');say2('');
   const box=el('div','peek',img(w)+'<div></div>'),cover=box.lastChild;
   for(let i=0;i<9;i++){const t=el('button');t.setAttribute('aria-label','Tile');t.onclick=()=>{t.classList.add('off');click(380+i*25)};cover.append(t)}
   const picks=el('div','picks');for(const x of mix([w,...others(w,R.lv+1)])){const c=el('button','',x);c.dataset.w=x;c.onclick=()=>{if(busy)return;if(x!==w)return miss(c,w);
@@ -404,11 +418,11 @@ function peek(){
 }
 function pack(){
   const me=STOPS[R.stop],near=STOPS.filter((s,i)=>s!==me&&i<Math.max(S.done,1)),ot=near.length?near[Math.floor(Math.random()*near.length)]:STOPS[1];
-  left=mix([...R.words,...ot.words.slice(0,R.words.length)]);const pair=mix([me,ot]);$('ask').textContent='Pack the bags';
-  const step=()=>{const w=left[0],home=cityOf(w);$('from').textContent='Which city does this belong to?';say2('');
-    const box=el('div','trip',`${img(w)}<b>${w}</b>`),bags=el('div','bags');
-    for(const c of pair){const b=el('button','',`<svg viewBox="0 0 200 150"><path d="M74 34V18Q74 8 84 8H116Q126 8 126 18V34" fill="none" stroke="#7a4a22" stroke-width="9"/><rect x="8" y="32" width="184" height="110" rx="20" fill="${c===pair[0]?'#ff9a62':'#7fd0ee'}"/><path d="M42 32V142M158 32V142" stroke="#0002" stroke-width="12"/><rect x="18" y="68" width="164" height="42" rx="12" fill="#fff"/><text x="100" y="96" ${c.city.length>11?'textLength="146" lengthAdjust="spacingAndGlyphs"':''}>${c.city}</text></svg>`);
-      b.dataset.city=c.city;b.setAttribute('aria-label',c.city);b.onclick=()=>{if(busy)return;if(c!==home){miss(b,w);say2(R.lv<3?blank(w,w):'Not that bag. Try the other one.');return}hit(w);say2(home.why[w]);left.shift();nextOr(step,1200,say(w,1))};bags.append(b)}
+  left=mix([...R.words,...ot.words.slice(0,R.words.length)]);const pair=mix([me,ot]);$('ask').textContent=t('pack','Pack the bags');
+  const step=()=>{const w=left[0],home=cityOf(w);$('from').textContent=t('pack2','Which city does this belong to?');say2('');
+    const box=el('div','trip',`${img(w)}<b>${w}${mean(w)}</b>`),bags=el('div','bags');
+    for(const c of pair){const b=el('button','',`<svg viewBox="0 0 200 150"><path d="M74 34V18Q74 8 84 8H116Q126 8 126 18V34" fill="none" stroke="#7a4a22" stroke-width="9"/><rect x="8" y="32" width="184" height="110" rx="20" fill="${c===pair[0]?'#ff9a62':'#7fd0ee'}"/><path d="M42 32V142M158 32V142" stroke="#0002" stroke-width="12"/><rect x="18" y="68" width="164" height="42" rx="12" fill="#fff"/><text x="100" y="96" ${cityN(c).length>(wide(cityN(c))?6:11)?'textLength="146" lengthAdjust="spacingAndGlyphs"':''}>${cityN(c)}</text></svg>`);
+      b.dataset.city=c.city;b.setAttribute('aria-label',c.city);b.onclick=()=>{if(busy)return;if(c!==home){miss(b,w);say2(R.lv<3?fact(w):t('notbag','Not that bag. Try the other one.'));return}hit(w);say2(fact(w));left.shift();nextOr(step,1200,say(w,1))};bags.append(b)}
     box.append(bags);$('pics').replaceChildren(box)};step();
 }
 function hunt(){
@@ -416,14 +430,14 @@ function hunt(){
   // Only consonants fill the gaps, so no other words can appear by accident.
   for(let t=0;t<200;t++){g=Array(k*k).fill('');if(ws.every(w=>{for(const _ of Array(80)){const[dx,dy]=dirs[Math.floor(Math.random()*dirs.length)],x=Math.floor(Math.random()*(k-(w.length-1)*dx)),y=Math.floor(Math.random()*(k-(w.length-1)*dy)),at=[...w].map((_,i)=>(y+i*dy)*k+x+i*dx);
     if(at.every((c,i)=>!g[c]||g[c]===w[i])){at.forEach((c,i)=>g[c]=w[i]);return true}}return false}))break}
-  $('ask').textContent='Word hunt';$('from').textContent='Slide across a word, or tap its first and last letters.';
+  $('ask').textContent=t('hunt','Word hunt');$('from').textContent=t('hunt2','Slide across a word, or tap its first and last letters.');
   const grid=el('div','hunt'),clues=el('div','clues');grid.style.setProperty('--k',k);
   const cells=g.map((c,i)=>{const q=el('button','',c||'bcdfghklmnprstvwz'[Math.floor(Math.random()*17)]);q.dataset.i=i;return q});grid.append(...cells);
   clues.innerHTML=R.words.map(w=>`<span data-w="${w}">${img(w)}${R.lv===3?'<em style="visibility:hidden">?</em>':w}</span>`).join('');b.replaceChildren(grid,clues);left=[...R.words];
   let a=null,down=null;const line=(i,j)=>{const x=i%k,y=(i-x)/k,u=j%k,v=(j-u)/k,dx=Math.sign(u-x),dy=Math.sign(v-y),n=Math.max(Math.abs(u-x),Math.abs(v-y));if((u-x)&&(v-y)&&Math.abs(u-x)!==Math.abs(v-y))return[];return Array.from({length:n+1},(_,t)=>(y+dy*t)*k+x+dx*t)};
   const paint=l=>cells.forEach((c,i)=>c.classList.toggle('sel',l.includes(i)));
-  const check=(i,j)=>{const l=line(i,j),t=l.map(c=>cells[c].textContent).join(''),w=left.find(w=>w===t||w===[...t].reverse().join(''));a=null;paint([]);
-    if(!w){click(150);say2('No word there yet. Keep looking.');return}hit(w);const v=say(w,0);l.forEach(c=>cells[c].classList.add('got'));const q=clues.querySelector(`[data-w="${w}"]`);q.classList.add('got');q.lastChild.replaceWith(w);left=left.filter(x=>x!==w);if(!left.length)nextOr(hunt,1000,v)};
+  const check=(i,j)=>{const l=line(i,j),got=l.map(c=>cells[c].textContent).join(''),w=left.find(w=>w===got||w===[...got].reverse().join(''));a=null;paint([]);
+    if(!w){click(150);say2(t('nohunt','No word there yet. Keep looking.'));return}hit(w);const v=say(w,0);l.forEach(c=>cells[c].classList.add('got'));const q=clues.querySelector(`[data-w="${w}"]`);q.classList.add('got');q.lastChild.replaceWith(w);left=left.filter(x=>x!==w);if(!left.length)nextOr(hunt,1000,v)};
   const over=e=>{const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.hunt button');return c?+c.dataset.i:null};
   const pick=i=>{if(a===null){a=i;paint([i])}else if(a===i){a=null;paint([])}else check(a,i)};
   grid.onpointerdown=e=>{const i=over(e);if(i!==null&&!busy){down=i;e.preventDefault()}};
@@ -436,13 +450,13 @@ function hunt(){
 // ---- End of a city ----
 let came;
 function finish(){
-  const{stop:i,lv,solo}=R,here=STOPS[i],land=LANDS[here.land][0],first=!solo&&lv===1&&i===S.done;came=first?i:null;
+  const{stop:i,lv,solo}=R,here=STOPS[i],land=LANG[lang]?.land[here.land]??LANDS[here.land][0],first=!solo&&lv===1&&i===S.done;came=first?i:null;
   if(first)S.done++;if(!solo)S.lv[i]=Math.max(S.lv[i]||0,lv);S.again=[...new Set([...S.again,...missed])];missed.clear();S.run=null;save();view('done');
-  $('head').textContent=first&&S.done===END?'You visited every city!':first&&S.done%3===0?`You explored ${land}!`:first?`${here.city} stamp earned!`:!solo&&lv>1?`${here.city} level ${lv} done!`:'You did it!';
-  $('won').innerHTML=R.words.map(w=>`<div>${img(w)}${w}</div>`).join('');
-  $('msg').textContent=first&&S.done<END?`Next stop: ${STOPS[S.done].city}${STOPS[S.done].city===STOPS[S.done].country?'':', '+STOPS[S.done].country}.`:'';
-  $('on').textContent=first&&S.done<END?'Fly there':'Back to the map';
-  $('harder').hidden=solo||lv===3||!PLUS_OPEN;$('harder').textContent=`Try level ${lv+1} in ${here.city}`;$('harder').onclick=()=>start(i,lv+1);
+  $('head').textContent=first&&S.done===END?t('all','You visited every city!'):first&&S.done%3===0?t('land',`You explored ${land}!`,{l:land}):first?t('stamp',`${here.city} stamp earned!`,{c:cityN(here)}):!solo&&lv>1?t('level',`${here.city} level ${lv} done!`,{c:cityN(here),n:lv}):t('great','You did it!');
+  $('won').innerHTML=R.words.map(w=>`<div>${img(w)}${w}${mean(w)}</div>`).join('');
+  $('msg').textContent=first&&S.done<END?t('nextstop',`Next stop: ${placeN(STOPS[S.done])}.`,{c:placeN(STOPS[S.done])}):'';
+  $('on').textContent=first&&S.done<END?t('fly','Fly there'):t('tomap','Back to the map');
+  $('harder').hidden=solo||lv===3||!PLUS_OPEN;$('harder').textContent=t('tryl',`Try level ${lv+1} in ${here.city}`,{c:cityN(here),n:lv+1});$('harder').onclick=()=>start(i,lv+1);
 }
 // ---- Voice ----
 // Recorded clips, one file per city: for each word [the word, its sentence, the sentence with the word left out].
@@ -470,6 +484,7 @@ $('on').onclick=()=>toMap(came);$('home').onclick=()=>toMap();
 $('all').onclick=e=>{const b=e.target.closest('button');if(b)say(b.dataset.w,0,1)};
 addEventListener('keydown',e=>{if($('play').hidden||busy||G==='swap'||e.ctrlKey||e.metaKey||e.altKey||!/^[a-z]$/i.test(e.key))return;
   const c=e.key.toLowerCase(),b=[...$('tray').children].find(x=>x.dataset.c===c&&!x.classList.contains('used'));if(b)tap(b)});
-toMap();
+$('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('tingle-lang',lang)}catch{}toMap()};
+setLang(lang);toMap();
 }
 </script></body></html>

@@ -104,6 +104,7 @@ export default function Home() {
             <p>Every city has its own words: pho in Hanoi, sushi in Tokyo, giraffe in Nairobi. Children play ten small games, collect passport stamps and always move forward.</p>
             <ul><li><strong>24</strong> cities</li><li><strong>120</strong> words</li><li><strong>10</strong> games</li><li><strong>3</strong> levels</li></ul>
             <a className="button button-map" href="/map">Open Tingle Map <span aria-hidden="true">→</span></a>
+            <p className="map-teaser-langs">Help for parents in <a href="/map?lang=ko" lang="ko">한국어</a> and <a href="/map?lang=ja" lang="ja">日本語</a></p>
           </div>
         </div>
       </section>

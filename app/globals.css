@@ -30,6 +30,7 @@ a { color: inherit; text-decoration: none; }
 .map-teaser-image img { display: block; width: 100%; height: auto; }
 .map-teaser h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
 .map-teaser p { margin-top: 1rem; font-size: 1.08rem; line-height: 1.7; color: #6b655d; }
+.map-teaser-langs a { font-weight: 700; color: #126a96; text-decoration: underline; text-underline-offset: 3px; }
 .map-teaser ul { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: 1.3rem 0 1.7rem; padding: 0; list-style: none; font-weight: 700; }
 .map-teaser li strong { font-size: 1.6rem; color: #126a96; }
 @media (min-width: 1024px) { .map-teaser { grid-template-columns: 1.35fr 1fr; gap: 3.2rem; } }
