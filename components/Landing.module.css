@@ -16,9 +16,9 @@
 .page:lang(vi) h2 { line-height: 1.18; }
 .defs { position: absolute; }
 
-.header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 9px var(--gutter); background: #fff; }
-.header > a:first-child { margin-right: auto; }
-.header img { display: block; height: 42px; width: auto; }
+.header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 6px var(--gutter); background: #fff; }
+.header > a:first-child { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
+.header img { display: block; height: 30px; width: auto; }
 .header select { min-height: 44px; border: 0; border-radius: 99px; background: var(--sky); padding: 0 12px; font: inherit; font-size: 15px; font-weight: 700; color: inherit; cursor: pointer; }
 .playSmall { display: inline-flex; min-height: 44px; align-items: center; border-radius: 99px; background: var(--orange); padding: 0 22px; font-size: 16px; font-weight: 800; white-space: nowrap; }
 .go { display: inline-flex; min-height: 60px; align-items: center; justify-content: center; border-radius: 99px; background: var(--orange); color: var(--ink); padding: 0 36px; font-size: 20px; font-weight: 800; box-shadow: 0 6px 0 #b84400; transition: transform .12s, box-shadow .12s; }
