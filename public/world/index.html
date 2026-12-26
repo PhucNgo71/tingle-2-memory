@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tingle World</title>
-<meta name="claude:search" content="A jigsaw spelling adventure for children learning English. The player follows a path across a colourful world map of eight islands with 24 stops. At each stop, wooden letter blocks spell words and snap broken pictures back together, then a find-the-picture round helps recall. Also known as a word map game or picture spelling adventure.">
+<meta name="claude:search" content="A jigsaw spelling adventure for children learning English. The player flies around a real world map through 24 cities, from Hanoi to Stockholm. At each city, wooden letter blocks spell words and snap broken pictures back together, and a find-the-picture round helps recall. Finished cities add a stamp to a passport. Also known as a word travel game or world map spelling game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Fredoka;src:url(/world/fredoka.woff2);font-weight:300 700;font-display:swap}@font-face{font-family:Nunito;src:url(/world/nunito.woff2);font-weight:200 1000;font-display:swap}
@@ -26,23 +26,28 @@ header img{height:38px;width:auto}header h1{font-size:22px;margin-right:auto;pad
 
 <style>
 #world{flex:1;background:var(--sea)}
-#map{display:block;width:100%;max-width:1500px;margin:auto;font:600 24px Fredoka,Nunito,sans-serif}
+#sea{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}#sea::-webkit-scrollbar{display:none}
+#map{display:block;width:max(100%,1240px);height:auto;font:600 15px Fredoka,Nunito,sans-serif}
 #map text{text-anchor:middle;fill:var(--ink)}
 .stop{cursor:pointer;outline:none}.stop[aria-disabled=true]{cursor:default}
 .stop:focus-visible .ring{stroke:var(--ink)}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.4s infinite}@keyframes pulse{from{transform:scale(.8);opacity:.9}to{transform:scale(1.5);opacity:0}}
-#friend{pointer-events:none}#friend image{animation:bob 1.2s infinite alternate ease-in-out}@keyframes bob{to{transform:translateY(-7px)}}
+#friend,#tag{pointer-events:none}#plane{opacity:0;transition:opacity .2s}.fly #plane{opacity:1}#friend image{animation:bob 1.2s infinite alternate ease-in-out}@keyframes bob{to{transform:translateY(-7px)}}
 .go{position:sticky;bottom:0;display:flex;justify-content:center;padding:10px 16px max(16px,env(safe-area-inset-bottom));pointer-events:none}
 .go button{pointer-events:auto;background:var(--orange);color:var(--ink);box-shadow:0 6px 0 #b84400}
 .shelf{background:linear-gradient(#efc797,var(--wood));border-top:6px solid #f9ddb8;padding:24px max(16px,calc(50vw - 560px)) 40px}
-.shelf h2{font-size:26px;margin-bottom:14px}
+.shelf h2{font-size:26px;margin-bottom:14px}.shelf h2:nth-of-type(2){margin-top:34px}
+#pass{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
+#pass div{background:#fffaf0;border:3px dashed var(--c);color:var(--c);border-radius:16px;padding:10px 8px;text-align:center;font-size:14px;line-height:1.3}
+#pass div:nth-child(3n+1){transform:rotate(-2deg)}#pass div:nth-child(3n){transform:rotate(1.5deg)}
+#pass b{display:block;font-size:19px;line-height:1.15}#pass i{font-style:normal;color:var(--ink)}
 #all{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px}
 #all button{background:#fff;border-radius:14px;padding:5px 5px 6px;font:600 16px Fredoka,sans-serif}#all img{width:100%;aspect-ratio:1;display:block;border-radius:10px;margin-bottom:3px}
 #care{margin-top:22px;font-size:15px}
 </style>
-<main id="world"><svg id="map" role="group" aria-label="World map of word stops"></svg>
+<main id="world"><div id="sea"><svg id="map" role="group" aria-label="World map with 24 cities to visit"></svg></div>
  <div class="go"><button class="big" id="go"></button></div>
- <section class="shelf"><h2 id="shelfh"></h2><div id="all"></div><p id="care">For grown-ups: no ads, chat, links or sign-up. Progress is saved only on this device.</p></section>
+ <section class="shelf"><h2 id="passh"></h2><div id="pass"></div><h2 id="shelfh"></h2><div id="all"></div><p id="care">For grown-ups: no ads, chat, links or sign-up. Progress is saved only on this device.</p></section>
 </main>
 
 <style>
@@ -102,83 +107,74 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 <main id="find" hidden><h2 id="ask"></h2><button class="pill" id="hear2">Hear it again</button><div class="cards" id="pics"></div><p id="say2" role="status"></p></main>
 <main id="done" hidden><img class="pal" src="/tingle-adventure-friend.webp" alt="Tingle Friend cheering" width="560" height="570"><h2 id="head"></h2><div class="cards" id="won"></div><p id="msg"></p><button class="big" id="on">Move forward</button></main>
 </div>
+<script src="/world/map.js"></script>
 <script>
 {
-// The world: eight islands, three stops each. To add a word, add its picture to the cards folder and its name here (8 letters at most).
+// The trip: eight regions of the world, three cities each. Regions are in the same order as WORLD_LAND in map.js.
+// City: name, country, how people say hello, words. To add a word, add its picture to the cards folder (8 letters at most).
 const LANDS=[
- ['Fruit Island','#86cf5b','fruit',['apple grape melon','cherry orange banana','papaya durian avocado coconut']],
- ['Animal Island','#b5cf4d','tree',['cat dog pig duck horse','crow owl deer swan rabbit','tiger turkey giraffe elephant']],
- ['Home Island','#ffb871','house',['bed box sofa lamp','sink soap chair table towel','broom window curtain blanket']],
- ['Food Island','#ffd55e','candy',['cake rice soup','taco pizza sushi','donut cheese sandwich']],
- ['Body Island','#ffa9b8','flower',['arm ear eye','nose foot hand','mouth tooth']],
- ['Ocean Island','#7be0d3','palm',['crab shark whale','turtle shrimp walrus','dolphin octopus penguin starfish']],
- ['Town Island','#cdb0f2','house',['chef book nurse pencil','singer doctor school dancer','farmer teacher backpack calendar']],
- ['Nature Island','#52b872','peak',['sun lake cave','river beach desert','forest island volcano mountain']]];
-const STOPS=LANDS.flatMap((l,i)=>l[3].map(w=>({land:i,words:w.split(' ')}))),WORDS=STOPS.flatMap(s=>s.words),END=STOPS.length;
+ ['Southeast Asia','#7ccb57',[['Hanoi','Vietnam','Xin chào','apple grape melon'],['Manila','Philippines','Kumusta','cherry orange banana'],['Singapore','Singapore','Hello','papaya durian avocado coconut']]],
+ ['Oceania','#ffb14d',[['Perth','Australia','G’day','crab shark whale'],['Sydney','Australia','Hello','turtle shrimp walrus'],['Auckland','New Zealand','Kia ora','dolphin octopus penguin starfish']]],
+ ['East Asia','#ff8f9f',[['Tokyo','Japan','Konnichiwa','cake rice soup'],['Beijing','China','Nǐ hǎo','taco pizza sushi'],['Ulaanbaatar','Mongolia','Sain baina uu','donut cheese sandwich']]],
+ ['South and West Asia','#c39bea',[['Kathmandu','Nepal','Namaste','bed box sofa lamp'],['Mumbai','India','Namaskar','sink soap chair table towel'],['Dubai','United Arab Emirates','Marhaba','broom window curtain blanket']]],
+ ['Africa','#ffd34a',[['Cairo','Egypt','Ahlan','cat dog pig duck horse'],['Nairobi','Kenya','Jambo','crow owl deer swan rabbit'],['Cape Town','South Africa','Molo','tiger turkey giraffe elephant']]],
+ ['South America','#4fbf86',[['Rio de Janeiro','Brazil','Olá','sun lake cave'],['Buenos Aires','Argentina','Hola','river beach desert'],['Lima','Peru','Hola','forest island volcano mountain']]],
+ ['North America','#ff9a62',[['Mexico City','Mexico','Hola','arm ear eye'],['Vancouver','Canada','Hello','nose foot hand'],['New York','United States','Hi','mouth tooth']]],
+ ['Europe','#6fc7c0',[['Paris','France','Bonjour','chef book nurse pencil'],['Rome','Italy','Ciao','singer doctor school dancer'],['Stockholm','Sweden','Hej','farmer teacher backpack calendar']]]];
+const STOPS=LANDS.flatMap((l,i)=>l[2].map(([city,country,hello,w])=>({land:i,city,country,hello,at:WORLD_AT[city],words:w.split(' ')}))),WORDS=STOPS.flatMap(s=>s.words),END=STOPS.length;
 const COLORS=['#ff6a13','#17935c','#f2b400','#2272d8','#8a4fc4','#e24a8b','#d8342b'];
 const KEY='tingle-daily-v1',$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let S={got:{},again:[],done:0,run:null};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+if(S.run&&!STOPS[S.run.stop]?.words.every(w=>S.run.words.includes(w)))S.run=null;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const src=w=>`/archive-images/v1/cards/${w}.webp`;
 const view=v=>{for(const k of['world','play','find','done'])$(k).hidden=k!==v;$('home').hidden=v==='world';$('count').hidden=v!=='world';scrollTo(0,0)};
 
 // ---- The map ----
-const smooth=(p,closed)=>{const n=p.length,g=i=>closed?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))],seg=[];
-  for(let i=0;i<(closed?n:n-1);i++){const[a,b,c,d]=[g(i-1),g(i),g(i+1),g(i+2)];seg.push(`C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(d[0]-b[0])/6} ${c[1]-(d[1]-b[1])/6} ${c[0]} ${c[1]}`)}return seg};
-const blob=(x,y,rx,ry,s)=>{const p=[];for(let i=0;i<14;i++){const a=i/14*Math.PI*2,k=1+.05*Math.sin(a*3+s)+.045*Math.sin(a*5+s*2);p.push([x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k])}return`M${p[0]}`+smooth(p,true).join('')+'Z'};
-const round=(c,dots='')=>`<ellipse cy="2" rx="22" ry="6" fill="#0002"/><path d="M-4 0V-20H4V0" fill="#9b6237"/><circle cy="-34" r="21" fill="${c}"/><path d="M-21-34a21 21 0 0 0 42 0a26 26 0 0 1-42 0" fill="#0002"/>${dots}`;
-const PROPS={
- fruit:round('#3f9e48','<g fill="#ff4b3a"><circle cx="-9" cy="-38" r="4"/><circle cx="7" cy="-44" r="4"/><circle cx="9" cy="-28" r="4"/></g>'),
- tree:round('#4c9a3a'),candy:round('#ff86b0','<g fill="#fff"><circle cx="-8" cy="-40" r="3"/><circle cx="8" cy="-42" r="3"/><circle cx="2" cy="-29" r="3"/></g>'),
- house:'<ellipse cy="2" rx="26" ry="6" fill="#0002"/><path d="M-19 0V-28H19V0Z" fill="#fff6e6"/><path d="M7 0V-28H19V0Z" fill="#0001"/><path d="M-26-26L0-50L26-26Z" fill="#e2503a"/><path d="M-6 0V-16H4V0Z" fill="#8c5632"/>',
- flower:'<path d="M0 2V-24" stroke="#2f8f4b" stroke-width="4"/><g fill="#fff"><circle cx="-9" cy="-30" r="8"/><circle cx="9" cy="-30" r="8"/><circle cy="-39" r="8"/><circle cy="-22" r="8"/></g><circle cy="-30" r="6" fill="#ffb400"/>',
- palm:'<ellipse cy="2" rx="20" ry="5" fill="#0002"/><path d="M-3 0Q2-22 6-42" stroke="#9b6237" stroke-width="7" fill="none"/><path d="M6-42Q-14-58-26-38Q-10-46 6-42Q30-60 38-36Q24-46 6-42Q-4-26-14-22Q-8-38 6-42Q22-32 24-18Q12-34 6-42" fill="#1f8a56"/>',
- peak:'<ellipse cy="2" rx="38" ry="6" fill="#0002"/><path d="M-36 0L-4-56L34 0Z" fill="#7d8fa8"/><path d="M-4-56L34 0H4Z" fill="#0002"/><path d="M-4-56L-17-33L-8-38L-2-31L6-39L10-36Z" fill="#fff"/>'};
-const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle cx="-28" cy="4" r="20"/><circle r="28"/><circle cx="30" cy="5" r="19"/><rect x="-46" y="4" width="94" height="20" rx="10"/></g>`;
-let cols,segs,at;
-const wide=()=>innerWidth>=1000?4:innerWidth>=640?2:1;
+const arc=(a,b)=>{const[x,y]=a,[u,v]=b,d=Math.hypot(u-x,v-y);return`M${x} ${y}Q${(x+u)/2} ${Math.max(14,(y+v)/2-d*.22)} ${u} ${v}`};
+const legs=STOPS.slice(1).map((s,i)=>arc(STOPS[i].at,s.at)),goal=()=>Math.min(S.done,END-1);
 function drawMap(){
-  cols=wide();const rows=8/cols,cell=LANDS.map((_,i)=>{const r=Math.floor(i/cols),back=r%2;return{x:(back?cols-1-i%cols:i%cols)*400,y:r*330+45,back}});
-  at=STOPS.map((s,i)=>{const c=cell[s.land],k=i%3,dx=[82,200,318][c.back?2-k:k];return[c.x+dx,c.y+[205,122,205][k]]});
-  const d=smooth(at);segs=d.map((x,i)=>`M${at[i]}`+x);
-  const m=$('map');m.setAttribute('viewBox',`0 0 ${cols*400} ${rows*330+60}`);
+  const m=$('map'),openLand=STOPS[goal()].land;m.setAttribute('viewBox',`0 0 ${WORLD_W} ${WORLD_H}`);
   let h='';
-  for(let i=0;i<cols*rows*3;i++){const x=(i*173)%(cols*400),y=(i*i*61+40)%(rows*330);h+=`<path d="M${x} ${y}q9-9 18 0t18 0" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>`}
-  const open=Math.min(S.done,END-1),openLand=STOPS[open].land;
-  LANDS.forEach((l,i)=>{const c=cell[i],x=c.x+200,y=c.y+165,on=i<=openLand;
-    h+=`<path d="${blob(x,y+6,192,136,i)}" fill="#6fd0ee"/><path d="${blob(x,y+8,178,122,i)}" fill="#d9a55f"/><path d="${blob(x,y,178,120,i)}" fill="#ffe6b0"/><path d="${blob(x,y-4,160,102,i)}" fill="${on?l[1]:'#cfe0dc'}"/>`;
-    if(on)h+=[[104,108],[296,106],[176,232],[236,224]].map(([a,b],k)=>`<g transform="translate(${c.x+a} ${c.y+b}) scale(${k<2?1:.8})">${PROPS[l[2]]}</g>`).join('')});
-  h+=segs.map((d,i)=>`<path d="${d}" fill="none" stroke="${i<S.done?'#ff6a13':'#fff'}" stroke-width="9" stroke-linecap="round" ${i<S.done?'':'stroke-dasharray="1 18"'}/>`).join('');
-  LANDS.forEach((l,i)=>{const c=cell[i],x=c.x+200,y=c.y+272,full=S.done>=i*3+3,w=l[0].length*13+34;
-    if(i>openLand)h+=cloud(c.x+112,c.y+110,1.1)+cloud(c.x+292,c.y+112,1.15)+cloud(c.x+200,c.y+206,1.2);
-    h+=`<rect x="${x-w/2}" y="${y-24}" width="${w}" height="38" rx="19" fill="${full?'#ffd23e':'#fff'}"/><text x="${x}" y="${y+3}">${l[0]}</text>`});
-  STOPS.forEach((s,i)=>{const[x,y]=at[i],done=i<S.done,now=i===S.done,w=s.words[s.words.length-1];
-    h+=`<g class="stop" data-i="${i}" role="button" tabindex="${done||now?0:-1}" aria-disabled="${!(done||now)}" aria-label="Stop ${i+1}, ${LANDS[s.land][0]}${done?', finished':now?', play now':', not open yet'}">${now?`<circle class="pulse" cx="${x}" cy="${y}" r="40" fill="#fff"/>`:''}<circle cx="${x}" cy="${y+5}" r="39" fill="#0003"/><circle class="ring" cx="${x}" cy="${y}" r="36" fill="${now?'#ff6a13':'#fff'}" stroke="${now?'#fff':done?'#ff6a13':'#d5dfe4'}" stroke-width="6"/>`
-     +(done?`<clipPath id="s${i}"><circle cx="${x}" cy="${y}" r="33"/></clipPath><image href="${src(w)}" x="${x-34}" y="${y-34}" width="68" height="68" clip-path="url(#s${i})"/><circle cx="${x+28}" cy="${y+25}" r="13" fill="#17935c" stroke="#fff" stroke-width="3"/><path d="M${x+22} ${y+25}l5 5l8-9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`
-       :`<text x="${x}" y="${y+10}" font-size="28" ${now?'':'opacity=".6"'}>${i+1}</text>`)+'</g>'});
-  h+=`<g id="friend"><image href="/tingle-adventure-friend.webp" x="-44" y="-122" width="88" height="90"/></g>`;
-  m.innerHTML=h;stand(at[open]);
+  for(let i=0;i<46;i++){const x=(i*173)%WORLD_W,y=(i*i*61+40)%WORLD_H;h+=`<path d="M${x} ${y}q7-7 14 0t14 0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>`}
+  h+=WORLD_LAND.map(d=>`<path d="${d}" fill="#6fd0ee" stroke="#6fd0ee" stroke-width="13" stroke-linejoin="round"/>`).join('')
+    +WORLD_LAND.map(d=>`<path d="${d}" transform="translate(0 4)" fill="#c08a4a" stroke="#c08a4a" stroke-width="2"/>`).join('')
+    +WORLD_LAND.map((d,i)=>{const c=i<=openLand?LANDS[i][1]:'#e6efe6';return`<path d="${d}" fill="${c}" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/>`}).join('');
+  h+=legs.map((d,i)=>`<path d="${d}" fill="none" stroke="${i<S.done?'#ff6a13':'#2b1608'}" stroke-opacity="${i<S.done?1:.3}" stroke-width="${i<S.done?5:3}" stroke-linecap="round" ${i<S.done?'':'stroke-dasharray="1 9"'}/>`).join('');
+  STOPS.forEach((s,i)=>{const[x,y]=s.at,done=i<S.done,now=i===S.done,w=s.words[s.words.length-1];
+    h+=`<g class="stop" data-i="${i}" role="button" tabindex="${done||now?0:-1}" aria-disabled="${!(done||now)}" aria-label="${s.city}, ${s.country}${done?', visited':now?', play now':', not open yet'}">${now?`<circle class="pulse" cx="${x}" cy="${y}" r="26" fill="#fff"/>`:''}<circle cx="${x}" cy="${y}" r="24" fill="#0000"/><circle cx="${x}" cy="${y+3}" r="${done||now?21:15}" fill="#0003"/><circle class="ring" cx="${x}" cy="${y}" r="${done||now?19:13}" fill="${now?'#ff6a13':'#fff'}" stroke="${now?'#fff':done?'#ff6a13':'#c9d6d9'}" stroke-width="4"/>`
+     +(done?`<clipPath id="s${i}"><circle cx="${x}" cy="${y}" r="17"/></clipPath><image href="${src(w)}" x="${x-18}" y="${y-18}" width="36" height="36" clip-path="url(#s${i})"/><circle cx="${x+14}" cy="${y+13}" r="8" fill="#17935c" stroke="#fff" stroke-width="2"/><path d="M${x+10} ${y+13}l3 3l5-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`
+       :`<text x="${x}" y="${y+5.5}" ${now?'font-size="18"':''}>${i+1}</text>`)+'</g>'});
+  h+=`<g id="tag"></g><g id="friend"><g id="plane"><path d="M-46-22Q-50-32-42-32L-32-24H26Q46-22 46-14Q46-6 26-5H-30Q-44-7-46-22Z" fill="#fff" stroke="#b9ccd6" stroke-width="2"/><path d="M-8-13L10-13L-6 6H-18Z" fill="#ff6a13"/><circle cx="26" cy="-15" r="3.5" fill="#1c9ad6"/></g><image href="/tingle-adventure-friend.webp" x="-29" y="-79" width="58" height="59"/></g>`;
+  m.innerHTML=h;stand(STOPS[goal()].at);tag(goal());
 }
+function tag(i){const s=STOPS[i],w=s.city.length*8.6+24,x=Math.max(w/2+4,Math.min(WORLD_W-w/2-4,s.at[0])),y=s.at[1]+28;
+  $('tag').innerHTML=`<rect x="${x-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="#fff" stroke="#ff6a13" stroke-width="2"/><text x="${x}" y="${y+18}">${s.city}</text>`}
 const stand=p=>$('friend').setAttribute('transform',`translate(${p[0]} ${p[1]})`);
+const look=x=>{const b=$('sea');b.scrollLeft=x*$('map').getBoundingClientRect().width/WORLD_W-b.clientWidth/2};
 function toMap(from){
   view('world');drawMap();
-  const n=WORDS.filter(w=>S.got[w]);$('count').textContent=`${S.done} of ${END} stops`;
+  const n=WORDS.filter(w=>S.got[w]);$('count').textContent=`${S.done} of ${END} cities`;
   $('shelfh').textContent=n.length?`Words I can build: ${n.length} of ${WORDS.length}`:'Words you build will live here';
   $('all').innerHTML=n.map(w=>`<button data-w="${w}" aria-label="Hear ${w}"><img src="${src(w)}" alt="" loading="lazy">${w}</button>`).join('');
-  $('go').textContent=S.done>=END?'Play again':S.run?.stop===S.done?'Keep going':`Play stop ${S.done+1}`;
-  const to=Math.min(S.done,END-1),el=document.querySelector(`.stop[data-i="${to}"]`);
-  if(cols<4&&to>0)el.scrollIntoView({block:'center'});
+  $('passh').textContent=S.done?`My passport: ${S.done} of ${END} cities`:'My passport is ready for stamps';
+  $('pass').innerHTML=STOPS.slice(0,S.done).map((s,i)=>`<div style="--c:${['#b3401a','#17724a','#1b62ad','#7a3fb0'][i%4]}"><b>${s.city}</b>${s.country===s.city?'':s.country+'<br>'}<i>${s.hello}!</i></div>`).join('');
+  const to=goal(),here=STOPS[to];
+  $('go').textContent=S.done>=END?'Travel again':S.run?.stop===S.done?`Keep going in ${here.city}`:`Play in ${here.city}`;
+  look(here.at[0]);
   if(from!=null&&from<to&&!calm){
-    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',segs[from]);const L=p.getTotalLength(),t0=performance.now();stand(at[from]);
-    const f=$('friend'),step=t=>{if(!f.isConnected)return;const k=Math.max(0,Math.min(1,(t-t0-300)/1500)),q=p.getPointAtLength(L*k);stand([q.x,q.y-Math.abs(Math.sin(k*Math.PI*4))*16]);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',legs[from]);
+    const L=p.getTotalLength(),ms=1300+L*2.2,t0=performance.now(),f=$('friend');stand(STOPS[from].at);look(STOPS[from].at[0]);$('tag').innerHTML='';f.classList.add('fly');
+    const step=t=>{if(!f.isConnected||$('world').hidden)return;const k=Math.max(0,Math.min(1,(t-t0-500)/ms)),e=k*k*(3-2*k),q=p.getPointAtLength(L*e);stand([q.x,q.y]);look(q.x);
+      if(k<1)requestAnimationFrame(step);else{f.classList.remove('fly');tag(to)}};requestAnimationFrame(step);
   }
 }
 $('map').onclick=e=>{const g=e.target.closest('.stop');if(g&&+g.dataset.i<=S.done)start(+g.dataset.i)};
 $('map').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.stop');if(g){e.preventDefault();g.onclick||g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}};
 $('go').onclick=()=>{if(S.done<END)return start(S.done);const w=S.again[0];start(w?STOPS.findIndex(s=>s.words.includes(w)):Math.floor(Math.random()*END))};
-addEventListener('resize',()=>{if(!$('world').hidden&&wide()!==cols)drawMap()});
+addEventListener('resize',()=>{if(!$('world').hidden)look(STOPS[goal()].at[0])});
 
 // ---- A stop: old words to remember first, then the new ones ----
 let R,word,pos,slips,busy;
@@ -193,7 +189,7 @@ function start(i){
 function show(){
   view('play');word=R.words[R.marks.length];pos=0;slips=0;busy=false;
   puzzle();$('card').classList.remove('in');void $('card').offsetWidth;$('card').classList.add('in');
-  $('say').textContent=R.marks.length<R.old?'Remember this one?':'Spell the word to fix the puzzle.';
+  $('say').textContent=R.marks.length<R.old?'Remember this one?':R.marks.length===R.old?`${STOPS[R.stop].hello}! Welcome to ${STOPS[R.stop].city}. Spell the word.`:'Spell the word to fix the puzzle.';
   $('next').hidden=true;$('tray').hidden=false;$('hint').disabled=false;dots();
   let l=mix(word);for(let i=0;i<9&&l.join('')===word;i++)l=mix(word);
   $('tray').replaceChildren(...l.map(c=>{const b=block(c,'button');b.onclick=()=>tap(b);return b}));
@@ -257,12 +253,12 @@ function choose(b){
 }
 let came;
 function finish(){
-  if(!S.run)return;const i=R.stop,first=i===S.done,land=LANDS[STOPS[i].land][0];came=first?i:null;
+  if(!S.run)return;const i=R.stop,first=i===S.done,here=STOPS[i],land=LANDS[here.land][0];came=first?i:null;
   if(first)S.done++;S.run=null;save();view('done');
-  $('head').textContent=first&&S.done===END?'You went all around the world!':first&&S.done%3===0?`You finished ${land}!`:'You did it!';
+  $('head').textContent=first&&S.done===END?'You went all around the world!':first&&S.done%3===0?`You explored ${land}!`:first?`${here.city} stamp earned!`:'You did it!';
   $('won').innerHTML=R.words.map(w=>`<div><img src="${src(w)}" alt="">${w}</div>`).join('');
-  $('msg').textContent=first&&S.done<END&&S.done%3===0?`Next: ${LANDS[STOPS[S.done].land][0]}.`:'';
-  $('on').textContent=first&&S.done<END?'Move forward':'Back to the map';
+  $('msg').textContent=first&&S.done<END?`Next stop: ${STOPS[S.done].city}${STOPS[S.done].city===STOPS[S.done].country?'':', '+STOPS[S.done].country}.`:'';
+  $('on').textContent=first&&S.done<END?'Fly there':'Back to the map';
 }
 function speak(w){
   w=typeof w==='string'?w:word;if(!('speechSynthesis'in window))return;
