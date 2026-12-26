@@ -425,6 +425,19 @@ export default function Landing() {
         </div>
       </section>
 
+      <section className={s.plans} id="plans">
+        <h2>{copy.plansTitle}</h2>
+        <div className={s.tickets}>
+          {[copy.free, copy.plus].map((plan, i) => (
+            <article key={plan.name} className={`${s.ticket} ${i ? s.ticketPlus : ""}`}>
+              <div className={s.stub}><h3>{plan.name}</h3><p>{plan.line}</p></div>
+              <ul>{plan.items.map((item) => <li key={item}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5l10-12" /></svg>{item}</li>)}</ul>
+              {i === 0 ? <a className={s.go} href={play}>{copy.play}</a> : <p className={s.note}>{copy.plusNote}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className={s.parents}>
         <h2>{copy.parentsTitle}</h2>
         <dl>{copy.parents.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>

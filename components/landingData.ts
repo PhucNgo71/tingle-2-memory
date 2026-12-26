@@ -29,6 +29,8 @@ export const CITIES: (StampInfo & { turn: number })[] = [
 /** Screens of the real game in public/home. */
 export const SCREENS = ["jigsaw", "bubbles", "memory", "pack", "hunt", "story"];
 
+export type Plan = { name: string; line: string; items: string[] };
+
 export type Copy = {
   title: string; lead: string; play: string; playShort: string; tryIt: string; another: string; pictureLabel: string; letter: string;
   /** Meaning of each puzzle sentence, with the word in brackets. Empty in English. */
@@ -36,6 +38,7 @@ export type Copy = {
   stampTitle: string; stampText: string; stampHint: string;
   gamesTitle: string; gamesText: string; games: [string, string][]; prev: string; next: string;
   paperTitle: string; paperText: string; paperSoon: string; paperJoin: string; paperMix: string;
+  plansTitle: string; free: Plan; plus: Plan; plusNote: string;
   parentsTitle: string; parents: [string, string][];
   endTitle: string; endText: string; cards: string; fruit: string;
 };
@@ -54,9 +57,13 @@ export const COPY: Record<Lang, Copy> = {
     prev: "Previous games", next: "More games",
     paperTitle: "The same puzzle, on paper", paperText: "We are making printed word cards that are cut like a jigsaw. Put the pieces together, and the picture and its word appear.",
     paperSoon: "Not on sale yet.", paperJoin: "Put it together", paperMix: "Mix the pieces",
+    plansTitle: "Play for free, go further with Plus",
+    free: { name: "Free", line: "For every child, for as long as they like", items: ["The Easy level in all 25 cities", "Three words in every city, with pictures and voices", "All ten games and a stamp from every city"] },
+    plus: { name: "Tingle Plus", line: "For children who want a challenge", items: ["The Medium and Hard levels in all 25 cities", "Five words in every city, extra letters and hidden pictures", "More word cards as we add them"] },
+    plusNote: "Plus is not on sale yet. Until it is, the harder levels are free to try.",
     parentsTitle: "For grown-ups",
     parents: [
-      ["Free, with no sign-up", "Open the page and play. There is no app to install."],
+      ["No sign-up", "Open the page and play. There is no app to install."],
       ["No ads and no chat", "The game has no links that lead children to other sites."],
       ["Nobody loses", "A wrong letter wobbles and waits. Missed words come back in a later city."],
       ["Three levels", "Easy has three words and shows the picture. Hard hides it and adds extra letters."],
@@ -80,9 +87,13 @@ export const COPY: Record<Lang, Copy> = {
     prev: "Trò trước", next: "Trò tiếp theo",
     paperTitle: "Thẻ ghép hình bằng giấy", paperText: "Chúng tôi đang làm những tấm thẻ từ vựng in giấy, cắt thành mảnh như bộ xếp hình. Ghép các mảnh lại, bức hình và từ tiếng Anh sẽ hiện ra.",
     paperSoon: "Chưa mở bán.", paperJoin: "Ghép lại", paperMix: "Trộn mảnh",
+    plansTitle: "Chơi miễn phí, muốn khó hơn đã có Plus",
+    free: { name: "Miễn phí", line: "Cho mọi bé, chơi bao lâu tùy thích", items: ["Cấp Dễ ở cả 25 thành phố", "Ba từ ở mỗi thành phố, có hình và tiếng đọc", "Đủ mười trò chơi và con dấu của mọi thành phố"] },
+    plus: { name: "Tingle Plus", line: "Cho bé thích thử thách", items: ["Cấp Vừa và Khó ở cả 25 thành phố", "Năm từ ở mỗi thành phố, thêm chữ gây nhiễu, giấu hình", "Thêm thẻ từ mới mỗi khi chúng tôi làm xong"] },
+    plusNote: "Plus chưa mở bán. Trong lúc chờ, bé được chơi thử các cấp khó miễn phí.",
     parentsTitle: "Dành cho phụ huynh",
     parents: [
-      ["Miễn phí, không cần đăng ký", "Mở trang là chơi được. Không phải cài ứng dụng."],
+      ["Không cần đăng ký", "Mở trang là chơi được. Không phải cài ứng dụng."],
       ["Không quảng cáo, không trò chuyện", "Trong trò chơi không có liên kết dẫn bé sang trang khác."],
       ["Không bé nào bị thua", "Chọn sai, chữ chỉ lắc nhẹ rồi chờ bé thử lại. Từ chưa nhớ sẽ gặp lại ở thành phố sau."],
       ["Ba cấp độ", "Dễ có ba từ kèm hình. Khó thì giấu hình và thêm chữ gây nhiễu."],
@@ -106,9 +117,13 @@ export const COPY: Record<Lang, Copy> = {
     prev: "이전 게임", next: "다음 게임",
     paperTitle: "같은 퍼즐을 종이 카드로도", paperText: "직소 퍼즐처럼 조각난 단어 카드를 만들고 있어요. 조각을 맞추면 그림과 단어가 나타나요.",
     paperSoon: "아직 판매하지 않아요.", paperJoin: "조각 맞추기", paperMix: "다시 섞기",
+    plansTitle: "무료로 놀고, 더 어려운 건 Plus로",
+    free: { name: "무료", line: "모든 아이가 원하는 만큼", items: ["25개 도시의 쉬움 레벨", "도시마다 단어 3개, 그림과 음성 포함", "게임 10가지와 모든 도시의 도장"] },
+    plus: { name: "Tingle Plus", line: "도전을 좋아하는 아이에게", items: ["25개 도시의 보통·어려움 레벨", "도시마다 단어 5개, 섞인 글자와 숨은 그림", "새로 만드는 단어 카드 추가"] },
+    plusNote: "Plus는 아직 판매하지 않아요. 그동안 어려운 레벨도 무료로 해 볼 수 있어요.",
     parentsTitle: "보호자께",
     parents: [
-      ["무료, 회원가입 없음", "페이지를 열면 바로 놀 수 있어요. 앱을 설치하지 않아도 돼요."],
+      ["회원가입 없음", "페이지를 열면 바로 놀 수 있어요. 앱을 설치하지 않아도 돼요."],
       ["광고와 채팅 없음", "게임 안에는 다른 사이트로 가는 링크가 없어요."],
       ["지는 아이가 없어요", "틀린 글자는 살짝 흔들리고 기다려 줘요. 놓친 단어는 다음 도시에서 다시 나와요."],
       ["세 가지 레벨", "쉬움은 단어 3개와 그림이 함께 나와요. 어려움은 그림을 숨기고 글자를 더 섞어요."],
@@ -132,9 +147,13 @@ export const COPY: Record<Lang, Copy> = {
     prev: "まえの ゲーム", next: "つぎの ゲーム",
     paperTitle: "おなじ パズルを、かみの カードで", paperText: "ジグソーパズルのように きりわけた、ことばカードを つくっています。ピースを あわせると、えと ことばが あらわれます。",
     paperSoon: "まだ はんばいは していません。", paperJoin: "ピースを あわせる", paperMix: "もういちど まぜる",
+    plansTitle: "むりょうで あそんで、もっと むずかしくは Plus",
+    free: { name: "無料", line: "どの子も、好きなだけ", items: ["25の街すべての「やさしい」", "街ごとに単語3つ、絵と音声つき", "10のゲームと、すべての街のスタンプ"] },
+    plus: { name: "Tingle Plus", line: "もっと挑戦したい子に", items: ["25の街すべての「ふつう」と「むずかしい」", "街ごとに単語5つ、よぶんな文字とかくれた絵", "新しい単語カードを順次追加"] },
+    plusNote: "Plus はまだ販売していません。それまでは、むずかしいレベルも無料でためせます。",
     parentsTitle: "保護者の方へ",
     parents: [
-      ["無料、会員登録なし", "ページを開けばすぐに遊べます。アプリのインストールも不要です。"],
+      ["会員登録なし", "ページを開けばすぐに遊べます。アプリのインストールも不要です。"],
       ["広告もチャットもなし", "ゲームの中に、ほかのサイトへのリンクはありません。"],
       ["負ける子はいません", "まちがえた文字は少しゆれて待ってくれます。覚えきれなかった単語は、あとの街でまた出てきます。"],
       ["3つのレベル", "「やさしい」は単語3つと絵つき。「むずかしい」は絵をかくし、よぶんな文字が増えます。"],
