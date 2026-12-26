@@ -10,7 +10,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tingle-2-memory.vercel.app"),
+  metadataBase: new URL("https://tingle.digital"),
   title: "Tingle — Discover it. Play it. Remember it.",
   description:
     "Learn English in your browser with sketch cards, short vocabulary games, and daily recall.",

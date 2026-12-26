@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tingle Map</title>
-<link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="Fly to 24 cities and learn English words with ten small games. Free, with no ads or sign-up."><meta property="og:title" content="Tingle Map"><meta property="og:description" content="Fly to 24 cities and learn English words with ten small games."><meta property="og:image" content="https://tingle-2-memory.vercel.app/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="Fly to 24 cities and learn English words with ten small games. Free, with no ads or sign-up."><meta property="og:title" content="Tingle Map"><meta property="og:description" content="Fly to 24 cities and learn English words with ten small games."><meta property="og:image" content="https://tingle.digital/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A travel game that teaches children English words. The player flies across a map through 24 cities, from Hanoi to Stockholm, and plays ten small games on the way, including jigsaw spelling, bubble pop, memory, word hunt and packing suitcases. Every city has five words that belong to it, such as pho in Hanoi and sushi in Tokyo, and three levels of difficulty. Finished cities add a passport stamp.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -66,7 +66,7 @@ header img{height:38px;width:auto}header h1{font-size:23px;margin-right:auto;pad
 .in{animation:in .35s cubic-bezier(.3,1.5,.6,1)}@keyframes in{from{transform:translateY(24px) rotate(-3deg);opacity:0}}
 .tools{display:flex;gap:10px;margin-top:6px}
 .pill{background:#fff;border-radius:99px;padding:0 20px;display:inline-flex;align-items:center;gap:8px}
-.pill:hover{background:#f3fbff}.pill svg{width:20px;height:20px}
+.pill:hover{background:#f3fbff}.pill.on{background:#ffe08a}.pill svg{width:20px;height:20px}
 #say{min-height:47px;text-align:center;font-size:17px;line-height:1.35;max-width:420px;text-wrap:balance}
 .board{background:linear-gradient(#efc797,var(--wood));border-top:6px solid #f9ddb8;padding:20px 16px max(22px,env(safe-area-inset-bottom));display:grid;gap:20px;justify-items:center}
 #rail{display:flex;gap:6px;justify-content:center;padding:0 8px;border-bottom:14px solid var(--wood2);border-radius:0 0 8px 8px;box-shadow:0 5px 0 var(--edge)}
@@ -213,7 +213,7 @@ function tag(i){const s=STOPS[i],w=s.city.length*8.6+24,x=Math.max(w/2+4,Math.mi
 const stand=p=>$('friend').setAttribute('transform',`translate(${p[0]} ${p[1]})`);
 const look=x=>{const b=$('sea');b.scrollLeft=x*$('map').getBoundingClientRect().width/WORLD_W-b.clientWidth/2};
 function toMap(from){
-  view('world');drawMap();
+  hush();  view('world');drawMap();
   const n=WORDS.filter(w=>S.got[w]);$('count').textContent=`${S.done} of ${END} cities`;
   $('shelfh').textContent=n.length?`Words I can build: ${n.length} of ${WORDS.length}`:'Words you build will live here';
   $('all').innerHTML=n.map(w=>`<button data-w="${w}" aria-label="Hear ${w}"><img src="${src(w)}" alt="" loading="lazy">${w}<small>${cityOf(w).city}</small></button>`).join('');
@@ -270,7 +270,7 @@ function start(i,lv=1,games){
     const own=STOPS[i].words.slice(0,LEVELS[lv].words),slipped=S.again.filter(w=>!own.includes(w)).slice(0,2);
     S.run={stop:i,lv,solo:!!games,games:games||gamesFor(i,lv),step:0,words:own,extra:slipped.length?slipped:i?[mix(STOPS[i-1].words.slice(0,3))[0]]:[],marks:0};
   }
-  R=S.run;L=LEVELS[R.lv];missed.clear();save();play();
+  R=S.run;L=LEVELS[R.lv];missed.clear();save();for(const w of[R.words[0],...R.extra])packOf(w).catch(()=>{});play();
 }
 function play(){
   if(R.step>=R.games.length)return finish();
@@ -285,7 +285,7 @@ const others=(w,n)=>{const seen=STOPS.slice(0,Math.max(S.done,R.stop+1)).flatMap
 // ---- Spelling games ----
 let G,need,pos,sel;
 function spell(g){
-  G=g;view('play');word=R.words[R.marks];pos=0;slips=0;busy=false;sel=null;
+  hush();  G=g;view('play');word=R.words[R.marks];pos=0;slips=0;busy=false;sel=null;
   const all=[...word].map((_,i)=>i);
   need=g==='missing'?mix(all).slice(0,Math.max(1,Math.ceil(word.length*L.gap))).sort((a,b)=>a-b):all;
   const p=$('pic');p.dataset.w=word;$('card').className='card';void $('card').offsetWidth;$('card').classList.add('in');
@@ -353,14 +353,14 @@ function solved(){
   save();dots();if(G!=='jigsaw'){whole();$('card').classList.add('whole')}if(G==='swap'){railSwap()}
   $('say').textContent=STOPS[R.stop].why[word];$('tray').hidden=true;$('hint').disabled=true;$('next').hidden=false;
   const last=R.marks>=R.words.length;$('next').textContent=!last?'Next word':R.games[R.step+1]?`Play ${nameOf(R.games[R.step+1])}`:'Finish';$('next').focus({preventScroll:true});
-  const w=word;setTimeout(()=>speak(`${w}. ${cityOf(w).why[w]}`),250);
+  const w=word;setTimeout(()=>{if(word===w)say(w,0,1)},250);
 }
 $('next').onclick=()=>R.marks<R.words.length?spell(G):endGame();
 $('hint').onclick=()=>{if(busy)return;slips++;if(G!=='swap')return wiggle(right(),'hop');
   const i=order2.findIndex((c,k)=>c!==word[k]),j=order2.findIndex((c,k)=>k>i&&c===word[i]&&c!==word[k]);wiggle($('rail').children[i],'hop');wiggle($('rail').children[j],'hop')};
 
 // ---- One-screen games ----
-let left,hearText;
+let left,hearAgain=()=>{};
 const el=(tag,cls,html='')=>{const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e};
 const img=w=>`<img src="${src(w)}" alt="" draggable="false">`;
 function party(g){
@@ -370,8 +370,10 @@ function party(g){
 const say2=t=>$('say2').textContent=t;
 function hit(w){click(620);S.got[w]=1;if(R.extra.includes(w)&&!missed.has(w))S.again=S.again.filter(x=>x!==w);say2(`Yes, ${w}!`)}
 function miss(b,w){click(150);wiggle(b,'no');slip(w);say2('Not that one. Look again.')}
-const nextOr=(fn,ms=700)=>{busy=true;const r=R,s=R.step;setTimeout(()=>{if($('party').hidden||r!==R||s!==R.step)return;busy=false;left.length?fn():endGame()},ms)};
-const hearOn=t=>{hearText=t;$('hear2').hidden=!('speechSynthesis'in window);const r=R;setTimeout(()=>{if(!$('party').hidden&&r===R)speak(hearText)},350)};
+// Waits for the voice to finish (at most 7 seconds) so that no sentence is cut off.
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const nextOr=async(fn,ms=700,voice)=>{busy=true;const r=R,s=R.step;await Promise.all([wait(ms),Promise.race([voice,wait(7000)])]);if($('party').hidden||r!==R||s!==R.step)return;busy=false;left.length?fn():endGame()};
+const hearOn=(w,k=0)=>{hearAgain=()=>say(w,k);$('hear2').hidden=false;const r=R,f=hearAgain;setTimeout(()=>{if(!$('party').hidden&&r===R&&f===hearAgain)f()},350)};
 
 function find(){
   const more=R.lv===1?[]:others('',R.lv===2?2:4).filter(w=>!left.includes(w)),b=$('pics');b.className='cards';
@@ -383,21 +385,21 @@ function memory(){
   const pairs=[...left,...(R.lv===3?others('',2).filter(w=>!left.includes(w)):[])];$('ask').textContent='Match the pairs';$('from').textContent='Turn over a word and its picture.';
   const b=$('pics');b.className='memo';let up=[],n=pairs.length;
   b.replaceChildren(...mix(pairs.flatMap(w=>[[w,0],[w,1]])).map(([w,t])=>{const c=el('button','',t?`<b>${w}</b>`:img(w));c.dataset.w=w;c.setAttribute('aria-label','Hidden card');
-    c.onclick=()=>{if(busy||c.classList.contains('up'))return;c.classList.add('up');c.setAttribute('aria-label',w);click(420);speak(w);up.push(c);if(up.length<2)return;
-      const[a,z]=up;up=[];if(a.dataset.w===w){hit(w);a.classList.add('got');z.classList.add('got');if(!--n){left=[];nextOr(memory,900)}}
+    c.onclick=()=>{if(busy||c.classList.contains('up'))return;c.classList.add('up');c.setAttribute('aria-label',w);click(420);const v=say(w,0);up.push(c);if(up.length<2)return;
+      const[a,z]=up;up=[];if(a.dataset.w===w){hit(w);a.classList.add('got');z.classList.add('got');if(!--n){left=[];nextOr(memory,900,v)}}
       else{busy=true;setTimeout(()=>{busy=false;for(const q of[a,z]){q.classList.remove('up');q.setAttribute('aria-label','Hidden card')}},950)}};return c}));
 }
 function story(){
-  const w=left[0],city=cityOf(w).city;$('ask').textContent='Finish the story';$('from').textContent=blank(w);say2('');hearOn(blank(w,'something'));
+  const w=left[0],city=cityOf(w).city;$('ask').textContent='Finish the story';$('from').textContent=blank(w);say2('');hearOn(w,2);
   const b=$('pics');b.className='cards';b.replaceChildren(...mix([w,...others(w,R.lv+1)]).map(x=>{const c=el('button','',img(x)+`<b>${R.lv===3?'':x}</b>`);c.dataset.w=x;c.setAttribute('aria-label',x);
-    c.onclick=()=>{if(busy)return;if(x!==w)return miss(c,w);hit(w);c.classList.add('got');c.querySelector('b').textContent=w;$('from').textContent=cityOf(w).why[w];hearText=cityOf(w).why[w];speak(hearText);left.shift();nextOr(story,2300)};return c}));
+    c.onclick=()=>{if(busy)return;if(x!==w)return miss(c,w);hit(w);c.classList.add('got');c.querySelector('b').textContent=w;$('from').textContent=cityOf(w).why[w];hearAgain=()=>say(w,1);left.shift();nextOr(story,1200,say(w,1))};return c}));
 }
 function peek(){
   const w=left[0];$('ask').textContent='What is hiding?';$('from').textContent='Tap the tiles to peek, then pick the word.';say2('');
   const box=el('div','peek',img(w)+'<div></div>'),cover=box.lastChild;
   for(let i=0;i<9;i++){const t=el('button');t.setAttribute('aria-label','Tile');t.onclick=()=>{t.classList.add('off');click(380+i*25)};cover.append(t)}
   const picks=el('div','picks');for(const x of mix([w,...others(w,R.lv+1)])){const c=el('button','',x);c.dataset.w=x;c.onclick=()=>{if(busy)return;if(x!==w)return miss(c,w);
-    hit(w);c.classList.add('got');c.style.background='#ffe08a';[...cover.children].forEach(t=>t.classList.add('off'));speak(w);left.shift();nextOr(peek,1300)};picks.append(c)}
+    hit(w);c.classList.add('got');c.style.background='#ffe08a';[...cover.children].forEach(t=>t.classList.add('off'));left.shift();nextOr(peek,1100,say(w,0))};picks.append(c)}
   $('pics').replaceChildren(box,picks);
 }
 function pack(){
@@ -406,7 +408,7 @@ function pack(){
   const step=()=>{const w=left[0],home=cityOf(w);$('from').textContent='Which city does this belong to?';say2('');
     const box=el('div','trip',`${img(w)}<b>${w}</b>`),bags=el('div','bags');
     for(const c of pair){const b=el('button','',`<svg viewBox="0 0 200 150"><path d="M74 34V18Q74 8 84 8H116Q126 8 126 18V34" fill="none" stroke="#7a4a22" stroke-width="9"/><rect x="8" y="32" width="184" height="110" rx="20" fill="${c===pair[0]?'#ff9a62':'#7fd0ee'}"/><path d="M42 32V142M158 32V142" stroke="#0002" stroke-width="12"/><rect x="18" y="68" width="164" height="42" rx="12" fill="#fff"/><text x="100" y="96" ${c.city.length>11?'textLength="146" lengthAdjust="spacingAndGlyphs"':''}>${c.city}</text></svg>`);
-      b.dataset.city=c.city;b.setAttribute('aria-label',c.city);b.onclick=()=>{if(busy)return;if(c!==home){miss(b,w);say2(R.lv<3?blank(w,w):'Not that bag. Try the other one.');return}hit(w);say2(home.why[w]);speak(home.why[w]);left.shift();nextOr(step,1900)};bags.append(b)}
+      b.dataset.city=c.city;b.setAttribute('aria-label',c.city);b.onclick=()=>{if(busy)return;if(c!==home){miss(b,w);say2(R.lv<3?blank(w,w):'Not that bag. Try the other one.');return}hit(w);say2(home.why[w]);left.shift();nextOr(step,1200,say(w,1))};bags.append(b)}
     box.append(bags);$('pics').replaceChildren(box)};step();
 }
 function hunt(){
@@ -421,7 +423,7 @@ function hunt(){
   let a=null,down=null;const line=(i,j)=>{const x=i%k,y=(i-x)/k,u=j%k,v=(j-u)/k,dx=Math.sign(u-x),dy=Math.sign(v-y),n=Math.max(Math.abs(u-x),Math.abs(v-y));if((u-x)&&(v-y)&&Math.abs(u-x)!==Math.abs(v-y))return[];return Array.from({length:n+1},(_,t)=>(y+dy*t)*k+x+dx*t)};
   const paint=l=>cells.forEach((c,i)=>c.classList.toggle('sel',l.includes(i)));
   const check=(i,j)=>{const l=line(i,j),t=l.map(c=>cells[c].textContent).join(''),w=left.find(w=>w===t||w===[...t].reverse().join(''));a=null;paint([]);
-    if(!w){click(150);say2('No word there yet. Keep looking.');return}hit(w);speak(w);l.forEach(c=>cells[c].classList.add('got'));const q=clues.querySelector(`[data-w="${w}"]`);q.classList.add('got');q.lastChild.replaceWith(w);left=left.filter(x=>x!==w);if(!left.length)nextOr(hunt,1000)};
+    if(!w){click(150);say2('No word there yet. Keep looking.');return}hit(w);const v=say(w,0);l.forEach(c=>cells[c].classList.add('got'));const q=clues.querySelector(`[data-w="${w}"]`);q.classList.add('got');q.lastChild.replaceWith(w);left=left.filter(x=>x!==w);if(!left.length)nextOr(hunt,1000,v)};
   const over=e=>{const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.hunt button');return c?+c.dataset.i:null};
   const pick=i=>{if(a===null){a=i;paint([i])}else if(a===i){a=null;paint([])}else check(a,i)};
   grid.onpointerdown=e=>{const i=over(e);if(i!==null&&!busy){down=i;e.preventDefault()}};
@@ -442,16 +444,30 @@ function finish(){
   $('on').textContent=first&&S.done<END?'Fly there':'Back to the map';
   $('harder').hidden=solo||lv===3||!PLUS_OPEN;$('harder').textContent=`Try level ${lv+1} in ${here.city}`;$('harder').onclick=()=>start(i,lv+1);
 }
-function speak(t){
-  if(!('speechSynthesis'in window))return;
-  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;speechSynthesis.speak(u);
+// ---- Voice ----
+// Recorded clips, one file per city: for each word [the word, its sentence, the sentence with the word left out].
+// One <audio> element is reused, because phones only let a page play sound through an element that a tap has started.
+const player=new Audio(),packs={};let turn=0;
+const packOf=w=>{const i=STOPS.indexOf(cityOf(w))+1;return packs[i]??=fetch(`/map/voice/${i}.json`).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete packs[i];throw e})};
+const hush=()=>{turn++;player.pause();speaking(false);if('speechSynthesis'in window)speechSynthesis.cancel()};
+const speaking=on=>{for(const b of['hear','hear2'])$(b).classList.toggle('on',on)};
+const clip=b64=>new Promise((ok,no)=>{player.onended=player.onpause=()=>ok();player.onerror=()=>no(Error('audio'));player.src='data:audio/mpeg;base64,'+b64;player.play().catch(e=>e.name==='AbortError'?ok():no(e))});
+async function say(w,...kinds){
+  hush();const me=turn;
+  try{const p=(await packOf(w))[w];if(me!==turn)return;speaking(true);for(const k of kinds){await clip(p[k]);if(me!==turn)return}}
+  catch{if(me===turn)await speak(kinds.map(k=>[w,cityOf(w).why[w],blank(w,'something')][k]).join('. '))}
+  if(me===turn)speaking(false);
 }
+// Only used if a clip cannot be loaded.
+const speak=t=>new Promise(ok=>{if(!('speechSynthesis'in window))return ok();setTimeout(()=>{const u=speak.now=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;u.onend=u.onerror=()=>ok();speechSynthesis.speak(u)},80)});
+const unlock=()=>{removeEventListener('pointerdown',unlock,true);removeEventListener('keydown',unlock,true);
+  if(player.paused){player.src='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA';player.play().catch(()=>{})}};
+addEventListener('pointerdown',unlock,true);addEventListener('keydown',unlock,true);
 let ac;
 function click(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.1)}catch{}}
-if(!('speechSynthesis'in window))$('hear').hidden=true;
-$('hear').onclick=()=>speak(word);$('hear2').onclick=()=>speak(hearText);
+$('hear').onclick=()=>say(word,0);$('hear2').onclick=()=>hearAgain();
 $('on').onclick=()=>toMap(came);$('home').onclick=()=>toMap();
-$('all').onclick=e=>{const b=e.target.closest('button');if(b)speak(`${b.dataset.w}. ${cityOf(b.dataset.w).why[b.dataset.w]}`)};
+$('all').onclick=e=>{const b=e.target.closest('button');if(b)say(b.dataset.w,0,1)};
 addEventListener('keydown',e=>{if($('play').hidden||busy||G==='swap'||e.ctrlKey||e.metaKey||e.altKey||!/^[a-z]$/i.test(e.key))return;
   const c=e.key.toLowerCase(),b=[...$('tray').children].find(x=>x.dataset.c===c&&!x.classList.contains('used'));if(b)tap(b)});
 toMap();
