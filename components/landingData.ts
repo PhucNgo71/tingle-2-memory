@@ -1,4 +1,4 @@
-export type Lang = "en" | "ko" | "ja";
+export type Lang = "en" | "vi" | "ko" | "ja";
 
 type StampInfo = { city: string; country: string; word: string; voice: number; shape: number; ink: number; fact: string };
 
@@ -65,6 +65,32 @@ export const COPY: Record<Lang, Copy> = {
     ],
     endTitle: "Your first city is close to home", endText: "The trip starts in the city nearest to you. We use your time zone and never ask for your location.",
     cards: "Word cards", fruit: "Fruit games",
+  },
+  vi: {
+    title: "Học tiếng Anh qua từng thành phố",
+    lead: "Tingle là trò chơi miễn phí cho bé. Ghép chữ, đóng dấu hộ chiếu rồi bay tới thành phố tiếp theo.",
+    play: "Chơi miễn phí", playShort: "Chơi", tryIt: "Thử nhé: chạm các chữ cái để ghép thành từ.", another: "Từ khác",
+    pictureLabel: "Bức hình bị chia thành các mảnh ghép", letter: "Chữ {x}",
+    facts: ["Ở Ai Cập cổ đại, [mèo] là loài vật rất đặc biệt.", "Bạn có thể gặp [gấu trúc] ở Sở thú Bắc Kinh.", "New York nổi tiếng với những miếng [pizza] thật to.", "Năm nào [cá voi] cũng bơi ngang qua Perth."],
+    cities: ["Hà Nội", "Seoul", "Tokyo", "Sydney", "Kathmandu", "Cairo", "Nairobi", "Cape Town", "Lima", "Mexico City", "Paris", "Stockholm"],
+    stampTitle: "Mỗi thành phố một con dấu", stampText: "Có 25 thành phố để ghé thăm. Mỗi nơi dạy những từ gắn với chính nơi đó. Chơi xong các trò ở đó, bé nhận được con dấu.",
+    stampHint: "Chạm vào một thành phố để đóng dấu và nghe từ tiếng Anh.",
+    gamesTitle: "Mười trò chơi nhỏ", gamesText: "Mỗi thành phố có hai trò, nên lần ghé nào cũng có điều mới.",
+    games: [["Ghép hình", "Ghép chữ để sửa hình"], ["Bong bóng", "Chạm vỡ theo thứ tự"], ["Trí nhớ", "Ghép từ với hình"], ["Xếp hành lý", "Đến từ thành phố nào?"], ["Săn từ", "Tìm từ trong bảng chữ"], ["Chuyện thành phố", "Hoàn thành câu"]],
+    prev: "Trò trước", next: "Trò tiếp theo",
+    paperTitle: "Thẻ ghép hình bằng giấy", paperText: "Chúng tôi đang làm những tấm thẻ từ vựng in giấy, cắt thành mảnh như bộ xếp hình. Ghép các mảnh lại, bức hình và từ tiếng Anh sẽ hiện ra.",
+    paperSoon: "Chưa mở bán.", paperJoin: "Ghép lại", paperMix: "Trộn mảnh",
+    parentsTitle: "Dành cho phụ huynh",
+    parents: [
+      ["Miễn phí, không cần đăng ký", "Mở trang là chơi được. Không phải cài ứng dụng."],
+      ["Không quảng cáo, không trò chuyện", "Trong trò chơi không có liên kết dẫn bé sang trang khác."],
+      ["Không bé nào bị thua", "Chọn sai, chữ chỉ lắc nhẹ rồi chờ bé thử lại. Từ chưa nhớ sẽ gặp lại ở thành phố sau."],
+      ["Ba cấp độ", "Dễ có ba từ kèm hình. Khó thì giấu hình và thêm chữ gây nhiễu."],
+      ["Từ nào cũng có tiếng đọc", "Bé nghe từng từ và một câu tiếng Anh về thành phố đó."],
+      ["Tiến độ ở lại với bạn", "Chỉ lưu trên chính thiết bị của bạn."],
+    ],
+    endTitle: "Thành phố đầu tiên ở ngay gần nhà", endText: "Chuyến đi bắt đầu từ thành phố gần bạn nhất. Chúng tôi chỉ dùng múi giờ của máy và không hỏi vị trí.",
+    cards: "Thẻ từ vựng", fruit: "Trò chơi trái cây",
   },
   ko: {
     title: "도시를 여행하며 영어 단어를 배워요",

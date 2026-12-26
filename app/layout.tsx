@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const nunito = Nunito({
-  subsets: ["latin"],
+  subsets: ["latin", "vietnamese"],
   display: "swap",
   variable: "--font-nunito",
 });

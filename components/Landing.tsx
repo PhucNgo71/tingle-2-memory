@@ -358,11 +358,11 @@ export default function Landing() {
     wanted ??= navigator.language.slice(0, 2);
     // The page is built once in English; the visitor's language is known only in the browser.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (wanted === "ko" || wanted === "ja") setLang(wanted);
+    if (wanted === "vi" || wanted === "ko" || wanted === "ja") setLang(wanted);
   }, []);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const choose = (value: Lang) => { setLang(value); try { localStorage.setItem("tingle-lang", value); } catch { /* Storage may be off. */ } };
-  const copy = COPY[lang], play = "/map";
+  const copy = COPY[lang], play = lang === "en" ? "/map" : `/map?lang=${lang}`;
   const strip = useRef<HTMLUListElement>(null) as RefObject<HTMLUListElement>;
   const slide = (by: number) => strip.current?.scrollBy({ left: by * strip.current.clientWidth * 0.8, behavior: isCalm() ? "auto" : "smooth" });
 
@@ -372,7 +372,7 @@ export default function Landing() {
       <header className={s.header}>
         <a href="/" aria-label="Tingle"><img src="/tingle-wordmark-official.png" alt="Tingle" width={126} height={42} /></a>
         <select value={lang} onChange={(e) => choose(e.target.value as Lang)} aria-label="Language">
-          <option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option>
+          <option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option>
         </select>
         <a className={s.playSmall} href={play}>{copy.playShort}</a>
       </header>
@@ -437,7 +437,7 @@ export default function Landing() {
           <div><h2>{copy.endTitle}</h2><p>{copy.endText}</p><a className={s.go} href={play}>{copy.play}</a></div>
         </div>
         <footer className={s.footer}>
-          <a href="/map">Tingle Map</a><a href="/learn">{copy.cards}</a><a href="/games">{copy.fruit}</a><span>© 2026 Tingle</span>
+          <a href={play}>Tingle Map</a><a href="/learn">{copy.cards}</a><a href="/games">{copy.fruit}</a><span>© 2026 Tingle</span>
         </footer>
       </section>
     </main>

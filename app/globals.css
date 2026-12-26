@@ -4,6 +4,9 @@
 
 /* The display face of Tingle Map; the file is shared with public/map. */
 @font-face { font-family: Fredoka; src: url(/map/fredoka.woff2); font-weight: 300 700; font-display: swap; }
+/* Fredoka has no Vietnamese letters, so Vietnamese headings use Baloo 2. */
+@font-face{font-family:'Baloo 2';src:url(/map/baloo-latin.woff2);font-weight:400 800;font-display:swap}
+@font-face{font-family:'Baloo 2';src:url(/map/baloo-vietnamese.woff2);font-weight:400 800;font-display:swap;unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+1EA0-1EF9,U+20AB}
 
 :root {
   --orange: #ff7a00;
