@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { useState } from "react";
 
 const steps = [
   ["01", "Build word", "Arrange safe magnetic wooden letters on the Tingle board."],
@@ -32,12 +32,6 @@ const cueOptions = [
 
 export default function Home() {
   const [cue, setCue] = useState(cueOptions[0]);
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-  }
 
   return (
     <main className="overflow-hidden bg-tingle-cream text-tingle-charcoal">
@@ -47,12 +41,13 @@ export default function Home() {
             <Image src="/tingle-wordmark-spark-v3.png" alt="Tingle" width={1774} height={887} className="brand-logo-image" priority />
           </a>
           <nav className="hidden items-center gap-8 text-[0.9rem] font-semibold text-tingle-muted md:flex" aria-label="Main navigation">
+            <a className="nav-link" href="/map">Tingle Map</a>
             <a className="nav-link" href="#how">How it works</a>
             <a className="nav-link" href="#color">Why color</a>
             <a className="nav-link" href="#ecosystem">Ecosystem</a>
             <Link className="nav-link" href="/learn">Tingle Web</Link>
           </nav>
-          <Link className="button button-small" href="/games">Play now <span aria-hidden="true">↗</span></Link>
+          <a className="button button-small" href="/map">Play now <span aria-hidden="true">→</span></a>
         </div>
       </header>
 
@@ -68,10 +63,9 @@ export default function Home() {
               Discover English words through sketches and sound, play short games, and revisit the words you’re learning. Play right in your browser.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link className="button" href="/games">Play now <span aria-hidden="true">→</span></Link>
-              {/* Static page in public/world, so a plain link rather than a client-side route. */}
-              <a className="button button-world" href="/world">Explore the world map <span aria-hidden="true">→</span></a>
-              <a className="text-link" href="#early-access">Join early access <span aria-hidden="true">↓</span></a>
+              {/* Static page in public/map, so a plain link rather than a client-side route. */}
+              <a className="button" href="/map">Play now <span aria-hidden="true">→</span></a>
+              <Link className="text-link" href="/games">Fruit adventure <span aria-hidden="true">→</span></Link>
             </div>
             <p className="mt-8 flex items-center gap-3 text-sm font-semibold text-tingle-muted"><span className="tiny-mark">CUE</span> One color. One personal connection. Another way back to the word.</p>
           </div>
@@ -96,7 +90,21 @@ export default function Home() {
       <section className="border-y border-black/5 bg-tingle-paper py-8">
         <div className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-5 px-5 text-center sm:px-8 md:flex-row md:text-left">
           <p className="font-serif text-2xl leading-tight sm:text-3xl">Tingle helps learners build words offline and remember them online.</p>
-          <p className="max-w-xl text-base leading-7 text-tingle-muted"><strong className="text-tingle-charcoal">2,000 words. Seven personal cues. Recall that grows with you.</strong> Explore the web library, hear each word, build it, and begin with playable Word Bingo.</p>
+          <p className="max-w-xl text-base leading-7 text-tingle-muted"><strong className="text-tingle-charcoal">2,000 words. Seven personal cues. Recall that grows with you.</strong> Explore the web library, hear each word, build it, and travel the map as you learn.</p>
+        </div>
+      </section>
+
+      <section id="map" className="section-shell pb-0">
+        <div className="map-teaser">
+          <a href="/map" className="map-teaser-image" aria-label="Open Tingle Map">
+            <Image src="/map/preview.webp" alt="World map with an orange route from Hanoi to Sydney, Auckland and Tokyo, and a small wooden character in Beijing" width={1200} height={630} sizes="(max-width: 1024px) 100vw, 58vw" />
+          </a>
+          <div>
+            <h2>Fly from Hanoi to Stockholm, one word at a time.</h2>
+            <p>Every city has its own words: pho in Hanoi, sushi in Tokyo, giraffe in Nairobi. Children play ten small games, collect passport stamps and always move forward.</p>
+            <ul><li><strong>24</strong> cities</li><li><strong>120</strong> words</li><li><strong>10</strong> games</li><li><strong>3</strong> levels</li></ul>
+            <a className="button button-map" href="/map">Open Tingle Map <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
 
@@ -305,28 +313,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="early-access" className="px-5 pb-5 sm:px-8 sm:pb-8">
+      <section id="start" className="px-5 pb-5 sm:px-8 sm:pb-8">
         <div className="cta-panel">
-          <p className="section-number text-orange-200">EARLY ACCESS</p>
+          <p className="section-number text-orange-200">READY TO PLAY</p>
           <h2 className="mt-5 font-serif text-[clamp(3.5rem,7vw,7.4rem)] leading-[0.86] tracking-[-0.06em] text-white">Make words<br /><em className="text-tingle-orange">stay with you.</em></h2>
-          <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-white/65">Be among the first learners, families, teachers, and learning partners to experience Tingle—wherever you are.</p>
-          {submitted ? (
-            <div className="success-note" role="status"><span>✓</span><div><strong>You’re on the early list.</strong><p>We’ll keep the next step simple.</p></div></div>
-          ) : (
-            <form className="signup-form" onSubmit={handleSubmit}>
-              <label className="sr-only" htmlFor="email">Email address</label>
-              <input id="email" type="email" required placeholder="Your email address" autoComplete="email" />
-              <button type="submit">Request early access <span aria-hidden="true">→</span></button>
-            </form>
-          )}
-          <div className="mt-7"><Link className="text-link border-white/30 text-white" href="/learn">Or open Tingle Web now <span aria-hidden="true">↗</span></Link></div>
-          <p className="mt-4 text-xs text-white/40">A private Phase 1 preview. No noise, only meaningful updates.</p>
+          <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-white/65">Play free in your browser, at home or in class. No sign-up needed.</p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-6">
+            <a className="button" href="/map">Start in Hanoi <span aria-hidden="true">→</span></a>
+            <Link className="text-link border-white/30 text-white" href="/learn">Open the word cards <span aria-hidden="true">↗</span></Link>
+          </div>
         </div>
       </section>
 
       <footer className="mx-auto flex max-w-[1240px] flex-col justify-between gap-8 px-5 py-10 text-sm text-tingle-muted sm:px-8 md:flex-row md:items-end">
         <div><a href="#top" className="brand-logo" aria-label="Tingle home"><Image src="/tingle-wordmark-spark-v3.png" alt="Tingle" width={1774} height={887} className="brand-logo-image" /></a><p className="mt-3">Discover it. Play it. Remember it.</p></div>
-        <div className="flex flex-wrap gap-x-8 gap-y-3"><a className="nav-link" href="#how">How it works</a><a className="nav-link" href="#color">Why color</a><Link className="nav-link" href="/learn">Tingle Web</Link><a className="nav-link" href="#early-access">Early access</a></div>
+        <div className="flex flex-wrap gap-x-8 gap-y-3"><a className="nav-link" href="#how">How it works</a><a className="nav-link" href="#color">Why color</a><Link className="nav-link" href="/learn">Tingle Web</Link><a className="nav-link" href="/map">Tingle Map</a></div>
         <p>© {new Date().getFullYear()} Tingle. Learning, made memorable.</p>
       </footer>
     </main>
