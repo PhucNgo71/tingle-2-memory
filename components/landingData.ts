@@ -40,7 +40,7 @@ export type Copy = {
   paperTitle: string; paperText: string; paperSoon: string; paperJoin: string; paperMix: string;
   plansTitle: string; free: Plan; plus: Plan; plusNote: string;
   parentsTitle: string; parents: [string, string][];
-  endTitle: string; endText: string; cards: string; fruit: string;
+  endTitle: string; endText: string; cards: string; fruit: string; legal: string[];
 };
 
 export const COPY: Record<Lang, Copy> = {
@@ -71,7 +71,7 @@ export const COPY: Record<Lang, Copy> = {
       ["Progress stays with you", "It is saved only on your own device."],
     ],
     endTitle: "Your first city is close to home", endText: "The trip starts in the city nearest to you. We use your time zone and never ask for your location.",
-    cards: "Word cards", fruit: "Fruit games",
+    cards: "Word cards", fruit: "Fruit games", legal: ["Terms", "Refunds", "Privacy"],
   },
   vi: {
     title: "Học tiếng Anh qua từng thành phố",
@@ -101,7 +101,7 @@ export const COPY: Record<Lang, Copy> = {
       ["Tiến độ ở lại với bạn", "Chỉ lưu trên chính thiết bị của bạn."],
     ],
     endTitle: "Thành phố đầu tiên ở ngay gần nhà", endText: "Chuyến đi bắt đầu từ thành phố gần bạn nhất. Chúng tôi chỉ dùng múi giờ của máy và không hỏi vị trí.",
-    cards: "Thẻ từ vựng", fruit: "Trò chơi trái cây",
+    cards: "Thẻ từ vựng", fruit: "Trò chơi trái cây", legal: ["Điều khoản", "Hoàn tiền", "Quyền riêng tư"],
   },
   ko: {
     title: "도시를 여행하며 영어 단어를 배워요",
@@ -131,7 +131,7 @@ export const COPY: Record<Lang, Copy> = {
       ["기록은 내 기기에만", "진행 상황은 사용 중인 기기에만 저장돼요."],
     ],
     endTitle: "첫 도시는 집에서 가까운 곳", endText: "가장 가까운 도시에서 여행을 시작해요. 기기의 시간대만 사용하고 위치 정보는 묻지 않아요.",
-    cards: "단어 카드", fruit: "과일 게임",
+    cards: "단어 카드", fruit: "과일 게임", legal: ["이용약관", "환불", "개인정보"],
   },
   ja: {
     title: "まちを めぐって、えいごを おぼえよう",
@@ -161,6 +161,6 @@ export const COPY: Record<Lang, Copy> = {
       ["記録は端末の中だけ", "進み具合は、お使いの端末にだけ保存されます。"],
     ],
     endTitle: "さいしょの まちは、おうちの ちかく", endText: "いちばん ちかい まちから たびが はじまります。つかうのは 端末の タイムゾーンだけ。位置情報は 求めません。",
-    cards: "ことばカード", fruit: "フルーツゲーム",
+    cards: "ことばカード", fruit: "フルーツゲーム", legal: ["利用規約", "返金", "プライバシー"],
   },
 };

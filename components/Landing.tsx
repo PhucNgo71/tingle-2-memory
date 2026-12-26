@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { sellerReady } from "../content/seller";
 import { CITIES, COPY, SCREENS, WORDS, type Copy, type Lang } from "./landingData";
 import s from "./Landing.module.css";
 
@@ -450,7 +451,7 @@ export default function Landing() {
           <div><h2>{copy.endTitle}</h2><p>{copy.endText}</p><a className={s.go} href={play}>{copy.play}</a></div>
         </div>
         <footer className={s.footer}>
-          <a href={play}>Tingle Map</a><a href="/learn">{copy.cards}</a><a href="/games">{copy.fruit}</a><span>© 2026 Tingle</span>
+          <a href={play}>Tingle Map</a><a href="/learn">{copy.cards}</a><a href="/games">{copy.fruit}</a>{sellerReady && copy.legal.map((label, i) => <a key={label} href={["/terms", "/refunds", "/privacy"][i]}>{label}</a>)}<span>© 2026 Tingle</span>
         </footer>
       </section>
     </main>
