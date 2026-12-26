@@ -16,9 +16,9 @@
 .page:lang(vi) h2 { line-height: 1.18; }
 .defs { position: absolute; }
 
-.header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 9px var(--gutter); background: #fff; }
-.header > a:first-child { margin-right: auto; }
-.header img { display: block; height: 42px; width: auto; }
+.header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 6px var(--gutter); background: #fff; }
+.header > a:first-child { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
+.header img { display: block; height: 30px; width: auto; }
 .header select { min-height: 44px; border: 0; border-radius: 99px; background: var(--sky); padding: 0 12px; font: inherit; font-size: 15px; font-weight: 700; color: inherit; cursor: pointer; }
 .playSmall { display: inline-flex; min-height: 44px; align-items: center; border-radius: 99px; background: var(--orange); padding: 0 22px; font-size: 16px; font-weight: 800; white-space: nowrap; }
 .go { display: inline-flex; min-height: 60px; align-items: center; justify-content: center; border-radius: 99px; background: var(--orange); color: var(--ink); padding: 0 36px; font-size: 20px; font-weight: 800; box-shadow: 0 6px 0 #b84400; transition: transform .12s, box-shadow .12s; }
@@ -146,6 +146,27 @@
 .set { cursor: default; filter: none; }
 .cardCut { fill: none; stroke: #a3cfe4; stroke-width: 2.5; transition: stroke-opacity .4s; }
 .wholeCard .cardCut { stroke-opacity: .45; }
+
+/* Free and Plus, as two boarding passes with a tear line */
+.plans { background: #fff; padding: clamp(48px, 7vw, 92px) var(--gutter) clamp(20px, 3vw, 40px); }
+.tickets { display: grid; gap: 24px; margin-top: 32px; }
+@media (min-width: 860px) { .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ticket { --cut: 128px; display: flex; flex-direction: column; background: var(--sky); border-radius: 28px; padding: 0 28px 30px;
+  -webkit-mask: radial-gradient(circle 13px at 0 var(--cut), #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 13px at 100% var(--cut), #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle 13px at 0 var(--cut), #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 13px at 100% var(--cut), #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
+.ticketPlus { background: #0f4f73; color: #fff; }
+.stub { height: var(--cut); display: grid; align-content: center; gap: 2px; border-bottom: 3px dashed #126a9650; }
+.ticketPlus .stub { border-color: #ffffff60; }
+.page .stub h3 { font-size: 32px; line-height: 1.15; }
+.ticketPlus .stub h3 { color: var(--sun); }
+.stub p { font-size: 17px; line-height: 1.35; }
+.ticket ul { list-style: none; margin: 24px 0 26px; padding: 0; display: grid; gap: 12px; }
+.ticket li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; line-height: 1.4; }
+.ticket li svg { width: 24px; height: 24px; fill: none; stroke: #17935c; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.ticketPlus li svg { stroke: var(--sun); }
+.ticket .go { align-self: flex-start; margin-top: auto; }
+.plans:lang(ja) :is(li, p) { word-break: normal; }
+.page .note { margin-top: auto; text-wrap: pretty; font-size: 17px; line-height: 1.45; font-weight: 700; }
 
 .parents { background: #fff; padding: clamp(36px, 5vw, 70px) var(--gutter) clamp(56px, 8vw, 110px); }
 .parents dl { display: grid; gap: 26px 56px; margin: 30px 0 0; }

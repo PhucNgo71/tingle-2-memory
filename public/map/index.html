@@ -24,11 +24,11 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .big{background:var(--ink);color:#fff;border-radius:99px;padding:0 34px;min-height:56px;font-size:19px}
 </style></head><body><div id="app">
 <style>
-header{background:#fff;display:flex;align-items:center;gap:12px;padding:8px max(16px,calc(50vw - 700px));position:sticky;top:0;z-index:3}
-header img{height:38px;width:auto}header h1{font-size:23px;margin-right:auto;padding-top:2px}header h1::before{content:"";display:inline-block;width:3px;height:22px;border-radius:2px;background:var(--orange);transform:rotate(16deg);margin:0 13px 0 2px;vertical-align:-4px}
+header{background:#fff;display:flex;align-items:center;gap:10px;padding:6px max(16px,calc(50vw - 700px));position:sticky;top:0;z-index:3}
+header img{height:28px;width:auto}header h1{font-size:18px;margin-right:auto;padding-top:1px}header h1::before{content:"";display:inline-block;width:2.5px;height:17px;border-radius:2px;background:var(--orange);transform:rotate(16deg);margin:0 10px 0 0;vertical-align:-3px}
 #count{font-size:15px;white-space:nowrap}#lang{font:800 15px Nunito,sans-serif;color:var(--ink);background:#ffe9d6;border:0;border-radius:99px;min-height:44px;padding:0 12px;cursor:pointer}#lang:focus-visible{outline:3px solid var(--ink);outline-offset:2px}@media(max-width:520px){#count{display:none}}#home{background:#ffe9d6;border-radius:99px;padding:0 18px}
 </style>
-<header><img src="/tingle-wordmark-official.png" alt="Tingle" width="114" height="38"><h1>Map</h1><span id="count"></span><select id="lang" aria-label="Help language"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option></select><button id="home" data-t="back" hidden>Back</button></header>
+<header><img src="/tingle-wordmark-official.png" alt="Tingle" width="84" height="28"><h1>Map</h1><span id="count"></span><select id="lang" aria-label="Help language"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option></select><button id="home" data-t="back" hidden>Back</button></header>
 
 <style>
 #world{flex:1;background:var(--sea)}
@@ -145,9 +145,9 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 #sheet{border:0;border-radius:26px;padding:24px;width:min(440px,calc(100vw - 32px));color:var(--ink);background:#fff;text-align:center}#sheet::backdrop{background:#0b3a5599}
 #sheet h2{font-size:32px;line-height:1.1}#sheet p{margin:4px 0 14px}#sheetbook{width:min(66%,30vh);margin:0 auto 12px}
 .lv{display:grid;grid-template-columns:auto 1fr auto;gap:0 14px;align-items:center;width:100%;text-align:left;background:#dcf2fc;border-radius:18px;padding:12px 16px;margin-bottom:10px;font-size:15px;line-height:1.35}.lv:hover{background:#c6eafa}.lv:disabled{opacity:.55;cursor:default}
-.lv b{font-size:20px;display:block}.lv i{font:600 24px var(--disp);width:44px;height:44px;border-radius:50%;background:var(--orange);display:grid;place-items:center}.lv.won i{background:#ffd23e}
+.lv b{font-size:20px;display:block}.lv em{font:800 13px Nunito,sans-serif;background:#0f4f73;color:#ffd23e;border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:2px}#sheet #plusnow{margin:0 0 12px;font-size:14px}.lv i{font:600 24px var(--disp);width:44px;height:44px;border-radius:50%;background:var(--orange);display:grid;place-items:center}.lv.won i{background:#ffd23e}
 </style>
-<dialog id="sheet" aria-labelledby="sheeth"><div id="sheetbook"></div><h2 id="sheeth"></h2><p id="sheetp"></p><div id="lvs"></div><button class="pill" id="shut" data-t="tomap">Back to the map</button></dialog>
+<dialog id="sheet" aria-labelledby="sheeth"><div id="sheetbook"></div><h2 id="sheeth"></h2><p id="sheetp"></p><div id="lvs"></div><p id="plusnow" data-t="plusnow">Plus levels are free to try for now.</p><button class="pill" id="shut" data-t="tomap">Back to the map</button></dialog>
 
 </div>
 <script src="/map/map.js"></script><script src="/map/lang.js"></script><script src="/map/start.js"></script>
@@ -289,7 +289,7 @@ const GAMES=[
  {id:'pack',name:'Pack the bags',how:'Which city is it from?'},{id:'hunt',name:'Word hunt',how:'Find words in the letters'}];
 const SPELL=['jigsaw','bubbles','swap','missing'],PLAY=['find','memory','story','peek','pack','hunt'],nameOf=id=>LANG[lang]?.game[id][0]??GAMES.find(g=>g.id===id).name;
 const gamesFor=(i,lv)=>[SPELL[(i+lv-1)%4],PLAY[(i+(lv-1)*2)%6]];
-// Levels 2 and 3 are the paid part of the plan. They are open while the game is being tested.
+// Levels 2 and 3 are the paid part, Tingle Plus. They are open while the game is being tested; the level sheet and the homepage say so.
 // Setting this to false only hides them here; real access must be checked on a server once payment exists.
 const PLUS_OPEN=true;
 const LEVELS=[,{name:'Easy',words:3,extra:0,gap:.34},{name:'Medium',words:5,extra:2,gap:.5},{name:'Hard',words:5,extra:4,gap:.7}];
@@ -298,7 +298,7 @@ function sheet(i){
   const s=STOPS[i];$('sheeth').textContent=cityN(s);$('sheetp').textContent=`${s.hello}! ${t('pick','Pick a level.')}`;
   $('sheetbook').innerHTML=page(i,[],true);
   $('lvs').innerHTML=[1,2,3].map(l=>{const won=(S.lv[i]||(i<S.done?1:0))>=l,shut=l>1&&!PLUS_OPEN;
-    return`<button class="lv${won?' won':''}" data-l="${l}" ${shut?'disabled':''}><i>${l}</i><span><b>${t('l'+l,LEVELS[l].name)}</b>${shut?t('plus','Part of Tingle Plus'):t('lvl',`${LEVELS[l].words} words. ${gamesFor(i,l).map(nameOf).join(' and ')}`,{n:LEVELS[l].words,a:nameOf(gamesFor(i,l)[0]),b:nameOf(gamesFor(i,l)[1])})}</span>${won?t('done','Done'):''}</button>`}).join('');
+    return`<button class="lv${won?' won':''}" data-l="${l}" ${shut?'disabled':''}><i>${l}</i><span><b>${t('l'+l,LEVELS[l].name)}${l>1?'<em>Plus</em>':''}</b>${shut?t('plus','Part of Tingle Plus'):t('lvl',`${LEVELS[l].words} words. ${gamesFor(i,l).map(nameOf).join(' and ')}`,{n:LEVELS[l].words,a:nameOf(gamesFor(i,l)[0]),b:nameOf(gamesFor(i,l)[1])})}</span>${won?t('done','Done'):''}</button>`}).join('');
   $('lvs').onclick=e=>{const b=e.target.closest('.lv');if(b&&!b.disabled){$('sheet').close();start(i,+b.dataset.l)}};
   $('sheet').showModal();
 }

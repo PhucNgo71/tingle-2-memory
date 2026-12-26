@@ -370,7 +370,7 @@ export default function Landing() {
     <main className={s.page}>
       <StampDefs />
       <header className={s.header}>
-        <a href="/" aria-label="Tingle"><img src="/tingle-wordmark-official.png" alt="Tingle" width={126} height={42} /></a>
+        <a href="/" aria-label="Tingle"><img src="/tingle-wordmark-official.png" alt="Tingle" width={90} height={30} /></a>
         <select value={lang} onChange={(e) => choose(e.target.value as Lang)} aria-label="Language">
           <option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option>
         </select>
@@ -422,6 +422,19 @@ export default function Landing() {
         <div className={s.printedIn}>
           <PaperCard copy={copy} />
           <div><h2>{copy.paperTitle}</h2><p>{copy.paperText}</p><p><b>{copy.paperSoon}</b></p></div>
+        </div>
+      </section>
+
+      <section className={s.plans} id="plans">
+        <h2>{copy.plansTitle}</h2>
+        <div className={s.tickets}>
+          {[copy.free, copy.plus].map((plan, i) => (
+            <article key={plan.name} className={`${s.ticket} ${i ? s.ticketPlus : ""}`}>
+              <div className={s.stub}><h3>{plan.name}</h3><p>{plan.line}</p></div>
+              <ul>{plan.items.map((item) => <li key={item}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5l10-12" /></svg>{item}</li>)}</ul>
+              {i === 0 ? <a className={s.go} href={play}>{copy.play}</a> : <p className={s.note}>{copy.plusNote}</p>}
+            </article>
+          ))}
         </div>
       </section>
 
