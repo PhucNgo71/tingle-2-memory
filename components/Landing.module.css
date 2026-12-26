@@ -30,6 +30,7 @@
 @media (min-width: 960px) { .heroIn { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 56px; min-height: 520px; } }
 
 .toy { position: relative; container: toy / inline-size; }
+@media (min-width: 960px) { .toy { margin-top: 58px; } }
 .friend { position: absolute; z-index: 0; right: 5%; top: -106px; width: 148px; height: auto; transform-origin: 50% 90%; animation: sway 3.4s infinite ease-in-out alternate; }
 @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 .cheer { animation: hop .55s 4; }
