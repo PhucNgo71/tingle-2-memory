@@ -1,0 +1,121 @@
+export type Lang = "en" | "ko" | "ja";
+
+type StampInfo = { city: string; country: string; word: string; voice: number; shape: number; ink: number; fact: string };
+
+/** Words to spell in the puzzle. `voice` is the number of the file in public/map/voice. */
+export const WORDS: (StampInfo & { tray: string })[] = [
+  { word: "cat", tray: "tca", city: "Cairo", country: "Egypt", voice: 13, shape: 4, ink: 1, fact: "Cats were very special in ancient Egypt." },
+  { word: "panda", tray: "dapna", city: "Beijing", country: "China", voice: 8, shape: 2, ink: 0, fact: "You can see giant pandas at Beijing Zoo." },
+  { word: "pizza", tray: "zpazi", city: "New York", country: "United States", voice: 21, shape: 6, ink: 3, fact: "New York is famous for big slices of pizza." },
+  { word: "whale", tray: "lewha", city: "Perth", country: "Australia", voice: 4, shape: 1, ink: 2, fact: "Whales swim past Perth every year." },
+];
+
+/** Twelve of the 25 cities, with the word each one teaches first. */
+export const CITIES: (StampInfo & { turn: number })[] = [
+  { city: "Hanoi", country: "Vietnam", word: "pho", voice: 1, shape: 0, ink: 0, turn: -8, fact: "Pho is Hanoi’s famous noodle soup." },
+  { city: "Seoul", country: "South Korea", word: "kimbap", voice: 25, shape: 2, ink: 3, turn: 6, fact: "Families in Seoul take kimbap on picnics." },
+  { city: "Tokyo", country: "Japan", word: "sushi", voice: 7, shape: 2, ink: 2, turn: -5, fact: "Tokyo is famous for its sushi." },
+  { city: "Sydney", country: "Australia", word: "singer", voice: 5, shape: 1, ink: 0, turn: 9, fact: "Singers perform at the Sydney Opera House." },
+  { city: "Kathmandu", country: "Nepal", word: "mountain", voice: 10, shape: 3, ink: 2, turn: -7, fact: "Mount Everest, the highest mountain on Earth, is in Nepal." },
+  { city: "Cairo", country: "Egypt", word: "cat", voice: 13, shape: 4, ink: 1, turn: 5, fact: "Cats were very special in ancient Egypt." },
+  { city: "Nairobi", country: "Kenya", word: "giraffe", voice: 14, shape: 4, ink: 0, turn: -10, fact: "You can feed giraffes in Nairobi." },
+  { city: "Cape Town", country: "South Africa", word: "penguin", voice: 15, shape: 4, ink: 3, turn: 7, fact: "Penguins live on a beach near Cape Town." },
+  { city: "Lima", country: "Peru", word: "potato", voice: 18, shape: 5, ink: 1, turn: -4, fact: "Peru grows thousands of kinds of potato." },
+  { city: "Mexico City", country: "Mexico", word: "taco", voice: 19, shape: 6, ink: 0, turn: 10, fact: "Tacos are a favorite food in Mexico City." },
+  { city: "Paris", country: "France", word: "cheese", voice: 22, shape: 7, ink: 2, turn: -9, fact: "France makes hundreds of kinds of cheese." },
+  { city: "Stockholm", country: "Sweden", word: "island", voice: 24, shape: 7, ink: 1, turn: 4, fact: "Stockholm is built on 14 islands." },
+];
+
+/** Screens of the real game in public/home. */
+export const SCREENS = ["jigsaw", "bubbles", "memory", "pack", "hunt", "story"];
+
+export type Copy = {
+  title: string; lead: string; play: string; playShort: string; tryIt: string; another: string; pictureLabel: string; letter: string;
+  /** Meaning of each puzzle sentence, with the word in brackets. Empty in English. */
+  facts: string[]; cities: string[];
+  stampTitle: string; stampText: string; stampHint: string;
+  gamesTitle: string; gamesText: string; games: [string, string][]; prev: string; next: string;
+  paperTitle: string; paperText: string; paperSoon: string; paperJoin: string; paperMix: string;
+  parentsTitle: string; parents: [string, string][];
+  endTitle: string; endText: string; cards: string; fruit: string;
+};
+
+export const COPY: Record<Lang, Copy> = {
+  en: {
+    title: "Learn English, one city at a time",
+    lead: "Tingle is a free game for kids. Spell a word, stamp your passport and fly to the next city.",
+    play: "Play free", playShort: "Play", tryIt: "Try it. Tap the letters to spell the word.", another: "Another word",
+    pictureLabel: "A picture in puzzle pieces", letter: "Letter {x}", facts: ["", "", "", ""],
+    cities: CITIES.map((c) => c.city),
+    stampTitle: "Every city leaves a stamp", stampText: "There are 25 cities to visit, and each one teaches words that belong there. Finish its games and the stamp is yours.",
+    stampHint: "Tap a city to stamp it and hear its word.",
+    gamesTitle: "Ten small games", gamesText: "Every city has two of them, so each visit feels a little different.",
+    games: [["Jigsaw", "Spell to fix the picture"], ["Bubble pop", "Pop letters in order"], ["Memory", "Match words and pictures"], ["Pack the bags", "Which city is it from?"], ["Word hunt", "Find words in the letters"], ["City story", "Finish the sentence"]],
+    prev: "Previous games", next: "More games",
+    paperTitle: "The same puzzle, on paper", paperText: "We are making printed word cards that are cut like a jigsaw. Put the pieces together, and the picture and its word appear.",
+    paperSoon: "Not on sale yet.", paperJoin: "Put it together", paperMix: "Mix the pieces",
+    parentsTitle: "For grown-ups",
+    parents: [
+      ["Free, with no sign-up", "Open the page and play. There is no app to install."],
+      ["No ads and no chat", "The game has no links that lead children to other sites."],
+      ["Nobody loses", "A wrong letter wobbles and waits. Missed words come back in a later city."],
+      ["Three levels", "Easy has three words and shows the picture. Hard hides it and adds extra letters."],
+      ["A real voice for every word", "Children hear each word and a sentence about the city."],
+      ["Progress stays with you", "It is saved only on your own device."],
+    ],
+    endTitle: "Your first city is close to home", endText: "The trip starts in the city nearest to you. We use your time zone and never ask for your location.",
+    cards: "Word cards", fruit: "Fruit games",
+  },
+  ko: {
+    title: "도시를 여행하며 영어 단어를 배워요",
+    lead: "Tingle은 아이들을 위한 무료 게임이에요. 단어를 만들고, 여권에 도장을 찍고, 다음 도시로 날아가요.",
+    play: "무료로 놀기", playShort: "놀기", tryIt: "글자를 순서대로 눌러 단어를 만들어 보세요.", another: "다른 단어",
+    pictureLabel: "퍼즐 조각으로 나뉜 그림", letter: "글자 {x}",
+    facts: ["고대 이집트에서 [고양이]는 아주 특별했어요.", "베이징 동물원에서는 [판다]를 볼 수 있어요.", "뉴욕은 커다란 조각 [피자]로 유명해요.", "해마다 [고래]가 퍼스 앞바다를 지나가요."],
+    cities: ["하노이", "서울", "도쿄", "시드니", "카트만두", "카이로", "나이로비", "케이프타운", "리마", "멕시코시티", "파리", "스톡홀름"],
+    stampTitle: "도시마다 도장이 하나씩", stampText: "25개 도시에서 그곳과 어울리는 단어를 배워요. 도시의 게임을 마치면 도장을 받아요.",
+    stampHint: "도시를 누르면 도장이 찍히고 단어가 들려요.",
+    gamesTitle: "작은 게임 10가지", gamesText: "도시마다 게임이 두 개씩 있어서 갈 때마다 새로워요.",
+    games: [["그림 퍼즐", "글자를 맞춰 그림 완성"], ["방울 터뜨리기", "순서대로 글자 터뜨리기"], ["기억 카드", "단어와 그림 짝 맞추기"], ["가방 싸기", "어느 도시에서 왔을까?"], ["단어 찾기", "글자 속 단어 찾기"], ["도시 이야기", "문장 완성하기"]],
+    prev: "이전 게임", next: "다음 게임",
+    paperTitle: "같은 퍼즐을 종이 카드로도", paperText: "직소 퍼즐처럼 조각난 단어 카드를 만들고 있어요. 조각을 맞추면 그림과 단어가 나타나요.",
+    paperSoon: "아직 판매하지 않아요.", paperJoin: "조각 맞추기", paperMix: "다시 섞기",
+    parentsTitle: "보호자께",
+    parents: [
+      ["무료, 회원가입 없음", "페이지를 열면 바로 놀 수 있어요. 앱을 설치하지 않아도 돼요."],
+      ["광고와 채팅 없음", "게임 안에는 다른 사이트로 가는 링크가 없어요."],
+      ["지는 아이가 없어요", "틀린 글자는 살짝 흔들리고 기다려 줘요. 놓친 단어는 다음 도시에서 다시 나와요."],
+      ["세 가지 레벨", "쉬움은 단어 3개와 그림이 함께 나와요. 어려움은 그림을 숨기고 글자를 더 섞어요."],
+      ["모든 단어를 소리로", "단어와 도시 이야기를 영어로 들려줘요."],
+      ["기록은 내 기기에만", "진행 상황은 사용 중인 기기에만 저장돼요."],
+    ],
+    endTitle: "첫 도시는 집에서 가까운 곳", endText: "가장 가까운 도시에서 여행을 시작해요. 기기의 시간대만 사용하고 위치 정보는 묻지 않아요.",
+    cards: "단어 카드", fruit: "과일 게임",
+  },
+  ja: {
+    title: "まちを めぐって、えいごを おぼえよう",
+    lead: "Tingle は こどもの ための むりょうゲームです。ことばを つくって、パスポートに スタンプを おして、つぎの まちへ とんでいこう。",
+    play: "むりょうで あそぶ", playShort: "あそぶ", tryIt: "もじを じゅんばんに おして、ことばを つくってみよう。", another: "べつの ことば",
+    pictureLabel: "パズルの ピースに わかれた え", letter: "もじ {x}",
+    facts: ["おおむかしの エジプトで、[ネコ]は とても とくべつでした。", "ペキンの どうぶつえんでは、[パンダ]に あえます。", "ニューヨークは、おおきな [ピザ]で ゆうめいです。", "まいとし、[クジラ]が パースの うみを とおります。"],
+    cities: ["ハノイ", "ソウル", "とうきょう", "シドニー", "カトマンズ", "カイロ", "ナイロビ", "ケープタウン", "リマ", "メキシコシティ", "パリ", "ストックホルム"],
+    stampTitle: "まちごとに スタンプが ひとつ", stampText: "25の まちで、その まちに ぴったりの ことばを おぼえます。まちの ゲームを クリアすると、スタンプが もらえます。",
+    stampHint: "まちを おすと、スタンプが おされて ことばが きこえるよ。",
+    gamesTitle: "10この ちいさな ゲーム", gamesText: "まちごとに ゲームが 2つ。いくたびに ちがう あそびが まっています。",
+    games: [["ジグソー", "もじを ならべて えを かんせい"], ["あわ わり", "じゅんばんに もじを わる"], ["しんけいすいじゃく", "ことばと えの ペアさがし"], ["かばんづめ", "どの まちの ものかな？"], ["ことば さがし", "もじの なかから さがす"], ["まちの おはなし", "ぶんを かんせい"]],
+    prev: "まえの ゲーム", next: "つぎの ゲーム",
+    paperTitle: "おなじ パズルを、かみの カードで", paperText: "ジグソーパズルのように きりわけた、ことばカードを つくっています。ピースを あわせると、えと ことばが あらわれます。",
+    paperSoon: "まだ はんばいは していません。", paperJoin: "ピースを あわせる", paperMix: "もういちど まぜる",
+    parentsTitle: "保護者の方へ",
+    parents: [
+      ["無料、会員登録なし", "ページを開けばすぐに遊べます。アプリのインストールも不要です。"],
+      ["広告もチャットもなし", "ゲームの中に、ほかのサイトへのリンクはありません。"],
+      ["負ける子はいません", "まちがえた文字は少しゆれて待ってくれます。覚えきれなかった単語は、あとの街でまた出てきます。"],
+      ["3つのレベル", "「やさしい」は単語3つと絵つき。「むずかしい」は絵をかくし、よぶんな文字が増えます。"],
+      ["すべての単語に音声", "単語と、その街についての文を英語で聞けます。"],
+      ["記録は端末の中だけ", "進み具合は、お使いの端末にだけ保存されます。"],
+    ],
+    endTitle: "さいしょの まちは、おうちの ちかく", endText: "いちばん ちかい まちから たびが はじまります。つかうのは 端末の タイムゾーンだけ。位置情報は 求めません。",
+    cards: "ことばカード", fruit: "フルーツゲーム",
+  },
+};
