@@ -1,7 +1,7 @@
 import type { Lang } from "./landingData";
 
 /** Where grown-ups can write to us. */
-export const CONTACT = "smile@tingle.digital";
+export const CONTACT = "phuc.ngo@tingle.digital";
 /** Change this date whenever the text below changes. */
 const DATE: Record<Lang, string> = { en: "27 December 2026", vi: "27/12/2026", ko: "2026년 12월 27일", ja: "2026年12月27日" };
 
