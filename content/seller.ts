@@ -7,7 +7,7 @@ export const seller = {
   name: "",
   address: "",
   country: "Vietnam",
-  email: "",
+  email: "smile@tingle.digital",
   /** One payment, not a subscription. Shown on the homepage and in the terms. */
   price: "3.99 USD",
   updated: "27 December 2026",
