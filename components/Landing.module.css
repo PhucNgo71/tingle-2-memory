@@ -192,3 +192,4 @@
   .plane { left: 62%; }
   .cloud:nth-child(1) { left: 6%; } .cloud:nth-child(2) { left: 44%; } .cloud:nth-child(3) { left: 82%; }
 }
+.cardNames { font-family: var(--font-nunito), Nunito, sans-serif; font-weight: 800; }

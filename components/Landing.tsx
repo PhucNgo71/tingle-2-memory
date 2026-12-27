@@ -277,7 +277,9 @@ function PaperCard({ copy }: { copy: Copy }) {
               <g clipPath={`url(#card-${i})`}><g clipPath="url(#card-shape)">
                 <rect width="300" height="390" fill="#fff" />
                 <image href={card("giraffe")} x="10" y="10" width="280" height="280" />
-                <text x="150" y="354" textAnchor="middle" fontSize="54" className={s.stampText} fill="#2b1608">giraffe</text>
+                <text x="150" y="340" textAnchor="middle" fontSize="50" className={s.stampText} fill="#2b1608">giraffe</text>
+                {/* The name in Vietnamese, Japanese and Korean, as on the printed card. */}
+                <g className={s.cardNames} textAnchor="middle" fontSize="18.5" fill="#0f6da0"><text x="78" y="373" lang="vi">hươu cao cổ</text><text x="177" y="373" lang="ja">キリン</text><text x="243" y="373" lang="ko">기린</text></g>
               </g></g>
               <path d={CARD_PIECES[i]} className={s.cardCut} />
             </g>
