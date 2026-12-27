@@ -6,7 +6,7 @@ type StampInfo = { city: string; country: string; word: string; voice: number; s
 export const WORDS: (StampInfo & { tray: string })[] = [
   { word: "cat", tray: "tca", city: "Cairo", country: "Egypt", voice: 13, shape: 4, ink: 1, fact: "Cats were very special in ancient Egypt." },
   { word: "panda", tray: "dapna", city: "Beijing", country: "China", voice: 8, shape: 2, ink: 0, fact: "You can see giant pandas at Beijing Zoo." },
-  { word: "pizza", tray: "zpazi", city: "New York", country: "United States", voice: 21, shape: 6, ink: 3, fact: "New York is famous for big slices of pizza." },
+  { word: "pizza", tray: "zpazi", city: "Rome", country: "Italy", voice: 23, shape: 7, ink: 3, fact: "Pizza comes from Italy, and Rome loves it thin and crispy." },
   { word: "whale", tray: "lewha", city: "Perth", country: "Australia", voice: 4, shape: 1, ink: 2, fact: "Whales swim past Perth every year." },
 ];
 
@@ -93,7 +93,7 @@ export const COPY: Record<Lang, Copy> = {
     lead: "Tingle là trò chơi miễn phí cho bé 4–9 tuổi. Ghép chữ, đóng dấu hộ chiếu rồi bay tới thành phố tiếp theo.",
     play: "Chơi miễn phí", playShort: "Chơi", gains: ["75 từ ở cấp Dễ, 125 từ khi chơi cả ba cấp", "Nghe, ghép chữ và hiểu nghĩa từng từ", "Từ chưa nhớ sẽ quay lại để bé ôn"], progress: "Xem tiến bộ của bé", topicsTitle: "339 từ vựng theo chủ đề", motionOn: "Bật hình động", motionOff: "Dừng hình động", tryIt: "Thử nhé: chạm các chữ cái để ghép thành từ.", another: "Từ khác",
     pictureLabel: "Bức hình bị chia thành các mảnh ghép", letter: "Chữ {x}",
-    facts: ["Ở Ai Cập cổ đại, [mèo] là loài vật rất đặc biệt.", "Bạn có thể gặp [gấu trúc] ở Sở thú Bắc Kinh.", "New York nổi tiếng với những miếng [pizza] thật to.", "Năm nào [cá voi] cũng bơi ngang qua Perth."],
+    facts: ["Ở Ai Cập cổ đại, [mèo] là loài vật rất đặc biệt.", "Bạn có thể gặp [gấu trúc] ở Sở thú Bắc Kinh.", "[Pizza] là món ăn của nước Ý, và người Rome thích đế thật mỏng, thật giòn.", "Năm nào [cá voi] cũng bơi ngang qua Perth."],
     cities: ["Hà Nội", "Seoul", "Tokyo", "Sydney", "Kathmandu", "Cairo", "Nairobi", "Cape Town", "Lima", "Mexico City", "Paris", "Stockholm"],
     stampTitle: "Mỗi thành phố một con dấu", stampText: "Có 25 thành phố để ghé thăm. Mỗi nơi dạy những từ gắn với chính nơi đó. Chơi xong các trò ở đó, bé nhận được con dấu.",
     stampHint: "Chạm vào một thành phố để đóng dấu và nghe từ tiếng Anh.",
@@ -122,7 +122,7 @@ export const COPY: Record<Lang, Copy> = {
     lead: "Tingle은 4~9세 아이를 위한 무료 게임이에요. 단어를 만들고, 여권에 도장을 찍고, 다음 도시로 날아가요.",
     play: "무료로 놀기", playShort: "놀기", gains: ["쉬움 단계 75단어, 세 단계 모두 125단어", "단어마다 듣고, 만들고, 뜻을 익혀요", "틀린 단어는 다시 나와 복습해요"], progress: "아이의 학습 기록 보기", topicsTitle: "주제별 영어 단어 339개", motionOn: "움직임 켜기", motionOff: "움직임 끄기", tryIt: "글자를 순서대로 눌러 단어를 만들어 보세요.", another: "다른 단어",
     pictureLabel: "퍼즐 조각으로 나뉜 그림", letter: "글자 {x}",
-    facts: ["고대 이집트에서 [고양이]는 아주 특별했어요.", "베이징 동물원에서는 [판다]를 볼 수 있어요.", "뉴욕은 커다란 조각 [피자]로 유명해요.", "해마다 [고래]가 퍼스 앞바다를 지나가요."],
+    facts: ["고대 이집트에서 [고양이]는 아주 특별했어요.", "베이징 동물원에서는 [판다]를 볼 수 있어요.", "[피자]는 이탈리아 음식이에요. 로마에서는 얇고 바삭하게 즐겨요.", "해마다 [고래]가 퍼스 앞바다를 지나가요."],
     cities: ["하노이", "서울", "도쿄", "시드니", "카트만두", "카이로", "나이로비", "케이프타운", "리마", "멕시코시티", "파리", "스톡홀름"],
     stampTitle: "도시마다 도장이 하나씩", stampText: "25개 도시에서 그곳과 어울리는 단어를 배워요. 도시의 게임을 마치면 도장을 받아요.",
     stampHint: "도시를 누르면 도장이 찍히고 단어가 들려요.",
@@ -151,7 +151,7 @@ export const COPY: Record<Lang, Copy> = {
     lead: "Tingle は 4〜9さいの こどもの ための むりょうゲームです。ことばを つくって、パスポートに スタンプを おして、つぎの まちへ とんでいこう。",
     play: "むりょうで あそぶ", playShort: "あそぶ", gains: ["かんたんレベルで75語、3つのレベルで125語", "聞いて、つづって、意味がわかる", "まちがえた単語は、また出てきて復習"], progress: "学習の記録を見る", topicsTitle: "テーマべつの ことば 339", motionOn: "うごきを つける", motionOff: "うごきを とめる", tryIt: "もじを じゅんばんに おして、ことばを つくってみよう。", another: "べつの ことば",
     pictureLabel: "パズルの ピースに わかれた え", letter: "もじ {x}",
-    facts: ["おおむかしの エジプトで、[ネコ]は とても とくべつでした。", "ペキンの どうぶつえんでは、[パンダ]に あえます。", "ニューヨークは、おおきな [ピザ]で ゆうめいです。", "まいとし、[クジラ]が パースの うみを とおります。"],
+    facts: ["おおむかしの エジプトで、[ネコ]は とても とくべつでした。", "ペキンの どうぶつえんでは、[パンダ]に あえます。", "[ピザ]は イタリアの たべものです。ローマでは うすくて パリパリが にんきです。", "まいとし、[クジラ]が パースの うみを とおります。"],
     cities: ["ハノイ", "ソウル", "とうきょう", "シドニー", "カトマンズ", "カイロ", "ナイロビ", "ケープタウン", "リマ", "メキシコシティ", "パリ", "ストックホルム"],
     stampTitle: "まちごとに スタンプが ひとつ", stampText: "25の まちで、その まちに ぴったりの ことばを おぼえます。まちの ゲームを クリアすると、スタンプが もらえます。",
     stampHint: "まちを おすと、スタンプが おされて ことばが きこえるよ。",

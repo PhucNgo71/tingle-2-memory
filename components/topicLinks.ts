@@ -17,3 +17,6 @@ export const TOPIC_LINKS: { id: string; picture: string; name: Record<Lang, stri
   { id: "months", picture: "january", name: { en: "Months", vi: "Tháng", ko: "달", ja: "つき" } },
 ];
 export const topicPath = (lang: Lang, id: string) => `${lang === "en" ? "" : `/${lang}`}/words/${id}`;
+/** The page that lists the topics. */
+export const HUB: Record<Lang, string> = { en: "/words", vi: "/vi/words", ko: "/ko/words", ja: "/ja/words" };
+export const HUB_LINK: Record<Lang, string> = { en: "Words by topic", vi: "Từ theo chủ đề", ko: "주제별 단어", ja: "テーマ別の ことば" };

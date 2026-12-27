@@ -3,7 +3,7 @@
 <link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="Kids fly to 25 cities and learn English words with ten small games. Pictures, clear voices and passport stamps. Free, with no ads or sign-up."><meta property="og:title" content="Tingle Map"><meta property="og:description" content="Fly to 25 cities and learn English words with ten small games."><meta property="og:image" content="https://tingle.digital/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A travel game that teaches children English words. The player flies across a map through 25 cities, starting in the one the child picks, and plays ten small games on the way, including jigsaw spelling, bubble pop, memory, word hunt and packing suitcases. Every city has five words that belong to it, such as pho in Hanoi and sushi in Tokyo, and three levels of difficulty. Finished cities add a passport stamp.">
 <script>(function(){var m;try{m=localStorage.getItem("tingle-motion")}catch(e){}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"soft":"on")})()</script>
-<link rel="alternate" hreflang="en" href="https://tingle.digital/map"><link rel="alternate" hreflang="vi" href="https://tingle.digital/map?lang=vi"><link rel="alternate" hreflang="ko" href="https://tingle.digital/map?lang=ko"><link rel="alternate" hreflang="ja" href="https://tingle.digital/map?lang=ja"><link rel="alternate" hreflang="x-default" href="https://tingle.digital/map">
+<link rel="canonical" href="https://tingle.digital/map"><link rel="alternate" hreflang="en" href="https://tingle.digital/map"><link rel="alternate" hreflang="vi" href="https://tingle.digital/vi/map"><link rel="alternate" hreflang="ko" href="https://tingle.digital/ko/map"><link rel="alternate" hreflang="ja" href="https://tingle.digital/ja/map"><link rel="alternate" hreflang="x-default" href="https://tingle.digital/map">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Fredoka;src:url(/map/fredoka.woff2);font-weight:300 700;font-display:swap}@font-face{font-family:Nunito;src:url(/map/nunito.woff2);font-weight:200 1000;font-display:swap}
@@ -286,7 +286,8 @@ ja:{look:'ほら、これだよ！',help:'これは いっしょに やろう。
  report:'保護者の方へ：学習の記録',title:'{k}の学習の記録',learned:'学んだ単語',kept:'おぼえた単語',cities:'訪れた街',keptn:'別々の2日に、1回目で正解した単語です。',review:'もう一度練習する単語',reviewn:'次の街でまた出てきます。',review0:'今は練習する単語がありません。',weeks:'週ごとの記録',weekn:'週ごとの新しい単語',wk:['3週間前','2週間前','先週','今週'],days:'今週は{n}日遊んで、{r}回正解',seen:'訪れた街',seen0:'最初のスタンプが待っています。',note:'記録はすべてこの端末の中だけにあります。日ごとの記録は、この機能ができた日から数えます。'}};
 // Help language. Words, sentences and voices stay in English; lang.js adds meanings and instructions.
 let lang='en',NEW;
-{let k=new URLSearchParams(location.search).get('lang');try{k??=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(LANG[k])lang=k}
+const HERE=location.pathname.match(/^\/(?:(vi|ko|ja)\/)?(map|cards|puzzle)$/); // Each language has an address of its own: /cards, /vi/cards and so on.
+{let k=HERE?.[1]??new URLSearchParams(location.search).get('lang');try{k??=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(LANG[k])lang=k}
 const t=(k,en,v={})=>{const x=LANG[lang]?.ui[k];return x===undefined?en:x.replace(/\{(\w)\}/g,(_,a)=>v[a])};
 const cityN=s=>LANG[lang]?.city[s.city][0]??s.city,placeN=s=>{const c=LANG[lang]?.city[s.city]??[s.city,s.country];return c[0]===c[1]?c[0]:c.join(', ')};
 const mean=w=>LANG[lang]?`<span class="mean">${LANG[lang].word[w][0]}</span>`:'';
@@ -736,7 +737,7 @@ $('home').onclick=()=>toMap();
 $('all').onclick=e=>{const b=e.target.closest('button');if(b)say(b.dataset.w,0,1)};
 addEventListener('keydown',e=>{if($('play').hidden||busy||G==='swap'||e.ctrlKey||e.metaKey||e.altKey||!/^[a-z]$/i.test(e.key))return;
   const c=e.key.toLowerCase(),b=[...$('tray').children].find(x=>x.dataset.c===c&&!x.classList.contains('used'));if(b)tap(b)});
-$('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('tingle-lang',lang)}catch{}toMap();showMe()};
+$('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));toMap();showMe()};
 if(!S.st){S.st={};STOPS.forEach((s,i)=>{for(let l=S.lv[i]||(i<S.done?1:0);l;l--)(S.st[s.city]??=[]).push(...gamesFor(i,l))})}
 // ---- The friend who watches the game ----
 // Stands beside the letters or the pictures, is glad about a right answer and gently puzzled by a wrong one.

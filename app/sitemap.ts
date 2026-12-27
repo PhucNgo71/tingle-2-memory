@@ -12,11 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const home = Object.fromEntries(Object.entries(HOME).map(([lang, path]) => [lang, SITE + path]));
   const privacy = Object.fromEntries(Object.entries(PRIVACY).map(([lang, path]) => [lang, SITE + path]));
   const classes = Object.fromEntries(Object.entries(CLASS_PAGE).map(([lang, path]) => [lang, SITE + path]));
-  // The other pages are one file each and switch language with ?lang=.
-  const inEach = (path: string) => ({ en: SITE + path, vi: `${SITE}${path}?lang=vi`, ko: `${SITE}${path}?lang=ko`, ja: `${SITE}${path}?lang=ja` });
+  const inEach = (path: string) => ({ en: SITE + path, vi: `${SITE}/vi${path}`, ko: `${SITE}/ko${path}`, ja: `${SITE}/ja${path}` });
   return [
     ...Object.values(home).map((url) => ({ url, alternates: { languages: home } })),
-    ...["/map", "/cards", "/puzzle"].map((path) => ({ url: SITE + path, alternates: { languages: inEach(path) } })),
+    ...["/map", "/cards", "/puzzle", "/words"].flatMap((path) => Object.values(inEach(path)).map((url) => ({ url, alternates: { languages: inEach(path) } }))),
     ...Object.values(classes).map((url) => ({ url, alternates: { languages: classes } })),
     ...Object.values(privacy).map((url) => ({ url, alternates: { languages: privacy } })),
     ...TOPICS.flatMap(({ id, words }) => {

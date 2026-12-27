@@ -1326,7 +1326,7 @@
     "word": "curry",
     "picture": "curry",
     "voice": [
-     "/map/voice/10.json",
+     "/map/voice/11.json",
      "curry"
     ],
     "meaning": {
@@ -1335,10 +1335,10 @@
      "ja": "カレー"
     },
     "sentence": {
-     "en": "Many families in Nepal eat rice with curry.",
-     "vi": "Nhiều gia đình ở Nepal ăn cơm với cà ri.",
-     "ko": "네팔에는 밥과 카레를 함께 먹는 가족이 많아요.",
-     "ja": "ネパールでは、おおくの かぞくが ごはんと カレーを たべます。"
+     "en": "Families in Mumbai cook many kinds of curry.",
+     "vi": "Các gia đình ở Mumbai nấu rất nhiều loại cà ri.",
+     "ko": "뭄바이의 가족들은 여러 가지 카레를 만들어 먹어요.",
+     "ja": "ムンバイの かぞくは、いろいろな カレーを つくります。"
     }
    },
    {
@@ -1573,7 +1573,7 @@
     "word": "pizza",
     "picture": "pizza",
     "voice": [
-     "/map/voice/21.json",
+     "/map/voice/23.json",
      "pizza"
     ],
     "meaning": {
@@ -1582,10 +1582,10 @@
      "ja": "ピザ"
     },
     "sentence": {
-     "en": "New York is famous for big slices of pizza.",
-     "vi": "New York nổi tiếng với những miếng pizza thật to.",
-     "ko": "뉴욕은 커다란 조각 피자로 유명해요.",
-     "ja": "ニューヨークは、おおきな きりみの ピザで ゆうめいです。"
+     "en": "Pizza comes from Italy, and Rome loves it thin and crispy.",
+     "vi": "Pizza là món ăn của nước Ý, và người Rome thích đế thật mỏng, thật giòn.",
+     "ko": "피자는 이탈리아 음식이에요. 로마에서는 얇고 바삭하게 즐겨요.",
+     "ja": "ピザは イタリアの たべものです。ローマでは うすくて パリパリが にんきです。"
     }
    },
    {
@@ -1684,25 +1684,6 @@
     }
    },
    {
-    "word": "garlic",
-    "picture": "garlic",
-    "voice": [
-     "/map/voice/23.json",
-     "garlic"
-    ],
-    "meaning": {
-     "vi": "tỏi",
-     "ko": "마늘",
-     "ja": "ニンニク"
-    },
-    "sentence": {
-     "en": "People in Rome love spaghetti with garlic and oil.",
-     "vi": "Người Rome rất thích mì Ý với tỏi và dầu ô liu.",
-     "ko": "로마 사람들은 마늘과 기름을 넣은 스파게티를 좋아해요.",
-     "ja": "ローマの ひとは、ニンニクと オイルの スパゲッティが だいすきです。"
-    }
-   },
-   {
     "word": "cake",
     "picture": "cake",
     "voice": [
@@ -1719,6 +1700,19 @@
      "vi": "Công Chúa là tên một loại bánh kem nổi tiếng của Thụy Điển.",
      "ko": "프린세스 케이크는 스웨덴의 유명한 케이크예요.",
      "ja": "プリンセスケーキは スウェーデンの ゆうめいな おかしです。"
+    }
+   },
+   {
+    "word": "garlic",
+    "picture": "garlic",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "garlic"
+    ],
+    "meaning": {
+     "vi": "tỏi",
+     "ko": "마늘",
+     "ja": "ニンニク"
     }
    },
    {
@@ -2831,25 +2825,6 @@
     }
    },
    {
-    "word": "necklace",
-    "picture": "necklace",
-    "voice": [
-     "/map/voice/11.json",
-     "necklace"
-    ],
-    "meaning": {
-     "vi": "vòng cổ",
-     "ko": "목걸이",
-     "ja": "ネックレス"
-    },
-    "sentence": {
-     "en": "A curved, shining road in Mumbai is called the Queen’s Necklace.",
-     "vi": "Một con đường cong lấp lánh ở Mumbai được gọi là Vòng Cổ Nữ Hoàng.",
-     "ko": "뭄바이의 반짝이는 굽은 길은 ‘여왕의 목걸이’라고 불려요.",
-     "ja": "ムンバイの きらきら ひかる みちは「じょおうの ネックレス」と よばれます。"
-    }
-   },
-   {
     "word": "bracelet",
     "picture": "bracelet",
     "voice": [
@@ -2942,6 +2917,19 @@
      "vi": "Mùa đông ở Stockholm lạnh lắm, nhớ đi tất ấm nhé.",
      "ko": "스톡홀름의 겨울은 추우니까 따뜻한 양말을 신으세요.",
      "ja": "ストックホルムの ふゆは さむいので、あたたかい くつしたを はきましょう。"
+    }
+   },
+   {
+    "word": "necklace",
+    "picture": "necklace",
+    "voice": [
+     "/cards/more-voice/clothes.json",
+     "necklace"
+    ],
+    "meaning": {
+     "vi": "vòng cổ",
+     "ko": "목걸이",
+     "ja": "ネックレス"
     }
    },
    {
@@ -3212,25 +3200,6 @@
     }
    },
    {
-    "word": "glass",
-    "picture": "glass",
-    "voice": [
-     "/map/voice/22.json",
-     "glass"
-    ],
-    "meaning": {
-     "vi": "kính",
-     "ko": "유리",
-     "ja": "ガラス"
-    },
-    "sentence": {
-     "en": "The Louvre museum in Paris has a glass pyramid.",
-     "vi": "Bảo tàng Louvre ở Paris có một kim tự tháp bằng kính.",
-     "ko": "파리의 루브르 박물관에는 유리 피라미드가 있어요.",
-     "ja": "パリの ルーブルびじゅつかんには、ガラスの ピラミッドが あります。"
-    }
-   },
-   {
     "word": "candle",
     "picture": "candle",
     "voice": [
@@ -3247,6 +3216,57 @@
      "vi": "Tháng 12, trẻ em Thụy Điển hát dưới ánh nến.",
      "ko": "12월이면 스웨덴 아이들은 촛불을 켜고 노래해요.",
      "ja": "12がつに、スウェーデンの こどもは ろうそくの あかりで うたいます。"
+    }
+   },
+   {
+    "word": "lock",
+    "picture": "lock",
+    "voice": [
+     "/map/voice/22.json",
+     "lock"
+    ],
+    "meaning": {
+     "vi": "ổ khóa",
+     "ko": "자물쇠",
+     "ja": "じょう"
+    },
+    "sentence": {
+     "en": "People once hung thousands of love locks on a bridge in Paris.",
+     "vi": "Ngày trước, mọi người treo hàng nghìn ổ khóa tình yêu trên một cây cầu ở Paris.",
+     "ko": "예전에는 파리의 한 다리에 사랑의 자물쇠가 수천 개 걸려 있었어요.",
+     "ja": "むかし、パリの はしには「あいの じょう」が たくさん かけられて いました。"
+    }
+   },
+   {
+    "word": "window",
+    "picture": "window",
+    "voice": [
+     "/map/voice/10.json",
+     "window"
+    ],
+    "meaning": {
+     "vi": "cửa sổ",
+     "ko": "창문",
+     "ja": "まど"
+    },
+    "sentence": {
+     "en": "Old houses in Kathmandu have carved wooden windows.",
+     "vi": "Những ngôi nhà cổ ở Kathmandu có cửa sổ gỗ chạm khắc rất đẹp.",
+     "ko": "카트만두의 오래된 집에는 아름답게 조각한 나무 창문이 있어요.",
+     "ja": "カトマンズの ふるい いえには、きれいな ほりものの まどが あります。"
+    }
+   },
+   {
+    "word": "glass",
+    "picture": "glass",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "glass"
+    ],
+    "meaning": {
+     "vi": "cái cốc",
+     "ko": "유리컵",
+     "ja": "コップ"
     }
    },
    {
@@ -3494,19 +3514,6 @@
      "vi": "cái thang",
      "ko": "사다리",
      "ja": "はしご"
-    }
-   },
-   {
-    "word": "lock",
-    "picture": "lock",
-    "voice": [
-     "/cards/more-voice/things.json",
-     "lock"
-    ],
-    "meaning": {
-     "vi": "ổ khóa",
-     "ko": "자물쇠",
-     "ja": "じょう"
     }
    },
    {
@@ -3793,19 +3800,6 @@
      "vi": "thùng rác",
      "ko": "쓰레기통",
      "ja": "ごみばこ"
-    }
-   },
-   {
-    "word": "window",
-    "picture": "window",
-    "voice": [
-     "/cards/more-voice/things.json",
-     "window"
-    ],
-    "meaning": {
-     "vi": "cửa sổ",
-     "ko": "창문",
-     "ja": "まど"
     }
    }
   ]
@@ -4703,6 +4697,25 @@
     }
    },
    {
+    "word": "green",
+    "picture": "green",
+    "voice": [
+     "/map/voice/21.json",
+     "green"
+    ],
+    "meaning": {
+     "vi": "màu xanh lá",
+     "ko": "초록색",
+     "ja": "みどり"
+    },
+    "sentence": {
+     "en": "The Statue of Liberty in New York is green.",
+     "vi": "Tượng Nữ thần Tự do ở New York có màu xanh lá.",
+     "ko": "뉴욕에 있는 자유의 여신상은 초록색이에요.",
+     "ja": "ニューヨークの じゆうの めがみは みどりいろです。"
+    }
+   },
+   {
     "word": "lime",
     "picture": "lime",
     "voice": [
@@ -4752,19 +4765,6 @@
      "vi": "xanh lơ",
      "ko": "청록색",
      "ja": "シアン"
-    }
-   },
-   {
-    "word": "green",
-    "picture": "green",
-    "voice": [
-     "/cards/more-voice/colors.json",
-     "green"
-    ],
-    "meaning": {
-     "vi": "xanh lá",
-     "ko": "초록색",
-     "ja": "みどり"
     }
    },
    {

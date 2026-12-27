@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CITIES, COPY, CREATURES, HOME, SCREENS, WORDS, type Copy, type Creature, type Lang } from "./landingData";
-import { topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
+import { HUB, HUB_LINK, topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
 import { CLASS_LINK, CLASS_PAGE } from "./classText";
 import { CONTACT, PRIVACY, PRIVACY_TEXT } from "./privacyText";
 import s from "./Landing.module.css";
@@ -630,7 +630,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
     if (Object.values(HOME).includes(location.pathname)) history.replaceState(null, "", HOME[value]);
     try { localStorage.setItem("tingle-lang", value); } catch { /* Storage may be off. */ }
   };
-  const copy = COPY[lang], to = (path: string) => (lang === "en" ? path : `${path}?lang=${lang}`), play = to("/map");
+  const copy = COPY[lang], to = (path: string) => (lang === "en" ? path : `/${lang}${path}`), play = to("/map");
   const strip = useRef<HTMLUListElement>(null) as RefObject<HTMLUListElement>;
   const slide = (by: number) => strip.current?.scrollBy({ left: by * strip.current.clientWidth * 0.8, behavior: isCalm() ? "auto" : "smooth" });
 
@@ -727,7 +727,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
           <div><h2>{copy.endTitle}</h2><p>{copy.endText}</p><a className={s.go} href={play}>{copy.play}</a></div>
         </div>
         <footer className={s.footer}>
-          <a href={play}>Tingle Map</a><a href={to("/cards")}>{copy.cards}</a><a href={to("/puzzle")}>{copy.paperLink}</a><a href={CLASS_PAGE[lang]}>{CLASS_LINK[lang]}</a><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span>
+          <a href={play}>Tingle Map</a><a href={to("/cards")}>{copy.cards}</a><a href={HUB[lang]}>{HUB_LINK[lang]}</a><a href={to("/puzzle")}>{copy.paperLink}</a><a href={CLASS_PAGE[lang]}>{CLASS_LINK[lang]}</a><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span>
         </footer>
       </Scene>
     </main>
