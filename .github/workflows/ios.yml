@@ -46,6 +46,8 @@ jobs:
         with: { name: pictures, path: mobile/ios/App/shots, retention-days: 7 }
       - name: Keep the pictures where they can be looked at
         run: |
-          mkdir /tmp/p && cp mobile/ios/App/shots/* /tmp/p && cd /tmp/p
+          mkdir /tmp/p && cd mobile/ios/App/shots
+          for f in *.mp4; do avconvert --preset PresetMediumQuality --source "$f" --output "/tmp/p/${f%.mp4}.mov" || true; done
+          find /tmp/p -size +20M -delete; cd /tmp/p; ls -la
           git init -q -b ios-pictures && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Pictures of ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-pictures
