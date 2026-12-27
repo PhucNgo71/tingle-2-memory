@@ -33,19 +33,22 @@ export const SCREENS = ["jigsaw", "bubbles", "memory", "pack", "hunt", "story", 
 export const HOME: Record<Lang, string> = { en: "/", vi: "/vi", ko: "/ko", ja: "/ja" };
 
 /** Things in the sky and the sea that say their name. `voice` is the number of the file in public/map/voice. */
-export type Creature = "sun" | "seagull" | "whale" | "dolphin" | "turtle";
+export type Creature = "sun" | "cloud" | "plane" | "seagull" | "whale" | "dolphin" | "turtle" | "hello";
 export const CREATURES: Record<Creature, { voice: number } & Record<Exclude<Lang, "en">, string>> = {
   sun: { voice: 2, vi: "mặt trời", ko: "해", ja: "たいよう" },
   seagull: { voice: 6, vi: "hải âu", ko: "갈매기", ja: "カモメ" },
   whale: { voice: 4, vi: "cá voi", ko: "고래", ja: "クジラ" },
   dolphin: { voice: 4, vi: "cá heo", ko: "돌고래", ja: "イルカ" },
   turtle: { voice: 1, vi: "rùa", ko: "거북이", ja: "カメ" },
+  cloud: { voice: 26, vi: "đám mây", ko: "구름", ja: "くも" },
+  plane: { voice: 26, vi: "máy bay", ko: "비행기", ja: "ひこうき" },
+  hello: { voice: 26, vi: "xin chào", ko: "안녕", ja: "こんにちは" },
 };
 
 export type Plan = { name: string; line: string; items: string[] };
 
 export type Copy = {
-  title: string; lead: string; play: string; playShort: string; tryIt: string; another: string; pictureLabel: string; letter: string;
+  title: string; lead: string; play: string; playShort: string; topicsTitle: string; motionOn: string; motionOff: string; tryIt: string; another: string; pictureLabel: string; letter: string;
   /** Meaning of each puzzle sentence, with the word in brackets. Empty in English. */
   facts: string[]; cities: string[];
   stampTitle: string; stampText: string; stampHint: string;
@@ -60,7 +63,7 @@ export const COPY: Record<Lang, Copy> = {
   en: {
     title: "Learn English, one city at a time",
     lead: "Tingle is a free game for kids. Spell a word, stamp your passport and fly to the next city.",
-    play: "Play free", playShort: "Play", tryIt: "Try it. Tap the letters to spell the word.", another: "Another word",
+    play: "Play free", playShort: "Play", topicsTitle: "339 words by topic", motionOn: "Turn on motion", motionOff: "Pause motion", tryIt: "Try it. Tap the letters to spell the word.", another: "Another word",
     pictureLabel: "A picture in puzzle pieces", letter: "Letter {x}", facts: ["", "", "", ""],
     cities: CITIES.map((c) => c.city),
     stampTitle: "Every city leaves a stamp", stampText: "There are 25 cities to visit, and each one teaches words that belong there. Finish its games and the stamp is yours.",
@@ -89,7 +92,7 @@ export const COPY: Record<Lang, Copy> = {
   vi: {
     title: "Học tiếng Anh qua từng thành phố",
     lead: "Tingle là trò chơi miễn phí cho bé. Ghép chữ, đóng dấu hộ chiếu rồi bay tới thành phố tiếp theo.",
-    play: "Chơi miễn phí", playShort: "Chơi", tryIt: "Thử nhé: chạm các chữ cái để ghép thành từ.", another: "Từ khác",
+    play: "Chơi miễn phí", playShort: "Chơi", topicsTitle: "339 từ vựng theo chủ đề", motionOn: "Bật hình động", motionOff: "Dừng hình động", tryIt: "Thử nhé: chạm các chữ cái để ghép thành từ.", another: "Từ khác",
     pictureLabel: "Bức hình bị chia thành các mảnh ghép", letter: "Chữ {x}",
     facts: ["Ở Ai Cập cổ đại, [mèo] là loài vật rất đặc biệt.", "Bạn có thể gặp [gấu trúc] ở Sở thú Bắc Kinh.", "New York nổi tiếng với những miếng [pizza] thật to.", "Năm nào [cá voi] cũng bơi ngang qua Perth."],
     cities: ["Hà Nội", "Seoul", "Tokyo", "Sydney", "Kathmandu", "Cairo", "Nairobi", "Cape Town", "Lima", "Mexico City", "Paris", "Stockholm"],
@@ -119,7 +122,7 @@ export const COPY: Record<Lang, Copy> = {
   ko: {
     title: "도시를 여행하며 영어 단어를 배워요",
     lead: "Tingle은 아이들을 위한 무료 게임이에요. 단어를 만들고, 여권에 도장을 찍고, 다음 도시로 날아가요.",
-    play: "무료로 놀기", playShort: "놀기", tryIt: "글자를 순서대로 눌러 단어를 만들어 보세요.", another: "다른 단어",
+    play: "무료로 놀기", playShort: "놀기", topicsTitle: "주제별 영어 단어 339개", motionOn: "움직임 켜기", motionOff: "움직임 끄기", tryIt: "글자를 순서대로 눌러 단어를 만들어 보세요.", another: "다른 단어",
     pictureLabel: "퍼즐 조각으로 나뉜 그림", letter: "글자 {x}",
     facts: ["고대 이집트에서 [고양이]는 아주 특별했어요.", "베이징 동물원에서는 [판다]를 볼 수 있어요.", "뉴욕은 커다란 조각 [피자]로 유명해요.", "해마다 [고래]가 퍼스 앞바다를 지나가요."],
     cities: ["하노이", "서울", "도쿄", "시드니", "카트만두", "카이로", "나이로비", "케이프타운", "리마", "멕시코시티", "파리", "스톡홀름"],
@@ -149,7 +152,7 @@ export const COPY: Record<Lang, Copy> = {
   ja: {
     title: "まちを めぐって、えいごを おぼえよう",
     lead: "Tingle は こどもの ための むりょうゲームです。ことばを つくって、パスポートに スタンプを おして、つぎの まちへ とんでいこう。",
-    play: "むりょうで あそぶ", playShort: "あそぶ", tryIt: "もじを じゅんばんに おして、ことばを つくってみよう。", another: "べつの ことば",
+    play: "むりょうで あそぶ", playShort: "あそぶ", topicsTitle: "テーマべつの ことば 339", motionOn: "うごきを つける", motionOff: "うごきを とめる", tryIt: "もじを じゅんばんに おして、ことばを つくってみよう。", another: "べつの ことば",
     pictureLabel: "パズルの ピースに わかれた え", letter: "もじ {x}",
     facts: ["おおむかしの エジプトで、[ネコ]は とても とくべつでした。", "ペキンの どうぶつえんでは、[パンダ]に あえます。", "ニューヨークは、おおきな [ピザ]で ゆうめいです。", "まいとし、[クジラ]が パースの うみを とおります。"],
     cities: ["ハノイ", "ソウル", "とうきょう", "シドニー", "カトマンズ", "カイロ", "ナイロビ", "ケープタウン", "リマ", "メキシコシティ", "パリ", "ストックホルム"],

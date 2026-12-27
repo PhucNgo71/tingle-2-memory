@@ -1,8 +1,13 @@
 import Landing from "../../components/Landing";
-import { homeMeta } from "../homeMeta";
+import { homeData, homeMeta } from "../homeMeta";
 
 export const metadata = homeMeta("ja");
 
 export default function Home() {
-  return <Landing start="ja" />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: homeData("ja") }} />
+      <Landing start="ja" />
+    </>
+  );
 }

@@ -39,7 +39,16 @@
 
 .toy { position: relative; container: toy / inline-size; }
 @media (min-width: 960px) { .toy { margin-top: 58px; } }
-.friend { position: absolute; z-index: 0; right: 0; top: -106px; width: 148px; height: auto; overflow: visible; transform-origin: 50% 90%; animation: sway 3.4s infinite ease-in-out alternate; }
+.friend { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 50% 90%; animation: sway 2.4s infinite ease-in-out alternate; }
+.page .hello { z-index: 0; right: 0; top: -106px; width: 148px; animation: peek 15s infinite; }
+@keyframes peek { 0%, 78%, 90%, 100% { transform: none; } 81%, 84.5% { transform: translateY(92px); } 87% { transform: translateY(-20px); } }
+.hello .word { left: auto; right: calc(100% + 2px); bottom: 34px; translate: none; }
+.armLeft path, .armRight path { fill: none; stroke: #d3a071; stroke-width: 36; }
+.armLeft { transform-origin: 114px 304px; animation: waveLeft 5s infinite ease-in-out; }
+.armRight { transform-origin: 448px 338px; animation: wave 5s infinite ease-in-out; }
+@keyframes wave { 0%, 40%, 100% { transform: none; } 48%, 64%, 80% { transform: rotate(-34deg); } 56%, 72% { transform: rotate(-4deg); } 90% { transform: rotate(3deg); } }
+@keyframes waveLeft { 0%, 40%, 100% { transform: none; } 50%, 78% { transform: rotate(16deg); } 64% { transform: rotate(7deg); } }
+.greeting .armRight { animation: wave 1.6s 2 -.6s; }
 @keyframes sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 .blink { opacity: 0; animation: blink 4.6s infinite; }
 .blink path { fill: none; stroke: #6b3f20; stroke-width: 6; stroke-linecap: round; }
@@ -103,16 +112,51 @@
   100% { transform: translateY(-190px) rotate(12deg); opacity: 0; }
 }
 
+/* Words by topic */
+.topics { padding: clamp(44px, 6vw, 80px) var(--gutter); }
+.topics h2 { margin: 0 0 22px; }
+.topics ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(44%, 158px), 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.topics a { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 8px 14px 8px 8px; border-radius: 22px; background: var(--sky); font-weight: 800; line-height: 1.2; transition: transform .2s; }
+.topics a:hover { transform: translateY(-4px); }
+.topics img { width: 60px; height: 60px; flex: none; border-radius: 16px; }
+
+/* The switch for moving pictures */
+.starts { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.motion { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px 0 14px; border: 0; border-radius: 99px; background: #fff; color: var(--ink); font: 800 16px/1 var(--font-nunito), Nunito, sans-serif; cursor: pointer; }
+.motion svg { width: 22px; height: 22px; fill: var(--deep); }
+.pause { position: absolute; z-index: 4; right: var(--gutter); bottom: 16px; min-height: 44px; background: #0f4f7366; color: #fff; font-size: 15px; }
+.pause svg { width: 18px; height: 18px; fill: #fff; }
+
 /* Scenery */
 .sky { position: absolute; inset: 0; z-index: 0; }
-.cloud, .plane { overflow: visible; pointer-events: none; }
-.cloud { position: absolute; width: 170px; animation: drift 70s linear infinite; }
-.sky .cloud:nth-of-type(1) { top: 5%; animation-delay: -12s; }
-.sky .cloud:nth-of-type(2) { top: 30%; width: 110px; animation-duration: 96s; animation-delay: -60s; }
-.sky .cloud:nth-of-type(3) { top: 58%; width: 140px; animation-duration: 84s; animation-delay: -34s; }
+.cloud { width: 170px; animation: drift 46s linear infinite; }
+.cloudA { top: 5%; animation-delay: -9s; }
+.page .cloudB { top: 30%; width: 116px; animation-duration: 62s; animation-delay: -38s; }
+.page .cloudC { top: 56%; width: 146px; animation-duration: 54s; animation-delay: -46s; }
 @keyframes drift { from { left: -190px; } to { left: 100%; } }
-.plane { position: absolute; width: 92px; top: 7%; left: -110px; animation: fly 26s linear infinite 2s; }
-@keyframes fly { 0% { transform: translate(0, 40px) rotate(-6deg); } 28% { transform: translate(55vw, -14px) rotate(2deg); } 55%, 100% { transform: translate(calc(100vw + 220px), 26px) rotate(7deg); } }
+.cloud svg { transform-origin: 50% 90%; animation: puff 2.6s infinite ease-in-out alternate; }
+@keyframes puff { from { transform: scale(1, .96); } to { transform: scale(1.06, 1.05) translateY(-4px); } }
+.rain path { fill: #4db4e6; opacity: 0; }
+.greeting .rain path { animation: rain .62s infinite both linear; }
+@keyframes rain { from { transform: none; opacity: 1; } to { transform: translateY(58px); opacity: 0; } }
+.cloud .word { bottom: 78%; }
+/* The plane flies in, makes a loop around the sun and climbs away. */
+.plane { width: 92px; left: calc(50% - 90px); top: 129px; animation: fly 17s linear infinite 1s both; }
+@keyframes fly {
+  0% { transform: translate(-62vw, -92px); }
+  24% { transform: translate(-13vw, -70px); animation-timing-function: ease-in; }
+  32%, 45% { transform: none; }
+  45% { animation-timing-function: ease-out; }
+  54% { transform: translate(11vw, -74px); }
+  84%, 100% { transform: translate(64vw, -96px); }
+}
+.looper { transform-origin: 46px -45px; animation: loop 17s linear infinite 1s both; }
+@keyframes loop { 0%, 22% { transform: none; } 32% { transform: rotate(0); } 45%, 100% { transform: rotate(-360deg); } }
+.plane .word { bottom: auto; top: calc(100% + 2px); }
+.puffs i { position: absolute; top: 14px; left: -20px; width: 13px; height: 13px; border-radius: 50%; background: #fff; animation: trail 1.1s infinite linear; }
+.puffs i:nth-child(2) { animation-delay: -.36s; }
+.puffs i:nth-child(3) { animation-delay: -.72s; }
+@keyframes trail { from { transform: none; opacity: 1; } to { transform: translateX(-58px) scale(1.7); opacity: 0; } }
 .sea { position: absolute; left: 0; right: 0; bottom: -1px; height: 92px; z-index: 1; }
 .alive { height: 140px; z-index: 3; pointer-events: none; }
 .alive .creature { pointer-events: auto; }
@@ -137,7 +181,7 @@
 .rays { animation: turn 40s linear infinite; }
 @keyframes turn { to { transform: rotate(360deg); } }
 @media (min-width: 960px) { .page .sun { display: block; } }
-@media (max-width: 959px) { .sky .plane { display: none; } .friend { width: 132px; top: -95px; } }
+@media (max-width: 959px) { .page .plane { display: none; } .page .hello { width: 132px; top: -95px; } }
 .sun .word { bottom: auto; top: 16%; left: calc(100% + 8px); translate: none; }
 .seagull .word { bottom: auto; top: calc(100% + 2px); }
 
@@ -177,7 +221,7 @@
 .flipper { transform-box: fill-box; transform-origin: 80% 10%; animation: paddle 1.1s infinite ease-in-out alternate; }
 @keyframes paddle { from { transform: rotate(-14deg); } to { transform: rotate(24deg); } }
 /* Whoever is tapped stays where it is while its word shows. */
-.creature:is(.greeting, :focus-visible), .dolphin:is(.greeting, :focus-visible) svg { animation-play-state: paused; }
+.creature:is(.greeting, :focus-visible), :is(.dolphin, .plane):is(.greeting, :focus-visible) svg { animation-play-state: paused; }
 .resting, .resting * { animation-play-state: paused !important; }
 
 /* Passport: one spread on the sea */
@@ -265,18 +309,30 @@
 
 .end { position: relative; background: var(--sky); padding-top: clamp(44px, 6vw, 80px); overflow: hidden; overflow: clip; }
 .endIn { position: relative; z-index: 2; display: grid; gap: 20px; align-items: end; justify-items: center; text-align: center; padding: 0 var(--gutter) 96px; }
-.endIn .friend { position: static; width: clamp(150px, 22vw, 260px); }
+.endIn .friend { width: clamp(150px, 22vw, 260px); }
 .endIn p { margin: 14px auto 26px; max-width: 32em; }
 @media (min-width: 800px) { .endIn { grid-template-columns: auto minmax(0, 1fr); gap: 60px; justify-items: start; text-align: left; align-items: center; padding-bottom: 130px; } .endIn p { margin-left: 0; } }
 .end .sea { bottom: 76px; }
 .footer { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; align-items: center; min-height: 77px; padding: 10px var(--gutter); background: var(--sea); font-size: 16px; font-weight: 700; }
 .footer a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
-@media (prefers-reduced-motion: reduce) {
-  .page *, .page *::before { animation: none !important; transition: none !important; }
-  .stamper { display: none; }
-  .plane { left: 62%; }
-  .page .seagull { left: 40%; } .page .whale { left: 8%; } .page .turtle { left: 72%; } .page .dolphin { display: none; } .page .spout { opacity: 1; }
-  .sky .cloud:nth-of-type(1) { left: 6%; } .sky .cloud:nth-of-type(2) { left: 44%; } .sky .cloud:nth-of-type(3) { left: 82%; }
-}
+/* Less motion: "off" stops everything, "soft" keeps small, slow movements. See app/motion.ts. */
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page * { animation: none !important; transition: none !important; }
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page *::before { animation: none !important; transition: none !important; }
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page .stamper { display: none; }
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page .plane { transform: translate(18vw, -78px); }
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page .puffs { display: none; }
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page .seagull { left: 40%; }
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page .turtle { left: 72%; }
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page .dolphin { display: none; }
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page .spout { opacity: 1; }
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page .cloudA { left: 6%; }
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page .cloudB { left: 40%; }
+:global(html:is([data-motion="off"], [data-motion="soft"])) .page .cloudC { left: 84%; }
+:global(html[data-motion="soft"]) .page .cloud { animation: drift 90s linear infinite !important; }
+:global(html[data-motion="soft"]) .page .cloudB { animation-delay: -56s !important; }
+:global(html[data-motion="soft"]) .page .cloudC { animation-delay: -76s !important; }
+:global(html[data-motion="soft"]) .page .cloudA { animation-delay: -18s !important; }
+:global(html[data-motion="soft"]) .page .blink { animation: blink 4.6s infinite !important; }
+:global(html[data-motion="soft"]) .page .armRight { animation: wave 5s infinite !important; }
 .cardNames { font-family: var(--font-nunito), Nunito, sans-serif; font-weight: 800; }

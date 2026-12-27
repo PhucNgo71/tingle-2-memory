@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CITIES, COPY, CREATURES, HOME, SCREENS, WORDS, type Copy, type Creature, type Lang } from "./landingData";
+import { topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
 import s from "./Landing.module.css";
 
 const card = (word: string) => `/archive-images/v1/cards/${word}.webp`;
@@ -58,7 +59,10 @@ function tone(from: number, to: number, volume: number, seconds: number) {
 }
 const thud = () => tone(170, 48, 0.5, 0.2);
 
-const isCalm = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** "on", "off", or "soft" when the device asks for less motion and nobody has chosen on this page. MOTION in app/motion.ts sets it. */
+type Motion = "on" | "soft" | "off";
+const motionNow = () => (document.documentElement.dataset.motion as Motion | undefined) ?? "on";
+const isCalm = () => motionNow() !== "on";
 
 /** True while the element is on screen. Moving parts rest when nobody can see them. */
 function useSeen<T extends Element>(share = 0.3) {
@@ -73,11 +77,15 @@ function useSeen<T extends Element>(share = 0.3) {
   return [ref, seen] as const;
 }
 
-/* ---- The wooden friend, who blinks ---- */
+/* ---- The wooden friend, who blinks and waves ---- */
+/** Where the arms are in the picture, so that they can move on their own. */
+const ARMS = ["M0 210H103L108 268L118 281L113 327L100 328L0 312Z", "M560 262H468L456 312L445 345L441 363L560 366Z"];
 function Friend({ className = "" }: { className?: string }) {
   return (
     <svg className={`${s.friend} ${className}`} viewBox="0 0 560 570" aria-hidden="true">
-      <image href={FRIEND} width="560" height="570" />
+      <g className={s.armLeft}><path d="M128 304L96 288" /><image href={FRIEND} width="560" height="570" clipPath="url(#friend-left)" /></g>
+      <g className={s.armRight}><path d="M432 340L474 322" /><image href={FRIEND} width="560" height="570" clipPath="url(#friend-right)" /></g>
+      <image href={FRIEND} width="560" height="570" clipPath="url(#friend-body)" />
       <g className={s.blink}><ellipse cx="224" cy="246" rx="25" ry="37" transform="rotate(8 224 246)" fill="#ecc195" /><path d="M202 254Q224 268 246 258" /></g>
       <g className={s.blink}><ellipse cx="358" cy="264" rx="25" ry="37" transform="rotate(8 358 264)" fill="#f2cc9f" /><path d="M336 272Q358 286 380 276" /></g>
     </svg>
@@ -114,6 +122,9 @@ function StampDefs() {
         <path id="stamp-top" d="M-63 0A63 63 0 0 1 63 0" />
         <path id="stamp-bottom" d="M-76 0A76 76 0 0 0 76 0" />
         <clipPath id="stamp-middle"><circle r="54" /></clipPath>
+        <clipPath id="friend-left"><path d={ARMS[0]} /></clipPath>
+        <clipPath id="friend-right"><path d={ARMS[1]} /></clipPath>
+        <clipPath id="friend-body"><path clipRule="evenodd" d={`M0 0H560V570H0Z${ARMS.join("")}`} /></clipPath>
         {INKS.map((ink, i) => {
           const [r, g, b] = [1, 3, 5].map((k) => (parseInt(ink.slice(k, k + 2), 16) / 255).toFixed(3));
           // One ink from a colour picture: dark parts print, light parts stay paper.
@@ -178,7 +189,7 @@ const PIECES = Array.from({ length: 9 }, (_, i) => {
 const ORDER = [4, 1, 7, 3, 5, 0, 8, 2, 6];
 const LOOSE = ["-16px,12px) rotate(-26deg", "10px,-14px) rotate(31deg", "18px,10px) rotate(-22deg", "-14px,-8px) rotate(24deg", "8px,16px) rotate(-33deg", "14px,-10px) rotate(21deg", "-12px,14px) rotate(28deg", "6px,-16px) rotate(-24deg", "16px,8px) rotate(35deg"];
 
-function Puzzle({ copy }: { copy: Copy }) {
+function Puzzle({ copy, lang }: { copy: Copy; lang: Lang }) {
   const [round, setRound] = useState(0);
   const [used, setUsed] = useState<number[]>([]);
   const [wrong, setWrong] = useState<{ at: number; n: number } | null>(null);
@@ -244,7 +255,7 @@ function Puzzle({ copy }: { copy: Copy }) {
 
   return (
     <div className={s.toy}>
-      <Friend className={solved ? s.cheer : used.length ? (used.length % 2 ? s.nodA : s.nodB) : ""} />
+      <Friendly name="hello" lang={lang}><Friend className={solved ? s.cheer : used.length ? (used.length % 2 ? s.nodA : s.nodB) : ""} /></Friendly>
       <div className={s.board} ref={board} onPointerDownCapture={takeOver} onKeyDownCapture={takeOver}>
         <div className={s.picture} key={round}>
           <svg viewBox="0 0 400 400" role="img" aria-label={solved ? item.word : copy.pictureLabel}>
@@ -311,9 +322,17 @@ const CARD_PIECES = Array.from({ length: 9 }, (_, i) => {
 /** Where each piece lies on the table, away from its place in the card, and its turn in degrees. */
 const TABLE: [number, number, number][] = [[-158, 22, -18], [-12, -26, 9], [148, -8, 21], [-142, 38, 14], [10, 12, -11], [166, 6, -16], [-170, 24, 8], [-34, 48, -7], [140, 34, 13]];
 
+/** A new mix every time: each piece goes to the place of another one, a little askew. */
+const mixed = (): typeof TABLE => {
+  const at = TABLE.map((_, i) => i), askew = (n: number) => Math.round((Math.random() - 0.5) * 2 * n);
+  do { for (let i = 8; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [at[i], at[j]] = [at[j], at[i]]; } } while (at.some((to, i) => to === i));
+  return at.map((to, i) => [TABLE[to][0] + ((to % 3) - (i % 3)) * PW + askew(10), TABLE[to][1] + (Math.floor(to / 3) - Math.floor(i / 3)) * PH + askew(12), askew(26)]);
+};
+
 function PaperCard({ copy }: { copy: Copy }) {
   const [home, setHome] = useState<number[]>([4]);
   const [table, seen] = useSeen<HTMLDivElement>(0.6);
+  const [spots, setSpots] = useState(TABLE);
   const shown = useRef(false);
   const whole = home.length === 9;
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -335,7 +354,7 @@ function PaperCard({ copy }: { copy: Copy }) {
   const all = () => {
     timers.current.forEach(clearTimeout);
     shown.current = true;
-    if (whole) return setHome([]);
+    if (whole) { setSpots(mixed()); return setHome([]); }
     const rest = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((i) => !home.includes(i));
     say(14, "giraffe", true);
     timers.current = rest.map((i, n) => setTimeout(() => { tone(360 + n * 45, 370 + n * 45, 0.1, 0.08); setHome((old) => (old.includes(i) ? old : [...old, i])); }, isCalm() ? 0 : n * 130));
@@ -348,7 +367,7 @@ function PaperCard({ copy }: { copy: Copy }) {
         <rect x="-4" y="-4" width="308" height="398" rx="22" className={s.place} />
         <clipPath id="card-shape"><rect width="300" height="390" rx="18" /></clipPath>
         {order.map((i) => {
-          const [dx, dy, turn] = TABLE[i], set = home.includes(i);
+          const [dx, dy, turn] = spots[i], set = home.includes(i);
           return (
             <g key={i} className={`${s.cardPiece} ${set ? s.set : ""}`} style={{ transform: set ? "none" : `translate(${dx}px,${dy}px) rotate(${turn}deg)`, transformOrigin: `${(i % 3) * PW + PW / 2}px ${Math.floor(i / 3) * PH + PH / 2}px` }} onClick={() => place(i)}>
               <clipPath id={`card-${i}`}><path d={CARD_PIECES[i]} /></clipPath>
@@ -447,7 +466,7 @@ function Scene({ className, children }: { className: string; children: ReactNode
 }
 
 /** Tap it to hear its name in English and see what it means. */
-function Friendly({ name, lang, children }: { name: Creature; lang: Lang; children: ReactNode }) {
+function Friendly({ name, lang, className = "", children }: { name: Creature; lang: Lang; className?: string; children: ReactNode }) {
   const [said, setSaid] = useState(0);
   useEffect(() => {
     if (!said) return;
@@ -455,7 +474,7 @@ function Friendly({ name, lang, children }: { name: Creature; lang: Lang; childr
     return () => clearTimeout(timer);
   }, [said]);
   return (
-    <button type="button" className={`${s.creature} ${s[name]} ${said ? s.greeting : ""}`} aria-label={name} onClick={() => { setSaid(said + 1); say(CREATURES[name].voice, name); }}>
+    <button type="button" className={`${s.creature} ${s[name]} ${className} ${said ? s.greeting : ""}`} aria-label={name} onClick={() => { setSaid(said + 1); say(CREATURES[name].voice, name); }}>
       <span className={s.mover}>
         {children}
         {said > 0 && <span key={said} className={s.word}><b lang="en">{name}</b>{lang !== "en" && <small>{CREATURES[name][lang]}</small>}</span>}
@@ -475,9 +494,19 @@ function Sky({ lang }: { lang: Lang }) {
         </svg>
       </Friendly>
       {[0, 1, 2].map((i) => (
-        <svg key={i} className={s.cloud} viewBox="0 0 200 80" aria-hidden="true"><path d="M30 70a24 24 0 0 1 4-47a38 38 0 0 1 70-9a28 28 0 0 1 44 12a22 22 0 0 1 22 44Z" fill="#fff" /></svg>
+        <Friendly key={i} name="cloud" lang={lang} className={[s.cloudA, s.cloudB, s.cloudC][i]}>
+          <svg viewBox="0 0 200 80" aria-hidden="true">
+            <g className={s.rain}>{[46, 74, 102, 130, 156].map((x, n) => <path key={x} d={`M${x} 78q-6 10 0 14q6-4 0-14`} style={{ animationDelay: `${n * 0.13}s` }} />)}</g>
+            <path d="M30 70a24 24 0 0 1 4-47a38 38 0 0 1 70-9a28 28 0 0 1 44 12a22 22 0 0 1 22 44Z" fill="#fff" />
+            <circle cx="80" cy="42" r="4" fill="#2b1608" /><circle cx="110" cy="42" r="4" fill="#2b1608" /><path d="M87 50Q95 58 103 50" fill="none" stroke="#2b1608" strokeWidth="3.5" strokeLinecap="round" />
+            <circle cx="70" cy="51" r="5.5" fill="#ffc4cd" /><circle cx="120" cy="51" r="5.5" fill="#ffc4cd" />
+          </svg>
+        </Friendly>
       ))}
-      <Plane className={s.plane} />
+      <Friendly name="plane" lang={lang}>
+        <span className={s.puffs} aria-hidden="true"><i /><i /><i /></span>
+        <Plane className={s.looper} />
+      </Friendly>
       <Friendly name="seagull" lang={lang}>
         <svg viewBox="0 0 120 90" aria-hidden="true">
           <g className={s.wingBack}><path d="M60 46Q66 14 98 6Q92 34 74 50Z" fill="#c7d8e2" stroke="#8aa5b5" strokeWidth="2.5" strokeLinejoin="round" /></g>
@@ -568,8 +597,18 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
   }, [start]);
   useEffect(() => {
     document.documentElement.lang = lang;
-    if (lang !== start) document.title = `Tingle: ${COPY[lang].title}`;
+    if (lang !== start) document.title = `${COPY[lang].title} | Tingle`;
   }, [lang, start]);
+  // The page is built with motion on; what this device wants is known only in the browser.
+  const [motion, setMotion] = useState<Motion>("on");
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setMotion(motionNow()), []);
+  const switchMotion = () => {
+    const next = motion === "on" ? "off" : "on";
+    document.documentElement.dataset.motion = next;
+    setMotion(next);
+    try { localStorage.setItem("tingle-motion", next); } catch { /* Storage may be off. */ }
+  };
   const choose = (value: Lang) => {
     setLang(value);
     if (Object.values(HOME).includes(location.pathname)) history.replaceState(null, "", HOME[value]);
@@ -596,11 +635,15 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
           <div className={s.pitch}>
             <h1>{copy.title}</h1>
             <p>{copy.lead}</p>
-            <a className={s.go} href={play}>{copy.play}</a>
+            <div className={s.starts}>
+              <a className={s.go} href={play}>{copy.play}</a>
+              {motion !== "on" && <button type="button" className={s.motion} onClick={switchMotion}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500V19.500L20 12Z" /></svg>{copy.motionOn}</button>}
+            </div>
           </div>
-          <Puzzle copy={copy} />
+          <Puzzle key={motion} copy={copy} lang={lang} />
         </div>
         <Sea lang={lang} />
+        {motion === "on" && <button type="button" className={`${s.motion} ${s.pause}`} onClick={switchMotion}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H10V20H6ZM14 4H18V20H14Z" /></svg>{copy.motionOff}</button>}
       </Scene>
 
       <section className={s.passport}>
@@ -609,7 +652,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
             <h2>{copy.stampTitle}</h2>
             <p>{copy.stampText}</p>
           </div>
-          <Passport copy={copy} />
+          <Passport key={motion} copy={copy} />
         </div>
       </section>
 
@@ -624,7 +667,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
         <ul className={s.strip} ref={strip} tabIndex={0} aria-label={copy.gamesTitle}>
           {SCREENS.map((id, i) => (
             <li key={id}>
-              <Clip id={id} />
+              <Clip key={motion} id={id} />
               <h3>{copy.games[i][0]}</h3><p>{copy.games[i][1]}</p>
             </li>
           ))}
@@ -633,7 +676,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
 
       <section className={s.printed}>
         <div className={s.printedIn}>
-          <PaperCard copy={copy} />
+          <PaperCard key={motion} copy={copy} />
           <div><h2>{copy.paperTitle}</h2><p>{copy.paperText}</p><p><b>{copy.paperSoon}</b></p><a className={s.more} href={to("/puzzle")}>{copy.paperMore}</a></div>
         </div>
       </section>
@@ -654,6 +697,11 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
       <section className={s.parents}>
         <h2>{copy.parentsTitle}</h2>
         <dl>{copy.parents.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+      </section>
+
+      <section className={s.topics}>
+        <h2>{copy.topicsTitle}</h2>
+        <ul>{TOPICS.map((topic) => <li key={topic.id}><a href={topicPath(lang, topic.id)}><img src={`/archive-images/v1/cards/${topic.picture}.webp`} alt="" width={400} height={400} loading="lazy" />{topic.name[lang]}</a></li>)}</ul>
       </section>
 
       <Scene className={s.end}>

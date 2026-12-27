@@ -1,0 +1,5315 @@
+[
+ {
+  "id": "animals",
+  "color": "#7ccb57",
+  "name": {
+   "en": "Animals",
+   "vi": "Con vật",
+   "ko": "동물",
+   "ja": "どうぶつ"
+  },
+  "words": [
+   {
+    "word": "turtle",
+    "picture": "turtle",
+    "voice": [
+     "/map/voice/1.json",
+     "turtle"
+    ],
+    "meaning": {
+     "vi": "rùa",
+     "ko": "거북이",
+     "ja": "カメ"
+    },
+    "sentence": {
+     "en": "An old Hanoi story tells of a golden turtle in the lake.",
+     "vi": "Chuyện xưa ở Hà Nội kể về một chú rùa vàng sống dưới hồ.",
+     "ko": "하노이 옛이야기에는 호수에 사는 황금 거북이가 나와요.",
+     "ja": "ハノイの むかしばなしには、みずうみの きんの カメが でてきます。"
+    }
+   },
+   {
+    "word": "pig",
+    "picture": "pig",
+    "voice": [
+     "/map/voice/2.json",
+     "pig"
+    ],
+    "meaning": {
+     "vi": "lợn",
+     "ko": "돼지",
+     "ja": "ブタ"
+    },
+    "sentence": {
+     "en": "Roast pig is a party dish in the Philippines.",
+     "vi": "Lợn quay là món ăn ngày tiệc ở Philippines.",
+     "ko": "필리핀에서는 잔칫날에 구운 돼지 요리를 먹어요.",
+     "ja": "フィリピンでは、パーティーで ブタの まるやきを たべます。"
+    }
+   },
+   {
+    "word": "starfish",
+    "picture": "starfish",
+    "voice": [
+     "/map/voice/2.json",
+     "starfish"
+    ],
+    "meaning": {
+     "vi": "sao biển",
+     "ko": "불가사리",
+     "ja": "ヒトデ"
+    },
+    "sentence": {
+     "en": "Starfish live in the warm seas of the Philippines.",
+     "vi": "Sao biển sống ở vùng biển ấm của Philippines.",
+     "ko": "필리핀의 따뜻한 바다에는 불가사리가 살아요.",
+     "ja": "フィリピンの あたたかい うみには ヒトデが います。"
+    }
+   },
+   {
+    "word": "otter",
+    "picture": "otter",
+    "voice": [
+     "/map/voice/3.json",
+     "otter"
+    ],
+    "meaning": {
+     "vi": "rái cá",
+     "ko": "수달",
+     "ja": "カワウソ"
+    },
+    "sentence": {
+     "en": "Wild otters swim in Singapore’s rivers.",
+     "vi": "Rái cá hoang dã bơi trong các con sông ở Singapore.",
+     "ko": "싱가포르의 강에서는 야생 수달이 헤엄쳐요.",
+     "ja": "シンガポールの かわでは、やせいの カワウソが およいでいます。"
+    }
+   },
+   {
+    "word": "crab",
+    "picture": "crab",
+    "voice": [
+     "/map/voice/3.json",
+     "crab"
+    ],
+    "meaning": {
+     "vi": "cua",
+     "ko": "게",
+     "ja": "カニ"
+    },
+    "sentence": {
+     "en": "Chili crab is a famous dish in Singapore.",
+     "vi": "Cua sốt ớt là món nổi tiếng của Singapore.",
+     "ko": "칠리 게 요리는 싱가포르의 유명한 음식이에요.",
+     "ja": "チリソースの カニは シンガポールの ゆうめいな りょうりです。"
+    }
+   },
+   {
+    "word": "hornbill",
+    "picture": "hornbill",
+    "voice": [
+     "/map/voice/3.json",
+     "hornbill"
+    ],
+    "meaning": {
+     "vi": "chim hồng hoàng",
+     "ko": "코뿔새",
+     "ja": "サイチョウ"
+    },
+    "sentence": {
+     "en": "Wild hornbills fly around Singapore.",
+     "vi": "Chim hồng hoàng hoang dã bay quanh Singapore.",
+     "ko": "싱가포르에는 야생 코뿔새가 날아다녀요.",
+     "ja": "シンガポールでは、やせいの サイチョウが とんでいます。"
+    }
+   },
+   {
+    "word": "swan",
+    "picture": "swan",
+    "voice": [
+     "/map/voice/4.json",
+     "swan"
+    ],
+    "meaning": {
+     "vi": "thiên nga",
+     "ko": "백조",
+     "ja": "ハクチョウ"
+    },
+    "sentence": {
+     "en": "Perth’s big river is called the Swan River.",
+     "vi": "Con sông lớn ở Perth có tên là sông Thiên Nga.",
+     "ko": "퍼스의 큰 강 이름은 ‘백조의 강’이라는 뜻이에요.",
+     "ja": "パースの おおきな かわの なまえは「ハクチョウの かわ」と いう いみです。"
+    }
+   },
+   {
+    "word": "whale",
+    "picture": "whale",
+    "voice": [
+     "/map/voice/4.json",
+     "whale"
+    ],
+    "meaning": {
+     "vi": "cá voi",
+     "ko": "고래",
+     "ja": "クジラ"
+    },
+    "sentence": {
+     "en": "Whales swim past Perth every year.",
+     "vi": "Năm nào cá voi cũng bơi ngang qua Perth.",
+     "ko": "해마다 고래가 퍼스 앞바다를 지나가요.",
+     "ja": "まいとし、クジラが パースの うみを とおります。"
+    }
+   },
+   {
+    "word": "dolphin",
+    "picture": "dolphin",
+    "voice": [
+     "/map/voice/4.json",
+     "dolphin"
+    ],
+    "meaning": {
+     "vi": "cá heo",
+     "ko": "돌고래",
+     "ja": "イルカ"
+    },
+    "sentence": {
+     "en": "Dolphins live in the river in Perth.",
+     "vi": "Có cá heo sống trong con sông ở Perth.",
+     "ko": "퍼스의 강에는 돌고래가 살아요.",
+     "ja": "パースの かわには イルカが すんでいます。"
+    }
+   },
+   {
+    "word": "cockatoo",
+    "picture": "cockatoo",
+    "voice": [
+     "/map/voice/5.json",
+     "cockatoo"
+    ],
+    "meaning": {
+     "vi": "vẹt mào",
+     "ko": "코카투 앵무새",
+     "ja": "オウム"
+    },
+    "sentence": {
+     "en": "Noisy cockatoos fly around Sydney.",
+     "vi": "Những chú vẹt mào ồn ào bay khắp Sydney.",
+     "ko": "시드니에는 시끄러운 코카투 앵무새가 날아다녀요.",
+     "ja": "シドニーでは、にぎやかな オウムが とんでいます。"
+    }
+   },
+   {
+    "word": "octopus",
+    "picture": "octopus",
+    "voice": [
+     "/map/voice/5.json",
+     "octopus"
+    ],
+    "meaning": {
+     "vi": "bạch tuộc",
+     "ko": "문어",
+     "ja": "タコ"
+    },
+    "sentence": {
+     "en": "The gloomy octopus lives in the sea around Sydney.",
+     "vi": "Bạch tuộc Sydney sống ở vùng biển quanh thành phố.",
+     "ko": "시드니 앞바다에는 ‘글루미 옥토퍼스’라는 문어가 살아요.",
+     "ja": "シドニーの うみには「グルーミー・オクトパス」と いう タコが います。"
+    }
+   },
+   {
+    "word": "seahorse",
+    "picture": "seahorse",
+    "voice": [
+     "/map/voice/5.json",
+     "seahorse"
+    ],
+    "meaning": {
+     "vi": "cá ngựa",
+     "ko": "해마",
+     "ja": "タツノオトシゴ"
+    },
+    "sentence": {
+     "en": "Tiny seahorses live in Sydney Harbour.",
+     "vi": "Những chú cá ngựa tí hon sống ở vịnh Sydney.",
+     "ko": "시드니 항구에는 아주 작은 해마가 살아요.",
+     "ja": "シドニーの みなとには、ちいさな タツノオトシゴが います。"
+    }
+   },
+   {
+    "word": "seagull",
+    "picture": "seagull",
+    "voice": [
+     "/map/voice/6.json",
+     "seagull"
+    ],
+    "meaning": {
+     "vi": "hải âu",
+     "ko": "갈매기",
+     "ja": "カモメ"
+    },
+    "sentence": {
+     "en": "Seagulls fly over Auckland’s harbor.",
+     "vi": "Hải âu bay trên bến cảng Auckland.",
+     "ko": "오클랜드 항구 위로 갈매기가 날아다녀요.",
+     "ja": "オークランドの みなとでは カモメが とんでいます。"
+    }
+   },
+   {
+    "word": "tuna",
+    "picture": "tuna",
+    "voice": [
+     "/map/voice/7.json",
+     "tuna"
+    ],
+    "meaning": {
+     "vi": "cá ngừ",
+     "ko": "참치",
+     "ja": "マグロ"
+    },
+    "sentence": {
+     "en": "Tokyo’s big fish market sells giant tuna.",
+     "vi": "Chợ cá lớn ở Tokyo bán những con cá ngừ khổng lồ.",
+     "ko": "도쿄의 큰 수산 시장에서는 커다란 참치를 팔아요.",
+     "ja": "とうきょうの おおきな いちばでは、とても おおきな マグロを うっています。"
+    }
+   },
+   {
+    "word": "crow",
+    "picture": "crow",
+    "voice": [
+     "/map/voice/7.json",
+     "crow"
+    ],
+    "meaning": {
+     "vi": "quạ",
+     "ko": "까마귀",
+     "ja": "カラス"
+    },
+    "sentence": {
+     "en": "Big, clever crows live in Tokyo.",
+     "vi": "Những chú quạ to và thông minh sống ở Tokyo.",
+     "ko": "도쿄에는 크고 똑똑한 까마귀가 살아요.",
+     "ja": "とうきょうには、おおきくて かしこい カラスが います。"
+    }
+   },
+   {
+    "word": "rabbit",
+    "picture": "rabbit",
+    "voice": [
+     "/map/voice/25.json",
+     "rabbit"
+    ],
+    "meaning": {
+     "vi": "thỏ",
+     "ko": "토끼",
+     "ja": "うさぎ"
+    },
+    "sentence": {
+     "en": "An old Korean story says a rabbit lives on the moon.",
+     "vi": "Chuyện cổ Hàn Quốc kể rằng có chú thỏ sống trên mặt trăng.",
+     "ko": "달에 토끼가 산다는 한국 옛이야기가 있어요.",
+     "ja": "かんこくには、つきに うさぎが いるという むかしばなしが あります。"
+    }
+   },
+   {
+    "word": "panda",
+    "picture": "panda",
+    "voice": [
+     "/map/voice/8.json",
+     "panda"
+    ],
+    "meaning": {
+     "vi": "gấu trúc",
+     "ko": "판다",
+     "ja": "パンダ"
+    },
+    "sentence": {
+     "en": "You can see giant pandas at Beijing Zoo.",
+     "vi": "Bạn có thể gặp gấu trúc ở Sở thú Bắc Kinh.",
+     "ko": "베이징 동물원에서는 판다를 볼 수 있어요.",
+     "ja": "ペキンどうぶつえんでは パンダに あえます。"
+    }
+   },
+   {
+    "word": "duck",
+    "picture": "duck",
+    "voice": [
+     "/map/voice/8.json",
+     "duck"
+    ],
+    "meaning": {
+     "vi": "vịt",
+     "ko": "오리",
+     "ja": "アヒル"
+    },
+    "sentence": {
+     "en": "Roast duck is Beijing’s most famous dish.",
+     "vi": "Vịt quay là món nổi tiếng nhất của Bắc Kinh.",
+     "ko": "구운 오리는 베이징에서 가장 유명한 요리예요.",
+     "ja": "アヒルの まるやきは、ペキンで いちばん ゆうめいな りょうりです。"
+    }
+   },
+   {
+    "word": "horse",
+    "picture": "horse",
+    "voice": [
+     "/map/voice/9.json",
+     "horse"
+    ],
+    "meaning": {
+     "vi": "ngựa",
+     "ko": "말",
+     "ja": "ウマ"
+    },
+    "sentence": {
+     "en": "Children in Mongolia learn to ride horses very young.",
+     "vi": "Trẻ em Mông Cổ học cưỡi ngựa từ khi còn rất nhỏ.",
+     "ko": "몽골 아이들은 아주 어릴 때부터 말 타기를 배워요.",
+     "ja": "モンゴルの こどもは、ちいさい ころから ウマに のります。"
+    }
+   },
+   {
+    "word": "eagle",
+    "picture": "eagle",
+    "voice": [
+     "/map/voice/9.json",
+     "eagle"
+    ],
+    "meaning": {
+     "vi": "đại bàng",
+     "ko": "독수리",
+     "ja": "ワシ"
+    },
+    "sentence": {
+     "en": "Some families in Mongolia train eagles.",
+     "vi": "Có gia đình ở Mông Cổ huấn luyện đại bàng.",
+     "ko": "몽골에는 독수리를 길들이는 가족들이 있어요.",
+     "ja": "モンゴルには、ワシを そだてて くんれんする かぞくが います。"
+    }
+   },
+   {
+    "word": "fox",
+    "picture": "fox",
+    "voice": [
+     "/map/voice/9.json",
+     "fox"
+    ],
+    "meaning": {
+     "vi": "cáo",
+     "ko": "여우",
+     "ja": "キツネ"
+    },
+    "sentence": {
+     "en": "Foxes live on Mongolia’s wide grasslands.",
+     "vi": "Cáo sống trên thảo nguyên rộng lớn của Mông Cổ.",
+     "ko": "몽골의 넓은 초원에는 여우가 살아요.",
+     "ja": "モンゴルの ひろい そうげんには キツネが います。"
+    }
+   },
+   {
+    "word": "dog",
+    "picture": "dog",
+    "voice": [
+     "/map/voice/10.json",
+     "dog"
+    ],
+    "meaning": {
+     "vi": "chó",
+     "ko": "개",
+     "ja": "イヌ"
+    },
+    "sentence": {
+     "en": "Nepal has a festival day when dogs get flowers.",
+     "vi": "Nepal có một ngày hội để tặng hoa cho các chú chó.",
+     "ko": "네팔에는 개에게 꽃을 걸어 주는 축제 날이 있어요.",
+     "ja": "ネパールには、イヌに はなを かざる おまつりの ひが あります。"
+    }
+   },
+   {
+    "word": "rhino",
+    "picture": "rhino",
+    "voice": [
+     "/map/voice/10.json",
+     "rhino"
+    ],
+    "meaning": {
+     "vi": "tê giác",
+     "ko": "코뿔소",
+     "ja": "サイ"
+    },
+    "sentence": {
+     "en": "Wild rhinos live in Nepal.",
+     "vi": "Tê giác hoang dã sống ở Nepal.",
+     "ko": "네팔에는 야생 코뿔소가 살아요.",
+     "ja": "ネパールには やせいの サイが います。"
+    }
+   },
+   {
+    "word": "tiger",
+    "picture": "tiger",
+    "voice": [
+     "/map/voice/10.json",
+     "tiger"
+    ],
+    "meaning": {
+     "vi": "hổ",
+     "ko": "호랑이",
+     "ja": "トラ"
+    },
+    "sentence": {
+     "en": "Wild tigers live in Nepal’s forests.",
+     "vi": "Hổ hoang dã sống trong rừng ở Nepal.",
+     "ko": "네팔의 숲에는 야생 호랑이가 살아요.",
+     "ja": "ネパールの もりには やせいの トラが います。"
+    }
+   },
+   {
+    "word": "peacock",
+    "picture": "peacock",
+    "voice": [
+     "/map/voice/11.json",
+     "peacock"
+    ],
+    "meaning": {
+     "vi": "chim công",
+     "ko": "공작",
+     "ja": "クジャク"
+    },
+    "sentence": {
+     "en": "The peacock is India’s national bird.",
+     "vi": "Chim công là loài chim biểu tượng của Ấn Độ.",
+     "ko": "공작은 인도의 나라 새예요.",
+     "ja": "クジャクは インドの くにの とりです。"
+    }
+   },
+   {
+    "word": "flamingo",
+    "picture": "flamingo",
+    "voice": [
+     "/map/voice/11.json",
+     "flamingo"
+    ],
+    "meaning": {
+     "vi": "hồng hạc",
+     "ko": "홍학",
+     "ja": "フラミンゴ"
+    },
+    "sentence": {
+     "en": "Thousands of flamingos visit Mumbai.",
+     "vi": "Hàng nghìn con hồng hạc bay về Mumbai.",
+     "ko": "뭄바이에는 홍학 수천 마리가 찾아와요.",
+     "ja": "ムンバイには、なんぜんわもの フラミンゴが やってきます。"
+    }
+   },
+   {
+    "word": "oryx",
+    "picture": "oryx",
+    "voice": [
+     "/map/voice/12.json",
+     "oryx"
+    ],
+    "meaning": {
+     "vi": "linh dương",
+     "ko": "오릭스",
+     "ja": "オリックス"
+    },
+    "sentence": {
+     "en": "The oryx lives in the desert near Dubai.",
+     "vi": "Linh dương sừng thẳng sống ở sa mạc gần Dubai.",
+     "ko": "오릭스는 두바이 근처 사막에 살아요.",
+     "ja": "オリックスは ドバイの ちかくの さばくに います。"
+    }
+   },
+   {
+    "word": "shark",
+    "picture": "shark",
+    "voice": [
+     "/map/voice/12.json",
+     "shark"
+    ],
+    "meaning": {
+     "vi": "cá mập",
+     "ko": "상어",
+     "ja": "サメ"
+    },
+    "sentence": {
+     "en": "Dubai has a giant aquarium with sharks in a mall.",
+     "vi": "Dubai có một thủy cung khổng lồ nuôi cá mập trong trung tâm mua sắm.",
+     "ko": "두바이 쇼핑몰에는 상어가 사는 큰 수족관이 있어요.",
+     "ja": "ドバイの ショッピングモールには、サメが いる おおきな すいぞくかんが あります。"
+    }
+   },
+   {
+    "word": "cat",
+    "picture": "cat",
+    "voice": [
+     "/map/voice/13.json",
+     "cat"
+    ],
+    "meaning": {
+     "vi": "mèo",
+     "ko": "고양이",
+     "ja": "ネコ"
+    },
+    "sentence": {
+     "en": "Cats were very special in ancient Egypt.",
+     "vi": "Ở Ai Cập cổ đại, mèo là loài vật rất đặc biệt.",
+     "ko": "고대 이집트에서 고양이는 아주 특별했어요.",
+     "ja": "おおむかしの エジプトで、ネコは とても とくべつでした。"
+    }
+   },
+   {
+    "word": "giraffe",
+    "picture": "giraffe",
+    "voice": [
+     "/map/voice/14.json",
+     "giraffe"
+    ],
+    "meaning": {
+     "vi": "hươu cao cổ",
+     "ko": "기린",
+     "ja": "キリン"
+    },
+    "sentence": {
+     "en": "You can feed giraffes in Nairobi.",
+     "vi": "Bạn có thể cho hươu cao cổ ăn ở Nairobi.",
+     "ko": "나이로비에서는 기린에게 먹이를 줄 수 있어요.",
+     "ja": "ナイロビでは キリンに えさを あげられます。"
+    }
+   },
+   {
+    "word": "elephant",
+    "picture": "elephant",
+    "voice": [
+     "/map/voice/14.json",
+     "elephant"
+    ],
+    "meaning": {
+     "vi": "voi",
+     "ko": "코끼리",
+     "ja": "ゾウ"
+    },
+    "sentence": {
+     "en": "Nairobi has a home for baby elephants.",
+     "vi": "Nairobi có một mái nhà dành cho các chú voi con.",
+     "ko": "나이로비에는 아기 코끼리를 돌보는 집이 있어요.",
+     "ja": "ナイロビには、あかちゃん ゾウの おうちが あります。"
+    }
+   },
+   {
+    "word": "penguin",
+    "picture": "penguin",
+    "voice": [
+     "/map/voice/15.json",
+     "penguin"
+    ],
+    "meaning": {
+     "vi": "chim cánh cụt",
+     "ko": "펭귄",
+     "ja": "ペンギン"
+    },
+    "sentence": {
+     "en": "Penguins live on a beach near Cape Town.",
+     "vi": "Chim cánh cụt sống trên một bãi biển gần Cape Town.",
+     "ko": "케이프타운 근처 바닷가에는 펭귄이 살아요.",
+     "ja": "ケープタウンの ちかくの はまべには ペンギンが います。"
+    }
+   },
+   {
+    "word": "ostrich",
+    "picture": "ostrich",
+    "voice": [
+     "/map/voice/15.json",
+     "ostrich"
+    ],
+    "meaning": {
+     "vi": "đà điểu",
+     "ko": "타조",
+     "ja": "ダチョウ"
+    },
+    "sentence": {
+     "en": "Wild ostriches live near Cape Town.",
+     "vi": "Đà điểu hoang dã sống gần Cape Town.",
+     "ko": "케이프타운 근처에는 야생 타조가 살아요.",
+     "ja": "ケープタウンの ちかくには やせいの ダチョウが います。"
+    }
+   },
+   {
+    "word": "monkey",
+    "picture": "monkey",
+    "voice": [
+     "/map/voice/16.json",
+     "monkey"
+    ],
+    "meaning": {
+     "vi": "khỉ",
+     "ko": "원숭이",
+     "ja": "サル"
+    },
+    "sentence": {
+     "en": "Little monkeys live in Rio’s parks.",
+     "vi": "Những chú khỉ nhỏ sống trong công viên ở Rio.",
+     "ko": "리우의 공원에는 작은 원숭이가 살아요.",
+     "ja": "リオの こうえんには ちいさな サルが います。"
+    }
+   },
+   {
+    "word": "pelican",
+    "picture": "pelican",
+    "voice": [
+     "/map/voice/18.json",
+     "pelican"
+    ],
+    "meaning": {
+     "vi": "bồ nông",
+     "ko": "펠리컨",
+     "ja": "ペリカン"
+    },
+    "sentence": {
+     "en": "Pelicans live by the sea in Lima.",
+     "vi": "Bồ nông sống bên bờ biển Lima.",
+     "ko": "리마 바닷가에는 펠리컨이 살아요.",
+     "ja": "リマの うみべには ペリカンが います。"
+    }
+   },
+   {
+    "word": "salmon",
+    "picture": "salmon",
+    "voice": [
+     "/map/voice/20.json",
+     "salmon"
+    ],
+    "meaning": {
+     "vi": "cá hồi",
+     "ko": "연어",
+     "ja": "サケ"
+    },
+    "sentence": {
+     "en": "Salmon swim up the rivers near Vancouver.",
+     "vi": "Cá hồi bơi ngược dòng những con sông gần Vancouver.",
+     "ko": "연어는 밴쿠버 근처 강을 거슬러 헤엄쳐 올라가요.",
+     "ja": "サケは バンクーバーの ちかくの かわを のぼります。"
+    }
+   },
+   {
+    "word": "goose",
+    "picture": "goose",
+    "voice": [
+     "/map/voice/20.json",
+     "goose"
+    ],
+    "meaning": {
+     "vi": "ngỗng",
+     "ko": "거위",
+     "ja": "ガチョウ"
+    },
+    "sentence": {
+     "en": "The Canada goose is a common bird in Vancouver’s parks.",
+     "vi": "Ngỗng Canada hay xuất hiện trong các công viên ở Vancouver.",
+     "ko": "밴쿠버 공원에는 야생 거위의 한 종류인 캐나다기러기가 많아요.",
+     "ja": "バンクーバーの こうえんには、ガチョウの なかまの カナダガンが たくさん います。"
+    }
+   },
+   {
+    "word": "pigeon",
+    "picture": "pigeon",
+    "voice": [
+     "/map/voice/21.json",
+     "pigeon"
+    ],
+    "meaning": {
+     "vi": "bồ câu",
+     "ko": "비둘기",
+     "ja": "ハト"
+    },
+    "sentence": {
+     "en": "Pigeons live all over New York.",
+     "vi": "Bồ câu sống khắp New York.",
+     "ko": "뉴욕에는 어디에나 비둘기가 있어요.",
+     "ja": "ニューヨークには どこにでも ハトが います。"
+    }
+   },
+   {
+    "word": "rooster",
+    "picture": "rooster",
+    "voice": [
+     "/map/voice/22.json",
+     "rooster"
+    ],
+    "meaning": {
+     "vi": "gà trống",
+     "ko": "수탉",
+     "ja": "オンドリ"
+    },
+    "sentence": {
+     "en": "The rooster is a symbol of France.",
+     "vi": "Gà trống là một biểu tượng của nước Pháp.",
+     "ko": "수탉은 프랑스를 나타내는 동물이에요.",
+     "ja": "オンドリは フランスの シンボルです。"
+    }
+   },
+   {
+    "word": "deer",
+    "picture": "deer",
+    "voice": [
+     "/map/voice/24.json",
+     "deer"
+    ],
+    "meaning": {
+     "vi": "hươu",
+     "ko": "사슴",
+     "ja": "シカ"
+    },
+    "sentence": {
+     "en": "Deer live on the islands around Stockholm.",
+     "vi": "Hươu sống trên những hòn đảo quanh Stockholm.",
+     "ko": "스톡홀름 주변 섬에는 사슴이 살아요.",
+     "ja": "ストックホルムの まわりの しまには シカが います。"
+    }
+   },
+   {
+    "word": "anglerfish",
+    "picture": "anglerfish",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "anglerfish"
+    ],
+    "meaning": {
+     "vi": "cá cần câu",
+     "ko": "아귀",
+     "ja": "アンコウ"
+    }
+   },
+   {
+    "word": "bison",
+    "picture": "bison",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "bison"
+    ],
+    "meaning": {
+     "vi": "bò rừng bizon",
+     "ko": "들소",
+     "ja": "バイソン"
+    }
+   },
+   {
+    "word": "black panther",
+    "picture": "blackpanther",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "blackpanther"
+    ],
+    "meaning": {
+     "vi": "báo đen",
+     "ko": "흑표범",
+     "ja": "クロヒョウ"
+    }
+   },
+   {
+    "word": "blue jay",
+    "picture": "bluejay",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "bluejay"
+    ],
+    "meaning": {
+     "vi": "giẻ cùi lam",
+     "ko": "파랑어치",
+     "ja": "アオカケス"
+    }
+   },
+   {
+    "word": "cardinal",
+    "picture": "cardinal",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "cardinal"
+    ],
+    "meaning": {
+     "vi": "chim hồng y",
+     "ko": "홍관조",
+     "ja": "ショウジョウコウカンチョウ"
+    }
+   },
+   {
+    "word": "clownfish",
+    "picture": "clownfish",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "clownfish"
+    ],
+    "meaning": {
+     "vi": "cá hề",
+     "ko": "흰동가리",
+     "ja": "カクレクマノミ"
+    }
+   },
+   {
+    "word": "crane",
+    "picture": "crane",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "crane"
+    ],
+    "meaning": {
+     "vi": "chim sếu",
+     "ko": "두루미",
+     "ja": "ツル"
+    }
+   },
+   {
+    "word": "cuttlefish",
+    "picture": "cuttlefish",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "cuttlefish"
+    ],
+    "meaning": {
+     "vi": "mực nang",
+     "ko": "갑오징어",
+     "ja": "コウイカ"
+    }
+   },
+   {
+    "word": "gorilla",
+    "picture": "gorilla",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "gorilla"
+    ],
+    "meaning": {
+     "vi": "khỉ đột",
+     "ko": "고릴라",
+     "ja": "ゴリラ"
+    }
+   },
+   {
+    "word": "hermit crab",
+    "picture": "hermitcrab",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "hermitcrab"
+    ],
+    "meaning": {
+     "vi": "ốc mượn hồn",
+     "ko": "소라게",
+     "ja": "ヤドカリ"
+    }
+   },
+   {
+    "word": "hummingbird",
+    "picture": "hummingbird",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "hummingbird"
+    ],
+    "meaning": {
+     "vi": "chim ruồi",
+     "ko": "벌새",
+     "ja": "ハチドリ"
+    }
+   },
+   {
+    "word": "jellyfish",
+    "picture": "jellyfish",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "jellyfish"
+    ],
+    "meaning": {
+     "vi": "sứa",
+     "ko": "해파리",
+     "ja": "クラゲ"
+    }
+   },
+   {
+    "word": "kingfisher",
+    "picture": "kingfisher",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "kingfisher"
+    ],
+    "meaning": {
+     "vi": "chim bói cá",
+     "ko": "물총새",
+     "ja": "カワセミ"
+    }
+   },
+   {
+    "word": "lionfish",
+    "picture": "lionfish",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "lionfish"
+    ],
+    "meaning": {
+     "vi": "cá sư tử",
+     "ko": "쏠배감펭",
+     "ja": "ミノカサゴ"
+    }
+   },
+   {
+    "word": "mandrill",
+    "picture": "mandrill",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "mandrill"
+    ],
+    "meaning": {
+     "vi": "khỉ mặt chó",
+     "ko": "맨드릴",
+     "ja": "マンドリル"
+    }
+   },
+   {
+    "word": "owl",
+    "picture": "owl",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "owl"
+    ],
+    "meaning": {
+     "vi": "cú",
+     "ko": "부엉이",
+     "ja": "フクロウ"
+    }
+   },
+   {
+    "word": "pufferfish",
+    "picture": "pufferfish",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "pufferfish"
+    ],
+    "meaning": {
+     "vi": "cá nóc",
+     "ko": "복어",
+     "ja": "フグ"
+    }
+   },
+   {
+    "word": "ray",
+    "picture": "ray",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "ray"
+    ],
+    "meaning": {
+     "vi": "cá đuối",
+     "ko": "가오리",
+     "ja": "エイ"
+    }
+   },
+   {
+    "word": "red panda",
+    "picture": "redpanda",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "redpanda"
+    ],
+    "meaning": {
+     "vi": "gấu trúc đỏ",
+     "ko": "레서판다",
+     "ja": "レッサーパンダ"
+    }
+   },
+   {
+    "word": "sea turtle",
+    "picture": "seaturtle",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "seaturtle"
+    ],
+    "meaning": {
+     "vi": "rùa biển",
+     "ko": "바다거북",
+     "ja": "ウミガメ"
+    }
+   },
+   {
+    "word": "shrimp",
+    "picture": "shrimp",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "shrimp"
+    ],
+    "meaning": {
+     "vi": "tôm",
+     "ko": "새우",
+     "ja": "エビ"
+    }
+   },
+   {
+    "word": "swallow",
+    "picture": "swallows",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "swallows"
+    ],
+    "meaning": {
+     "vi": "chim én",
+     "ko": "제비",
+     "ja": "ツバメ"
+    }
+   },
+   {
+    "word": "sailfish",
+    "picture": "swordfish",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "swordfish"
+    ],
+    "meaning": {
+     "vi": "cá buồm",
+     "ko": "돛새치",
+     "ja": "バショウカジキ"
+    }
+   },
+   {
+    "word": "turkey",
+    "picture": "turkey",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "turkey"
+    ],
+    "meaning": {
+     "vi": "gà tây",
+     "ko": "칠면조",
+     "ja": "シチメンチョウ"
+    }
+   },
+   {
+    "word": "vulture",
+    "picture": "vulture",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "vulture"
+    ],
+    "meaning": {
+     "vi": "kền kền",
+     "ko": "독수리",
+     "ja": "ハゲワシ"
+    }
+   },
+   {
+    "word": "walrus",
+    "picture": "walrus",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "walrus"
+    ],
+    "meaning": {
+     "vi": "hải mã",
+     "ko": "바다코끼리",
+     "ja": "セイウチ"
+    }
+   },
+   {
+    "word": "woodpecker",
+    "picture": "woodpecker",
+    "voice": [
+     "/cards/more-voice/animals.json",
+     "woodpecker"
+    ],
+    "meaning": {
+     "vi": "chim gõ kiến",
+     "ko": "딱따구리",
+     "ja": "キツツキ"
+    }
+   }
+  ]
+ },
+ {
+  "id": "food",
+  "color": "#ff8f9f",
+  "name": {
+   "en": "Food",
+   "vi": "Đồ ăn",
+   "ko": "음식",
+   "ja": "たべもの"
+  },
+  "words": [
+   {
+    "word": "pho",
+    "picture": "pho",
+    "voice": [
+     "/map/voice/1.json",
+     "pho"
+    ],
+    "meaning": {
+     "vi": "phở",
+     "ko": "쌀국수",
+     "ja": "フォー"
+    },
+    "sentence": {
+     "en": "Pho is Hanoi’s famous noodle soup.",
+     "vi": "Phở là món nước nổi tiếng của Hà Nội.",
+     "ko": "쌀국수는 하노이의 유명한 국물 요리예요.",
+     "ja": "フォーは ハノイの ゆうめいな めんりょうりです。"
+    }
+   },
+   {
+    "word": "rice",
+    "picture": "rice",
+    "voice": [
+     "/map/voice/1.json",
+     "rice"
+    ],
+    "meaning": {
+     "vi": "lúa",
+     "ko": "쌀",
+     "ja": "おこめ"
+    },
+    "sentence": {
+     "en": "Green rice fields grow around Hanoi.",
+     "vi": "Quanh Hà Nội có những cánh đồng lúa xanh mướt.",
+     "ko": "하노이 주변에는 초록색 쌀 논이 펼쳐져 있어요.",
+     "ja": "ハノイの まわりには、おこめの みどりの たんぼが ひろがっています。"
+    }
+   },
+   {
+    "word": "coconut",
+    "picture": "coconut",
+    "voice": [
+     "/map/voice/2.json",
+     "coconut"
+    ],
+    "meaning": {
+     "vi": "dừa",
+     "ko": "코코넛",
+     "ja": "ココナッツ"
+    },
+    "sentence": {
+     "en": "The Philippines grows lots and lots of coconuts.",
+     "vi": "Philippines trồng rất nhiều dừa.",
+     "ko": "필리핀에서는 코코넛이 아주 많이 나요.",
+     "ja": "フィリピンでは ココナッツが とても たくさん とれます。"
+    }
+   },
+   {
+    "word": "durian",
+    "picture": "durian",
+    "voice": [
+     "/map/voice/3.json",
+     "durian"
+    ],
+    "meaning": {
+     "vi": "sầu riêng",
+     "ko": "두리안",
+     "ja": "ドリアン"
+    },
+    "sentence": {
+     "en": "Singapore has a theater that looks like a durian.",
+     "vi": "Singapore có một nhà hát trông giống quả sầu riêng.",
+     "ko": "싱가포르에는 두리안처럼 생긴 극장이 있어요.",
+     "ja": "シンガポールには ドリアンみたいな かたちの げきじょうが あります。"
+    }
+   },
+   {
+    "word": "sushi",
+    "picture": "sushi",
+    "voice": [
+     "/map/voice/7.json",
+     "sushi"
+    ],
+    "meaning": {
+     "vi": "sushi",
+     "ko": "초밥",
+     "ja": "すし"
+    },
+    "sentence": {
+     "en": "Tokyo is famous for its sushi.",
+     "vi": "Tokyo nổi tiếng với món sushi.",
+     "ko": "도쿄는 초밥으로 유명해요.",
+     "ja": "とうきょうは すしで ゆうめいです。"
+    }
+   },
+   {
+    "word": "wasabi",
+    "picture": "wasabi",
+    "voice": [
+     "/map/voice/7.json",
+     "wasabi"
+    ],
+    "meaning": {
+     "vi": "mù tạt wasabi",
+     "ko": "고추냉이",
+     "ja": "わさび"
+    },
+    "sentence": {
+     "en": "In Tokyo, people eat sushi with spicy wasabi.",
+     "vi": "Ở Tokyo, mọi người ăn sushi với mù tạt wasabi cay cay.",
+     "ko": "도쿄에서는 초밥을 매운 고추냉이와 함께 먹어요.",
+     "ja": "とうきょうでは、すしを からい わさびと いっしょに たべます。"
+    }
+   },
+   {
+    "word": "kimbap",
+    "picture": "kimbap",
+    "voice": [
+     "/map/voice/25.json",
+     "kimbap"
+    ],
+    "meaning": {
+     "vi": "kimbap",
+     "ko": "김밥",
+     "ja": "キンパ"
+    },
+    "sentence": {
+     "en": "Families in Seoul take kimbap on picnics.",
+     "vi": "Các gia đình ở Seoul mang kimbap đi dã ngoại.",
+     "ko": "서울 가족들은 소풍 갈 때 김밥을 싸 가요.",
+     "ja": "ソウルの かぞくは、ピクニックに キンパを もって いきます。"
+    }
+   },
+   {
+    "word": "soup",
+    "picture": "soup",
+    "voice": [
+     "/map/voice/25.json",
+     "soup"
+    ],
+    "meaning": {
+     "vi": "canh",
+     "ko": "국",
+     "ja": "スープ"
+    },
+    "sentence": {
+     "en": "On birthdays, families in Seoul eat seaweed soup.",
+     "vi": "Vào ngày sinh nhật, các gia đình ở Seoul ăn canh rong biển.",
+     "ko": "서울 가족들은 생일에 미역국을 먹어요.",
+     "ja": "ソウルの かぞくは、たんじょうびに わかめスープを たべます。"
+    }
+   },
+   {
+    "word": "dumpling",
+    "picture": "dumpling",
+    "voice": [
+     "/map/voice/8.json",
+     "dumpling"
+    ],
+    "meaning": {
+     "vi": "sủi cảo",
+     "ko": "만두",
+     "ja": "ギョーザ"
+    },
+    "sentence": {
+     "en": "Families in Beijing make dumplings for New Year.",
+     "vi": "Các gia đình ở Bắc Kinh làm sủi cảo đón năm mới.",
+     "ko": "베이징 가족들은 설날에 만두를 빚어요.",
+     "ja": "ペキンの かぞくは、おしょうがつに ギョーザを つくります。"
+    }
+   },
+   {
+    "word": "cabbage",
+    "picture": "cabbage",
+    "voice": [
+     "/map/voice/8.json",
+     "cabbage"
+    ],
+    "meaning": {
+     "vi": "bắp cải",
+     "ko": "양배추",
+     "ja": "キャベツ"
+    },
+    "sentence": {
+     "en": "Families in Beijing used to store cabbage for winter.",
+     "vi": "Ngày trước, các gia đình ở Bắc Kinh trữ bắp cải cho mùa đông.",
+     "ko": "옛날 베이징 가족들은 양배추의 친척인 배추를 겨울 동안 쌓아 두고 먹었어요.",
+     "ja": "むかし ペキンの かぞくは、キャベツの なかまの はくさいを ふゆの ために ためていました。"
+    }
+   },
+   {
+    "word": "curry",
+    "picture": "curry",
+    "voice": [
+     "/map/voice/10.json",
+     "curry"
+    ],
+    "meaning": {
+     "vi": "cà ri",
+     "ko": "카레",
+     "ja": "カレー"
+    },
+    "sentence": {
+     "en": "Many families in Nepal eat rice with curry.",
+     "vi": "Nhiều gia đình ở Nepal ăn cơm với cà ri.",
+     "ko": "네팔에는 밥과 카레를 함께 먹는 가족이 많아요.",
+     "ja": "ネパールでは、おおくの かぞくが ごはんと カレーを たべます。"
+    }
+   },
+   {
+    "word": "grape",
+    "picture": "grape",
+    "voice": [
+     "/map/voice/15.json",
+     "grape"
+    ],
+    "meaning": {
+     "vi": "nho",
+     "ko": "포도",
+     "ja": "ブドウ"
+    },
+    "sentence": {
+     "en": "Grapes grow on farms near Cape Town.",
+     "vi": "Nho mọc trong các nông trại gần Cape Town.",
+     "ko": "케이프타운 근처 농장에서는 포도가 자라요.",
+     "ja": "ケープタウンの ちかくの のうじょうでは ブドウが そだちます。"
+    }
+   },
+   {
+    "word": "seaweed",
+    "picture": "seaweed",
+    "voice": [
+     "/map/voice/15.json",
+     "seaweed"
+    ],
+    "meaning": {
+     "vi": "rong biển",
+     "ko": "해초",
+     "ja": "かいそう"
+    },
+    "sentence": {
+     "en": "Tall seaweed forests grow in the sea by Cape Town.",
+     "vi": "Những rừng rong biển cao lớn mọc dưới biển Cape Town.",
+     "ko": "케이프타운 바닷속에는 키 큰 해초 숲이 있어요.",
+     "ja": "ケープタウンの うみの なかには、せの たかい かいそうの もりが あります。"
+    }
+   },
+   {
+    "word": "papaya",
+    "picture": "papaya",
+    "voice": [
+     "/map/voice/16.json",
+     "papaya"
+    ],
+    "meaning": {
+     "vi": "đu đủ",
+     "ko": "파파야",
+     "ja": "パパイヤ"
+    },
+    "sentence": {
+     "en": "Brazil grows lots of sweet papayas.",
+     "vi": "Brazil trồng rất nhiều đu đủ ngọt.",
+     "ko": "브라질에서는 달콤한 파파야가 많이 자라요.",
+     "ja": "ブラジルでは、あまい パパイヤが たくさん そだちます。"
+    }
+   },
+   {
+    "word": "potato",
+    "picture": "potato",
+    "voice": [
+     "/map/voice/18.json",
+     "potato"
+    ],
+    "meaning": {
+     "vi": "khoai tây",
+     "ko": "감자",
+     "ja": "ジャガイモ"
+    },
+    "sentence": {
+     "en": "Peru grows thousands of kinds of potato.",
+     "vi": "Peru trồng hàng nghìn loại khoai tây.",
+     "ko": "페루에는 수천 가지 감자가 있어요.",
+     "ja": "ペルーには、なんぜんしゅるいもの ジャガイモが あります。"
+    }
+   },
+   {
+    "word": "corn",
+    "picture": "corn",
+    "voice": [
+     "/map/voice/18.json",
+     "corn"
+    ],
+    "meaning": {
+     "vi": "ngô",
+     "ko": "옥수수",
+     "ja": "トウモロコシ"
+    },
+    "sentence": {
+     "en": "Peru grows corn in many colors.",
+     "vi": "Peru trồng ngô nhiều màu sắc.",
+     "ko": "페루의 옥수수는 색깔이 여러 가지예요.",
+     "ja": "ペルーの トウモロコシは、いろが たくさん あります。"
+    }
+   },
+   {
+    "word": "sausage",
+    "picture": "sausage",
+    "voice": [
+     "/map/voice/17.json",
+     "sausage"
+    ],
+    "meaning": {
+     "vi": "xúc xích",
+     "ko": "소시지",
+     "ja": "ソーセージ"
+    },
+    "sentence": {
+     "en": "A hot sausage sandwich is a favorite in Buenos Aires.",
+     "vi": "Bánh mì kẹp xúc xích nóng là món được yêu thích ở Buenos Aires.",
+     "ko": "뜨거운 소시지 샌드위치는 부에노스아이레스에서 인기가 많아요.",
+     "ja": "あつあつの ソーセージサンドは ブエノスアイレスで だいにんきです。"
+    }
+   },
+   {
+    "word": "onion",
+    "picture": "onion",
+    "voice": [
+     "/map/voice/18.json",
+     "onion"
+    ],
+    "meaning": {
+     "vi": "hành tây",
+     "ko": "양파",
+     "ja": "タマネギ"
+    },
+    "sentence": {
+     "en": "Lima’s famous fish dish, ceviche, comes with onion.",
+     "vi": "Ceviche, món cá nổi tiếng của Lima, ăn kèm hành tây.",
+     "ko": "리마의 유명한 생선 요리 세비체에는 양파가 들어가요.",
+     "ja": "リマの ゆうめいな さかなりょうり、セビチェには タマネギが はいっています。"
+    }
+   },
+   {
+    "word": "peanut",
+    "picture": "peanut",
+    "voice": [
+     "/map/voice/18.json",
+     "peanut"
+    ],
+    "meaning": {
+     "vi": "lạc",
+     "ko": "땅콩",
+     "ja": "ピーナッツ"
+    },
+    "sentence": {
+     "en": "People in Peru grew peanuts thousands of years ago.",
+     "vi": "Người Peru đã trồng lạc từ hàng nghìn năm trước.",
+     "ko": "페루 사람들은 수천 년 전부터 땅콩을 길렀어요.",
+     "ja": "ペルーの ひとは、なんぜんねんも まえから ピーナッツを そだてていました。"
+    }
+   },
+   {
+    "word": "taco",
+    "picture": "taco",
+    "voice": [
+     "/map/voice/19.json",
+     "taco"
+    ],
+    "meaning": {
+     "vi": "bánh taco",
+     "ko": "타코",
+     "ja": "タコス"
+    },
+    "sentence": {
+     "en": "Tacos are a favorite food in Mexico City.",
+     "vi": "Bánh taco là món được yêu thích ở Mexico City.",
+     "ko": "타코는 멕시코시티에서 인기 있는 음식이에요.",
+     "ja": "タコスは メキシコシティで だいにんきの たべものです。"
+    }
+   },
+   {
+    "word": "avocado",
+    "picture": "avocado",
+    "voice": [
+     "/map/voice/19.json",
+     "avocado"
+    ],
+    "meaning": {
+     "vi": "quả bơ",
+     "ko": "아보카도",
+     "ja": "アボカド"
+    },
+    "sentence": {
+     "en": "Mexico grows more avocados than any other country.",
+     "vi": "Mexico trồng nhiều quả bơ hơn bất kỳ nước nào khác.",
+     "ko": "멕시코는 세계에서 아보카도가 가장 많이 나는 나라예요.",
+     "ja": "メキシコは、せかいで いちばん アボカドが とれる くにです。"
+    }
+   },
+   {
+    "word": "pumpkin",
+    "picture": "pumpkin",
+    "voice": [
+     "/map/voice/19.json",
+     "pumpkin"
+    ],
+    "meaning": {
+     "vi": "bí ngô",
+     "ko": "호박",
+     "ja": "カボチャ"
+    },
+    "sentence": {
+     "en": "People in Mexico have grown pumpkins for thousands of years.",
+     "vi": "Người Mexico đã trồng bí ngô từ hàng nghìn năm nay.",
+     "ko": "멕시코 사람들은 수천 년 동안 호박을 길러 왔어요.",
+     "ja": "メキシコの ひとは、なんぜんねんも カボチャを そだててきました。"
+    }
+   },
+   {
+    "word": "mushroom",
+    "picture": "mushroom",
+    "voice": [
+     "/map/voice/20.json",
+     "mushroom"
+    ],
+    "meaning": {
+     "vi": "nấm",
+     "ko": "버섯",
+     "ja": "きのこ"
+    },
+    "sentence": {
+     "en": "Mushrooms grow in the rainy forests near Vancouver.",
+     "vi": "Nấm mọc trong những khu rừng nhiều mưa gần Vancouver.",
+     "ko": "비가 많이 오는 밴쿠버 근처 숲에서는 버섯이 자라요.",
+     "ja": "あめの おおい バンクーバーの もりでは きのこが そだちます。"
+    }
+   },
+   {
+    "word": "pizza",
+    "picture": "pizza",
+    "voice": [
+     "/map/voice/21.json",
+     "pizza"
+    ],
+    "meaning": {
+     "vi": "pizza",
+     "ko": "피자",
+     "ja": "ピザ"
+    },
+    "sentence": {
+     "en": "New York is famous for big slices of pizza.",
+     "vi": "New York nổi tiếng với những miếng pizza thật to.",
+     "ko": "뉴욕은 커다란 조각 피자로 유명해요.",
+     "ja": "ニューヨークは、おおきな きりみの ピザで ゆうめいです。"
+    }
+   },
+   {
+    "word": "apple",
+    "picture": "apple",
+    "voice": [
+     "/map/voice/21.json",
+     "apple"
+    ],
+    "meaning": {
+     "vi": "quả táo",
+     "ko": "사과",
+     "ja": "りんご"
+    },
+    "sentence": {
+     "en": "New York’s nickname is the Big Apple.",
+     "vi": "Biệt danh của New York là Quả Táo Lớn.",
+     "ko": "뉴욕의 별명은 ‘큰 사과’예요.",
+     "ja": "ニューヨークの あだなは「おおきな りんご」です。"
+    }
+   },
+   {
+    "word": "cheese",
+    "picture": "cheese",
+    "voice": [
+     "/map/voice/22.json",
+     "cheese"
+    ],
+    "meaning": {
+     "vi": "phô mai",
+     "ko": "치즈",
+     "ja": "チーズ"
+    },
+    "sentence": {
+     "en": "France makes hundreds of kinds of cheese.",
+     "vi": "Pháp làm ra hàng trăm loại phô mai.",
+     "ko": "프랑스에서는 수백 가지 치즈를 만들어요.",
+     "ja": "フランスでは、なんびゃくしゅるいもの チーズを つくります。"
+    }
+   },
+   {
+    "word": "tomato",
+    "picture": "tomato",
+    "voice": [
+     "/map/voice/23.json",
+     "tomato"
+    ],
+    "meaning": {
+     "vi": "cà chua",
+     "ko": "토마토",
+     "ja": "トマト"
+    },
+    "sentence": {
+     "en": "Many pasta sauces in Rome are made with tomato.",
+     "vi": "Nhiều loại xốt mì ở Rome được làm từ cà chua.",
+     "ko": "로마의 파스타 소스에는 토마토가 많이 들어가요.",
+     "ja": "ローマの パスタソースには、トマトが よく つかわれます。"
+    }
+   },
+   {
+    "word": "spaghetti",
+    "picture": "spaghetti",
+    "voice": [
+     "/map/voice/23.json",
+     "spaghetti"
+    ],
+    "meaning": {
+     "vi": "mì Ý",
+     "ko": "스파게티",
+     "ja": "スパゲッティ"
+    },
+    "sentence": {
+     "en": "Spaghetti carbonara comes from Rome.",
+     "vi": "Món mì Ý carbonara đến từ Rome.",
+     "ko": "카르보나라 스파게티는 로마에서 왔어요.",
+     "ja": "カルボナーラの スパゲッティは ローマで うまれました。"
+    }
+   },
+   {
+    "word": "basil",
+    "picture": "basil",
+    "voice": [
+     "/map/voice/23.json",
+     "basil"
+    ],
+    "meaning": {
+     "vi": "húng quế",
+     "ko": "바질",
+     "ja": "バジル"
+    },
+    "sentence": {
+     "en": "Fresh basil goes on pasta and pizza in Rome.",
+     "vi": "Ở Rome, húng quế tươi được rắc lên mì và pizza.",
+     "ko": "로마에서는 파스타와 피자에 신선한 바질을 올려요.",
+     "ja": "ローマでは、パスタや ピザに とれたての バジルを のせます。"
+    }
+   },
+   {
+    "word": "garlic",
+    "picture": "garlic",
+    "voice": [
+     "/map/voice/23.json",
+     "garlic"
+    ],
+    "meaning": {
+     "vi": "tỏi",
+     "ko": "마늘",
+     "ja": "ニンニク"
+    },
+    "sentence": {
+     "en": "People in Rome love spaghetti with garlic and oil.",
+     "vi": "Người Rome rất thích mì Ý với tỏi và dầu ô liu.",
+     "ko": "로마 사람들은 마늘과 기름을 넣은 스파게티를 좋아해요.",
+     "ja": "ローマの ひとは、ニンニクと オイルの スパゲッティが だいすきです。"
+    }
+   },
+   {
+    "word": "cake",
+    "picture": "cake",
+    "voice": [
+     "/map/voice/24.json",
+     "cake"
+    ],
+    "meaning": {
+     "vi": "bánh kem",
+     "ko": "케이크",
+     "ja": "ケーキ"
+    },
+    "sentence": {
+     "en": "Princess cake is a famous cake from Sweden.",
+     "vi": "Công Chúa là tên một loại bánh kem nổi tiếng của Thụy Điển.",
+     "ko": "프린세스 케이크는 스웨덴의 유명한 케이크예요.",
+     "ja": "プリンセスケーキは スウェーデンの ゆうめいな おかしです。"
+    }
+   },
+   {
+    "word": "banana",
+    "picture": "banana",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "banana"
+    ],
+    "meaning": {
+     "vi": "chuối",
+     "ko": "바나나",
+     "ja": "バナナ"
+    }
+   },
+   {
+    "word": "steak",
+    "picture": "beefsteak",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "beefsteak"
+    ],
+    "meaning": {
+     "vi": "bít tết",
+     "ko": "스테이크",
+     "ja": "ステーキ"
+    }
+   },
+   {
+    "word": "bell pepper",
+    "picture": "bellpepper",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "bellpepper"
+    ],
+    "meaning": {
+     "vi": "ớt chuông",
+     "ko": "피망",
+     "ja": "ピーマン"
+    }
+   },
+   {
+    "word": "cauliflower",
+    "picture": "broccoli",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "broccoli"
+    ],
+    "meaning": {
+     "vi": "súp lơ trắng",
+     "ko": "콜리플라워",
+     "ja": "カリフラワー"
+    }
+   },
+   {
+    "word": "carrot",
+    "picture": "carrot",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "carrot"
+    ],
+    "meaning": {
+     "vi": "cà rốt",
+     "ko": "당근",
+     "ja": "にんじん"
+    }
+   },
+   {
+    "word": "cherry",
+    "picture": "cherry",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "cherry"
+    ],
+    "meaning": {
+     "vi": "anh đào",
+     "ko": "체리",
+     "ja": "さくらんぼ"
+    }
+   },
+   {
+    "word": "cucumber",
+    "picture": "cucumber",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "cucumber"
+    ],
+    "meaning": {
+     "vi": "dưa chuột",
+     "ko": "오이",
+     "ja": "きゅうり"
+    }
+   },
+   {
+    "word": "donut",
+    "picture": "donut",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "donut"
+    ],
+    "meaning": {
+     "vi": "bánh vòng",
+     "ko": "도넛",
+     "ja": "ドーナツ"
+    }
+   },
+   {
+    "word": "dragon fruit",
+    "picture": "dragonfruit",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "dragonfruit"
+    ],
+    "meaning": {
+     "vi": "thanh long",
+     "ko": "용과",
+     "ja": "ドラゴンフルーツ"
+    }
+   },
+   {
+    "word": "eggplant",
+    "picture": "eggplant",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "eggplant"
+    ],
+    "meaning": {
+     "vi": "cà tím",
+     "ko": "가지",
+     "ja": "なす"
+    }
+   },
+   {
+    "word": "ham",
+    "picture": "ham",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "ham"
+    ],
+    "meaning": {
+     "vi": "giăm bông",
+     "ko": "햄",
+     "ja": "ハム"
+    }
+   },
+   {
+    "word": "hamburger",
+    "picture": "hamburger",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "hamburger"
+    ],
+    "meaning": {
+     "vi": "bánh mì kẹp thịt",
+     "ko": "햄버거",
+     "ja": "ハンバーガー"
+    }
+   },
+   {
+    "word": "hot dog",
+    "picture": "hotdog",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "hotdog"
+    ],
+    "meaning": {
+     "vi": "bánh mì kẹp xúc xích",
+     "ko": "핫도그",
+     "ja": "ホットドッグ"
+    }
+   },
+   {
+    "word": "hot pot",
+    "picture": "hotpot",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "hotpot"
+    ],
+    "meaning": {
+     "vi": "lẩu",
+     "ko": "전골",
+     "ja": "なべ"
+    }
+   },
+   {
+    "word": "ice cream",
+    "picture": "icecream",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "icecream"
+    ],
+    "meaning": {
+     "vi": "kem",
+     "ko": "아이스크림",
+     "ja": "アイスクリーム"
+    }
+   },
+   {
+    "word": "lettuce",
+    "picture": "letture",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "letture"
+    ],
+    "meaning": {
+     "vi": "xà lách",
+     "ko": "상추",
+     "ja": "レタス"
+    }
+   },
+   {
+    "word": "lychee",
+    "picture": "lychee",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "lychee"
+    ],
+    "meaning": {
+     "vi": "vải",
+     "ko": "리치",
+     "ja": "ライチ"
+    }
+   },
+   {
+    "word": "mangosteen",
+    "picture": "mangosteen",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "mangosteen"
+    ],
+    "meaning": {
+     "vi": "măng cụt",
+     "ko": "망고스틴",
+     "ja": "マンゴスチン"
+    }
+   },
+   {
+    "word": "melon",
+    "picture": "melon",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "melon"
+    ],
+    "meaning": {
+     "vi": "dưa lưới",
+     "ko": "멜론",
+     "ja": "メロン"
+    }
+   },
+   {
+    "word": "orange",
+    "picture": "orange",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "orange"
+    ],
+    "meaning": {
+     "vi": "cam",
+     "ko": "오렌지",
+     "ja": "オレンジ"
+    }
+   },
+   {
+    "word": "pea",
+    "picture": "pea",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "pea"
+    ],
+    "meaning": {
+     "vi": "đậu Hà Lan",
+     "ko": "완두콩",
+     "ja": "えんどうまめ"
+    }
+   },
+   {
+    "word": "pineapple",
+    "picture": "pineapple",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "pineapple"
+    ],
+    "meaning": {
+     "vi": "dứa",
+     "ko": "파인애플",
+     "ja": "パイナップル"
+    }
+   },
+   {
+    "word": "pomegranate",
+    "picture": "pomegranate",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "pomegranate"
+    ],
+    "meaning": {
+     "vi": "lựu",
+     "ko": "석류",
+     "ja": "ざくろ"
+    }
+   },
+   {
+    "word": "rice ball",
+    "picture": "riceball",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "riceball"
+    ],
+    "meaning": {
+     "vi": "cơm nắm",
+     "ko": "주먹밥",
+     "ja": "おにぎり"
+    }
+   },
+   {
+    "word": "salad",
+    "picture": "salad",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "salad"
+    ],
+    "meaning": {
+     "vi": "xa lát",
+     "ko": "샐러드",
+     "ja": "サラダ"
+    }
+   },
+   {
+    "word": "sandwich",
+    "picture": "sandwich",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "sandwich"
+    ],
+    "meaning": {
+     "vi": "bánh mì kẹp",
+     "ko": "샌드위치",
+     "ja": "サンドイッチ"
+    }
+   },
+   {
+    "word": "star fruit",
+    "picture": "starfruit",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "starfruit"
+    ],
+    "meaning": {
+     "vi": "khế",
+     "ko": "스타프루트",
+     "ja": "スターフルーツ"
+    }
+   },
+   {
+    "word": "strawberry",
+    "picture": "strawberry",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "strawberry"
+    ],
+    "meaning": {
+     "vi": "dâu tây",
+     "ko": "딸기",
+     "ja": "いちご"
+    }
+   },
+   {
+    "word": "tamarind",
+    "picture": "tamarind",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "tamarind"
+    ],
+    "meaning": {
+     "vi": "me",
+     "ko": "타마린드",
+     "ja": "タマリンド"
+    }
+   },
+   {
+    "word": "watermelon",
+    "picture": "watermelon",
+    "voice": [
+     "/cards/more-voice/food.json",
+     "watermelon"
+    ],
+    "meaning": {
+     "vi": "dưa hấu",
+     "ko": "수박",
+     "ja": "すいか"
+    }
+   }
+  ]
+ },
+ {
+  "id": "people",
+  "color": "#c39bea",
+  "name": {
+   "en": "People",
+   "vi": "Con người",
+   "ko": "사람",
+   "ja": "ひと"
+  },
+  "words": [
+   {
+    "word": "singer",
+    "picture": "singer",
+    "voice": [
+     "/map/voice/5.json",
+     "singer"
+    ],
+    "meaning": {
+     "vi": "ca sĩ",
+     "ko": "가수",
+     "ja": "かしゅ"
+    },
+    "sentence": {
+     "en": "Singers perform at the Sydney Opera House.",
+     "vi": "Các ca sĩ biểu diễn ở Nhà hát Opera Sydney.",
+     "ko": "시드니 오페라 하우스에서는 가수들이 공연해요.",
+     "ja": "シドニーの オペラハウスでは かしゅが うたいます。"
+    }
+   },
+   {
+    "word": "delivery",
+    "picture": "delivery",
+    "voice": [
+     "/map/voice/11.json",
+     "delivery"
+    ],
+    "meaning": {
+     "vi": "giao hàng",
+     "ko": "배달",
+     "ja": "はいたつ"
+    },
+    "sentence": {
+     "en": "Mumbai is famous for its lunch box delivery.",
+     "vi": "Mumbai nổi tiếng với dịch vụ giao hàng cơm hộp.",
+     "ko": "뭄바이는 도시락 배달로 유명해요.",
+     "ja": "ムンバイは、おべんとうの はいたつで ゆうめいです。"
+    }
+   },
+   {
+    "word": "pilot",
+    "picture": "pilot",
+    "voice": [
+     "/map/voice/12.json",
+     "pilot"
+    ],
+    "meaning": {
+     "vi": "phi công",
+     "ko": "조종사",
+     "ja": "パイロット"
+    },
+    "sentence": {
+     "en": "Pilots land at Dubai’s very busy airport.",
+     "vi": "Các phi công hạ cánh xuống sân bay rất đông đúc ở Dubai.",
+     "ko": "아주 바쁜 두바이 공항에는 많은 조종사가 비행기를 착륙시켜요.",
+     "ja": "とても いそがしい ドバイの くうこうには、たくさんの パイロットが やってきます。"
+    }
+   },
+   {
+    "word": "police",
+    "picture": "police",
+    "voice": [
+     "/map/voice/12.json",
+     "police"
+    ],
+    "meaning": {
+     "vi": "cảnh sát",
+     "ko": "경찰",
+     "ja": "けいさつ"
+    },
+    "sentence": {
+     "en": "The police in Dubai have some super-fast cars.",
+     "vi": "Cảnh sát Dubai có những chiếc xe chạy siêu nhanh.",
+     "ko": "두바이 경찰에게는 아주 빠른 차가 있어요.",
+     "ja": "ドバイの けいさつは、とても はやい くるまを もっています。"
+    }
+   },
+   {
+    "word": "farmer",
+    "picture": "farmer",
+    "voice": [
+     "/map/voice/14.json",
+     "farmer"
+    ],
+    "meaning": {
+     "vi": "nông dân",
+     "ko": "농부",
+     "ja": "のうかの ひと"
+    },
+    "sentence": {
+     "en": "Farmers near Nairobi grow tea and coffee.",
+     "vi": "Nông dân gần Nairobi trồng trà và cà phê.",
+     "ko": "나이로비 근처의 농부들은 차와 커피를 길러요.",
+     "ja": "ナイロビの ちかくの のうかの ひとは、おちゃと コーヒーを そだてます。"
+    }
+   },
+   {
+    "word": "dancer",
+    "picture": "dancer",
+    "voice": [
+     "/map/voice/16.json",
+     "dancer"
+    ],
+    "meaning": {
+     "vi": "vũ công",
+     "ko": "무용수",
+     "ja": "ダンサー"
+    },
+    "sentence": {
+     "en": "Dancers fill the streets at Rio’s Carnival.",
+     "vi": "Các vũ công tràn ngập đường phố trong lễ hội Carnival ở Rio.",
+     "ko": "리우 카니발에는 거리마다 무용수가 가득해요.",
+     "ja": "リオの カーニバルでは、まちが ダンサーで いっぱいに なります。"
+    }
+   },
+   {
+    "word": "painter",
+    "picture": "painter",
+    "voice": [
+     "/map/voice/19.json",
+     "painter"
+    ],
+    "meaning": {
+     "vi": "họa sĩ",
+     "ko": "화가",
+     "ja": "がか"
+    },
+    "sentence": {
+     "en": "The painter Frida Kahlo lived in Mexico City.",
+     "vi": "Họa sĩ Frida Kahlo từng sống ở Mexico City.",
+     "ko": "화가 프리다 칼로는 멕시코시티에 살았어요.",
+     "ja": "がかの フリーダ・カーロは メキシコシティに すんでいました。"
+    }
+   },
+   {
+    "word": "chef",
+    "picture": "chef",
+    "voice": [
+     "/map/voice/22.json",
+     "chef"
+    ],
+    "meaning": {
+     "vi": "đầu bếp",
+     "ko": "요리사",
+     "ja": "シェフ"
+    },
+    "sentence": {
+     "en": "Paris is famous for its great chefs.",
+     "vi": "Paris nổi tiếng với những đầu bếp tài ba.",
+     "ko": "파리는 훌륭한 요리사들로 유명해요.",
+     "ja": "パリは すばらしい シェフで ゆうめいです。"
+    }
+   },
+   {
+    "word": "astronaut",
+    "picture": "astronaut",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "astronaut"
+    ],
+    "meaning": {
+     "vi": "phi hành gia",
+     "ko": "우주비행사",
+     "ja": "うちゅうひこうし"
+    }
+   },
+   {
+    "word": "barber",
+    "picture": "barber",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "barber"
+    ],
+    "meaning": {
+     "vi": "thợ cắt tóc",
+     "ko": "이발사",
+     "ja": "りはつし"
+    }
+   },
+   {
+    "word": "detective",
+    "picture": "detective",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "detective"
+    ],
+    "meaning": {
+     "vi": "thám tử",
+     "ko": "탐정",
+     "ja": "たんてい"
+    }
+   },
+   {
+    "word": "doctor",
+    "picture": "doctor",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "doctor"
+    ],
+    "meaning": {
+     "vi": "bác sĩ",
+     "ko": "의사",
+     "ja": "おいしゃさん"
+    }
+   },
+   {
+    "word": "engineer",
+    "picture": "engineer",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "engineer"
+    ],
+    "meaning": {
+     "vi": "kỹ sư",
+     "ko": "엔지니어",
+     "ja": "エンジニア"
+    }
+   },
+   {
+    "word": "firefighter",
+    "picture": "fireman",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "fireman"
+    ],
+    "meaning": {
+     "vi": "lính cứu hỏa",
+     "ko": "소방관",
+     "ja": "しょうぼうし"
+    }
+   },
+   {
+    "word": "flight attendant",
+    "picture": "flightattendant",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "flightattendant"
+    ],
+    "meaning": {
+     "vi": "tiếp viên hàng không",
+     "ko": "승무원",
+     "ja": "きゃくしつじょうむいん"
+    }
+   },
+   {
+    "word": "lawyer",
+    "picture": "lawyer",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "lawyer"
+    ],
+    "meaning": {
+     "vi": "luật sư",
+     "ko": "변호사",
+     "ja": "べんごし"
+    }
+   },
+   {
+    "word": "magician",
+    "picture": "magician",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "magician"
+    ],
+    "meaning": {
+     "vi": "ảo thuật gia",
+     "ko": "마술사",
+     "ja": "マジシャン"
+    }
+   },
+   {
+    "word": "nurse",
+    "picture": "nurse",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "nurse"
+    ],
+    "meaning": {
+     "vi": "y tá",
+     "ko": "간호사",
+     "ja": "かんごし"
+    }
+   },
+   {
+    "word": "photographer",
+    "picture": "photograher",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "photograher"
+    ],
+    "meaning": {
+     "vi": "nhiếp ảnh gia",
+     "ko": "사진작가",
+     "ja": "しゃしんか"
+    }
+   },
+   {
+    "word": "student",
+    "picture": "student",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "student"
+    ],
+    "meaning": {
+     "vi": "học sinh",
+     "ko": "학생",
+     "ja": "せいと"
+    }
+   },
+   {
+    "word": "teacher",
+    "picture": "teacher",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "teacher"
+    ],
+    "meaning": {
+     "vi": "cô giáo",
+     "ko": "선생님",
+     "ja": "せんせい"
+    }
+   },
+   {
+    "word": "worker",
+    "picture": "worker",
+    "voice": [
+     "/cards/more-voice/people.json",
+     "worker"
+    ],
+    "meaning": {
+     "vi": "công nhân",
+     "ko": "일꾼",
+     "ja": "さぎょういん"
+    }
+   }
+  ]
+ },
+ {
+  "id": "body",
+  "color": "#e79ab5",
+  "name": {
+   "en": "Body",
+   "vi": "Cơ thể",
+   "ko": "몸",
+   "ja": "からだ"
+  },
+  "words": [
+   {
+    "word": "leg",
+    "picture": "leg",
+    "voice": [
+     "/map/voice/17.json",
+     "leg"
+    ],
+    "meaning": {
+     "vi": "chân",
+     "ko": "다리",
+     "ja": "あし"
+    },
+    "sentence": {
+     "en": "Tango dancers in Buenos Aires move their legs very fast.",
+     "vi": "Vũ công tango ở Buenos Aires đá chân rất nhanh.",
+     "ko": "부에노스아이레스의 탱고 무용수는 다리를 아주 빨리 움직여요.",
+     "ja": "ブエノスアイレスの タンゴの ダンサーは、あしを とても はやく うごかします。"
+    }
+   },
+   {
+    "word": "arm",
+    "picture": "arm",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "arm"
+    ],
+    "meaning": {
+     "vi": "cánh tay",
+     "ko": "팔",
+     "ja": "うで"
+    }
+   },
+   {
+    "word": "back",
+    "picture": "back",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "back"
+    ],
+    "meaning": {
+     "vi": "lưng",
+     "ko": "등",
+     "ja": "せなか"
+    }
+   },
+   {
+    "word": "belly",
+    "picture": "belly",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "belly"
+    ],
+    "meaning": {
+     "vi": "bụng",
+     "ko": "배",
+     "ja": "おなか"
+    }
+   },
+   {
+    "word": "bone",
+    "picture": "bone",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "bone"
+    ],
+    "meaning": {
+     "vi": "xương",
+     "ko": "뼈",
+     "ja": "ほね"
+    }
+   },
+   {
+    "word": "brain",
+    "picture": "brain",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "brain"
+    ],
+    "meaning": {
+     "vi": "não",
+     "ko": "뇌",
+     "ja": "のう"
+    }
+   },
+   {
+    "word": "ear",
+    "picture": "ear",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "ear"
+    ],
+    "meaning": {
+     "vi": "tai",
+     "ko": "귀",
+     "ja": "みみ"
+    }
+   },
+   {
+    "word": "elbow",
+    "picture": "elbow",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "elbow"
+    ],
+    "meaning": {
+     "vi": "khuỷu tay",
+     "ko": "팔꿈치",
+     "ja": "ひじ"
+    }
+   },
+   {
+    "word": "eye",
+    "picture": "eye",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "eye"
+    ],
+    "meaning": {
+     "vi": "mắt",
+     "ko": "눈",
+     "ja": "め"
+    }
+   },
+   {
+    "word": "foot",
+    "picture": "foot",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "foot"
+    ],
+    "meaning": {
+     "vi": "bàn chân",
+     "ko": "발",
+     "ja": "あし"
+    }
+   },
+   {
+    "word": "hair",
+    "picture": "hair",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "hair"
+    ],
+    "meaning": {
+     "vi": "tóc",
+     "ko": "머리카락",
+     "ja": "かみのけ"
+    }
+   },
+   {
+    "word": "hand",
+    "picture": "hand",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "hand"
+    ],
+    "meaning": {
+     "vi": "bàn tay",
+     "ko": "손",
+     "ja": "て"
+    }
+   },
+   {
+    "word": "head",
+    "picture": "head",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "head"
+    ],
+    "meaning": {
+     "vi": "đầu",
+     "ko": "머리",
+     "ja": "あたま"
+    }
+   },
+   {
+    "word": "heart",
+    "picture": "heart",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "heart"
+    ],
+    "meaning": {
+     "vi": "trái tim",
+     "ko": "심장",
+     "ja": "しんぞう"
+    }
+   },
+   {
+    "word": "knee",
+    "picture": "knee",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "knee"
+    ],
+    "meaning": {
+     "vi": "đầu gối",
+     "ko": "무릎",
+     "ja": "ひざ"
+    }
+   },
+   {
+    "word": "lips",
+    "picture": "lips",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "lips"
+    ],
+    "meaning": {
+     "vi": "môi",
+     "ko": "입술",
+     "ja": "くちびる"
+    }
+   },
+   {
+    "word": "mouth",
+    "picture": "mouth",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "mouth"
+    ],
+    "meaning": {
+     "vi": "miệng",
+     "ko": "입",
+     "ja": "くち"
+    }
+   },
+   {
+    "word": "neck",
+    "picture": "neck",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "neck"
+    ],
+    "meaning": {
+     "vi": "cổ",
+     "ko": "목",
+     "ja": "くび"
+    }
+   },
+   {
+    "word": "nose",
+    "picture": "nose",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "nose"
+    ],
+    "meaning": {
+     "vi": "mũi",
+     "ko": "코",
+     "ja": "はな"
+    }
+   },
+   {
+    "word": "shoulder",
+    "picture": "shoulder",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "shoulder"
+    ],
+    "meaning": {
+     "vi": "vai",
+     "ko": "어깨",
+     "ja": "かた"
+    }
+   },
+   {
+    "word": "tongue",
+    "picture": "tongue",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "tongue"
+    ],
+    "meaning": {
+     "vi": "lưỡi",
+     "ko": "혀",
+     "ja": "した"
+    }
+   },
+   {
+    "word": "tooth",
+    "picture": "tooth",
+    "voice": [
+     "/cards/more-voice/body.json",
+     "tooth"
+    ],
+    "meaning": {
+     "vi": "răng",
+     "ko": "이",
+     "ja": "は"
+    }
+   }
+  ]
+ },
+ {
+  "id": "clothes",
+  "color": "#ffd34a",
+  "name": {
+   "en": "Clothes",
+   "vi": "Quần áo",
+   "ko": "옷",
+   "ja": "ふく"
+  },
+  "words": [
+   {
+    "word": "shoes",
+    "picture": "shoes",
+    "voice": [
+     "/map/voice/2.json",
+     "shoes"
+    ],
+    "meaning": {
+     "vi": "giày",
+     "ko": "신발",
+     "ja": "くつ"
+    },
+    "sentence": {
+     "en": "Marikina, next to Manila, is famous for making shoes.",
+     "vi": "Marikina, ngay cạnh Manila, nổi tiếng về nghề làm giày.",
+     "ko": "마닐라 옆 마리키나는 신발을 만드는 곳으로 유명해요.",
+     "ja": "マニラの となりの マリキナは、くつづくりで ゆうめいです。"
+    }
+   },
+   {
+    "word": "hat",
+    "picture": "hat",
+    "voice": [
+     "/map/voice/4.json",
+     "hat"
+    ],
+    "meaning": {
+     "vi": "mũ",
+     "ko": "모자",
+     "ja": "ぼうし"
+    },
+    "sentence": {
+     "en": "Perth is very sunny, so wear a hat.",
+     "vi": "Perth nắng lắm, nhớ đội mũ nhé.",
+     "ko": "퍼스는 햇볕이 강하니까 모자를 쓰세요.",
+     "ja": "パースは ひざしが つよいので、ぼうしを かぶりましょう。"
+    }
+   },
+   {
+    "word": "jacket",
+    "picture": "jacket",
+    "voice": [
+     "/map/voice/6.json",
+     "jacket"
+    ],
+    "meaning": {
+     "vi": "áo khoác",
+     "ko": "재킷",
+     "ja": "ジャケット"
+    },
+    "sentence": {
+     "en": "Auckland’s weather changes fast, so bring a jacket.",
+     "vi": "Thời tiết Auckland thay đổi rất nhanh, nhớ mang áo khoác nhé.",
+     "ko": "오클랜드는 날씨가 금방 바뀌니까 재킷을 챙기세요.",
+     "ja": "オークランドの てんきは すぐ かわるので、ジャケットを もっていきましょう。"
+    }
+   },
+   {
+    "word": "necklace",
+    "picture": "necklace",
+    "voice": [
+     "/map/voice/11.json",
+     "necklace"
+    ],
+    "meaning": {
+     "vi": "vòng cổ",
+     "ko": "목걸이",
+     "ja": "ネックレス"
+    },
+    "sentence": {
+     "en": "A curved, shining road in Mumbai is called the Queen’s Necklace.",
+     "vi": "Một con đường cong lấp lánh ở Mumbai được gọi là Vòng Cổ Nữ Hoàng.",
+     "ko": "뭄바이의 반짝이는 굽은 길은 ‘여왕의 목걸이’라고 불려요.",
+     "ja": "ムンバイの きらきら ひかる みちは「じょおうの ネックレス」と よばれます。"
+    }
+   },
+   {
+    "word": "bracelet",
+    "picture": "bracelet",
+    "voice": [
+     "/map/voice/14.json",
+     "bracelet"
+    ],
+    "meaning": {
+     "vi": "vòng tay",
+     "ko": "팔찌",
+     "ja": "ブレスレット"
+    },
+    "sentence": {
+     "en": "Maasai people in Kenya make bright bead bracelets.",
+     "vi": "Người Maasai ở Kenya làm vòng tay hạt cườm rực rỡ.",
+     "ko": "케냐의 마사이 사람들은 밝은색 구슬 팔찌를 만들어요.",
+     "ja": "ケニアの マサイの ひとは、あかるい いろの ビーズの ブレスレットを つくります。"
+    }
+   },
+   {
+    "word": "shorts",
+    "picture": "shorts",
+    "voice": [
+     "/map/voice/16.json",
+     "shorts"
+    ],
+    "meaning": {
+     "vi": "quần đùi",
+     "ko": "반바지",
+     "ja": "ショートパンツ"
+    },
+    "sentence": {
+     "en": "Rio is hot, so people wear shorts.",
+     "vi": "Rio nóng lắm, nên mọi người hay mặc quần đùi.",
+     "ko": "리우는 더워서 사람들이 반바지를 입어요.",
+     "ja": "リオは あついので、みんな ショートパンツを はきます。"
+    }
+   },
+   {
+    "word": "glove",
+    "picture": "glove",
+    "voice": [
+     "/map/voice/20.json",
+     "glove"
+    ],
+    "meaning": {
+     "vi": "găng tay",
+     "ko": "장갑",
+     "ja": "てぶくろ"
+    },
+    "sentence": {
+     "en": "Mountains near Vancouver get snow, so wear gloves.",
+     "vi": "Núi gần Vancouver có tuyết, nhớ đeo găng tay nhé.",
+     "ko": "밴쿠버 근처 산에는 눈이 오니까 장갑을 끼세요.",
+     "ja": "バンクーバーの ちかくの やまは ゆきが ふるので、てぶくろを しましょう。"
+    }
+   },
+   {
+    "word": "skirt",
+    "picture": "skirt",
+    "voice": [
+     "/map/voice/22.json",
+     "skirt"
+    ],
+    "meaning": {
+     "vi": "chân váy",
+     "ko": "치마",
+     "ja": "スカート"
+    },
+    "sentence": {
+     "en": "Paris is famous for fashion, like this skirt.",
+     "vi": "Paris nổi tiếng về thời trang, như chiếc chân váy này.",
+     "ko": "파리는 이런 치마 같은 패션으로 유명해요.",
+     "ja": "パリは、この スカートのような ファッションで ゆうめいです。"
+    }
+   },
+   {
+    "word": "socks",
+    "picture": "socks",
+    "voice": [
+     "/map/voice/24.json",
+     "socks"
+    ],
+    "meaning": {
+     "vi": "tất",
+     "ko": "양말",
+     "ja": "くつした"
+    },
+    "sentence": {
+     "en": "Stockholm’s winters are cold, so wear warm socks.",
+     "vi": "Mùa đông ở Stockholm lạnh lắm, nhớ đi tất ấm nhé.",
+     "ko": "스톡홀름의 겨울은 추우니까 따뜻한 양말을 신으세요.",
+     "ja": "ストックホルムの ふゆは さむいので、あたたかい くつしたを はきましょう。"
+    }
+   },
+   {
+    "word": "glasses",
+    "picture": "glasses",
+    "voice": [
+     "/cards/more-voice/clothes.json",
+     "glasses"
+    ],
+    "meaning": {
+     "vi": "kính",
+     "ko": "안경",
+     "ja": "めがね"
+    }
+   },
+   {
+    "word": "shoulder bag",
+    "picture": "shoulderbag",
+    "voice": [
+     "/cards/more-voice/clothes.json",
+     "shoulderbag"
+    ],
+    "meaning": {
+     "vi": "túi đeo vai",
+     "ko": "숄더백",
+     "ja": "ショルダーバッグ"
+    }
+   },
+   {
+    "word": "T-shirt",
+    "picture": "tshirt",
+    "voice": [
+     "/cards/more-voice/clothes.json",
+     "tshirt"
+    ],
+    "meaning": {
+     "vi": "áo thun",
+     "ko": "티셔츠",
+     "ja": "Tシャツ"
+    }
+   },
+   {
+    "word": "wallet",
+    "picture": "wallet",
+    "voice": [
+     "/cards/more-voice/clothes.json",
+     "wallet"
+    ],
+    "meaning": {
+     "vi": "ví",
+     "ko": "지갑",
+     "ja": "さいふ"
+    }
+   },
+   {
+    "word": "watch",
+    "picture": "watch",
+    "voice": [
+     "/cards/more-voice/clothes.json",
+     "watch"
+    ],
+    "meaning": {
+     "vi": "đồng hồ đeo tay",
+     "ko": "손목시계",
+     "ja": "うでどけい"
+    }
+   }
+  ]
+ },
+ {
+  "id": "things",
+  "color": "#5fb0d6",
+  "name": {
+   "en": "Things",
+   "vi": "Đồ vật",
+   "ko": "물건",
+   "ja": "もの"
+  },
+  "words": [
+   {
+    "word": "chair",
+    "picture": "chair",
+    "voice": [
+     "/map/voice/1.json",
+     "chair"
+    ],
+    "meaning": {
+     "vi": "ghế",
+     "ko": "의자",
+     "ja": "いす"
+    },
+    "sentence": {
+     "en": "People in Hanoi eat street food on tiny chairs.",
+     "vi": "Ở Hà Nội, mọi người ngồi ghế nhỏ xíu để ăn quà vặt trên phố.",
+     "ko": "하노이 사람들은 아주 작은 의자에 앉아 길거리 음식을 먹어요.",
+     "ja": "ハノイの ひとは、ちいさな いすに すわって やたいの ごはんを たべます。"
+    }
+   },
+   {
+    "word": "camera",
+    "picture": "camera",
+    "voice": [
+     "/map/voice/7.json",
+     "camera"
+    ],
+    "meaning": {
+     "vi": "máy ảnh",
+     "ko": "카메라",
+     "ja": "カメラ"
+    },
+    "sentence": {
+     "en": "Famous camera makers come from Tokyo.",
+     "vi": "Nhiều hãng máy ảnh nổi tiếng đến từ Tokyo.",
+     "ko": "유명한 카메라 회사들이 도쿄에 있어요.",
+     "ja": "とうきょうには、ゆうめいな カメラの かいしゃが あります。"
+    }
+   },
+   {
+    "word": "backpack",
+    "picture": "backpack",
+    "voice": [
+     "/map/voice/25.json",
+     "backpack"
+    ],
+    "meaning": {
+     "vi": "ba lô",
+     "ko": "배낭",
+     "ja": "リュック"
+    },
+    "sentence": {
+     "en": "People in Seoul take a backpack and hike in the mountains.",
+     "vi": "Người Seoul đeo ba lô đi leo núi.",
+     "ko": "서울 사람들은 배낭을 메고 산에 올라요.",
+     "ja": "ソウルの ひとは、リュックを せおって やまに のぼります。"
+    }
+   },
+   {
+    "word": "teapot",
+    "picture": "teapot",
+    "voice": [
+     "/map/voice/8.json",
+     "teapot"
+    ],
+    "meaning": {
+     "vi": "ấm trà",
+     "ko": "찻주전자",
+     "ja": "ティーポット"
+    },
+    "sentence": {
+     "en": "Tea houses in Beijing pour tea from a teapot.",
+     "vi": "Các quán trà ở Bắc Kinh rót trà từ ấm trà.",
+     "ko": "베이징 찻집에서는 찻주전자로 차를 따라 줘요.",
+     "ja": "ペキンの おちゃの みせでは、ティーポットで おちゃを いれます。"
+    }
+   },
+   {
+    "word": "carpet",
+    "picture": "carpet",
+    "voice": [
+     "/map/voice/9.json",
+     "carpet"
+    ],
+    "meaning": {
+     "vi": "thảm",
+     "ko": "카펫",
+     "ja": "じゅうたん"
+    },
+    "sentence": {
+     "en": "Round Mongolian tents have warm carpets inside.",
+     "vi": "Trong lều tròn của người Mông Cổ có trải thảm ấm.",
+     "ko": "몽골의 둥근 천막집 안에는 따뜻한 카펫이 깔려 있어요.",
+     "ja": "モンゴルの まるい テントの なかには、あたたかい じゅうたんが あります。"
+    }
+   },
+   {
+    "word": "lamp",
+    "picture": "lamp",
+    "voice": [
+     "/map/voice/13.json",
+     "lamp"
+    ],
+    "meaning": {
+     "vi": "đèn",
+     "ko": "램프",
+     "ja": "ランプ"
+    },
+    "sentence": {
+     "en": "Colorful lamps glow in Cairo’s old market.",
+     "vi": "Những chiếc đèn đủ màu tỏa sáng trong khu chợ cổ ở Cairo.",
+     "ko": "카이로의 오래된 시장에는 알록달록한 램프가 빛나요.",
+     "ja": "カイロの ふるい いちばでは、いろとりどりの ランプが ひかります。"
+    }
+   },
+   {
+    "word": "mirror",
+    "picture": "mirror",
+    "voice": [
+     "/map/voice/13.json",
+     "mirror"
+    ],
+    "meaning": {
+     "vi": "gương",
+     "ko": "거울",
+     "ja": "かがみ"
+    },
+    "sentence": {
+     "en": "People in ancient Egypt used shiny metal mirrors.",
+     "vi": "Người Ai Cập cổ đại soi gương làm bằng kim loại sáng bóng.",
+     "ko": "고대 이집트 사람들은 반짝이는 금속 거울을 썼어요.",
+     "ja": "おおむかしの エジプトの ひとは、ぴかぴかの きんぞくの かがみを つかいました。"
+    }
+   },
+   {
+    "word": "table",
+    "picture": "table",
+    "voice": [
+     "/map/voice/15.json",
+     "table"
+    ],
+    "meaning": {
+     "vi": "cái bàn",
+     "ko": "탁자",
+     "ja": "テーブル"
+    },
+    "sentence": {
+     "en": "Cape Town’s Table Mountain is flat like a table.",
+     "vi": "Núi Bàn ở Cape Town phẳng như cái bàn.",
+     "ko": "케이프타운의 테이블산은 탁자처럼 평평해요.",
+     "ja": "ケープタウンの テーブルマウンテンは、テーブルみたいに たいらです。"
+    }
+   },
+   {
+    "word": "book",
+    "picture": "book",
+    "voice": [
+     "/map/voice/17.json",
+     "book"
+    ],
+    "meaning": {
+     "vi": "sách",
+     "ko": "책",
+     "ja": "ほん"
+    },
+    "sentence": {
+     "en": "Buenos Aires has a bookshop in an old theater.",
+     "vi": "Buenos Aires có một hiệu sách nằm trong nhà hát cũ.",
+     "ko": "부에노스아이레스에는 오래된 극장 안에 책을 파는 서점이 있어요.",
+     "ja": "ブエノスアイレスには、ふるい げきじょうの なかに ほんの おみせが あります。"
+    }
+   },
+   {
+    "word": "umbrella",
+    "picture": "umbrella",
+    "voice": [
+     "/map/voice/20.json",
+     "umbrella"
+    ],
+    "meaning": {
+     "vi": "ô",
+     "ko": "우산",
+     "ja": "かさ"
+    },
+    "sentence": {
+     "en": "It rains a lot in Vancouver. Take an umbrella!",
+     "vi": "Vancouver mưa nhiều lắm. Nhớ mang ô nhé!",
+     "ko": "밴쿠버에는 비가 많이 와요. 우산을 챙기세요!",
+     "ja": "バンクーバーは あめが おおい まちです。かさを もっていきましょう！"
+    }
+   },
+   {
+    "word": "glass",
+    "picture": "glass",
+    "voice": [
+     "/map/voice/22.json",
+     "glass"
+    ],
+    "meaning": {
+     "vi": "kính",
+     "ko": "유리",
+     "ja": "ガラス"
+    },
+    "sentence": {
+     "en": "The Louvre museum in Paris has a glass pyramid.",
+     "vi": "Bảo tàng Louvre ở Paris có một kim tự tháp bằng kính.",
+     "ko": "파리의 루브르 박물관에는 유리 피라미드가 있어요.",
+     "ja": "パリの ルーブルびじゅつかんには、ガラスの ピラミッドが あります。"
+    }
+   },
+   {
+    "word": "candle",
+    "picture": "candle",
+    "voice": [
+     "/map/voice/24.json",
+     "candle"
+    ],
+    "meaning": {
+     "vi": "nến",
+     "ko": "촛불",
+     "ja": "ろうそく"
+    },
+    "sentence": {
+     "en": "In December, Swedish children sing by candle light.",
+     "vi": "Tháng 12, trẻ em Thụy Điển hát dưới ánh nến.",
+     "ko": "12월이면 스웨덴 아이들은 촛불을 켜고 노래해요.",
+     "ja": "12がつに、スウェーデンの こどもは ろうそくの あかりで うたいます。"
+    }
+   },
+   {
+    "word": "bed",
+    "picture": "bed",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "bed"
+    ],
+    "meaning": {
+     "vi": "giường",
+     "ko": "침대",
+     "ja": "ベッド"
+    }
+   },
+   {
+    "word": "blanket",
+    "picture": "blanket",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "blanket"
+    ],
+    "meaning": {
+     "vi": "chăn",
+     "ko": "담요",
+     "ja": "もうふ"
+    }
+   },
+   {
+    "word": "bookshelf",
+    "picture": "bookshelf",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "bookshelf"
+    ],
+    "meaning": {
+     "vi": "kệ sách",
+     "ko": "책장",
+     "ja": "ほんだな"
+    }
+   },
+   {
+    "word": "bottle",
+    "picture": "bottle",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "bottle"
+    ],
+    "meaning": {
+     "vi": "cái chai",
+     "ko": "병",
+     "ja": "びん"
+    }
+   },
+   {
+    "word": "box",
+    "picture": "box",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "box"
+    ],
+    "meaning": {
+     "vi": "hộp",
+     "ko": "상자",
+     "ja": "はこ"
+    }
+   },
+   {
+    "word": "broom",
+    "picture": "broom",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "broom"
+    ],
+    "meaning": {
+     "vi": "chổi",
+     "ko": "빗자루",
+     "ja": "ほうき"
+    }
+   },
+   {
+    "word": "calendar",
+    "picture": "calendar",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "calendar"
+    ],
+    "meaning": {
+     "vi": "lịch",
+     "ko": "달력",
+     "ja": "カレンダー"
+    }
+   },
+   {
+    "word": "hairbrush",
+    "picture": "comb",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "comb"
+    ],
+    "meaning": {
+     "vi": "lược chải tóc",
+     "ko": "머리빗",
+     "ja": "ヘアブラシ"
+    }
+   },
+   {
+    "word": "compass",
+    "picture": "compass",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "compass"
+    ],
+    "meaning": {
+     "vi": "com pa",
+     "ko": "컴퍼스",
+     "ja": "コンパス"
+    }
+   },
+   {
+    "word": "curtain",
+    "picture": "curtain",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "curtain"
+    ],
+    "meaning": {
+     "vi": "rèm cửa",
+     "ko": "커튼",
+     "ja": "カーテン"
+    }
+   },
+   {
+    "word": "desk lamp",
+    "picture": "desklamp",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "desklamp"
+    ],
+    "meaning": {
+     "vi": "đèn bàn",
+     "ko": "책상 스탠드",
+     "ja": "つくえの ライト"
+    }
+   },
+   {
+    "word": "fan",
+    "picture": "fan",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "fan"
+    ],
+    "meaning": {
+     "vi": "quạt",
+     "ko": "선풍기",
+     "ja": "せんぷうき"
+    }
+   },
+   {
+    "word": "flashlight",
+    "picture": "flashlight",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "flashlight"
+    ],
+    "meaning": {
+     "vi": "đèn pin",
+     "ko": "손전등",
+     "ja": "かいちゅうでんとう"
+    }
+   },
+   {
+    "word": "hammer",
+    "picture": "hammer",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "hammer"
+    ],
+    "meaning": {
+     "vi": "búa",
+     "ko": "망치",
+     "ja": "かなづち"
+    }
+   },
+   {
+    "word": "hanger",
+    "picture": "hanger",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "hanger"
+    ],
+    "meaning": {
+     "vi": "móc áo",
+     "ko": "옷걸이",
+     "ja": "ハンガー"
+    }
+   },
+   {
+    "word": "headphones",
+    "picture": "headphone",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "headphone"
+    ],
+    "meaning": {
+     "vi": "tai nghe",
+     "ko": "헤드폰",
+     "ja": "ヘッドホン"
+    }
+   },
+   {
+    "word": "hourglass",
+    "picture": "hourglass",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "hourglass"
+    ],
+    "meaning": {
+     "vi": "đồng hồ cát",
+     "ko": "모래시계",
+     "ja": "すなどけい"
+    }
+   },
+   {
+    "word": "key",
+    "picture": "key",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "key"
+    ],
+    "meaning": {
+     "vi": "chìa khóa",
+     "ko": "열쇠",
+     "ja": "かぎ"
+    }
+   },
+   {
+    "word": "ladder",
+    "picture": "ladder",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "ladder"
+    ],
+    "meaning": {
+     "vi": "cái thang",
+     "ko": "사다리",
+     "ja": "はしご"
+    }
+   },
+   {
+    "word": "lock",
+    "picture": "lock",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "lock"
+    ],
+    "meaning": {
+     "vi": "ổ khóa",
+     "ko": "자물쇠",
+     "ja": "じょう"
+    }
+   },
+   {
+    "word": "magnifying glass",
+    "picture": "magnifier",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "magnifier"
+    ],
+    "meaning": {
+     "vi": "kính lúp",
+     "ko": "돋보기",
+     "ja": "むしめがね"
+    }
+   },
+   {
+    "word": "megaphone",
+    "picture": "megaphone",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "megaphone"
+    ],
+    "meaning": {
+     "vi": "loa cầm tay",
+     "ko": "확성기",
+     "ja": "メガホン"
+    }
+   },
+   {
+    "word": "mop",
+    "picture": "mop-1",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "mop-1"
+    ],
+    "meaning": {
+     "vi": "cây lau nhà",
+     "ko": "대걸레",
+     "ja": "モップ"
+    }
+   },
+   {
+    "word": "pen",
+    "picture": "pen",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "pen"
+    ],
+    "meaning": {
+     "vi": "bút mực",
+     "ko": "펜",
+     "ja": "ペン"
+    }
+   },
+   {
+    "word": "pencil",
+    "picture": "pencil",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "pencil"
+    ],
+    "meaning": {
+     "vi": "bút chì",
+     "ko": "연필",
+     "ja": "えんぴつ"
+    }
+   },
+   {
+    "word": "pillow",
+    "picture": "pillow",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "pillow"
+    ],
+    "meaning": {
+     "vi": "gối",
+     "ko": "베개",
+     "ja": "まくら"
+    }
+   },
+   {
+    "word": "plate",
+    "picture": "plate",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "plate"
+    ],
+    "meaning": {
+     "vi": "cái đĩa",
+     "ko": "접시",
+     "ja": "おさら"
+    }
+   },
+   {
+    "word": "scissors",
+    "picture": "scissors",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "scissors"
+    ],
+    "meaning": {
+     "vi": "kéo",
+     "ko": "가위",
+     "ja": "はさみ"
+    }
+   },
+   {
+    "word": "shampoo",
+    "picture": "shampoo",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "shampoo"
+    ],
+    "meaning": {
+     "vi": "dầu gội",
+     "ko": "샴푸",
+     "ja": "シャンプー"
+    }
+   },
+   {
+    "word": "sink",
+    "picture": "sink",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "sink"
+    ],
+    "meaning": {
+     "vi": "bồn rửa",
+     "ko": "세면대",
+     "ja": "せんめんだい"
+    }
+   },
+   {
+    "word": "soap",
+    "picture": "soap",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "soap"
+    ],
+    "meaning": {
+     "vi": "xà phòng",
+     "ko": "비누",
+     "ja": "せっけん"
+    }
+   },
+   {
+    "word": "sofa",
+    "picture": "sofa",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "sofa"
+    ],
+    "meaning": {
+     "vi": "ghế sô pha",
+     "ko": "소파",
+     "ja": "ソファ"
+    }
+   },
+   {
+    "word": "speaker",
+    "picture": "speaker",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "speaker"
+    ],
+    "meaning": {
+     "vi": "loa",
+     "ko": "스피커",
+     "ja": "スピーカー"
+    }
+   },
+   {
+    "word": "tablecloth",
+    "picture": "tablecloth",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "tablecloth"
+    ],
+    "meaning": {
+     "vi": "khăn trải bàn",
+     "ko": "식탁보",
+     "ja": "テーブルクロス"
+    }
+   },
+   {
+    "word": "teacup",
+    "picture": "teacup",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "teacup"
+    ],
+    "meaning": {
+     "vi": "tách trà",
+     "ko": "찻잔",
+     "ja": "ティーカップ"
+    }
+   },
+   {
+    "word": "telephone",
+    "picture": "telephone",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "telephone"
+    ],
+    "meaning": {
+     "vi": "điện thoại",
+     "ko": "전화기",
+     "ja": "でんわ"
+    }
+   },
+   {
+    "word": "television",
+    "picture": "television",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "television"
+    ],
+    "meaning": {
+     "vi": "tivi",
+     "ko": "텔레비전",
+     "ja": "テレビ"
+    }
+   },
+   {
+    "word": "tissue",
+    "picture": "tissue",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "tissue"
+    ],
+    "meaning": {
+     "vi": "khăn giấy",
+     "ko": "휴지",
+     "ja": "ティッシュ"
+    }
+   },
+   {
+    "word": "toothbrush",
+    "picture": "toothbrush",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "toothbrush"
+    ],
+    "meaning": {
+     "vi": "bàn chải đánh răng",
+     "ko": "칫솔",
+     "ja": "はブラシ"
+    }
+   },
+   {
+    "word": "toothpaste",
+    "picture": "toothpaste",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "toothpaste"
+    ],
+    "meaning": {
+     "vi": "kem đánh răng",
+     "ko": "치약",
+     "ja": "はみがきこ"
+    }
+   },
+   {
+    "word": "towel",
+    "picture": "towel",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "towel"
+    ],
+    "meaning": {
+     "vi": "khăn tắm",
+     "ko": "수건",
+     "ja": "タオル"
+    }
+   },
+   {
+    "word": "trash can",
+    "picture": "trashcan",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "trashcan"
+    ],
+    "meaning": {
+     "vi": "thùng rác",
+     "ko": "쓰레기통",
+     "ja": "ごみばこ"
+    }
+   },
+   {
+    "word": "window",
+    "picture": "window",
+    "voice": [
+     "/cards/more-voice/things.json",
+     "window"
+    ],
+    "meaning": {
+     "vi": "cửa sổ",
+     "ko": "창문",
+     "ja": "まど"
+    }
+   }
+  ]
+ },
+ {
+  "id": "places",
+  "color": "#ffb14d",
+  "name": {
+   "en": "Places",
+   "vi": "Nơi chốn",
+   "ko": "장소",
+   "ja": "ばしょ"
+  },
+  "words": [
+   {
+    "word": "city",
+    "picture": "city",
+    "voice": [
+     "/map/voice/3.json",
+     "city"
+    ],
+    "meaning": {
+     "vi": "thành phố",
+     "ko": "도시",
+     "ja": "まち"
+    },
+    "sentence": {
+     "en": "Singapore is a city and a country at the same time.",
+     "vi": "Singapore vừa là một thành phố, vừa là một đất nước.",
+     "ko": "싱가포르는 도시이면서 나라예요.",
+     "ja": "シンガポールは、ひとつの まちで、ひとつの くにでも あります。"
+    }
+   },
+   {
+    "word": "farm",
+    "picture": "farm",
+    "voice": [
+     "/map/voice/6.json",
+     "farm"
+    ],
+    "meaning": {
+     "vi": "nông trại",
+     "ko": "농장",
+     "ja": "のうじょう"
+    },
+    "sentence": {
+     "en": "New Zealand is famous for its sheep farms.",
+     "vi": "New Zealand nổi tiếng với những nông trại nuôi cừu.",
+     "ko": "뉴질랜드는 양을 키우는 농장으로 유명해요.",
+     "ja": "ニュージーランドは、ひつじの のうじょうで ゆうめいです。"
+    }
+   },
+   {
+    "word": "cinema",
+    "picture": "cinema",
+    "voice": [
+     "/map/voice/11.json",
+     "cinema"
+    ],
+    "meaning": {
+     "vi": "rạp chiếu phim",
+     "ko": "영화관",
+     "ja": "えいがかん"
+    },
+    "sentence": {
+     "en": "Mumbai loves the cinema and makes hundreds of movies.",
+     "vi": "Người Mumbai mê rạp chiếu phim và làm ra hàng trăm bộ phim.",
+     "ko": "뭄바이 사람들은 영화관을 좋아하고, 해마다 영화를 수백 편 만들어요.",
+     "ja": "ムンバイの ひとは えいがかんが だいすきで、えいがも たくさん つくります。"
+    }
+   },
+   {
+    "word": "hotel",
+    "picture": "hotel",
+    "voice": [
+     "/map/voice/12.json",
+     "hotel"
+    ],
+    "meaning": {
+     "vi": "khách sạn",
+     "ko": "호텔",
+     "ja": "ホテル"
+    },
+    "sentence": {
+     "en": "Dubai has some of the tallest hotels on Earth.",
+     "vi": "Dubai có những khách sạn thuộc hàng cao nhất Trái Đất.",
+     "ko": "두바이에는 세계에서 손꼽히게 높은 호텔이 있어요.",
+     "ja": "ドバイには、せかいでも とくに たかい ホテルが あります。"
+    }
+   },
+   {
+    "word": "museum",
+    "picture": "museum",
+    "voice": [
+     "/map/voice/13.json",
+     "museum"
+    ],
+    "meaning": {
+     "vi": "bảo tàng",
+     "ko": "박물관",
+     "ja": "はくぶつかん"
+    },
+    "sentence": {
+     "en": "Cairo’s museums keep treasures of the pharaohs.",
+     "vi": "Các bảo tàng ở Cairo giữ kho báu của các vị pharaoh.",
+     "ko": "카이로의 박물관에는 파라오의 보물이 있어요.",
+     "ja": "カイロの はくぶつかんには、ファラオの たからものが あります。"
+    }
+   },
+   {
+    "word": "bakery",
+    "picture": "bakery",
+    "voice": [
+     "/map/voice/17.json",
+     "bakery"
+    ],
+    "meaning": {
+     "vi": "tiệm bánh",
+     "ko": "빵집",
+     "ja": "パンやさん"
+    },
+    "sentence": {
+     "en": "A bakery in Buenos Aires sells sweet little croissants.",
+     "vi": "Tiệm bánh ở Buenos Aires bán bánh sừng bò nhỏ, ngọt.",
+     "ko": "부에노스아이레스의 빵집에서는 작고 달콤한 크루아상을 팔아요.",
+     "ja": "ブエノスアイレスの パンやさんでは、ちいさくて あまい クロワッサンを うっています。"
+    }
+   },
+   {
+    "word": "store",
+    "picture": "store",
+    "voice": [
+     "/map/voice/21.json",
+     "store"
+    ],
+    "meaning": {
+     "vi": "cửa hàng",
+     "ko": "가게",
+     "ja": "おみせ"
+    },
+    "sentence": {
+     "en": "New York has little corner stores called bodegas.",
+     "vi": "New York có những cửa hàng nhỏ ở góc phố gọi là bodega.",
+     "ko": "뉴욕에는 ‘보데가’라는 작은 동네 가게가 있어요.",
+     "ja": "ニューヨークには「ボデガ」と いう ちいさな おみせが あります。"
+    }
+   },
+   {
+    "word": "stadium",
+    "picture": "stadium",
+    "voice": [
+     "/map/voice/23.json",
+     "stadium"
+    ],
+    "meaning": {
+     "vi": "sân vận động",
+     "ko": "경기장",
+     "ja": "スタジアム"
+    },
+    "sentence": {
+     "en": "Rome’s Colosseum was a giant stadium long ago.",
+     "vi": "Ngày xưa, đấu trường Colosseum ở Rome là một sân vận động khổng lồ.",
+     "ko": "로마의 콜로세움은 아주 옛날에 거대한 경기장이었어요.",
+     "ja": "ローマの コロッセオは、むかし とても おおきな スタジアムでした。"
+    }
+   },
+   {
+    "word": "amusement park",
+    "picture": "amusementpark",
+    "voice": [
+     "/cards/more-voice/places.json",
+     "amusementpark"
+    ],
+    "meaning": {
+     "vi": "công viên giải trí",
+     "ko": "놀이공원",
+     "ja": "ゆうえんち"
+    }
+   },
+   {
+    "word": "bank",
+    "picture": "bank",
+    "voice": [
+     "/cards/more-voice/places.json",
+     "bank"
+    ],
+    "meaning": {
+     "vi": "ngân hàng",
+     "ko": "은행",
+     "ja": "ぎんこう"
+    }
+   },
+   {
+    "word": "barber shop",
+    "picture": "barbershop",
+    "voice": [
+     "/cards/more-voice/places.json",
+     "barbershop"
+    ],
+    "meaning": {
+     "vi": "tiệm cắt tóc",
+     "ko": "이발소",
+     "ja": "とこや"
+    }
+   },
+   {
+    "word": "coffee shop",
+    "picture": "coffeeshop",
+    "voice": [
+     "/cards/more-voice/places.json",
+     "coffeeshop"
+    ],
+    "meaning": {
+     "vi": "quán cà phê",
+     "ko": "커피숍",
+     "ja": "きっさてん"
+    }
+   },
+   {
+    "word": "factory",
+    "picture": "factory",
+    "voice": [
+     "/cards/more-voice/places.json",
+     "factory"
+    ],
+    "meaning": {
+     "vi": "nhà máy",
+     "ko": "공장",
+     "ja": "こうじょう"
+    }
+   },
+   {
+    "word": "gas station",
+    "picture": "gasstation",
+    "voice": [
+     "/cards/more-voice/places.json",
+     "gasstation"
+    ],
+    "meaning": {
+     "vi": "trạm xăng",
+     "ko": "주유소",
+     "ja": "ガソリンスタンド"
+    }
+   },
+   {
+    "word": "hospital",
+    "picture": "hospital",
+    "voice": [
+     "/cards/more-voice/places.json",
+     "hospital"
+    ],
+    "meaning": {
+     "vi": "bệnh viện",
+     "ko": "병원",
+     "ja": "びょういん"
+    }
+   },
+   {
+    "word": "police station",
+    "picture": "policestation",
+    "voice": [
+     "/cards/more-voice/places.json",
+     "policestation"
+    ],
+    "meaning": {
+     "vi": "đồn cảnh sát",
+     "ko": "경찰서",
+     "ja": "けいさつしょ"
+    }
+   },
+   {
+    "word": "restaurant",
+    "picture": "restaurant",
+    "voice": [
+     "/cards/more-voice/places.json",
+     "restaurant"
+    ],
+    "meaning": {
+     "vi": "nhà hàng",
+     "ko": "식당",
+     "ja": "レストラン"
+    }
+   },
+   {
+    "word": "school",
+    "picture": "school",
+    "voice": [
+     "/cards/more-voice/places.json",
+     "school"
+    ],
+    "meaning": {
+     "vi": "trường học",
+     "ko": "학교",
+     "ja": "がっこう"
+    }
+   },
+   {
+    "word": "swimming pool",
+    "picture": "swimmingpool",
+    "voice": [
+     "/cards/more-voice/places.json",
+     "swimmingpool"
+    ],
+    "meaning": {
+     "vi": "hồ bơi",
+     "ko": "수영장",
+     "ja": "プール"
+    }
+   }
+  ]
+ },
+ {
+  "id": "nature",
+  "color": "#6fc7c0",
+  "name": {
+   "en": "Nature",
+   "vi": "Thiên nhiên",
+   "ko": "자연",
+   "ja": "しぜん"
+  },
+  "words": [
+   {
+    "word": "lake",
+    "picture": "lake",
+    "voice": [
+     "/map/voice/1.json",
+     "lake"
+    ],
+    "meaning": {
+     "vi": "hồ",
+     "ko": "호수",
+     "ja": "みずうみ"
+    },
+    "sentence": {
+     "en": "Hoan Kiem Lake is in the heart of Hanoi.",
+     "vi": "Hồ Hoàn Kiếm nằm ngay giữa lòng Hà Nội.",
+     "ko": "호안끼엠 호수는 하노이 한가운데에 있어요.",
+     "ja": "ホアンキエムの みずうみは ハノイの まんなかに あります。"
+    }
+   },
+   {
+    "word": "sun",
+    "picture": "sun",
+    "voice": [
+     "/map/voice/2.json",
+     "sun"
+    ],
+    "meaning": {
+     "vi": "mặt trời",
+     "ko": "해",
+     "ja": "たいよう"
+    },
+    "sentence": {
+     "en": "The flag of the Philippines has a golden sun.",
+     "vi": "Lá cờ Philippines có hình mặt trời vàng.",
+     "ko": "필리핀 국기에는 황금색 해가 있어요.",
+     "ja": "フィリピンの こっきには、きんいろの たいようが あります。"
+    }
+   },
+   {
+    "word": "sky",
+    "picture": "sky",
+    "voice": [
+     "/map/voice/4.json",
+     "sky"
+    ],
+    "meaning": {
+     "vi": "bầu trời",
+     "ko": "하늘",
+     "ja": "そら"
+    },
+    "sentence": {
+     "en": "Perth has a blue sky on most days.",
+     "vi": "Hầu như ngày nào bầu trời Perth cũng xanh.",
+     "ko": "퍼스는 거의 매일 하늘이 파래요.",
+     "ja": "パースでは、ほとんど まいにち あおい そらが みえます。"
+    }
+   },
+   {
+    "word": "beach",
+    "picture": "beach",
+    "voice": [
+     "/map/voice/5.json",
+     "beach"
+    ],
+    "meaning": {
+     "vi": "bãi biển",
+     "ko": "바닷가",
+     "ja": "ビーチ"
+    },
+    "sentence": {
+     "en": "Bondi Beach is a famous beach in Sydney.",
+     "vi": "Bondi là một bãi biển nổi tiếng ở Sydney.",
+     "ko": "본다이는 시드니의 유명한 바닷가예요.",
+     "ja": "ボンダイは シドニーの ゆうめいな ビーチです。"
+    }
+   },
+   {
+    "word": "volcano",
+    "picture": "volcano",
+    "voice": [
+     "/map/voice/6.json",
+     "volcano"
+    ],
+    "meaning": {
+     "vi": "núi lửa",
+     "ko": "화산",
+     "ja": "かざん"
+    },
+    "sentence": {
+     "en": "Auckland is built on about 50 old volcanoes.",
+     "vi": "Auckland nằm trên khoảng 50 núi lửa cổ.",
+     "ko": "오클랜드는 약 50개의 오래된 화산 위에 있는 도시예요.",
+     "ja": "オークランドは、やく 50この ふるい かざんの うえに ある まちです。"
+    }
+   },
+   {
+    "word": "hill",
+    "picture": "hill",
+    "voice": [
+     "/map/voice/6.json",
+     "hill"
+    ],
+    "meaning": {
+     "vi": "đồi",
+     "ko": "언덕",
+     "ja": "おか"
+    },
+    "sentence": {
+     "en": "One Tree Hill is a famous place in Auckland.",
+     "vi": "Đồi One Tree là một nơi nổi tiếng ở Auckland.",
+     "ko": "원트리힐은 오클랜드의 유명한 언덕이에요.",
+     "ja": "ワンツリーヒルは オークランドの ゆうめいな おかです。"
+    }
+   },
+   {
+    "word": "moon",
+    "picture": "moon",
+    "voice": [
+     "/map/voice/25.json",
+     "moon"
+    ],
+    "meaning": {
+     "vi": "mặt trăng",
+     "ko": "달",
+     "ja": "つき"
+    },
+    "sentence": {
+     "en": "Families in Seoul make wishes on the big autumn moon.",
+     "vi": "Các gia đình ở Seoul ước nguyện dưới mặt trăng tròn mùa thu.",
+     "ko": "서울 가족들은 가을에 크고 둥근 달을 보며 소원을 빌어요.",
+     "ja": "ソウルの かぞくは、あきの おおきな つきに ねがいごとを します。"
+    }
+   },
+   {
+    "word": "desert",
+    "picture": "desert",
+    "voice": [
+     "/map/voice/9.json",
+     "desert"
+    ],
+    "meaning": {
+     "vi": "sa mạc",
+     "ko": "사막",
+     "ja": "さばく"
+    },
+    "sentence": {
+     "en": "The Gobi Desert is in the south of Mongolia.",
+     "vi": "Sa mạc Gobi nằm ở phía nam Mông Cổ.",
+     "ko": "고비 사막은 몽골 남쪽에 있어요.",
+     "ja": "ゴビさばくは モンゴルの みなみに あります。"
+    }
+   },
+   {
+    "word": "mountain",
+    "picture": "mountain",
+    "voice": [
+     "/map/voice/10.json",
+     "mountain"
+    ],
+    "meaning": {
+     "vi": "núi",
+     "ko": "산",
+     "ja": "やま"
+    },
+    "sentence": {
+     "en": "Mount Everest, the highest mountain on Earth, is in Nepal.",
+     "vi": "Everest, ngọn núi cao nhất Trái Đất, nằm ở Nepal.",
+     "ko": "세계에서 가장 높은 산, 에베레스트가 네팔에 있어요.",
+     "ja": "せかいで いちばん たかい やま、エベレストは ネパールに あります。"
+    }
+   },
+   {
+    "word": "river",
+    "picture": "river",
+    "voice": [
+     "/map/voice/13.json",
+     "river"
+    ],
+    "meaning": {
+     "vi": "sông",
+     "ko": "강",
+     "ja": "かわ"
+    },
+    "sentence": {
+     "en": "The Nile River flows through Cairo.",
+     "vi": "Sông Nile chảy qua Cairo.",
+     "ko": "나일강은 카이로를 지나 흘러요.",
+     "ja": "ナイルと いう かわが カイロを ながれています。"
+    }
+   },
+   {
+    "word": "savanna",
+    "picture": "savanna",
+    "voice": [
+     "/map/voice/14.json",
+     "savanna"
+    ],
+    "meaning": {
+     "vi": "đồng cỏ",
+     "ko": "사바나",
+     "ja": "サバンナ"
+    },
+    "sentence": {
+     "en": "Nairobi has a wild savanna park beside the city.",
+     "vi": "Nairobi có một công viên đồng cỏ hoang dã ngay bên thành phố.",
+     "ko": "나이로비에는 도시 바로 옆에 야생 사바나 공원이 있어요.",
+     "ja": "ナイロビには、まちの すぐ となりに サバンナの こうえんが あります。"
+    }
+   },
+   {
+    "word": "forest",
+    "picture": "forest",
+    "voice": [
+     "/map/voice/16.json",
+     "forest"
+    ],
+    "meaning": {
+     "vi": "rừng",
+     "ko": "숲",
+     "ja": "もり"
+    },
+    "sentence": {
+     "en": "Rio has a big forest inside the city.",
+     "vi": "Rio có một khu rừng lớn ngay trong thành phố.",
+     "ko": "리우에는 도시 안에 큰 숲이 있어요.",
+     "ja": "リオには、まちの なかに おおきな もりが あります。"
+    }
+   },
+   {
+    "word": "island",
+    "picture": "island",
+    "voice": [
+     "/map/voice/24.json",
+     "island"
+    ],
+    "meaning": {
+     "vi": "đảo",
+     "ko": "섬",
+     "ja": "しま"
+    },
+    "sentence": {
+     "en": "Stockholm is built on 14 islands.",
+     "vi": "Stockholm được xây trên 14 hòn đảo.",
+     "ko": "스톡홀름은 섬 14개 위에 세워진 도시예요.",
+     "ja": "ストックホルムは、14この しまの うえに ある まちです。"
+    }
+   },
+   {
+    "word": "canyon",
+    "picture": "canyon",
+    "voice": [
+     "/cards/more-voice/nature.json",
+     "canyon"
+    ],
+    "meaning": {
+     "vi": "hẻm núi",
+     "ko": "협곡",
+     "ja": "きょうこく"
+    }
+   },
+   {
+    "word": "cave",
+    "picture": "cave",
+    "voice": [
+     "/cards/more-voice/nature.json",
+     "cave"
+    ],
+    "meaning": {
+     "vi": "hang động",
+     "ko": "동굴",
+     "ja": "どうくつ"
+    }
+   },
+   {
+    "word": "coral",
+    "picture": "coral",
+    "voice": [
+     "/cards/more-voice/nature.json",
+     "coral"
+    ],
+    "meaning": {
+     "vi": "san hô",
+     "ko": "산호",
+     "ja": "サンゴ"
+    }
+   },
+   {
+    "word": "countryside",
+    "picture": "countryside",
+    "voice": [
+     "/cards/more-voice/nature.json",
+     "countryside"
+    ],
+    "meaning": {
+     "vi": "miền quê",
+     "ko": "시골",
+     "ja": "いなか"
+    }
+   },
+   {
+    "word": "plain",
+    "picture": "plain",
+    "voice": [
+     "/cards/more-voice/nature.json",
+     "plain"
+    ],
+    "meaning": {
+     "vi": "đồng bằng",
+     "ko": "평야",
+     "ja": "へいげん"
+    }
+   },
+   {
+    "word": "reef",
+    "picture": "reef",
+    "voice": [
+     "/cards/more-voice/nature.json",
+     "reef"
+    ],
+    "meaning": {
+     "vi": "rạn san hô",
+     "ko": "산호초",
+     "ja": "サンゴしょう"
+    }
+   },
+   {
+    "word": "swamp",
+    "picture": "swamp",
+    "voice": [
+     "/cards/more-voice/nature.json",
+     "swamp"
+    ],
+    "meaning": {
+     "vi": "đầm lầy",
+     "ko": "늪",
+     "ja": "ぬま"
+    }
+   },
+   {
+    "word": "waterfall",
+    "picture": "waterfall",
+    "voice": [
+     "/cards/more-voice/nature.json",
+     "waterfall"
+    ],
+    "meaning": {
+     "vi": "thác nước",
+     "ko": "폭포",
+     "ja": "たき"
+    }
+   },
+   {
+    "word": "North Pole",
+    "picture": "northpole",
+    "voice": [
+     "/cards/more-voice/nature.json",
+     "northpole"
+    ],
+    "meaning": {
+     "vi": "Bắc Cực",
+     "ko": "북극",
+     "ja": "ほっきょく"
+    }
+   },
+   {
+    "word": "succulent",
+    "picture": "succulent",
+    "voice": [
+     "/cards/more-voice/nature.json",
+     "succulent"
+    ],
+    "meaning": {
+     "vi": "sen đá",
+     "ko": "다육식물",
+     "ja": "たにくしょくぶつ"
+    }
+   }
+  ]
+ },
+ {
+  "id": "space",
+  "color": "#7d8be0",
+  "name": {
+   "en": "Space",
+   "vi": "Vũ trụ",
+   "ko": "우주",
+   "ja": "うちゅう"
+  },
+  "words": [
+   {
+    "word": "Earth",
+    "picture": "earth",
+    "voice": [
+     "/cards/more-voice/space.json",
+     "earth"
+    ],
+    "meaning": {
+     "vi": "Trái Đất",
+     "ko": "지구",
+     "ja": "ちきゅう"
+    }
+   },
+   {
+    "word": "Mercury",
+    "picture": "mercury",
+    "voice": [
+     "/cards/more-voice/space.json",
+     "mercury"
+    ],
+    "meaning": {
+     "vi": "sao Thủy",
+     "ko": "수성",
+     "ja": "すいせい"
+    }
+   },
+   {
+    "word": "Venus",
+    "picture": "venus",
+    "voice": [
+     "/cards/more-voice/space.json",
+     "venus"
+    ],
+    "meaning": {
+     "vi": "sao Kim",
+     "ko": "금성",
+     "ja": "きんせい"
+    }
+   },
+   {
+    "word": "Mars",
+    "picture": "mars",
+    "voice": [
+     "/cards/more-voice/space.json",
+     "mars"
+    ],
+    "meaning": {
+     "vi": "sao Hỏa",
+     "ko": "화성",
+     "ja": "かせい"
+    }
+   },
+   {
+    "word": "Jupiter",
+    "picture": "jupiter",
+    "voice": [
+     "/cards/more-voice/space.json",
+     "jupiter"
+    ],
+    "meaning": {
+     "vi": "sao Mộc",
+     "ko": "목성",
+     "ja": "もくせい"
+    }
+   },
+   {
+    "word": "Saturn",
+    "picture": "saturn",
+    "voice": [
+     "/cards/more-voice/space.json",
+     "saturn"
+    ],
+    "meaning": {
+     "vi": "sao Thổ",
+     "ko": "토성",
+     "ja": "どせい"
+    }
+   },
+   {
+    "word": "Uranus",
+    "picture": "uranus",
+    "voice": [
+     "/cards/more-voice/space.json",
+     "uranus"
+    ],
+    "meaning": {
+     "vi": "sao Thiên Vương",
+     "ko": "천왕성",
+     "ja": "てんのうせい"
+    }
+   },
+   {
+    "word": "Neptune",
+    "picture": "neptune",
+    "voice": [
+     "/cards/more-voice/space.json",
+     "neptune"
+    ],
+    "meaning": {
+     "vi": "sao Hải Vương",
+     "ko": "해왕성",
+     "ja": "かいおうせい"
+    }
+   },
+   {
+    "word": "Pluto",
+    "picture": "pluto",
+    "voice": [
+     "/cards/more-voice/space.json",
+     "pluto"
+    ],
+    "meaning": {
+     "vi": "sao Diêm Vương",
+     "ko": "명왕성",
+     "ja": "めいおうせい"
+    }
+   }
+  ]
+ },
+ {
+  "id": "colors",
+  "color": "#ff9a62",
+  "name": {
+   "en": "Colors",
+   "vi": "Màu sắc",
+   "ko": "색깔",
+   "ja": "いろ"
+  },
+  "words": [
+   {
+    "word": "purple",
+    "picture": "purple",
+    "voice": [
+     "/map/voice/17.json",
+     "purple"
+    ],
+    "meaning": {
+     "vi": "màu tím",
+     "ko": "보라색",
+     "ja": "むらさき"
+    },
+    "sentence": {
+     "en": "Purple flowers cover Buenos Aires every November.",
+     "vi": "Tháng 11 hằng năm, hoa màu tím nở khắp Buenos Aires.",
+     "ko": "11월이면 부에노스아이레스는 보라색 꽃으로 덮여요.",
+     "ja": "11がつの ブエノスアイレスは、むらさきの はなで いっぱいです。"
+    }
+   },
+   {
+    "word": "blue",
+    "picture": "blue",
+    "voice": [
+     "/map/voice/19.json",
+     "blue"
+    ],
+    "meaning": {
+     "vi": "màu xanh dương",
+     "ko": "파란색",
+     "ja": "あお"
+    },
+    "sentence": {
+     "en": "Frida Kahlo’s home in Mexico City is called the Blue House.",
+     "vi": "Nhà của Frida Kahlo ở Mexico City được sơn màu xanh dương.",
+     "ko": "멕시코시티에 있는 프리다 칼로의 집은 ‘파란색 집’이라고 불려요.",
+     "ja": "メキシコシティの フリーダ・カーロの いえは「あおい いえ」と よばれます。"
+    }
+   },
+   {
+    "word": "yellow",
+    "picture": "yellow",
+    "voice": [
+     "/map/voice/21.json",
+     "yellow"
+    ],
+    "meaning": {
+     "vi": "màu vàng",
+     "ko": "노란색",
+     "ja": "きいろ"
+    },
+    "sentence": {
+     "en": "New York’s famous taxis are yellow.",
+     "vi": "Những chiếc taxi nổi tiếng của New York có màu vàng.",
+     "ko": "뉴욕의 유명한 택시는 노란색이에요.",
+     "ja": "ニューヨークの ゆうめいな タクシーは きいろです。"
+    }
+   },
+   {
+    "word": "lime",
+    "picture": "lime",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "lime"
+    ],
+    "meaning": {
+     "vi": "xanh chanh",
+     "ko": "라임색",
+     "ja": "ライムいろ"
+    }
+   },
+   {
+    "word": "black",
+    "picture": "black",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "black"
+    ],
+    "meaning": {
+     "vi": "đen",
+     "ko": "검은색",
+     "ja": "くろ"
+    }
+   },
+   {
+    "word": "brown",
+    "picture": "brown",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "brown"
+    ],
+    "meaning": {
+     "vi": "nâu",
+     "ko": "갈색",
+     "ja": "ちゃいろ"
+    }
+   },
+   {
+    "word": "cyan",
+    "picture": "cyan",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "cyan"
+    ],
+    "meaning": {
+     "vi": "xanh lơ",
+     "ko": "청록색",
+     "ja": "シアン"
+    }
+   },
+   {
+    "word": "green",
+    "picture": "green",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "green"
+    ],
+    "meaning": {
+     "vi": "xanh lá",
+     "ko": "초록색",
+     "ja": "みどり"
+    }
+   },
+   {
+    "word": "grey",
+    "picture": "grey",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "grey"
+    ],
+    "meaning": {
+     "vi": "xám",
+     "ko": "회색",
+     "ja": "はいいろ"
+    }
+   },
+   {
+    "word": "magenta",
+    "picture": "magenta",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "magenta"
+    ],
+    "meaning": {
+     "vi": "hồng cánh sen",
+     "ko": "자홍색",
+     "ja": "マゼンタ"
+    }
+   },
+   {
+    "word": "maroon",
+    "picture": "maroon",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "maroon"
+    ],
+    "meaning": {
+     "vi": "đỏ nâu",
+     "ko": "밤색",
+     "ja": "くりいろ"
+    }
+   },
+   {
+    "word": "navy",
+    "picture": "navy",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "navy"
+    ],
+    "meaning": {
+     "vi": "xanh hải quân",
+     "ko": "남색",
+     "ja": "こんいろ"
+    }
+   },
+   {
+    "word": "pink",
+    "picture": "pink",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "pink"
+    ],
+    "meaning": {
+     "vi": "hồng",
+     "ko": "분홍색",
+     "ja": "ピンク"
+    }
+   },
+   {
+    "word": "red",
+    "picture": "red",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "red"
+    ],
+    "meaning": {
+     "vi": "đỏ",
+     "ko": "빨간색",
+     "ja": "あか"
+    }
+   },
+   {
+    "word": "white",
+    "picture": "white",
+    "voice": [
+     "/cards/more-voice/colors.json",
+     "white"
+    ],
+    "meaning": {
+     "vi": "trắng",
+     "ko": "흰색",
+     "ja": "しろ"
+    }
+   }
+  ]
+ },
+ {
+  "id": "numbers",
+  "color": "#4fb8a8",
+  "name": {
+   "en": "Numbers",
+   "vi": "Số đếm",
+   "ko": "숫자",
+   "ja": "すうじ"
+  },
+  "words": [
+   {
+    "word": "zero",
+    "picture": "zero",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "zero"
+    ],
+    "meaning": {
+     "vi": "số không",
+     "ko": "영",
+     "ja": "ゼロ"
+    }
+   },
+   {
+    "word": "one",
+    "picture": "one",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "one"
+    ],
+    "meaning": {
+     "vi": "một",
+     "ko": "하나",
+     "ja": "いち"
+    }
+   },
+   {
+    "word": "two",
+    "picture": "two",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "two"
+    ],
+    "meaning": {
+     "vi": "hai",
+     "ko": "둘",
+     "ja": "に"
+    }
+   },
+   {
+    "word": "three",
+    "picture": "three",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "three"
+    ],
+    "meaning": {
+     "vi": "ba",
+     "ko": "셋",
+     "ja": "さん"
+    }
+   },
+   {
+    "word": "four",
+    "picture": "four",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "four"
+    ],
+    "meaning": {
+     "vi": "bốn",
+     "ko": "넷",
+     "ja": "よん"
+    }
+   },
+   {
+    "word": "five",
+    "picture": "five",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "five"
+    ],
+    "meaning": {
+     "vi": "năm",
+     "ko": "다섯",
+     "ja": "ご"
+    }
+   },
+   {
+    "word": "six",
+    "picture": "six",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "six"
+    ],
+    "meaning": {
+     "vi": "sáu",
+     "ko": "여섯",
+     "ja": "ろく"
+    }
+   },
+   {
+    "word": "seven",
+    "picture": "seven",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "seven"
+    ],
+    "meaning": {
+     "vi": "bảy",
+     "ko": "일곱",
+     "ja": "なな"
+    }
+   },
+   {
+    "word": "eight",
+    "picture": "eight",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "eight"
+    ],
+    "meaning": {
+     "vi": "tám",
+     "ko": "여덟",
+     "ja": "はち"
+    }
+   },
+   {
+    "word": "nine",
+    "picture": "nine",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "nine"
+    ],
+    "meaning": {
+     "vi": "chín",
+     "ko": "아홉",
+     "ja": "きゅう"
+    }
+   },
+   {
+    "word": "ten",
+    "picture": "ten",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "ten"
+    ],
+    "meaning": {
+     "vi": "mười",
+     "ko": "열",
+     "ja": "じゅう"
+    }
+   },
+   {
+    "word": "eleven",
+    "picture": "eleven",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "eleven"
+    ],
+    "meaning": {
+     "vi": "mười một",
+     "ko": "열하나",
+     "ja": "じゅういち"
+    }
+   },
+   {
+    "word": "twelve",
+    "picture": "twelve",
+    "voice": [
+     "/cards/more-voice/numbers.json",
+     "twelve"
+    ],
+    "meaning": {
+     "vi": "mười hai",
+     "ko": "열둘",
+     "ja": "じゅうに"
+    }
+   }
+  ]
+ },
+ {
+  "id": "days",
+  "color": "#ffb14d",
+  "name": {
+   "en": "Days",
+   "vi": "Ngày trong tuần",
+   "ko": "요일",
+   "ja": "ようび"
+  },
+  "words": [
+   {
+    "word": "Monday",
+    "picture": "monday",
+    "voice": [
+     "/cards/more-voice/days.json",
+     "monday"
+    ],
+    "meaning": {
+     "vi": "thứ Hai",
+     "ko": "월요일",
+     "ja": "げつようび"
+    }
+   },
+   {
+    "word": "Tuesday",
+    "picture": "tuesday",
+    "voice": [
+     "/cards/more-voice/days.json",
+     "tuesday"
+    ],
+    "meaning": {
+     "vi": "thứ Ba",
+     "ko": "화요일",
+     "ja": "かようび"
+    }
+   },
+   {
+    "word": "Wednesday",
+    "picture": "wednesday",
+    "voice": [
+     "/cards/more-voice/days.json",
+     "wednesday"
+    ],
+    "meaning": {
+     "vi": "thứ Tư",
+     "ko": "수요일",
+     "ja": "すいようび"
+    }
+   },
+   {
+    "word": "Thursday",
+    "picture": "thursday",
+    "voice": [
+     "/cards/more-voice/days.json",
+     "thursday"
+    ],
+    "meaning": {
+     "vi": "thứ Năm",
+     "ko": "목요일",
+     "ja": "もくようび"
+    }
+   },
+   {
+    "word": "Friday",
+    "picture": "friday",
+    "voice": [
+     "/cards/more-voice/days.json",
+     "friday"
+    ],
+    "meaning": {
+     "vi": "thứ Sáu",
+     "ko": "금요일",
+     "ja": "きんようび"
+    }
+   },
+   {
+    "word": "Saturday",
+    "picture": "saturday",
+    "voice": [
+     "/cards/more-voice/days.json",
+     "saturday"
+    ],
+    "meaning": {
+     "vi": "thứ Bảy",
+     "ko": "토요일",
+     "ja": "どようび"
+    }
+   },
+   {
+    "word": "Sunday",
+    "picture": "sunday",
+    "voice": [
+     "/cards/more-voice/days.json",
+     "sunday"
+    ],
+    "meaning": {
+     "vi": "Chủ Nhật",
+     "ko": "일요일",
+     "ja": "にちようび"
+    }
+   }
+  ]
+ },
+ {
+  "id": "months",
+  "color": "#c39bea",
+  "name": {
+   "en": "Months",
+   "vi": "Tháng",
+   "ko": "달",
+   "ja": "つき"
+  },
+  "words": [
+   {
+    "word": "January",
+    "picture": "january",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "january"
+    ],
+    "meaning": {
+     "vi": "tháng Một",
+     "ko": "1월",
+     "ja": "いちがつ"
+    }
+   },
+   {
+    "word": "February",
+    "picture": "feburary",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "feburary"
+    ],
+    "meaning": {
+     "vi": "tháng Hai",
+     "ko": "2월",
+     "ja": "にがつ"
+    }
+   },
+   {
+    "word": "March",
+    "picture": "march",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "march"
+    ],
+    "meaning": {
+     "vi": "tháng Ba",
+     "ko": "3월",
+     "ja": "さんがつ"
+    }
+   },
+   {
+    "word": "April",
+    "picture": "april",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "april"
+    ],
+    "meaning": {
+     "vi": "tháng Tư",
+     "ko": "4월",
+     "ja": "しがつ"
+    }
+   },
+   {
+    "word": "May",
+    "picture": "may",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "may"
+    ],
+    "meaning": {
+     "vi": "tháng Năm",
+     "ko": "5월",
+     "ja": "ごがつ"
+    }
+   },
+   {
+    "word": "June",
+    "picture": "june",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "june"
+    ],
+    "meaning": {
+     "vi": "tháng Sáu",
+     "ko": "6월",
+     "ja": "ろくがつ"
+    }
+   },
+   {
+    "word": "July",
+    "picture": "july",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "july"
+    ],
+    "meaning": {
+     "vi": "tháng Bảy",
+     "ko": "7월",
+     "ja": "しちがつ"
+    }
+   },
+   {
+    "word": "August",
+    "picture": "august",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "august"
+    ],
+    "meaning": {
+     "vi": "tháng Tám",
+     "ko": "8월",
+     "ja": "はちがつ"
+    }
+   },
+   {
+    "word": "September",
+    "picture": "september",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "september"
+    ],
+    "meaning": {
+     "vi": "tháng Chín",
+     "ko": "9월",
+     "ja": "くがつ"
+    }
+   },
+   {
+    "word": "October",
+    "picture": "october",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "october"
+    ],
+    "meaning": {
+     "vi": "tháng Mười",
+     "ko": "10월",
+     "ja": "じゅうがつ"
+    }
+   },
+   {
+    "word": "November",
+    "picture": "november",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "november"
+    ],
+    "meaning": {
+     "vi": "tháng Mười Một",
+     "ko": "11월",
+     "ja": "じゅういちがつ"
+    }
+   },
+   {
+    "word": "December",
+    "picture": "december",
+    "voice": [
+     "/cards/more-voice/months.json",
+     "december"
+    ],
+    "meaning": {
+     "vi": "tháng Mười Hai",
+     "ko": "12월",
+     "ja": "じゅうにがつ"
+    }
+   }
+  ]
+ }
+]
