@@ -3,7 +3,7 @@ const KEYS = { p: "tingle:players", g: "tingle:games" };
 export type Kind = keyof typeof KEYS;
 export const isKind = (text: string): text is Kind => Object.hasOwn(KEYS, text);
 
-async function redis<T>(command: string[]): Promise<T | null> {
+export async function redis<T>(command: string[]): Promise<T | null> {
   const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) return null;

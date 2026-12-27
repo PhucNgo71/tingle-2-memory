@@ -318,7 +318,7 @@ ja:{look:'ほら、これだよ！',help:'これは いっしょに やろう。
  report:'保護者の方へ：学習の記録',title:'{k}の学習の記録',learned:'学んだ単語',kept:'おぼえた単語',cities:'訪れた街',keptn:'別々の2日に、1回目で正解した単語です。',review:'もう一度練習する単語',reviewn:'次の街でまた出てきます。',review0:'今は練習する単語がありません。',weeks:'週ごとの記録',weekn:'週ごとの新しい単語',wk:['3週間前','2週間前','先週','今週'],days:'今週は{n}日遊んで、{r}回正解',seen:'訪れた街',seen0:'最初のスタンプが待っています。',note:'記録はすべてこの端末の中だけにあります。日ごとの記録は、この機能ができた日から数えます。'}};
 // Help language. Words, sentences and voices stay in English; lang.js adds meanings and instructions.
 let lang='en',NEW;
-const HERE=location.pathname.match(/^\/(?:(vi|ko|ja)\/)?(map|cards|puzzle)$/); // Each language has an address of its own: /cards, /vi/cards and so on.
+const HERE=location.pathname.match(/^\/(?:(vi|ko|ja)\/)?(map|cards|puzzle|room)$/); // Each language has an address of its own: /cards, /vi/cards and so on.
 {let k=HERE?.[1]??new URLSearchParams(location.search).get('lang');try{k??=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(LANG[k])lang=k}
 const t=(k,en,v={})=>{const x=LANG[lang]?.ui[k];return x===undefined?en:x.replace(/\{(\w)\}/g,(_,a)=>v[a])};
 const cityN=s=>LANG[lang]?.city[s.city][0]??s.city,placeN=s=>{const c=LANG[lang]?.city[s.city]??[s.city,s.country];return c[0]===c[1]?c[0]:c.join(', ')};
@@ -328,7 +328,7 @@ const fact=(w,hide)=>(hide?blank(w):cityOf(w).why[w])+inLang(w,hide);
 const wide=c=>/[\u3000-\u9fff\uac00-\ud7af]/.test(c);
 function setLang(k){lang=LANG[k]?k:'en';NEW=TEXT2[lang];$('grown').textContent=NEW.report;$('priv').href=(lang==='en'?'':'/'+lang)+'/privacy';$('logo').href=lang==='en'?'/':'/'+lang;$('priv').textContent={en:'Privacy at Tingle',vi:'Quyền riêng tư ở Tingle',ko:'Tingle의 개인정보 보호',ja:'Tingleのプライバシー'}[lang];document.documentElement.lang=lang;$('lang').value=lang;for(const e of document.querySelectorAll('[data-t]')){e.dataset.en??=e.textContent;e.textContent=t(e.dataset.t,e.dataset.en)}for(const e of document.querySelectorAll('[data-l]'))e.ariaLabel=t(e.dataset.l,'Close');$('kidi').placeholder=t('kidph','Nickname')}
 const src=w=>`/archive-images/v1/cards/${w}.webp`;
-const view=v=>{if(v==='done'){$('trip').hidden=true;for(const e of ['book','head','msg','on'])$(e).hidden=false}for(const k of['world','play','party','done'])$(k).hidden=k!==v;$('home').hidden=v==='world';$('count').hidden=$('lang').hidden=$('me').hidden=v!=='world';scrollTo(0,0)};
+const view=v=>{ROOM?.view(v);if(v==='done'){$('trip').hidden=true;for(const e of ['book','head','msg','on'])$(e).hidden=false}for(const k of['world','play','party','done'])$(k).hidden=k!==v;$('home').hidden=v==='world';$('count').hidden=$('lang').hidden=$('me').hidden=v!=='world';scrollTo(0,0)};
 
 // ---- The map ----
 const goal=()=>Math.min(S.done,END-1);
@@ -416,6 +416,8 @@ function sheet(i){
 }
 $('shut').onclick=()=>$('sheet').close();
 
+// A room, where a class plays the same words at the same time. room.js fills this in, only at the address /room.
+let ROOM=null;
 let R,L,word,busy,slips,tries=0,missed=new Set();
 function start(i,lv=1,games){
   const same=S.run&&S.run.stop===i&&S.run.lv===lv&&!games&&!S.run.solo;
@@ -438,6 +440,7 @@ function play(){
 }
 // Every finished game prints its stamp on the city's passport page.
 function endGame(){
+  if(R.room){R.step++;R.marks=0;count('g');return R.step<R.games.length?play():ROOM.done()}
   const g=R.games[R.step],c=STOPS[R.stop].city,k=R;S.st[c]??=[];if(!S.st[c].includes(g))S.st[c].push(g);R.step++;R.marks=0;save();count('g');
   if(R.step>=R.games.length)return finish(g);
   hush();view('done');$('done').className='mid';$('won').hidden=$('harder').hidden=true;$('msg').textContent='';
@@ -468,7 +471,7 @@ function spell(g){
   const p=$('pic');p.dataset.w=word;$('card').className='card';void $('card').offsetWidth;$('card').classList.add('in');
   if(g==='jigsaw')puzzle();else if(g==='link')links();else if(g==='listen')p.innerHTML=EAR;else if(R.lv===3)p.innerHTML='<rect width="400" height="400" fill="#1c9ad6"/><text x="200" y="275" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="220" fill="#fff">?</text>';else whole();
   const c=STOPS[R.stop],how={jigsaw:'Spell the word to fix the picture.',bubbles:'Pop the letters in order.',swap:'Tap two blocks to swap them.',missing:'Which letters are missing?',fish:'Catch the letters in order.',link:'Join the letters in order.',listen:'Listen, then spell the word.',wheel:'Tap a wheel to turn it.',maze:'Fly to the next letter, one tile at a time.'}[g],hint=t('h_'+g,how);
-  $('say').textContent=R.lv===3?blank(word):R.marks||R.step?hint:`${c.hello}! ${t('welcome',`Welcome to ${c.city}.`,{c:cityN(c)})} ${hint}`;
+  $('say').textContent=R.lv===3?blank(word):R.marks||R.step||R.room?hint:`${c.hello}! ${t('welcome',`Welcome to ${c.city}.`,{c:cityN(c)})} ${hint}`;
   $('next').hidden=true;$('tray').hidden=['swap','wheel','link'].includes(g);$('tray').className=['bubbles','fish','maze'].includes(g)?g:'';$('hint').disabled=false;$('hint').textContent=g==='swap'?t('shows','Show a swap'):t('showl','Show a letter');dots();
   if(g==='link'||g==='wheel')$('card').classList.add('big');if(g==='maze')$('card').classList.add('small');
   if(g==='swap'){order2=scramble(word);railSwap()}else if(g==='wheel')wheels();else if(g==='link')rail();else if(g==='maze'){maze();rail()}else{
@@ -588,7 +591,7 @@ let shownPts=0;
 function drawPts(){shownPts=sum(S.pts);$('ptsn').textContent=shownPts.toLocaleString('en')}
 /** Adds points and lets them fly from the game to the star at the top. */
 function earn(n,wait=0){
-  const c=STOPS[R.stop].city,old=sum(S.pts);S.pts[c]=(S.pts[c]||0)+n;save();if(calm)return drawPts();
+  const c=R.room?cityOf(R.words[0]).city:STOPS[R.stop].city,old=sum(S.pts);S.pts[c]=(S.pts[c]||0)+n;save();if(calm)return drawPts();
   setTimeout(()=>fly(n,old),wait);
 }
 function fly(n,old){
@@ -600,7 +603,7 @@ const worth=clean=>(clean?15:10)*R.lv;
 // What the report for grown-ups needs. S.w: word -> [days in a row it was right at the first try, the last of them]. S.days: day -> [new words, right answers, new cities].
 const day=(back=0)=>{const d=new Date();d.setDate(d.getDate()-back);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 function today(){S.days??={};const d=day();if(!S.days[d]){S.days[d]=[0,0,0];for(const k of Object.keys(S.days).sort().slice(0,-120))delete S.days[k]}return S.days[d]}
-function learn(w,clean){const m=(S.w??={})[w]??=[0,''],d=day();if(!clean){m[0]=0;m[1]=''}else if(m[1]!==d){m[0]++;m[1]=d}const x=today();x[1]++;if(!S.got[w])x[0]++}
+function learn(w,clean){ROOM?.right(w);const m=(S.w??={})[w]??=[0,''],d=day();if(!clean){m[0]=0;m[1]=''}else if(m[1]!==d){m[0]++;m[1]=d}const x=today();x[1]++;if(!S.got[w])x[0]++}
 function hit(w){learn(w,!missed.has(w));react('joy');earn(worth(!missed.has(w)));click(620);S.got[w]=1;if(R.extra.includes(w)&&!missed.has(w))S.again=S.again.filter(x=>x!==w);tries=0;for(const g of $('pics').querySelectorAll('.glow'))g.classList.remove('glow');say2(LANG[lang]?`${t('yes')} ${w}${mean(w)}`:`Yes, ${w}!`)}
 function miss(b,w){wiggle(b,'no');flag(b,'wrong');slip(w);react('oops');say2(t('no','Not that one. Look again.'));
   if(++tries>1){const r=$('pics').querySelector(`[data-w="${w}"],[data-city="${cityOf(w).city}"],[data-topic="${TOP[w]}"],[data-l="${w[0]}"]`);if(r&&!r.classList.contains('hidden-w')){r.classList.add('glow');wiggle(r,'hop');say2(NEW.look)}}}
@@ -614,7 +617,7 @@ function find(){
   const more=R.lv===1?[]:others('',R.lv===2?2:4).filter(w=>!left.includes(w)),b=$('pics');b.className=left.length+more.length>6?'cards many':'cards';
   b.replaceChildren(...mix([...left,...more]).map(w=>{const c=el('button','',img(w)+'<b></b>');c.dataset.w=w;c.setAttribute('aria-label','Picture');
     c.onclick=()=>{if(busy||c.classList.contains('got'))return;if(w!==left[0])return miss(c,left[0]);hit(w);c.classList.add('got');c.querySelector('b').innerHTML=w+mean(w);left.shift();left.length?ask():nextOr(ask,900)};return c}));
-  const ask=()=>{const w=left[0];$('ask').textContent=t('find',`Find “${w}”`,{w});$('from').textContent=R.extra.includes(w)?t('remember',`Remember? You met it in ${cityOf(w).city}.`,{c:cityN(cityOf(w))}):R.lv===1?t('belongs',`It belongs to ${STOPS[R.stop].city}.`,{c:cityN(STOPS[R.stop])}):'';hearOn(w)};ask();
+  const ask=()=>{const w=left[0];$('ask').textContent=t('find',`Find “${w}”`,{w});$('from').textContent=R.extra.includes(w)?t('remember',`Remember? You met it in ${cityOf(w).city}.`,{c:cityN(cityOf(w))}):R.lv===1&&!R.room?t('belongs',`It belongs to ${STOPS[R.stop].city}.`,{c:cityN(STOPS[R.stop])}):'';hearOn(w)};ask();
 }
 function memory(){
   const pairs=[...left,...(R.lv===3?others('',2).filter(w=>!left.includes(w)):[])];$('ask').textContent=t('pairs','Match the pairs');$('from').textContent=t('pairs2','Turn over a word and its picture.');
@@ -872,13 +875,13 @@ $('home').onclick=()=>toMap();
 $('all').onclick=e=>{const b=e.target.closest('button');if(b)say(b.dataset.w,0,1)};
 addEventListener('keydown',e=>{if($('play').hidden||busy||G==='swap'||G==='wheel'||e.ctrlKey||e.metaKey||e.altKey||!/^[a-z]$/i.test(e.key))return;
   const c=e.key.toLowerCase(),r=right(),b=r?.dataset.c===c?r:pads().find(x=>x.dataset.c===c&&!x.classList.contains('used'));if(b)b.click()});
-$('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));toMap();showMe()};
+$('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));ROOM?ROOM.draw():toMap();showMe()};
 if(!S.st){S.st={};STOPS.forEach((s,i)=>{for(let l=S.lv[i]||(i<S.done?1:0);l;l--)(S.st[s.city]??=[]).push(...gamesFor(i,l))})}
 // ---- The friend who watches the game ----
 // Stands beside the letters or the pictures, is glad about a right answer and gently puzzled by a wrong one.
 const buddy=el('div','');buddy.id='buddy';buddy.ariaHidden='true';
 buddy.innerHTML=`<svg viewBox="0 -30 560 610"><image class="mine" href="${WOOD}" width="560" height="570"/><g class="lid"><ellipse cx="224" cy="246" rx="27" ry="39"/><ellipse cx="358" cy="264" rx="27" ry="39"/></g><g class="glad"><path d="M200 256Q224 218 248 260M334 274Q358 236 382 278"/></g><g class="puzzled"><ellipse class="cover2" cx="284" cy="298" rx="40" ry="30"/><ellipse cx="284" cy="302" rx="13" ry="16" fill="#5b2a18"/><path d="M192 196Q214 178 242 190M338 208Q368 200 390 222"/><path d="M432 120q-20 32 0 42q20-10 0-42z" fill="#7fd0ee" stroke="none"/></g></svg><b></b>`;
-const host=()=>{($('play').hidden?$('party'):$('play').querySelector('.stage')).append(buddy);buddy.className='';buddy.querySelector('image').setAttribute('href',ME);buddy.style.setProperty('--skin',kidNow()?.c?.[0]||'#ecc195')};
+const host=()=>{($('play').hidden?$('party'):$('play').querySelector('.stage')).append(buddy);buddy.className='';buddy.querySelector('image').setAttribute('href',ME);buddy.style.setProperty('--skin',(ROOM?.colors??kidNow()?.c)?.[0]||'#ecc195')};
 const CHEER=['Yes!','Great!','Wow!','Super!','You did it!'],aside=new Audio();let calmDown;
 function react(k){
   clearTimeout(calmDown);buddy.className='';void buddy.offsetWidth;buddy.className=k;buddy.lastChild.textContent=k==='joy'?CHEER[Math.floor(Math.random()*CHEER.length)]:'Try again!';calmDown=setTimeout(()=>buddy.className='',k==='joy'?1700:1500);
@@ -913,10 +916,18 @@ const INVITE={en:['Do you know a family who would like this?','Invite them to pl
 $('invite').querySelector('button').onclick=async()=>{const n=INVITE[lang],url='https://tingle.digital'+(lang==='en'?'/':'/'+lang),out=$('invite').lastChild;out.textContent='';if(navigator.share)try{return await navigator.share({title:'Tingle',text:n[3],url})}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(n[3]+' '+url);out.textContent=n[2]}catch{out.textContent=url}};
 $('grown').onclick=report;$('repx').onclick=()=>$('report').close();
 setLang(lang);
+if(HERE?.[2]==='room'){
+  // What room.js needs of the game.
+  window.TINGLE={$,el,esc,mix,src,img,mean,cityN,cityOf,ALL,WORDS,TOPICS,topicN,PAINT,WOOD,HUE,shade,faceOf,kidNow,view,click,thud,say,wait,calm,COLORS,confetti,lang:()=>lang,
+    race(words,lv,games,step=0,marks=0){R={room:1,stop:0,lv,solo:true,games,step,words,extra:[],marks};L=LEVELS[lv];missed.clear();for(const w of words)packOf(w).catch(()=>{});play()},
+    leave(){R=null;hush()},use(x){ROOM=x},wear(c){ROOM.colors=c;faceOf(c).then(u=>ME=u)}};
+  view('room');document.body.append(Object.assign(document.createElement('script'),{src:'/map/room.js'}));
+}else{
 { // A ticket from an earlier day: today the plane leaves.
   const due=S.ticket&&S.ticket.day<day()&&STOPS[S.done]?.city===S.ticket.to&&!S.run;if(S.ticket&&(due||STOPS[S.done]?.city!==S.ticket.to)){S.ticket=null;save()}
   toMap(due?S.done-1:undefined);if(due)hail(NEW.fly.replace('{c}',cityN(STOPS[S.done])))}
 showMe();if(location.hash==='#parents')report();
 {let fresh=!S.done&&!S.run&&!Object.keys(S.st).length;try{fresh&&=!localStorage.getItem(KIDS)}catch{fresh=false}if(fresh)openKid()}
+}
 }
 </script></body></html>
