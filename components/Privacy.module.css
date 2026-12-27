@@ -1,0 +1,9 @@
+.top .short { display: grid; gap: 10px; max-width: 680px; margin: 0; padding: 0; list-style: none; font-weight: 800; }
+.short li { display: flex; gap: 11px; align-items: flex-start; }
+.short svg { flex: none; width: 24px; height: 24px; margin-top: 2px; }
+.text { padding: 12px max(20px, calc(50vw - 600px)) 56px; }
+.text > * { max-width: 680px; }
+.text h2 { margin: 30px 0 8px; font-size: 26px; line-height: 1.25; text-wrap: balance; }
+.text p { margin: 0 0 12px; }
+.text a { text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
+.text .date { margin-top: 26px; font-size: 16px; color: #5a4636; }

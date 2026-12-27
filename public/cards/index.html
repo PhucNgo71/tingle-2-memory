@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8"><title>English word cards for kids: 339 words with pictures and sound | Tingle</title>
 <link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="339 English words for kids with pictures, by topic. Tap a card to hear the word and see what it means in Vietnamese, Korean or Japanese."><meta property="og:title" content="Tingle word cards"><meta property="og:image" content="https://tingle.digital/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <script>(function(){var m;try{m=localStorage.getItem("tingle-motion")}catch(e){}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"soft":"on")})()</script>
-<!-- Counts page visits only: no names, no progress. --><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
 <link rel="alternate" hreflang="en" href="https://tingle.digital/cards"><link rel="alternate" hreflang="vi" href="https://tingle.digital/cards?lang=vi"><link rel="alternate" hreflang="ko" href="https://tingle.digital/cards?lang=ko"><link rel="alternate" hreflang="ja" href="https://tingle.digital/cards?lang=ja"><link rel="alternate" hreflang="x-default" href="https://tingle.digital/cards">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/cards/page.css">
@@ -28,7 +27,7 @@ nav{position:sticky;top:56px;z-index:2;background:#dcf2fc}nav .in{display:flex;g
 <div id="top"><div class="in"><h1 id="h"></h1><p id="p"></p></div></div>
 <nav><div class="in" id="nav"></div></nav>
 <main class="in" id="all"></main>
-<footer><div class="in"><a id="home" href="/">Tingle</a><a id="map" href="/map">Tingle Map</a><a id="paper" href="/puzzle"></a><span>© 2026 Tingle</span></div></footer>
+<footer><div class="in"><a id="home" href="/">Tingle</a><a id="map" href="/map">Tingle Map</a><a id="paper" href="/puzzle"></a><a id="priv" href="/privacy">Privacy</a><span>© 2026 Tingle</span></div></footer>
 <script src="/map/words.js"></script><script src="/cards/more.js"></script><script src="/map/lang.js"></script>
 <script>
 {
@@ -63,7 +62,7 @@ const CUT=(()=>{const D=[[1,-1,1],[-1,1,-1]],A=[[-1,1,-1],[1,-1,1]],E=[[.38,0],[
   for(let j=0;j<3;j++){const s=up?D[i][j]:A[i][j],q=E.map(([x,y])=>at((j+x)*33.33,y*33.33*s));d+=`L${q[0]}C${q[1]} ${q[2]} ${q[3]}C${q[4]} ${q[5]} ${q[6]}L${q[7]}`}}return d})();
 function draw(){
  const L=LANG[lang],u=UI[lang],q=lang==='en'?'':'?lang='+lang,mine=Object.keys(got).length;document.documentElement.lang=lang;document.title='Tingle | '+u[0];$('lang').value=lang;
- $('h').textContent=u[0];$('p').textContent=u[1]+(mine?' '+u[3]:'');$('play').textContent=u[2];$('play').href=$('map').href='/map'+q;$('home').href='/'+q;$('paper').href='/puzzle'+q;$('paper').textContent=u[4];
+ $('h').textContent=u[0];$('p').textContent=u[1]+(mine?' '+u[3]:'');$('play').textContent=u[2];$('play').href=$('map').href='/map'+q;$('home').href='/'+q;$('priv').href=(lang==='en'?'':'/'+lang)+'/privacy';$('priv').textContent={en:'Privacy',vi:'Quyền riêng tư',ko:'개인정보',ja:'プライバシー'}[lang];$('paper').href='/puzzle'+q;$('paper').textContent=u[4];
  $('nav').innerHTML=TOPICS.map(([k,c,name])=>`<a href="#${k}" style="--c:${c}">${name[lang]}</a>`).join('');
  const card=(id,file,word,mean,lines)=>`<button class="card${got[id]?' mine':''}" data-w="${id}" aria-expanded="false"><span><span class="pic"><img src="/archive-images/v1/cards/${file}.webp" alt="" width="400" height="400" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${CUT}"/></svg></span><span class="word">${word}</span></span><span aria-hidden="true"${lines?'':' class="only"'}><b>${word}</b>${mean?`<i>${mean}</i>`:''}${lines||''}</span></button>`;
  $('all').innerHTML=TOPICS.map(([k,,name,words])=>`<section class="topic" id="${k}"><h2>${name[lang]}</h2><div class="row">${words.split(' ').filter(Boolean).map(w=>card(w,w,w,L&&L.word[w][0],`<em>${info[w][1]}</em>${L?`<em>${L.word[w][1].replace(/[[\]]/g,'')}</em>`:''}`)).join('')+(MORE[k]||[]).map(([f,w,...m])=>card(k+'/'+f,f,w,L&&m[['vi','ko','ja'].indexOf(lang)])).join('')}</div></section>`).join('');

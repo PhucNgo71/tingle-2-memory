@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CITIES, COPY, CREATURES, HOME, SCREENS, WORDS, type Copy, type Creature, type Lang } from "./landingData";
 import { topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
+import { CONTACT, PRIVACY, PRIVACY_TEXT } from "./privacyText";
 import s from "./Landing.module.css";
 
 const card = (word: string) => `/archive-images/v1/cards/${word}.webp`;
@@ -583,6 +584,20 @@ function Clip({ id }: { id: string }) {
 }
 
 /** `start` is set on /vi, /ko and /ja, which are built in that language. */
+/** A word that someone would like to see. It opens the reader's own email app; the page itself sends and keeps nothing. */
+function Wish({ copy }: { copy: Copy }) {
+  const [word, setWord] = useState("");
+  const mail = `mailto:${CONTACT}?subject=${encodeURIComponent(copy.wishTitle)}&body=${encodeURIComponent(word.trim())}`;
+  return (
+    <form className={s.wish} onSubmit={(e) => { e.preventDefault(); if (word.trim()) location.href = mail; }}>
+      <h3>{copy.wishTitle}</h3>
+      <p id="wish">{copy.wishText}</p>
+      <div><input value={word} onChange={(e) => setWord(e.target.value)} maxLength={60} required aria-label={copy.wishHint} aria-describedby="wish" placeholder={copy.wishHint} autoComplete="off" /><button type="submit" className={s.go}>{copy.wishSend}</button></div>
+      <a href={mail}>{CONTACT}</a>
+    </form>
+  );
+}
+
 export default function Landing({ start = "en" }: { start?: Lang }) {
   const [lang, setLang] = useState<Lang>(start);
   useEffect(() => {
@@ -634,6 +649,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
         <div className={s.heroIn}>
           <div className={s.pitch}>
             <h1>{copy.title}</h1>
+            <p className={s.slogan}>{copy.slogan}</p>
             <p>{copy.lead}</p>
             <div className={s.starts}>
               <a className={s.go} href={play}>{copy.play}</a>
@@ -684,26 +700,23 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
 
       <section className={s.plans} id="plans">
         <h2>{copy.plansTitle}</h2>
-        <div className={s.tickets}>
-          {[copy.free, copy.plus].map((plan, i) => (
-            <article key={plan.name} className={`${s.ticket} ${i ? s.ticketPlus : ""}`}>
-              <div className={s.stub}><h3>{plan.name}</h3><p>{plan.line}</p></div>
-              <ul>{plan.items.map((item) => <li key={item}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5l10-12" /></svg>{item}</li>)}</ul>
-              {i === 0 ? <a className={s.go} href={play}>{copy.play}</a> : <p className={s.note}>{copy.plusNote}</p>}
-            </article>
-          ))}
-        </div>
+        <article className={s.ticket}>
+          <div className={s.stub}><h3>{copy.free.name}</h3><p>{copy.free.line}</p></div>
+          <ul>{copy.free.items.map((item) => <li key={item}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5l10-12" /></svg>{item}</li>)}</ul>
+          <a className={s.go} href={play}>{copy.play}</a>
+        </article>
       </section>
 
       <section className={s.parents}>
         <h2>{copy.parentsTitle}</h2>
         <dl>{copy.parents.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
-        <a className={s.quietLink} href={`${play}#parents`}>{copy.progress}</a>
+        <div className={s.quietLinks}><a className={s.quietLink} href={`${play}#parents`}>{copy.progress}</a><a className={s.quietLink} href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].title}</a></div>
       </section>
 
       <section className={s.topics}>
         <h2>{copy.topicsTitle}</h2>
         <ul>{TOPICS.map((topic) => <li key={topic.id}><a href={topicPath(lang, topic.id)}><img src={`/archive-images/v1/cards/${topic.picture}.webp`} alt="" width={400} height={400} loading="lazy" />{topic.name[lang]}</a></li>)}</ul>
+        <Wish copy={copy} />
       </section>
 
       <Scene className={s.end}>
@@ -713,7 +726,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
           <div><h2>{copy.endTitle}</h2><p>{copy.endText}</p><a className={s.go} href={play}>{copy.play}</a></div>
         </div>
         <footer className={s.footer}>
-          <a href={play}>Tingle Map</a><a href={to("/cards")}>{copy.cards}</a><a href={to("/puzzle")}>{copy.paperLink}</a><span>© 2026 Tingle</span>
+          <a href={play}>Tingle Map</a><a href={to("/cards")}>{copy.cards}</a><a href={to("/puzzle")}>{copy.paperLink}</a><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span>
         </footer>
       </Scene>
     </main>

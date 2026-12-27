@@ -1,6 +1,7 @@
 import HearWord from "./HearWord";
 import { type Lang } from "./landingData";
 import { nameIn, sampleOf, TEXT, topicPath, TOPICS, topicTitle } from "./wordTopics";
+import { PRIVACY, PRIVACY_TEXT } from "./privacyText";
 import s from "./WordTopic.module.css";
 
 const LANGS: [Lang, string][] = [["en", "English"], ["vi", "Tiếng Việt"], ["ko", "한국어"], ["ja", "日本語"]];
@@ -41,7 +42,7 @@ export default function WordTopic({ id, lang }: { id: string; lang: Lang }) {
       <nav className={s.more} aria-labelledby="more">
         <h2 id="more">{text.more}</h2>
         <ul>{TOPICS.filter((t) => t.id !== id).map((t) => <li key={t.id}><a href={topicPath(lang, t.id)}>{lang === "en" ? topicTitle(t.id) : t.name[lang]}</a></li>)}</ul>
-        <p><a href={to("/cards")}>{text.all}</a> <a href={home}>{text.home}</a></p>
+        <p><a href={to("/cards")}>{text.all}</a> <a href={home}>{text.home}</a> <a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a></p>
       </nav>
     </main>
   );
