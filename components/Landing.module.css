@@ -23,6 +23,7 @@
 .playSmall { display: inline-flex; min-height: 44px; align-items: center; border-radius: 99px; background: var(--orange); padding: 0 22px; font-size: 16px; font-weight: 800; white-space: nowrap; }
 .go { display: inline-flex; min-height: 60px; align-items: center; justify-content: center; border-radius: 99px; background: var(--orange); color: var(--ink); padding: 0 36px; font-size: 20px; font-weight: 800; box-shadow: 0 6px 0 #b84400; transition: transform .12s, box-shadow .12s; }
 .go:active { transform: translateY(5px); box-shadow: 0 1px 0 #b84400; }
+.more { display: inline-flex; min-height: 52px; align-items: center; border-radius: 99px; background: var(--ink); color: #fff; padding: 0 26px; margin-top: 16px; font-size: 17px; font-weight: 800; }
 .quiet { min-height: 60px; border: 0; border-radius: 99px; background: #fff; color: inherit; padding: 0 24px; font: inherit; font-weight: 800; cursor: pointer; }
 
 /* First screen */
@@ -191,3 +192,4 @@
   .plane { left: 62%; }
   .cloud:nth-child(1) { left: 6%; } .cloud:nth-child(2) { left: 44%; } .cloud:nth-child(3) { left: 82%; }
 }
+.cardNames { font-family: var(--font-nunito), Nunito, sans-serif; font-weight: 800; }
