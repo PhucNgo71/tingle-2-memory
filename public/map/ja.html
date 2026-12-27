@@ -880,6 +880,7 @@ buddy.innerHTML=`<svg viewBox="0 -30 560 610"><image class="mine" href="${WOOD}"
 const host=()=>{($('play').hidden?$('party'):$('play').querySelector('.stage')).append(buddy);buddy.className='';buddy.querySelector('image').setAttribute('href',ME);buddy.style.setProperty('--skin',kidNow()?.c?.[0]||'#ecc195')};
 const CHEER=['Yes!','Great!','Wow!','Super!','You did it!'],aside=new Audio();let calmDown;
 function react(k){
+  dispatchEvent(new CustomEvent('tingle',{detail:k})); // The iPhone app answers with a light tap in the hand.
   clearTimeout(calmDown);buddy.className='';void buddy.offsetWidth;buddy.className=k;buddy.lastChild.textContent=k==='joy'?CHEER[Math.floor(Math.random()*CHEER.length)]:'Try again!';calmDown=setTimeout(()=>buddy.className='',k==='joy'?1700:1500);
   if(k==='oops'){click(150);(packs[26]??=fetch('/map/voice/26.json').then(r=>r.json())).then(p=>{if(tries>2||!player.paused&&player.currentTime>0&&!player.ended)return;aside.src='data:audio/mpeg;base64,'+p['try'+(1+Math.floor(Math.random()*3))][0];return aside.play()}).catch(()=>{delete packs[26]})}
 }

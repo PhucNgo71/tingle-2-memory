@@ -1,0 +1,48 @@
+# Builds the iPhone and iPad app for the simulator and takes pictures of it. Nothing is signed and nothing goes to Apple.
+name: iOS app
+on:
+  workflow_dispatch:
+  push:
+    paths: ["mobile/**", ".github/workflows/ios.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 24 }
+      - run: xcodebuild -version && xcrun simctl list devices available | head -60
+      - working-directory: mobile
+        run: npm ci && node build.mjs --demo && npx cap sync ios
+      - name: Build
+        working-directory: mobile/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|warning: .*App/App/|BUILD" || (tail -60 build.log; exit 1)
+      - name: Pictures
+        working-directory: mobile/ios/App
+        run: |
+          mkdir -p shots
+          APP=$(find build/Build/Products -name "App.app" -maxdepth 3 | head -1)
+          pick() { xcrun simctl list devices available | grep -E "$1" | tail -1 | grep -oE "[0-9A-F-]{36}"; }
+          for d in "phone:iPhone [0-9]+ Pro \(" "pad:iPad Pro 13|iPad Air 13"; do
+            name=${d%%:*}; id=$(pick "${d#*:}"); echo "$name $id"
+            xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+            xcrun simctl install "$id" "$APP"; xcrun simctl launch "$id" digital.tingle.app
+            for i in $(seq -w 1 24); do sleep 3; xcrun simctl io "$id" screenshot --type=jpeg "shots/$name-$i.jpg" > /dev/null 2>&1 || true; done
+            xcrun simctl shutdown "$id"
+          done
+          ls -la shots
+      - uses: actions/upload-artifact@v6
+        with: { name: pictures, path: mobile/ios/App/shots, retention-days: 7 }
+      - name: Keep the pictures where they can be looked at
+        run: |
+          mkdir /tmp/p && cp mobile/ios/App/shots/* /tmp/p && cd /tmp/p
+          git init -q -b ios-pictures && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Pictures of ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-pictures

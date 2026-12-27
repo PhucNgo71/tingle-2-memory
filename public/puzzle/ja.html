@@ -105,10 +105,10 @@ function words(){const k=left(),box=!flat&&!toy.opened;$('mix').textContent=say3
  $('tip').textContent=k===9||flat&&k?say3(flat?'tipFlat':'tipPlay'):k?say3('left',{n:k}):told||(flat?'':say3('tipShut'))}
 // All nine pieces are in. Whoever did it alone gets the box.
 function whole(){const mine=fair;fair=false;say(art);const k=BOXES.indexOf(art)+1,fresh=mine&&!boxes[art];if(mine){boxes[art]??=1;try{localStorage.setItem(KEY,JSON.stringify(boxes))}catch{}}
- told=fresh?say3('yours',{w:art,k})+(BOXES.every(w=>boxes[w])?' '+say3('all'):''):say3('whole',{w:art});words();if(mine){party();mark()}}
+ told=fresh?say3('yours',{w:art,k})+(BOXES.every(w=>boxes[w])?' '+say3('all'):''):say3('whole',{w:art});words();if(mine){party();mark();dispatchEvent(new CustomEvent('tingle',{detail:'joy'}))}}
 const COLORS=['#ffd23e','#ff8f9f','#7ccb57','#1c9ad6','#c39bea','#fff'];
 function party(){if(calm())return;for(let i=0;i<34;i++){const b=document.createElement('i');b.className='bit';b.style.background=COLORS[i%6];$('stage').append(b);const x=(Math.random()-.5)*560,h=-90-Math.random()*200;b.animate([{transform:'none',opacity:1},{transform:`translate(${x*.7}px,${h}px) rotate(${x}deg)`,offset:.35,easing:'ease-in'},{transform:`translate(${x}px,300px) rotate(${x*3}deg)`,opacity:0}],{duration:1400+Math.random()*800,easing:'ease-out',fill:'both'}).onfinish=()=>b.remove()}}
-let ac;function tick(f){try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.11)}catch{}}
+let ac;function tick(f){dispatchEvent(new CustomEvent('tingle',{detail:'tick'}));try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.11)}catch{}}
 const home=i=>{if(!away.delete(i))return;place();tick(420+(9-away.size)*45);if(!away.size)whole()};
 $('board').onclick=e=>{const g=e.target.closest('.pc');if(g)home(+g.dataset.i)};
 $('board').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.pc');if(g){e.preventDefault();home(+g.dataset.i)}}};
