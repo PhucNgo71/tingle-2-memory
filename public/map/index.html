@@ -158,16 +158,19 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 #kname{display:flex;align-items:center;gap:10px;background:#dcf2fc;border-radius:18px;padding:4px 6px 4px 16px;text-align:left}#kname input{flex:1;width:0;font:600 20px var(--disp);color:var(--ink);background:#fff;border:0;border-radius:13px;min-height:46px;padding:0 14px}#kname input::placeholder{color:#7b6a5f;font-weight:500}#kname input:focus-visible{outline:3px solid var(--ink)}
 #kid .note{font-size:13.5px;line-height:1.4;margin:8px 0 12px}#kid .big{width:100%}
 #kids{display:grid;gap:10px;margin:14px 0 12px}.kidrow{display:flex;align-items:center;gap:6px;background:#dcf2fc;border-radius:18px;padding:6px 8px 6px 6px}.kidrow.on{outline:3px solid var(--orange)}.kidrow>button:first-child{flex:1;display:flex;align-items:center;gap:12px;background:none;text-align:left;min-height:64px;border-radius:14px}.kidrow img{width:58px;height:59px;flex:none}.kidrow b{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}.kidrow small{font:700 14px Nunito,sans-serif;white-space:nowrap}.kidrow .pill{background:#fff;border-radius:99px;padding:0 14px;font-size:15px}.kidrow.ask{display:block;padding:12px 14px}.kidrow.ask .pill{margin:8px 4px 0}
+#acopen{background:none;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;font-size:15px;margin-top:10px;padding:0 12px}
+#kidacc{display:grid;gap:10px;margin-top:10px;text-align:left}#kidacc>p{text-wrap:pretty}.fld{display:block;background:#dcf2fc;border-radius:18px;padding:9px 8px 8px 16px;font-size:15px}.fld input{display:block;width:100%;margin:5px 0 0 -8px;width:calc(100% + 8px);font:700 18px Nunito,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:13px;min-height:46px;padding:0 14px}.fld input:focus-visible{outline:3px solid var(--ink)}.agree{display:flex;gap:12px;font-size:14.5px;line-height:1.4;cursor:pointer;padding:2px 4px}.agree input{width:26px;height:26px;flex:none;accent-color:var(--orange)}#acerr{color:#b3261e;min-height:0}#acerr:empty{display:none}#kidacc .soft{background:#ffe9d6;border-radius:99px;padding:0 20px}#kidacc .row{display:flex;flex-wrap:wrap;gap:8px}
 #kidadd{background:#ffe9d6;border-radius:99px;padding:0 22px;min-height:48px}
 </style>
 <dialog id="kid" aria-labelledby="kidh"><button id="kidx" data-l="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2 id="kidh" tabindex="-1" autofocus></h2>
-<div id="kidlist"><div id="kids"></div><button id="kidadd" data-t="kidadd">Add a child</button></div>
+<div id="kidlist"><div id="kids"></div><button id="kidadd" data-t="kidadd">Add a child</button><br><button id="acopen" hidden></button></div>
+<form id="kidacc" hidden novalidate></form>
 <form id="kidform" method="dialog"><p data-t="kidhow">Pick a color, then tap your friend to paint it.</p><div id="stagek"><canvas width="560" height="570"></canvas><button type="button" data-p="0" data-t="kidpart0">Paint the body</button><button type="button" data-p="1" data-t="kidpart1">Paint the leaves</button><button type="button" data-p="2" data-t="kidpart2">Paint the hands and feet</button></div><div id="pots" role="radiogroup"></div>
 <label id="kname"><span data-t="kidname">My name</span><input id="kidi" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><p class="note" data-t="kidnote">The name and colors stay on this device. A nickname is best.</p><button class="big" id="kidok"></button></form></dialog>
 
 
 </div>
-<script src="/map/map.js"></script><script src="/map/lang.js"></script><script src="/map/start.js"></script>
+<script src="/map/map.js"></script><script src="/map/lang.js"></script><script src="/map/start.js"></script><script src="/map/account.js"></script>
 <script>
 {
 // The trip: eight regions with three or four cities each. Regions are in the same order as WORLD_LAND in map.js.
@@ -218,6 +221,9 @@ const COLORS=['#ff6a13','#17935c','#f2b400','#2272d8','#8a4fc4','#e24a8b','#d834
 const KIDS='tingle-kids-v1',tripOf=id=>'tingle-daily-v1'+(id&&'-'+id);
 let K={now:'',kids:[]};
 try{const k=JSON.parse(localStorage.getItem(KIDS));if(Array.isArray(k?.kids))K=k}catch{}
+// u names a child on every device, at is when the child last changed, and gone lists children who were removed.
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(36).padStart(2,'0')).join('');
+for(const k of K.kids)k.u??=uid();K.gone??=[];
 const keepKids=()=>{try{localStorage.setItem(KIDS,JSON.stringify(K))}catch{}},kidNow=()=>K.kids.find(k=>k.id===K.now);
 const KEY=tripOf(kidNow()?.id??''),$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let S={got:{},again:[],done:0,run:null,lv:{},met:[]};
@@ -236,7 +242,7 @@ if(S.path?.length===END&&NAMES.every(c=>S.path.includes(c)))setPath(S.path);
 else if(S.done||S.run){ // A trip from before Seoul was added: keep its order and make Seoul a stop that is still to come.
   const p=NAMES.filter(c=>c!=='Seoul');p.splice(Math.max(7,S.done+(S.run?.stop===S.done?1:0)),0,'Seoul');setPath(p)}
 else setPath(from(near()));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}const k=kidNow();if(k){k.at=Date.now();keepKids();later()}};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // Help language. Words, sentences and voices stay in English; lang.js adds meanings and instructions.
 let lang='en';
@@ -247,7 +253,7 @@ const mean=w=>LANG[lang]?`<span class="mean">${LANG[lang].word[w][0]}</span>`:''
 const inLang=(w,hide)=>LANG[lang]?`<span class="tr">${LANG[lang].word[w][1].replace(/\[(.+?)\]/,hide?'____':'<b>$1</b>')}</span>`:'';
 const fact=(w,hide)=>(hide?blank(w):cityOf(w).why[w])+inLang(w,hide);
 const wide=c=>/[\u3000-\u9fff\uac00-\ud7af]/.test(c);
-function setLang(k){lang=LANG[k]?k:'en';document.documentElement.lang=lang;$('lang').value=lang;for(const e of document.querySelectorAll('[data-t]')){e.dataset.en??=e.textContent;e.textContent=t(e.dataset.t,e.dataset.en)}for(const e of document.querySelectorAll('[data-l]'))e.ariaLabel=t(e.dataset.l,'Close');$('kidi').placeholder=t('kidph','Nickname')}
+function setLang(k){lang=LANG[k]?k:'en';document.documentElement.lang=lang;$('lang').value=lang;for(const e of document.querySelectorAll('[data-t]')){e.dataset.en??=e.textContent;e.textContent=t(e.dataset.t,e.dataset.en)}for(const e of document.querySelectorAll('[data-l]'))e.ariaLabel=t(e.dataset.l,'Close');if(Account.on){$('care').textContent=t('care2','For grown-ups: no ads, chat or links, and no sign-up needed. Names and progress are saved only on this device, unless a parent signs in to use another one. The first city comes from the device’s time zone; we never ask for your location.');$('kidform').querySelector('.note').textContent=t('kidnote2','A nickname is best. It stays on this device unless a grown-up signs in.')}$('kidi').placeholder=t('kidph','Nickname')}
 const src=w=>`/archive-images/v1/cards/${w}.webp`;
 const view=v=>{for(const k of['world','play','party','done'])$(k).hidden=k!==v;$('home').hidden=v==='world';$('count').hidden=$('lang').hidden=$('me').hidden=v!=='world';scrollTo(0,0)};
 
@@ -578,12 +584,12 @@ const faces={},faceOf=async c=>{const k=c.join();if(!c.some(Boolean))return WOOD
 async function showMe(){const k=kidNow();$('me').querySelector('span').textContent=k?kidName(k):t('kidnew','Make your wooden friend');$('me').ariaLabel=t('kidwho','Who is playing?')+(k?' '+kidName(k):'');
   $('me').firstChild.src=ME;ME=await faceOf(k?.c??['','','']);for(const e of document.querySelectorAll('.mine'))e.setAttribute(e.tagName==='IMG'?'src':'href',ME);$('me').firstChild.src=ME}
 let edit,brush=1,sure;
-function kidList(){edit=null;$('kidlist').hidden=false;$('kidform').hidden=true;$('kidh').textContent=t('kidwho','Who is playing?');$('kidadd').hidden=K.kids.length>5;
+function kidList(){edit=null;$('kidacc').hidden=true;$('acopen').hidden=!Account.on;$('acopen').textContent=Account.in?t('acopen2','Grown-ups: your account'):t('acopen','Grown-ups: keep this on other devices');$('kidlist').hidden=false;$('kidform').hidden=true;$('kidh').textContent=t('kidwho','Who is playing?');$('kidadd').hidden=K.kids.length>5;
   $('kids').innerHTML=K.kids.map((k,i)=>{let n=0;try{n=JSON.parse(localStorage.getItem(tripOf(k.id)))?.done||0}catch{}const N=esc(kidName(k));
     return sure===i?`<div class="kidrow ask">${t('kidsure',`Remove ${N} and the whole trip? It cannot be undone.`,{k:N})}<br><button class="pill" data-a="yes" data-i="${i}">${t('kidyes','Remove')}</button><button class="pill" data-a="no" data-i="${i}">${t('kidno','Keep')}</button></div>`
     :`<div class="kidrow${k.id===K.now?' on':''}"><button data-a="play" data-i="${i}"${k.id===K.now?' aria-current="true"':''}><img src="${WOOD}" alt="" width="560" height="570"><span><b>${N}</b><small>${t('kidc',`${n} of ${END} cities`,{n,m:END})}</small></span></button><button class="pill" data-a="edit" data-i="${i}">${t('kidedit','Repaint')}</button><button class="pill" data-a="del" data-i="${i}">${t('kiddel','Remove')}</button></div>`}).join('');
   $('kids').querySelectorAll('img').forEach(async(e,i)=>{const k=K.kids[e.closest('.kidrow').querySelector('button').dataset.i];e.src=await faceOf(k.c)})}
-function kidMake(k){edit=k?{...k,c:[...k.c]}:{c:['','','']};$('kidlist').hidden=true;$('kidform').hidden=false;$('kidh').textContent=t('kidnew','Make your wooden friend');$('kidi').value=k?.name||'';$('kidok').textContent=k?t('kidsave','Save my friend'):t('kidgo','Start my trip');
+function kidMake(k){edit=k?{...k,c:[...k.c]}:{c:['','','']};$('kidlist').hidden=$('kidacc').hidden=true;$('kidform').hidden=false;$('kidh').textContent=t('kidnew','Make your wooden friend');$('kidi').value=k?.name||'';$('kidok').textContent=k?t('kidsave','Save my friend'):t('kidgo','Start my trip');
   $('pots').innerHTML=PAINT.map((c,i)=>`<button type="button" role="radio" aria-checked="${i===brush}" aria-label="${HUE[lang][i]}" style="--c:${c||'#e9bd8c'}"></button>`).join('');paint(edit.c,$('stagek').firstChild).catch(()=>{})}
 const HUE={en:['Wood','Red','Pink','Yellow','Green','Teal','Blue','Purple','White','Brown'],vi:['Màu gỗ','Đỏ','Hồng','Vàng','Xanh lá','Xanh ngọc','Xanh dương','Tím','Trắng','Nâu'],ko:['나무색','빨강','분홍','노랑','초록','청록','파랑','보라','하양','갈색'],ja:['きの いろ','あか','ピンク','きいろ','みどり','あおみどり','あお','むらさき','しろ','ちゃいろ']};
 function openKid(){sure=null;K.kids.length?kidList():kidMake();$('kid').showModal();$('kid').scrollTop=0;}
@@ -594,14 +600,52 @@ $('pots').onclick=e=>{const b=e.target.closest('button');if(!b)return;brush=[...
 $('stagek').onclick=async e=>{if(e.target.dataset.p)return dab(+e.target.dataset.p);const r=$('stagek').firstChild.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*560),y=Math.floor((e.clientY-r.top)/r.height*570);if(x<0||y<0||x>559||y>569)return;
   const m=(await parts())[1].data,i=(y*560+x)*4,p=[1,2].find(p=>m[i+p]>120&&(p===1||y>420||x<117||x>443))??0;dab(p)};
 $('kidform').onsubmit=e=>{e.preventDefault();const name=$('kidi').value.trim().replace(/\s+/g,' '),old=K.kids.find(k=>k.id===edit.id);
-  if(old){old.name=name;old.c=edit.c;keepKids();$('kid').close();showMe();toMap();return}
-  const id=K.kids.some(k=>k.id==='')?Date.now().toString(36):'';K.kids.push({id,name,c:edit.c});K.now=id;keepKids();
+  if(old){old.name=name;old.c=edit.c;old.at=Date.now();keepKids();later();$('kid').close();showMe();toMap();return}
+  const id=K.kids.some(k=>k.id==='')?Date.now().toString(36):'';K.kids.push({id,name,c:edit.c,u:uid(),at:Date.now()});K.now=id;keepKids();later();
   if(id)return location.reload();$('kid').close();showMe();toMap()};
 $('kidadd').onclick=()=>kidMake();
 $('kids').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,k=K.kids[i],a=b.dataset.a;
   if(a==='edit')return kidMake(k);if(a==='del'||a==='no'){sure=a==='del'?i:null;return kidList()}
-  if(a==='yes'){try{localStorage.removeItem(tripOf(k.id))}catch{}K.kids.splice(i,1);const mine=k.id===K.now;if(mine)K.now=K.kids[0]?.id??'';keepKids();sure=null;return mine?location.reload():kidList()}
+  if(a==='yes'){try{localStorage.removeItem(tripOf(k.id))}catch{}K.kids.splice(i,1);K.gone.push(k.u);later();const mine=k.id===K.now;if(mine)K.now=K.kids[0]?.id??'';keepKids();sure=null;return mine?location.reload():kidList()}
   if(k.id===K.now)return $('kid').close();K.now=k.id;keepKids();location.reload()};
+// ---- The parent's account ----
+// The account keeps a copy of every child. The newer copy of each child wins, and a removed child stays removed.
+let due,busyA;
+const readTrip=id=>{try{return JSON.parse(localStorage.getItem(tripOf(id)))}catch{return null}},later=()=>{if(!Account.in)return;clearTimeout(due);due=setTimeout(()=>sync().catch(()=>{}),4000)};
+function sync(){return busyA??=(async()=>{
+  clearTimeout(due);due=0;const far=await Account.load(),kids=Array.isArray(far?.kids)?far.kids:[];let turn=false;
+  K.gone=[...new Set([...K.gone,...(Array.isArray(far?.gone)?far.gone:[])])].slice(-200);
+  for(const k of[...K.kids])if(K.gone.includes(k.u)){K.kids.splice(K.kids.indexOf(k),1);localStorage.removeItem(tripOf(k.id));if(k.id===K.now)turn=true}
+  for(const f of kids){if(typeof f?.u!=='string'||K.gone.includes(f.u))continue;let k=K.kids.find(k=>k.u===f.u);if(k&&(k.at||0)>=(f.at||0))continue;
+    if(!k)K.kids.push(k={id:K.kids.some(x=>x.id==='')||localStorage.getItem(tripOf(''))?f.u.slice(0,10):'',u:f.u});else if(k.id===K.now)turn=true;
+    k.name=String(f.name||'').slice(0,14);k.c=[0,1,2].map(i=>PAINT.includes(f.c?.[i])?f.c[i]:'');k.at=+f.at||0;if(f.trip)localStorage.setItem(tripOf(k.id),JSON.stringify(f.trip));else localStorage.removeItem(tripOf(k.id))}
+  if(K.kids.length&&!kidNow()){K.now=K.kids[0].id;turn=true}
+  keepKids();
+  await Account.store({v:1,gone:K.gone,kids:K.kids.map(k=>({u:k.u,name:k.name,c:k.c,at:k.at||0,trip:readTrip(k.id)}))});
+  if(turn&&!$('world').hidden)location.reload();
+})().finally(()=>busyA=null)}
+addEventListener('visibilitychange',()=>{if(document.hidden&&due&&Account.in)sync().catch(()=>{})});
+let sum,mail='';
+const oops=e=>e?.status===429?t('e_many','Too many tries. Wait a few minutes, then try again.'):e?.status>=400&&e.status<500?t('e_code','That code is wrong or too old. Check it, or ask for a new one.'):t('e_net','We could not connect. Check the internet, then try again.');
+function acc(step,err=''){
+  $('kidlist').hidden=$('kidform').hidden=true;const f=$('kidacc');f.hidden=false;f.dataset.step=step;$('kidh').textContent=t('ach','For grown-ups');
+  const m=esc(Account.email||mail),fail=`<p id="acerr" role="alert">${err}</p>`;
+  if(step==='mail'){sum=[6+Math.floor(Math.random()*4),3+Math.floor(Math.random()*6)];
+    f.innerHTML=`<p>${t('acwhy','Sign in with your email, and the children’s wooden friends and trips follow you to other devices. Children do not sign in.')}</p><label class="fld">${t('acmail','Parent’s email')}<input type="email" name="email" autocomplete="email" required value="${m}"></label><label class="fld">${t('acgate',`A question for grown-ups: ${sum[0]} × ${sum[1]} = ?`,{a:sum[0],b:sum[1]})}<input name="sum" inputmode="numeric" autocomplete="off" required></label><label class="agree"><input type="checkbox" name="agree"><span>${t('acagree','I am the parent or guardian, and I agree that Tingle keeps the nickname, the colors and the trip of my children in my account.')}</span></label>${fail}<button class="big">${t('acsend','Email me a code')}</button>`}
+  else if(step==='code')f.innerHTML=`<p>${t('accode',`We sent a code to ${m}. Type it here, or open the link in the email on this device.`,{k:m})}</p><label class="fld">${t('accodel','Code from the email')}<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label>${fail}<button class="big">${t('acenter','Sign in')}</button><button type="button" class="soft" data-a="mail">${t('acother','Use another email')}</button>`;
+  else if(step==='erase')f.innerHTML=`<p>${t('acsure','Delete the account and everything saved in it? The trips on this device stay.')}</p>${fail}<div class="row"><button type="button" class="soft" data-a="erase!">${t('acdel','Delete the account')}</button><button type="button" class="soft" data-a="in">${t('kidno','Keep')}</button></div>`;
+  else f.innerHTML=`<p>${t('acin',`The children’s trips are saved to ${m}.`,{k:m})} <span id="acnow"></span></p>${fail}<div class="row"><button type="button" class="soft" data-a="out">${t('acout','Sign out')}</button><button type="button" class="soft" data-a="erase">${t('acdel','Delete the account')}</button></div><p class="note" style="margin:0">${t('acoutnote','After you sign out, the children can keep playing on this device.')}</p>`;
+  $('kid').scrollTop=0}
+async function home(){ // Signed in: bring both copies together and say when it is done.
+  if(!K.kids.length&&(S.done||S.run||Object.keys(S.st).length)){K.kids.push({id:'',name:'',c:['','',''],u:uid(),at:Date.now()});K.now='';keepKids()}
+  acc('in');$('acnow').textContent=t('acwait','Saving…');try{await sync();if($('acnow'))$('acnow').textContent=t('acsaved','Saved.')}catch(e){Account.in?acc('in',t('e_net','We could not connect. Check the internet, then try again.')):acc('mail',oops(e))}showMe()}
+$('acopen').onclick=()=>Account.in?home():acc('mail');
+$('kidacc').onsubmit=async e=>{e.preventDefault();const f=$('kidacc'),d=new FormData(f),b=f.querySelector('.big'),bad=x=>{$('acerr').textContent=x};if(!b||b.disabled)return;
+  if(f.dataset.step==='mail'){mail=String(d.get('email')).trim();if(!f.email.checkValidity()||!mail)return f.email.reportValidity();if(+d.get('sum')!==sum[0]*sum[1])return bad(t('e_gate','That is not the answer to the question.'));if(!d.get('agree'))return bad(t('e_agree','Please tick the box first.'))}
+  b.disabled=true;bad('');
+  try{if(f.dataset.step==='mail'){await Account.send(mail);acc('code')}else{await Account.enter(mail,String(d.get('code')).replace(/\D/g,''));await home()}}catch(x){b.disabled=false;bad(f.dataset.step==='mail'&&x.status!==429?t('e_net','We could not connect. Check the internet, then try again.'):oops(x))}};
+$('kidacc').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;if(a==='out'){try{if(due)await sync()}catch{}await Account.out();return kidList()}
+  if(a==='erase!'){try{await Account.erase();return kidList()}catch{return acc('erase',t('e_net','We could not connect. Check the internet, then try again.'))}}acc(a)};
 // ---- Voice ----
 // Recorded clips, one file per city: for each word [the word, its sentence, the sentence with the word left out].
 // One <audio> element is reused, because phones only let a page play sound through an element that a tap has started.
@@ -632,6 +676,7 @@ addEventListener('keydown',e=>{if($('play').hidden||busy||G==='swap'||e.ctrlKey|
 $('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('tingle-lang',lang)}catch{}toMap();showMe()};
 if(!S.st){S.st={};STOPS.forEach((s,i)=>{for(let l=S.lv[i]||(i<S.done?1:0);l;l--)(S.st[s.city]??=[]).push(...gamesFor(i,l))})}
 setLang(lang);toMap();showMe();
-{let fresh=!S.done&&!S.run&&!Object.keys(S.st).length;try{fresh&&=!localStorage.getItem(KIDS)}catch{fresh=false}if(fresh)openKid()}
+{let fresh=!S.done&&!S.run&&!Object.keys(S.st).length;try{fresh&&=!localStorage.getItem(KIDS)}catch{fresh=false}const link=Account.on?Account.fromLink():null;
+  if(link!==null){$('kid').showModal();link?home():acc('mail',t('e_code','That code is wrong or too old. Check it, or ask for a new one.'))}else{if(fresh)openKid();if(Account.in)sync().then(showMe).catch(()=>{})}}
 }
 </script></body></html>
