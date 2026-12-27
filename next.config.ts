@@ -20,10 +20,16 @@ const nextConfig: NextConfig = {
     ...["/archive-images/v1/:path*", "/map/:file(.*\\.(?:woff2|webp|png|jpg))", "/tingle-:file(.*\\.(?:png|webp))"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }] })),
     ...["/map/voice/:file*", "/cards/more-voice/:file*", "/home/:file*"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] })),
   ],
-  // Older links, such as printed class codes, still carry ?lang=.
-  redirects: async () => PAGES.flatMap((page) => LANGS.map((lang) => ({
+  redirects: async () => [
+    // There is one Tingle: the live copies on vercel.app lead to tingle.digital. Previews of pull requests stay as they are.
+    ...(process.env.VERCEL_ENV === "production" ? [{
+      source: "/:path*", has: [{ type: "host" as const, value: "(?<copy>.+)\\.vercel\\.app" }], destination: "https://tingle.digital/:path*", permanent: true,
+    }] : []),
+    // Older links, such as printed class codes, still carry ?lang=.
+    ...PAGES.flatMap((page) => LANGS.map((lang) => ({
     source: `/${page}`, has: [{ type: "query" as const, key: "lang", value: lang }], destination: `/${lang}/${page}`, permanent: true,
   }))),
+  ],
 };
 
 export default nextConfig;
