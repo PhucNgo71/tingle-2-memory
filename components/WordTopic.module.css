@@ -15,12 +15,18 @@
 .langs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .langs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 99px; background: #fff; font-size: 15px; font-weight: 800; text-decoration: none; }
 .langs a[aria-current] { background: #0f4f73; color: #fff; }
+.top .crumbs a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 800; }
+.print { min-height: 44px; margin-top: 14px; padding: 0 20px; border: 2px solid var(--deep); border-radius: 99px; background: none; color: inherit; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .words { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 30px 22px; margin: 0; padding: 36px var(--gutter); list-style: none; }
 .word { display: grid; width: 100%; justify-items: start; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
 .word img { display: block; width: 100%; height: auto; margin-bottom: 10px; border-radius: 22px; transition: transform .2s; }
 .word:hover img { transform: translateY(-4px); }
+.page a.word { text-decoration: none; }
+.topics strong { font-size: 22px; }
+.page:lang(vi) .topics strong { font-family: "Baloo 2", var(--font-nunito), sans-serif; }
 .playing img { outline: 5px solid #ffd23e; }
 .word strong { font-size: 26px; line-height: 1.15; }
+.word i { color: #5a4636; font-size: 15px; font-style: normal; font-family: system-ui, "Noto Sans", sans-serif; }
 .word span { color: var(--deep); font-weight: 800; }
 .words p { margin: 4px 0 0; font-size: 15px; line-height: 1.45; }
 .words small { display: block; color: #5a4636; font-size: 14px; }
@@ -33,3 +39,19 @@
 .more p { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 22px 0 0; }
 .more p a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
 @media (max-width: 520px) { .words { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .word strong { font-size: 21px; } }
+
+/* On paper: only the word cards, twelve to a page, each with a line to cut along. */
+@media print {
+  @page { margin: 10mm; }
+  .page { background: none; }
+  .header, .langs, .print, .crumbs, .play, .more, .top p, .words p { display: none; }
+  .page .top { padding: 0 0 4mm; background: none; }
+  .top h1 { margin: 0; font-size: 18pt; }
+  .words { display: block; padding: 0; font-size: 0; }
+  .words li { display: inline-block; box-sizing: border-box; width: 33.33%; height: 64mm; padding: 3mm; border: 1px dashed #999; break-inside: avoid; vertical-align: top; }
+  .word { justify-items: center; text-align: center; }
+  .word img { width: 36mm; height: 36mm; margin: 0 0 1.5mm; border-radius: 3mm; }
+  .word strong, .topics strong { font-size: 15pt; line-height: 1.1; }
+  .word i { font-size: 9pt; }
+  .word span { font-size: 10pt; }
+}

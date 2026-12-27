@@ -18,7 +18,7 @@ export const CLASS_TEXT: Record<Lang, Text> = {
     facts: ["Works in the browser, nothing to install", "No ads and no chat", "Easy uses three words. Medium and Hard use all five"],
   },
   vi: {
-    seo: "Trò chơi từ vựng tiếng Anh cho lớp học: 10 phút, một mã QR | Tingle", about: "Chọn một thành phố, chiếu mã QR, cả lớp cùng học từ tiếng Anh về nơi đó. Miễn phí, không cần tài khoản, không lấy tên học sinh.",
+    seo: "Trò chơi tiếng Anh trong lớp cho học sinh tiểu học: 10 phút, một mã QR | Tingle", about: "Chọn một thành phố, chiếu mã QR, cả lớp cùng học từ tiếng Anh về nơi đó. Miễn phí, không cần tài khoản, không lấy tên học sinh.",
     title: "Mười phút tiếng Anh cùng cả lớp", lead: "Cả lớp bay tới cùng một thành phố và học những từ gắn với nơi đó. Miễn phí, không cần tài khoản, không lấy tên học sinh.",
     pick: "Hôm nay cả lớp bay tới đâu?", scan: "Quét mã để bay tới", words: "Từ của thành phố này", open: "Mở trò chơi", print: "In tờ này", copy: "Chép link", copied: "Đã chép",
     how: "Cách làm", steps: [["Chiếu mã", "Đưa mã lên bảng hoặc in ra. Hai bạn chung một điện thoại hoặc máy tính bảng là đủ."], ["Chơi", "Các bạn đặt biệt danh rồi chơi hai trò ngắn với ba từ đầu tiên."], ["Cùng đọc to", "Cất máy đi. Mời cả lớp đọc lại các từ và nói chúng liên quan gì tới thành phố."]],

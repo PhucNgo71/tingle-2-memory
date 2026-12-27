@@ -11,7 +11,7 @@ export default function Privacy({ lang }: { lang: Lang }) {
     <main className={w.page} lang={lang}>
       <header className={w.header}>
         <a href={HOME[lang]} aria-label="Tingle"><img src="/tingle-logo.png" alt="Tingle" width={85} height={30} /></a>
-        <a className={w.playSmall} href={lang === "en" ? "/map" : `/map?lang=${lang}`}>{text.play}</a>
+        <a className={w.playSmall} href={lang === "en" ? "/map" : `/${lang}/map`}>{text.play}</a>
       </header>
       <section className={`${w.top} ${s.top}`}>
         <h1>{text.title}</h1>

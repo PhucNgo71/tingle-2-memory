@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/page-langs.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/page-langs.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

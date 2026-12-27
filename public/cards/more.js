@@ -30,6 +30,7 @@ animals:[
 ["walrus","walrus","hải mã","바다코끼리","セイウチ"],
 ["woodpecker","woodpecker","chim gõ kiến","딱따구리","キツツキ"]],
 food:[
+["garlic","garlic","tỏi","마늘","ニンニク"],
 ["banana","banana","chuối","바나나","バナナ"],
 ["beefsteak","steak","bít tết","스테이크","ステーキ"],
 ["bellpepper","bell pepper","ớt chuông","피망","ピーマン"],
@@ -121,12 +122,14 @@ body:[
 ["tongue","tongue","lưỡi","혀","した"],
 ["tooth","tooth","răng","이","は"]],
 clothes:[
+["necklace","necklace","vòng cổ","목걸이","ネックレス"],
 ["glasses","glasses","kính","안경","めがね"],
 ["shoulderbag","shoulder bag","túi đeo vai","숄더백","ショルダーバッグ"],
 ["tshirt","T-shirt","áo thun","티셔츠","Tシャツ"],
 ["wallet","wallet","ví","지갑","さいふ"],
 ["watch","watch","đồng hồ đeo tay","손목시계","うでどけい"]],
 things:[
+["glass","glass","cái cốc","유리컵","コップ"],
 ["bed","bed","giường","침대","ベッド"],
 ["blanket","blanket","chăn","담요","もうふ"],
 ["bookshelf","bookshelf","kệ sách","책장","ほんだな"],
@@ -146,7 +149,6 @@ things:[
 ["hourglass","hourglass","đồng hồ cát","모래시계","すなどけい"],
 ["key","key","chìa khóa","열쇠","かぎ"],
 ["ladder","ladder","cái thang","사다리","はしご"],
-["lock","lock","ổ khóa","자물쇠","じょう"],
 ["magnifier","magnifying glass","kính lúp","돋보기","むしめがね"],
 ["megaphone","megaphone","loa cầm tay","확성기","メガホン"],
 ["mop-1","mop","cây lau nhà","대걸레","モップ"],
@@ -168,8 +170,7 @@ things:[
 ["toothbrush","toothbrush","bàn chải đánh răng","칫솔","はブラシ"],
 ["toothpaste","toothpaste","kem đánh răng","치약","はみがきこ"],
 ["towel","towel","khăn tắm","수건","タオル"],
-["trashcan","trash can","thùng rác","쓰레기통","ごみばこ"],
-["window","window","cửa sổ","창문","まど"]],
+["trashcan","trash can","thùng rác","쓰레기통","ごみばこ"]],
 space:[
 ["earth","Earth","Trái Đất","지구","ちきゅう"],
 ["mercury","Mercury","sao Thủy","수성","すいせい"],
@@ -185,7 +186,6 @@ colors:[
 ["black","black","đen","검은색","くろ"],
 ["brown","brown","nâu","갈색","ちゃいろ"],
 ["cyan","cyan","xanh lơ","청록색","シアン"],
-["green","green","xanh lá","초록색","みどり"],
 ["grey","grey","xám","회색","はいいろ"],
 ["magenta","magenta","hồng cánh sen","자홍색","マゼンタ"],
 ["maroon","maroon","đỏ nâu","밤색","くりいろ"],
