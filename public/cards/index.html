@@ -28,7 +28,7 @@ nav{position:sticky;top:56px;z-index:2;background:#dcf2fc}nav .in{display:flex;g
 <nav><div class="in" id="nav"></div></nav>
 <main class="in" id="all"></main>
 <footer><div class="in"><a id="home" href="/">Tingle</a><a id="map" href="/map">Tingle Map</a><a id="paper" href="/puzzle"></a><a id="priv" href="/privacy">Privacy</a><span>© 2026 Tingle</span></div></footer>
-<script src="/map/words.js"></script><script src="/cards/more.js"></script><script src="/map/lang.js"></script>
+<script src="/map/words.js"></script><script src="/cards/more.js"></script><script src="/map/topics.js"></script><script src="/map/lang.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -37,21 +37,6 @@ const UI={
  vi:['Thẻ từ vựng tiếng Anh','339 từ tiếng Anh có hình và giọng đọc, xếp theo chủ đề. Chạm vào thẻ để nghe và lật xem nghĩa.','Chơi','Dấu xanh là những từ bạn đã ghép được trong trò chơi.','Thẻ ghép hình bằng giấy'],
  ko:['영어 단어 카드','그림과 소리가 있는 영어 단어 339개를 주제별로 모았어요. 카드를 누르면 소리가 나고 뒤집혀요.','놀기','초록색 표시는 게임에서 만든 단어예요.','종이 퍼즐'],
  ja:['えいごの ことばカード','えと こえの ある えいごの ことば 339こを、テーマごとに あつめました。カードを タッチすると、よみあげて うらがえります。','あそぶ','みどりの しるしは、ゲームで つくった ことばです。','かみの パズル']};
-// The words by topic: color, name in each language, words.
-const TOPICS=[
- ['animals','#7ccb57',{en:'Animals',vi:'Con vật',ko:'동물',ja:'どうぶつ'},'turtle pig starfish otter crab hornbill swan whale dolphin cockatoo octopus seahorse seagull tuna crow rabbit panda duck horse eagle fox dog rhino tiger peacock flamingo oryx shark cat giraffe elephant penguin ostrich monkey pelican salmon goose pigeon rooster deer'],
- ['food','#ff8f9f',{en:'Food',vi:'Đồ ăn',ko:'음식',ja:'たべもの'},'pho rice coconut durian sushi wasabi kimbap soup dumpling cabbage curry grape seaweed papaya potato corn sausage onion peanut taco avocado pumpkin mushroom pizza apple cheese tomato spaghetti basil cake'],
- ['people','#c39bea',{en:'People',vi:'Con người',ko:'사람',ja:'ひと'},'singer delivery pilot police farmer dancer painter chef'],
- ['body','#e79ab5',{en:'Body',vi:'Cơ thể',ko:'몸',ja:'からだ'},'leg'],
- ['clothes','#ffd34a',{en:'Clothes',vi:'Quần áo',ko:'옷',ja:'ふく'},'shoes hat jacket bracelet shorts glove skirt socks'],
- ['things','#5fb0d6',{en:'Things',vi:'Đồ vật',ko:'물건',ja:'もの'},'chair camera backpack teapot carpet lamp mirror table book umbrella candle lock window'],
- ['places','#ffb14d',{en:'Places',vi:'Nơi chốn',ko:'장소',ja:'ばしょ'},'city farm cinema hotel museum bakery store stadium'],
- ['nature','#6fc7c0',{en:'Nature',vi:'Thiên nhiên',ko:'자연',ja:'しぜん'},'lake sun sky beach volcano hill moon desert mountain river savanna forest island'],
- ['space','#7d8be0',{en:'Space',vi:'Vũ trụ',ko:'우주',ja:'うちゅう'},''],
- ['colors','#ff9a62',{en:'Colors',vi:'Màu sắc',ko:'색깔',ja:'いろ'},'purple blue yellow green'],
- ['numbers','#4fb8a8',{en:'Numbers',vi:'Số đếm',ko:'숫자',ja:'すうじ'},''],
- ['days','#ffb14d',{en:'Days',vi:'Ngày trong tuần',ko:'요일',ja:'ようび'},''],
- ['months','#c39bea',{en:'Months',vi:'Tháng',ko:'달',ja:'つき'},'']];
 const HERE=location.pathname.match(/^\/(?:(vi|ko|ja)\/)?(map|cards|puzzle)$/); // Each language has an address of its own: /cards, /vi/cards and so on.
 let lang='en';{let k=HERE?.[1]??new URLSearchParams(location.search).get('lang');try{k??=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(UI[k])lang=k}
 // Words built in the game by the child who is playing on this device.

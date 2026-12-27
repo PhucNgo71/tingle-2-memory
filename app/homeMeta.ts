@@ -3,10 +3,10 @@ import { COPY, HOME, type Lang } from "../components/landingData";
 
 /** Titles use the words that parents search for; the page itself keeps its own headline. */
 const SEARCH: Record<Lang, [title: string, description: string]> = {
-  en: ["Free English word games for kids | Tingle", "Kids learn English words by spelling them in ten small games. 25 cities, pictures, clear voices and passport stamps. Free, with no ads and no sign-up."],
-  vi: ["Game học tiếng Anh cho bé 4–9 tuổi, miễn phí | Tingle", "Bé học từ vựng tiếng Anh qua mười trò chơi ghép chữ ở 25 thành phố, có hình, nghĩa tiếng Việt và tiếng đọc. Chơi ngay trên web, không quảng cáo, không cần đăng ký."],
-  ko: ["무료 어린이 영어 단어 게임 | Tingle", "25개 도시를 여행하며 열 가지 작은 게임으로 영어 단어를 배워요. 그림과 뜻, 발음이 있어요. 무료이고 광고와 회원가입이 없어요."],
-  ja: ["無料の子ども英語ゲーム、英単語を楽しく | Tingle", "25の街をめぐり、10種類の小さなゲームで英単語をおぼえます。絵と意味、音声つき。無料で、広告も登録もありません。"],
+  en: ["Free English word games for kids | Tingle", "Kids learn English words by spelling them in twenty small games. 33 cities, pictures, clear voices and passport stamps. Free, with no ads and no sign-up."],
+  vi: ["Game học tiếng Anh cho bé 4–9 tuổi, miễn phí | Tingle", "Bé học từ vựng tiếng Anh qua hai mươi trò chơi ở 33 thành phố, có hình, nghĩa tiếng Việt và tiếng đọc. Chơi ngay trên web, không quảng cáo, không cần đăng ký."],
+  ko: ["무료 어린이 영어 단어 게임 | Tingle", "33개 도시를 여행하며 스무 가지 작은 게임으로 영어 단어를 배워요. 그림과 뜻, 발음이 있어요. 무료이고 광고와 회원가입이 없어요."],
+  ja: ["無料の子ども英語ゲーム、英単語を楽しく | Tingle", "33の街をめぐり、20種類の小さなゲームで英単語をおぼえます。絵と意味、音声つき。無料で、広告も登録もありません。"],
 };
 
 /** Title, description and links to the other languages, so that search engines show each reader the right page. */

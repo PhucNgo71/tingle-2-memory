@@ -6,9 +6,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 const SITE = "https://tingle.digital", LOCALE = { vi: "vi_VN", ko: "ko_KR", ja: "ja_JP" };
 const META = {
   map: {
-    vi: ["Tingle Map: trò chơi học từ vựng tiếng Anh cho bé, miễn phí", "Bé bay qua 25 thành phố và học từ tiếng Anh với mười trò chơi nhỏ. Có hình, tiếng đọc rõ ràng và con dấu hộ chiếu. Miễn phí, không quảng cáo, không cần đăng ký."],
-    ko: ["Tingle Map: 무료 어린이 영어 단어 게임", "25개 도시를 날아다니며 열 가지 작은 게임으로 영어 단어를 배워요. 그림과 또렷한 발음, 여권 도장이 있어요. 무료이고 광고와 회원가입이 없어요."],
-    ja: ["Tingle Map：子どものための無料英単語ゲーム", "25の街を飛びまわり、10種類の小さなゲームで英単語をおぼえます。絵とはっきりした音声、パスポートのスタンプつき。無料で、広告も登録もありません。"],
+    vi: ["Tingle Map: trò chơi học từ vựng tiếng Anh cho bé, miễn phí", "Bé bay qua 33 thành phố và học từ tiếng Anh với hai mươi trò chơi nhỏ. Có hình, tiếng đọc rõ ràng và con dấu hộ chiếu. Miễn phí, không quảng cáo, không cần đăng ký."],
+    ko: ["Tingle Map: 무료 어린이 영어 단어 게임", "33개 도시를 날아다니며 스무 가지 작은 게임으로 영어 단어를 배워요. 그림과 또렷한 발음, 여권 도장이 있어요. 무료이고 광고와 회원가입이 없어요."],
+    ja: ["Tingle Map：子どものための無料英単語ゲーム", "33の街を飛びまわり、20種類の小さなゲームで英単語をおぼえます。絵とはっきりした音声、パスポートのスタンプつき。無料で、広告も登録もありません。"],
   },
   cards: {
     vi: ["Flashcard tiếng Anh cho bé: 339 thẻ từ vựng có hình và tiếng đọc | Tingle", "339 thẻ từ vựng tiếng Anh cho bé, xếp theo chủ đề. Chạm vào thẻ để nghe từ và xem nghĩa tiếng Việt. Miễn phí."],

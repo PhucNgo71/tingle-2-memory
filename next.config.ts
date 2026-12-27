@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
     afterFiles: [],
     fallback: [],
   }),
+  // Pictures and fonts stay on the player's device for a month, voices and films for a week, so that a second visit asks for little.
+  headers: async () => [
+    ...["/archive-images/v1/:path*", "/map/:file(.*\\.(?:woff2|webp|png|jpg))", "/tingle-:file(.*\\.(?:png|webp))"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }] })),
+    ...["/map/voice/:file*", "/cards/more-voice/:file*", "/home/:file*"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }] })),
+  ],
   // Older links, such as printed class codes, still carry ?lang=.
   redirects: async () => PAGES.flatMap((page) => LANGS.map((lang) => ({
     source: `/${page}`, has: [{ type: "query" as const, key: "lang", value: lang }], destination: `/${lang}/${page}`, permanent: true,
