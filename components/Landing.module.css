@@ -1,5 +1,5 @@
-/* Sea, sky, paper and wood from Tingle Map. Orange is kept for the play buttons. */
-.page { --ink: #2b1608; --sea: #1c9ad6; --deep: #126a96; --sky: #dcf2fc; --paper: #fffaf0; --orange: #ff6a13; --sun: #ffd23e; --wood: #e9bd8c; --edge: #a96f3c;
+/* Sea, sky, paper and wood from Tingle Map. Sunny yellow is kept for the play buttons. */
+.page { --ink: #2b1608; --sea: #1c9ad6; --deep: #126a96; --sky: #dcf2fc; --paper: #fffaf0; --sun: #ffd23e; --wood: #e9bd8c; --edge: #a96f3c;
   --disp: Fredoka, var(--font-nunito), sans-serif; --gutter: max(20px, calc(50vw - 600px)); color: var(--ink); background: #fff; font-size: 18px; line-height: 1.55; font-weight: 600; overflow-x: clip; }
 .page h1, .page h2, .page h3, .page dt { font-family: var(--disp); font-weight: 600; margin: 0; text-wrap: balance; }
 .page h1 { font-size: clamp(40px, 5.6vw, 68px); line-height: 1.04; }
@@ -20,9 +20,9 @@
 .header > a:first-child { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
 .header img { display: block; height: 30px; width: auto; }
 .header select { min-height: 44px; border: 0; border-radius: 99px; background: var(--sky); padding: 0 12px; font: inherit; font-size: 15px; font-weight: 700; color: inherit; cursor: pointer; }
-.playSmall { display: inline-flex; min-height: 44px; align-items: center; border-radius: 99px; background: var(--orange); padding: 0 22px; font-size: 16px; font-weight: 800; white-space: nowrap; }
-.go { display: inline-flex; min-height: 60px; align-items: center; justify-content: center; border-radius: 99px; background: var(--orange); color: var(--ink); padding: 0 36px; font-size: 20px; font-weight: 800; box-shadow: 0 6px 0 #b84400; transition: transform .12s, box-shadow .12s; }
-.go:active { transform: translateY(5px); box-shadow: 0 1px 0 #b84400; }
+.playSmall { display: inline-flex; min-height: 44px; align-items: center; border-radius: 99px; background: var(--sun); padding: 0 22px; font-size: 16px; font-weight: 800; white-space: nowrap; }
+.go { display: inline-flex; min-height: 60px; align-items: center; justify-content: center; border-radius: 99px; background: var(--sun); color: var(--ink); padding: 0 36px; font-size: 20px; font-weight: 800; box-shadow: 0 6px 0 #c79a00; transition: transform .12s, box-shadow .12s; }
+.go:active { transform: translateY(5px); box-shadow: 0 1px 0 #c79a00; }
 .more { display: inline-flex; min-height: 52px; align-items: center; border-radius: 99px; background: var(--ink); color: #fff; padding: 0 26px; margin-top: 16px; font-size: 17px; font-weight: 800; }
 .quiet { min-height: 60px; border: 0; border-radius: 99px; background: #fff; color: inherit; padding: 0 24px; font: inherit; font-weight: 800; cursor: pointer; }
 
