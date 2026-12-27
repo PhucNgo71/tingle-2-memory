@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tingle word cards</title>
-<link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="All 125 words of Tingle Map, city by city. Tap a card to hear the word and see what it means."><meta property="og:title" content="Tingle word cards"><meta property="og:image" content="https://tingle.digital/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="All 125 words of Tingle Map, by topic. Tap a card to hear the word and see what it means."><meta property="og:title" content="Tingle word cards"><meta property="og:image" content="https://tingle.digital/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/cards/page.css">
 <style>
 html{scroll-padding-top:122px}
 nav{position:sticky;top:56px;z-index:2;background:#dcf2fc}nav .in{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}nav a{flex:none;background:#fff;border-radius:99px;min-height:44px;padding:0 16px;display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:800;font-size:15px}nav a::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}nav a[aria-current]{background:var(--ink);color:#fff}
-.land{padding:14px 0 26px}.land>h2{font-size:30px;line-height:1.1;margin:6px 0 2px}
-.city{padding-top:16px}.city h3{font-size:21px;line-height:1.2}.city h3 small{font:700 15px Nunito,sans-serif;margin-left:6px}
+.topic{padding:14px 0 26px}.topic>h2{font-size:30px;line-height:1.1;margin:6px 0 2px}
 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:12px 0 6px}
 @media(max-width:900px){.row{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.row{grid-template-columns:repeat(2,1fr);gap:13px}.card{aspect-ratio:4/5}}
 /* A card is the puzzle board of the game: a white frame on a blue base. */
@@ -32,14 +31,23 @@ nav{position:sticky;top:56px;z-index:2;background:#dcf2fc}nav .in{display:flex;g
 {
 const $=i=>document.getElementById(i);
 const UI={
- en:['Word cards','All 125 words from Tingle Map, city by city. Tap a card to hear it and turn it over.','Play','A green tick marks the words you have built in the game.','Paper puzzles'],
- vi:['Thẻ từ vựng','Đủ 125 từ trong Tingle Map, xếp theo từng thành phố. Chạm vào thẻ để nghe và lật xem nghĩa.','Chơi','Dấu xanh là những từ bạn đã ghép được trong trò chơi.','Thẻ ghép hình bằng giấy'],
- ko:['단어 카드','Tingle Map의 단어 125개를 도시별로 모았어요. 카드를 누르면 소리가 나고 뒤집혀요.','놀기','초록색 표시는 게임에서 만든 단어예요.','종이 퍼즐'],
- ja:['ことばカード','Tingle Mapの ことば 125こを、まちごとに あつめました。カードを タッチすると、よみあげて うらがえります。','あそぶ','みどりの しるしは、ゲームで つくった ことばです。','かみの パズル']};
+ en:['Word cards','All 125 words from Tingle Map, by topic. Tap a card to hear it and turn it over.','Play','A green tick marks the words you have built in the game.','Paper puzzles'],
+ vi:['Thẻ từ vựng','Đủ 125 từ trong Tingle Map, xếp theo chủ đề. Chạm vào thẻ để nghe và lật xem nghĩa.','Chơi','Dấu xanh là những từ bạn đã ghép được trong trò chơi.','Thẻ ghép hình bằng giấy'],
+ ko:['단어 카드','Tingle Map의 단어 125개를 주제별로 모았어요. 카드를 누르면 소리가 나고 뒤집혀요.','놀기','초록색 표시는 게임에서 만든 단어예요.','종이 퍼즐'],
+ ja:['ことばカード','Tingle Mapの ことば 125こを、テーマごとに あつめました。カードを タッチすると、よみあげて うらがえります。','あそぶ','みどりの しるしは、ゲームで つくった ことばです。','かみの パズル']};
+// The words by topic: color, name in each language, words.
+const TOPICS=[['#7ccb57',{en:'Animals',vi:'Con vật',ko:'동물',ja:'どうぶつ'},'turtle pig starfish otter crab hornbill swan whale dolphin cockatoo octopus seahorse seagull tuna crow rabbit panda duck horse eagle fox dog rhino tiger peacock flamingo oryx shark cat giraffe elephant penguin ostrich monkey pelican salmon goose pigeon rooster deer'],
+ ['#ff8f9f',{en:'Food',vi:'Đồ ăn',ko:'음식',ja:'たべもの'},'pho rice coconut durian sushi wasabi kimbap soup dumpling cabbage curry grape seaweed papaya potato corn sausage onion peanut taco avocado pumpkin mushroom pizza apple cheese tomato spaghetti basil garlic cake'],
+ ['#6fc7c0',{en:'Nature',vi:'Thiên nhiên',ko:'자연',ja:'しぜん'},'lake sun sky beach volcano hill moon desert mountain river savanna forest island'],
+ ['#ffb14d',{en:'Places',vi:'Nơi chốn',ko:'장소',ja:'ばしょ'},'city farm cinema hotel museum bakery store stadium'],
+ ['#c39bea',{en:'People',vi:'Con người',ko:'사람',ja:'ひと'},'singer delivery pilot police farmer dancer painter chef leg'],
+ ['#ffd34a',{en:'Clothes',vi:'Quần áo',ko:'옷',ja:'ふく'},'shoes hat jacket necklace bracelet shorts glove skirt socks'],
+ ['#5fb0d6',{en:'Things',vi:'Đồ vật',ko:'물건',ja:'もの'},'chair camera backpack teapot carpet lamp mirror table book umbrella glass candle'],
+ ['#ff9a62',{en:'Colors',vi:'Màu sắc',ko:'색깔',ja:'いろ'},'purple blue yellow']];
 let lang='en';{let k=new URLSearchParams(location.search).get('lang');try{k??=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(UI[k])lang=k}
 // Words built in the game by the child who is playing on this device.
 let got={};try{const k=JSON.parse(localStorage.getItem('tingle-kids-v1')||'null')?.now;got=JSON.parse(localStorage.getItem('tingle-daily-v1'+(k?'-'+k:''))||'{}').got||{}}catch{}
-let n=0;const no={};for(const l of LANDS)for(const c of l[2])no[c[0]]=c[4]??++n;
+let n=0;const no={},info={};for(const l of LANDS)for(const c of l[2]){no[c[0]]=c[4]??++n;for(const[w,why]of c[3])info[w]=[c[0],why]}
 // The same cuts as the jigsaw in the game.
 const CUT=(()=>{const D=[[1,-1,1],[-1,1,-1]],A=[[-1,1,-1],[1,-1,1]],E=[[.38,0],[.44,.06],[.28,.24],[.5,.24],[.72,.24],[.56,.06],[.62,0],[1,0]];let d='';
  for(let i=0;i<2;i++)for(const up of[0,1]){const at=(a,b)=>up?`${((i+1)*33.33+b).toFixed(1)} ${a.toFixed(1)}`:`${a.toFixed(1)} ${((i+1)*33.33+b).toFixed(1)}`;d+='M'+at(0,0);
@@ -47,10 +55,8 @@ const CUT=(()=>{const D=[[1,-1,1],[-1,1,-1]],A=[[-1,1,-1],[1,-1,1]],E=[[.38,0],[
 function draw(){
  const L=LANG[lang],u=UI[lang],q=lang==='en'?'':'?lang='+lang,mine=Object.keys(got).length;document.documentElement.lang=lang;document.title='Tingle | '+u[0];$('lang').value=lang;
  $('h').textContent=u[0];$('p').textContent=u[1]+(mine?' '+u[3]:'');$('play').textContent=u[2];$('play').href=$('map').href='/map'+q;$('home').href='/'+q;$('paper').href='/puzzle'+q;$('paper').textContent=u[4];
- const land=i=>L?L.land[i][0].toUpperCase()+L.land[i].slice(1):LANDS[i][0];
- $('nav').innerHTML=LANDS.map((l,i)=>`<a href="#r${i}" style="--c:${l[1]}">${land(i)}</a>`).join('');
- $('all').innerHTML=LANDS.map((l,i)=>`<section class="land" id="r${i}"><h2>${land(i)}</h2>${l[2].map(([city,country,hello,words])=>{const[c,k]=L?.city[city]??[city,country];
-  return`<div class="city"><h3>${c}${c===k?'':`<small>${k}</small>`}</h3><div class="row">${words.map(([w,why])=>`<button class="card${got[w]?' mine':''}" data-w="${w}" data-c="${city}" aria-expanded="false"><span><span class="pic"><img src="/archive-images/v1/cards/${w}.webp" alt="" width="400" height="400" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${CUT}"/></svg></span><span class="word">${w}</span></span><span aria-hidden="true"><b>${w}</b>${L?`<i>${L.word[w][0]}</i>`:''}<em>${why}</em>${L?`<em>${L.word[w][1].replace(/[[\]]/g,'')}</em>`:''}</span></button>`).join('')}</div></div>`}).join('')}</section>`).join('');
+ $('nav').innerHTML=TOPICS.map(([c,name],i)=>`<a href="#t${i}" style="--c:${c}">${name[lang]}</a>`).join('');
+ $('all').innerHTML=TOPICS.map(([,name,words],i)=>`<section class="topic" id="t${i}"><h2>${name[lang]}</h2><div class="row">${words.split(' ').map(w=>{const[city,why]=info[w];return`<button class="card${got[w]?' mine':''}" data-w="${w}" data-c="${city}" aria-expanded="false"><span><span class="pic"><img src="/archive-images/v1/cards/${w}.webp" alt="" width="400" height="400" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${CUT}"/></svg></span><span class="word">${w}</span></span><span aria-hidden="true"><b>${w}</b>${L?`<i>${L.word[w][0]}</i>`:''}<em>${why}</em>${L?`<em>${L.word[w][1].replace(/[[\]]/g,'')}</em>`:''}</span></button>`}).join('')}</div></section>`).join('');
  spy()}
 // Recorded voice: one file for each city, with the word and then its sentence.
 const player=new Audio(),packs={};let turn=0;
@@ -60,7 +66,7 @@ async function say(card){const me=++turn,{w,c}=card.dataset;player.pause();docum
  if(me===turn)card.classList.remove('on')}
 $('all').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const open=c.ariaExpanded!=='true';c.ariaExpanded=open;c.children[0].ariaHidden=open;c.children[1].ariaHidden=!open;if(open)say(c);else{turn++;player.pause();c.classList.remove('on')}};
 $('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('tingle-lang',lang)}catch{}const y=scrollY;draw();scrollTo({top:y,behavior:'instant'})};
-const spy=()=>{const all=[...document.querySelectorAll('.land')],i=Math.max(0,all.findLastIndex(x=>x.getBoundingClientRect().top<180));[...$('nav').children].forEach((a,j)=>{if(j===i&&!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');const b=$('nav');b.scrollTo({left:a.offsetLeft-b.offsetLeft-20,behavior:'smooth'})}else if(j!==i)a.removeAttribute('aria-current')})};
+const spy=()=>{const all=[...document.querySelectorAll('.topic')],i=Math.max(0,all.findLastIndex(x=>x.getBoundingClientRect().top<180));[...$('nav').children].forEach((a,j)=>{if(j===i&&!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');const b=$('nav');b.scrollTo({left:a.offsetLeft-b.offsetLeft-20,behavior:'smooth'})}else if(j!==i)a.removeAttribute('aria-current')})};
 addEventListener('scroll',spy,{passive:true});draw();
 }
 </script></body></html>
