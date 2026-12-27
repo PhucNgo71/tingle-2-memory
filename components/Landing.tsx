@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { CITIES, COPY, SCREENS, WORDS, type Copy, type Lang } from "./landingData";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { CITIES, COPY, CREATURES, HOME, SCREENS, WORDS, type Copy, type Creature, type Lang } from "./landingData";
+import { topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
 import s from "./Landing.module.css";
 
 const card = (word: string) => `/archive-images/v1/cards/${word}.webp`;
@@ -58,7 +59,51 @@ function tone(from: number, to: number, volume: number, seconds: number) {
 }
 const thud = () => tone(170, 48, 0.5, 0.2);
 
-const isCalm = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** "on", "off", or "soft" when the device asks for less motion and nobody has chosen on this page. MOTION in app/motion.ts sets it. */
+type Motion = "on" | "soft" | "off";
+const motionNow = () => (document.documentElement.dataset.motion as Motion | undefined) ?? "on";
+const isCalm = () => motionNow() !== "on";
+
+/** True while the element is on screen. Moving parts rest when nobody can see them. */
+function useSeen<T extends Element>(share = 0.3) {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const watch = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting), { threshold: share });
+    watch.observe(ref.current);
+    return () => watch.disconnect();
+  }, [share]);
+  return [ref, seen] as const;
+}
+
+/* ---- The wooden friend, who blinks and waves ---- */
+/** Where the arms are in the picture, so that they can move on their own. */
+const ARMS = ["M0 210H103L108 268L118 281L113 327L100 328L0 312Z", "M560 262H468L456 312L445 345L441 363L560 366Z"];
+function Friend({ className = "" }: { className?: string }) {
+  return (
+    <svg className={`${s.friend} ${className}`} viewBox="0 0 560 570" aria-hidden="true">
+      <g className={s.armLeft}><path d="M128 304L96 288" /><image href={FRIEND} width="560" height="570" clipPath="url(#friend-left)" /></g>
+      <g className={s.armRight}><path d="M432 340L474 322" /><image href={FRIEND} width="560" height="570" clipPath="url(#friend-right)" /></g>
+      <image href={FRIEND} width="560" height="570" clipPath="url(#friend-body)" />
+      <g className={s.blink}><ellipse cx="224" cy="246" rx="25" ry="37" transform="rotate(8 224 246)" fill="#ecc195" /><path d="M202 254Q224 268 246 258" /></g>
+      <g className={s.blink}><ellipse cx="358" cy="264" rx="25" ry="37" transform="rotate(8 358 264)" fill="#f2cc9f" /><path d="M336 272Q358 286 380 276" /></g>
+    </svg>
+  );
+}
+
+/** The hand that shows how to play. */
+function Hand({ x, y, down }: { x: number; y: number; down: boolean }) {
+  return (
+    <svg className={s.hand} style={{ transform: `translate(${x}px,${y}px)` }} viewBox="0 0 60 72" aria-hidden="true">
+      <g className={down ? s.press : s.lift}>
+        <g fill="#2b1608" stroke="#2b1608" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"><rect x="19" y="5" width="13" height="40" rx="6.5" /><rect x="13" y="28" width="38" height="36" rx="14" /><path d="M16 50L7 38" strokeWidth="17" /></g>
+        <g fill="#fff"><rect x="19" y="5" width="13" height="40" rx="6.5" /><rect x="13" y="28" width="38" height="36" rx="14" /><path d="M16 50L7 38" stroke="#fff" strokeWidth="10" strokeLinecap="round" /></g>
+        <path d="M36 31V40M44 33V41" stroke="#2b1608" strokeWidth="3" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
 
 /* ---- Passport stamps, drawn like the ones in the game ---- */
 const EDGES = [[0, 1], [4, 12], [5, 8], [3, 20], [6, 6], [4, 16], [5, 10], [3, 24]];
@@ -77,6 +122,9 @@ function StampDefs() {
         <path id="stamp-top" d="M-63 0A63 63 0 0 1 63 0" />
         <path id="stamp-bottom" d="M-76 0A76 76 0 0 0 76 0" />
         <clipPath id="stamp-middle"><circle r="54" /></clipPath>
+        <clipPath id="friend-left"><path d={ARMS[0]} /></clipPath>
+        <clipPath id="friend-right"><path d={ARMS[1]} /></clipPath>
+        <clipPath id="friend-body"><path clipRule="evenodd" d={`M0 0H560V570H0Z${ARMS.join("")}`} /></clipPath>
         {INKS.map((ink, i) => {
           const [r, g, b] = [1, 3, 5].map((k) => (parseInt(ink.slice(k, k + 2), 16) / 255).toFixed(3));
           // One ink from a colour picture: dark parts print, light parts stay paper.
@@ -141,11 +189,16 @@ const PIECES = Array.from({ length: 9 }, (_, i) => {
 const ORDER = [4, 1, 7, 3, 5, 0, 8, 2, 6];
 const LOOSE = ["-16px,12px) rotate(-26deg", "10px,-14px) rotate(31deg", "18px,10px) rotate(-22deg", "-14px,-8px) rotate(24deg", "8px,16px) rotate(-33deg", "14px,-10px) rotate(21deg", "-12px,14px) rotate(28deg", "6px,-16px) rotate(-24deg", "16px,8px) rotate(35deg"];
 
-function Puzzle({ copy }: { copy: Copy }) {
+function Puzzle({ copy, lang }: { copy: Copy; lang: Lang }) {
   const [round, setRound] = useState(0);
   const [used, setUsed] = useState<number[]>([]);
   const [wrong, setWrong] = useState<{ at: number; n: number } | null>(null);
   const [inked, setInked] = useState(false);
+  // The puzzle shows how it is played, without sound, until somebody touches it.
+  const [demo, setDemo] = useState(false);
+  const [hand, setHand] = useState<{ x: number; y: number; down: boolean } | null>(null);
+  const [board, seen] = useSeen<HTMLDivElement>(0.45);
+  const tray = useRef<HTMLDivElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
   const item = WORDS[round];
   const solved = used.length === item.word.length;
@@ -153,10 +206,35 @@ function Puzzle({ copy }: { copy: Copy }) {
 
   useEffect(() => {
     if (!solved) return;
-    const timer = setTimeout(() => { setInked(true); thud(); }, isCalm() ? 0 : 1150);
-    nextButton.current?.focus({ preventScroll: true });
+    const timer = setTimeout(() => { setInked(true); if (!demo) thud(); }, isCalm() ? 0 : 1150);
+    if (!demo) nextButton.current?.focus({ preventScroll: true });
     return () => clearTimeout(timer);
+    // Taking over from the demonstration must not press the stamp again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [solved]);
+
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { if (!isCalm()) setDemo(true); }, []);
+  useEffect(() => {
+    if (!demo || !seen) return;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    if (solved) {
+      timers.push(setTimeout(() => setHand(null), 500), setTimeout(() => { setUsed([]); setInked(false); setRound((round + 1) % WORDS.length); }, 5200));
+    } else {
+      const wanted = [...item.tray].findIndex((letter, i) => !used.includes(i) && letter === item.word[used.length]);
+      const wait = used.length ? 260 : 1300;
+      timers.push(
+        setTimeout(() => {
+          const block = tray.current?.children[wanted]?.getBoundingClientRect(), frame = board.current?.getBoundingClientRect();
+          if (block && frame) setHand({ x: block.left - frame.left + block.width * 0.5 - 22, y: block.top - frame.top + block.height * 0.62, down: false });
+        }, wait),
+        setTimeout(() => setHand((old) => old && { ...old, down: true }), wait + 620),
+        setTimeout(() => { setUsed([...used, wanted]); setHand((old) => old && { ...old, down: false }); }, wait + 760),
+      );
+    }
+    return () => timers.forEach(clearTimeout);
+  }, [demo, seen, solved, used, round, item, board]);
+  const takeOver = () => { if (demo) { setDemo(false); setHand(null); } };
 
   const tap = (index: number) => {
     if (used.includes(index) || solved) return;
@@ -177,8 +255,8 @@ function Puzzle({ copy }: { copy: Copy }) {
 
   return (
     <div className={s.toy}>
-      <img className={`${s.friend} ${solved ? s.cheer : ""}`} src={FRIEND} alt="" width={560} height={570} />
-      <div className={s.board}>
+      <Friendly name="hello" lang={lang}><Friend className={solved ? s.cheer : used.length ? (used.length % 2 ? s.nodA : s.nodB) : ""} /></Friendly>
+      <div className={s.board} ref={board} onPointerDownCapture={takeOver} onKeyDownCapture={takeOver}>
         <div className={s.picture} key={round}>
           <svg viewBox="0 0 400 400" role="img" aria-label={solved ? item.word : copy.pictureLabel}>
             {PIECES.map((d, i) => (
@@ -197,7 +275,7 @@ function Puzzle({ copy }: { copy: Copy }) {
           )}
         </div>
         <div className={s.side}>
-          <p className={s.says} role="status">
+          <p className={s.says} role="status" aria-live={demo ? "off" : "polite"}>
             {solved
               ? <>{item.fact}{copy.facts[round] !== "" && <span>{before}<b>{meaning}</b>{after}</span>}</>
               : copy.tryIt}
@@ -214,7 +292,7 @@ function Puzzle({ copy }: { copy: Copy }) {
               <button ref={nextButton} type="button" className={s.quiet} onClick={next}>{copy.another}</button>
             </div>
           ) : (
-            <div className={s.tray} key={`tray-${round}`} style={{ "--n": item.tray.length } as CSSProperties}>
+            <div className={s.tray} ref={tray} key={`tray-${round}`} style={{ "--n": item.tray.length } as CSSProperties}>
               {[...item.tray].map((letter, i) => (
                 <button key={`${i}-${wrong?.at === i ? wrong.n : 0}`} type="button" autoFocus={false} aria-label={copy.letter.replace("{x}", letter)} disabled={used.includes(i)}
                   className={`${s.block} ${used.includes(i) ? s.used : ""} ${wrong?.at === i ? s.no : ""}`} style={{ "--c": BLOCK_COLORS[letter.charCodeAt(0) % 7] } as CSSProperties} onClick={() => tap(i)}>{letter}</button>
@@ -222,6 +300,7 @@ function Puzzle({ copy }: { copy: Copy }) {
             </div>
           )}
         </div>
+        {hand && <Hand {...hand} />}
       </div>
     </div>
   );
@@ -243,12 +322,29 @@ const CARD_PIECES = Array.from({ length: 9 }, (_, i) => {
 /** Where each piece lies on the table, away from its place in the card, and its turn in degrees. */
 const TABLE: [number, number, number][] = [[-158, 22, -18], [-12, -26, 9], [148, -8, 21], [-142, 38, 14], [10, 12, -11], [166, 6, -16], [-170, 24, 8], [-34, 48, -7], [140, 34, 13]];
 
+/** A new mix every time: each piece goes to the place of another one, a little askew. */
+const mixed = (): typeof TABLE => {
+  const at = TABLE.map((_, i) => i), askew = (n: number) => Math.round((Math.random() - 0.5) * 2 * n);
+  do { for (let i = 8; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [at[i], at[j]] = [at[j], at[i]]; } } while (at.some((to, i) => to === i));
+  return at.map((to, i) => [TABLE[to][0] + ((to % 3) - (i % 3)) * PW + askew(10), TABLE[to][1] + (Math.floor(to / 3) - Math.floor(i / 3)) * PH + askew(12), askew(26)]);
+};
+
 function PaperCard({ copy }: { copy: Copy }) {
   const [home, setHome] = useState<number[]>([4]);
+  const [table, seen] = useSeen<HTMLDivElement>(0.6);
+  const [spots, setSpots] = useState(TABLE);
+  const shown = useRef(false);
   const whole = home.length === 9;
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  // The first time it is on screen, the card comes together by itself, without sound.
+  useEffect(() => {
+    if (!seen || shown.current || isCalm()) return;
+    shown.current = true;
+    timers.current = ORDER.slice(1).map((i, n) => setTimeout(() => setHome((old) => (old.includes(i) ? old : [...old, i])), 700 + n * 330));
+  }, [seen]);
   const place = (i: number) => {
+    shown.current = true;
     if (home.includes(i)) return;
     tone(360 + home.length * 45, 370 + home.length * 45, 0.18, 0.1);
     const next = [...home, i];
@@ -257,7 +353,8 @@ function PaperCard({ copy }: { copy: Copy }) {
   };
   const all = () => {
     timers.current.forEach(clearTimeout);
-    if (whole) return setHome([]);
+    shown.current = true;
+    if (whole) { setSpots(mixed()); return setHome([]); }
     const rest = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((i) => !home.includes(i));
     say(14, "giraffe", true);
     timers.current = rest.map((i, n) => setTimeout(() => { tone(360 + n * 45, 370 + n * 45, 0.1, 0.08); setHome((old) => (old.includes(i) ? old : [...old, i])); }, isCalm() ? 0 : n * 130));
@@ -265,12 +362,12 @@ function PaperCard({ copy }: { copy: Copy }) {
   // Pieces that are in place are drawn first, so loose ones lie on top.
   const order = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort((a, b) => Number(home.includes(b)) - Number(home.includes(a)));
   return (
-    <div className={s.table}>
+    <div className={s.table} ref={table}>
       <svg viewBox="-190 -50 680 490" className={whole ? s.wholeCard : ""} role="group" aria-label={copy.paperTitle}>
         <rect x="-4" y="-4" width="308" height="398" rx="22" className={s.place} />
         <clipPath id="card-shape"><rect width="300" height="390" rx="18" /></clipPath>
         {order.map((i) => {
-          const [dx, dy, turn] = TABLE[i], set = home.includes(i);
+          const [dx, dy, turn] = spots[i], set = home.includes(i);
           return (
             <g key={i} className={`${s.cardPiece} ${set ? s.set : ""}`} style={{ transform: set ? "none" : `translate(${dx}px,${dy}px) rotate(${turn}deg)`, transformOrigin: `${(i % 3) * PW + PW / 2}px ${Math.floor(i / 3) * PH + PH / 2}px` }} onClick={() => place(i)}>
               <clipPath id={`card-${i}`}><path d={CARD_PIECES[i]} /></clipPath>
@@ -292,11 +389,43 @@ function PaperCard({ copy }: { copy: Copy }) {
 }
 
 /* ---- The passport to stamp ---- */
+/** Cities the little plane visits by itself; the others wait for a tap. */
+const TOUR = [0, 2, 4, 6, 7, 10, 8];
+function Plane({ className, style }: { className: string; style?: CSSProperties }) {
+  return (
+    <svg className={className} style={style} viewBox="-60 -40 130 60" aria-hidden="true">
+      <path d="M-46-22Q-50-32-42-32L-32-24H26Q46-22 46-14Q46-6 26-5H-30Q-44-7-46-22Z" fill="#fff" stroke="#b9ccd6" strokeWidth="2" />
+      <path d="M-8-13L10-13L-6 6H-18Z" fill="#ffd23e" /><circle cx="26" cy="-15" r="3.5" fill="#1c9ad6" />
+    </svg>
+  );
+}
 function Passport({ copy }: { copy: Copy }) {
   const [pressed, setPressed] = useState<string[]>(["Hanoi", "Nairobi", "Paris"]);
   const [active, setActive] = useState<{ city: string; n: number } | null>(null);
   const [heard, setHeard] = useState<string>("");
+  const [paper, seen] = useSeen<HTMLDivElement>(0.35);
+  const [plane, setPlane] = useState<{ x: number; y: number; left: boolean } | null>(null);
+  const [stop, setStop] = useState(-1);
+  // The page starts with three stamps, so it is complete without scripts. With them, a plane brings the first ones.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { if (!isCalm()) { setPressed([]); setStop(0); } }, []);
+  useEffect(() => {
+    if (stop < 0 || !seen) return;
+    const spot = paper.current?.children[TOUR[stop]] as HTMLElement | undefined;
+    if (!spot) { const gone = setTimeout(() => { setPlane(null); setStop(-1); }, 1200); return () => clearTimeout(gone); }
+    const x = spot.offsetLeft + spot.offsetWidth / 2, y = spot.offsetTop + spot.offsetHeight / 2;
+    const last = stop === TOUR.length - 1, city = CITIES[TOUR[stop]].city;
+    const timers = [
+      setTimeout(() => setPlane((old) => ({ x, y, left: !!old && x < old.x - 4 })), stop ? 0 : 200),
+      setTimeout(() => setActive((old) => ({ city, n: (old?.n ?? 0) + 1 })), 1150),
+      setTimeout(() => setPressed((old) => (old.includes(city) ? old : [...old, city])), 1630),
+      setTimeout(() => { if (last) setPlane((old) => old && { x: (paper.current?.offsetWidth ?? 0) + 260, y: -140, left: false }); setStop(stop + 1); }, 2100),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [stop, seen, paper]);
   const press = useCallback((index: number) => {
+    setStop(-1);
+    setPlane(null);
     const c = CITIES[index];
     say(c.voice, c.word);
     setActive((old) => ({ city: c.city, n: (old?.n ?? 0) + 1 }));
@@ -306,7 +435,7 @@ function Passport({ copy }: { copy: Copy }) {
   const chosen = CITIES.findIndex((c) => c.city === heard);
   return (
     <div className={s.cover}>
-      <div className={s.paper}>
+      <div className={s.paper} ref={paper}>
         {CITIES.map((c, i) => {
           const done = pressed.includes(c.city), now = active?.city === c.city;
           return (
@@ -320,6 +449,7 @@ function Passport({ copy }: { copy: Copy }) {
             </button>
           );
         })}
+        {plane && <div className={s.courier} style={{ transform: `translate(${plane.x}px,${plane.y}px)` }}><Plane className="" style={{ transform: plane.left ? "scaleX(-1)" : "none" }} /></div>}
       </div>
       <p className={s.heard} role="status">
         {chosen < 0 ? copy.stampHint : <><b>{CITIES[chosen].word}</b> {CITIES[chosen].fact}</>}
@@ -329,68 +459,193 @@ function Passport({ copy }: { copy: Copy }) {
 }
 
 /* ---- Scenery ---- */
-function Sky() {
+/** A part of the page whose moving things rest while it is off screen. */
+function Scene({ className, children }: { className: string; children: ReactNode }) {
+  const [ref, seen] = useSeen<HTMLElement>(0);
+  return <section ref={ref} className={`${className} ${seen ? "" : s.resting}`}>{children}</section>;
+}
+
+/** Tap it to hear its name in English and see what it means. */
+function Friendly({ name, lang, className = "", children }: { name: Creature; lang: Lang; className?: string; children: ReactNode }) {
+  const [said, setSaid] = useState(0);
+  useEffect(() => {
+    if (!said) return;
+    const timer = setTimeout(() => setSaid(0), 2600);
+    return () => clearTimeout(timer);
+  }, [said]);
   return (
-    <div className={s.sky} aria-hidden="true">
+    <button type="button" className={`${s.creature} ${s[name]} ${className} ${said ? s.greeting : ""}`} aria-label={name} onClick={() => { setSaid(said + 1); say(CREATURES[name].voice, name); }}>
+      <span className={s.mover}>
+        {children}
+        {said > 0 && <span key={said} className={s.word}><b lang="en">{name}</b>{lang !== "en" && <small>{CREATURES[name][lang]}</small>}</span>}
+      </span>
+    </button>
+  );
+}
+
+function Sky({ lang }: { lang: Lang }) {
+  return (
+    <div className={s.sky}>
+      <Friendly name="sun" lang={lang}>
+        <svg viewBox="-60 -60 120 120" aria-hidden="true">
+          <g className={s.rays}>{Array.from({ length: 10 }, (_, i) => <path key={i} d="M-6-43L0-57L6-43Z" transform={`rotate(${i * 36})`} fill="#ffd23e" stroke="#ffd23e" strokeWidth="5" strokeLinejoin="round" />)}</g>
+          <circle r="36" fill="#ffd23e" /><circle cx="-12" cy="-5" r="4" fill="#2b1608" /><circle cx="12" cy="-5" r="4" fill="#2b1608" />
+          <path d="M-9 8Q0 18 9 8" fill="none" stroke="#2b1608" strokeWidth="4" strokeLinecap="round" /><circle cx="-21" cy="6" r="5" fill="#ffb03b" /><circle cx="21" cy="6" r="5" fill="#ffb03b" />
+        </svg>
+      </Friendly>
       {[0, 1, 2].map((i) => (
-        <svg key={i} className={s.cloud} viewBox="0 0 200 80"><path d="M30 70a24 24 0 0 1 4-47a38 38 0 0 1 70-9a28 28 0 0 1 44 12a22 22 0 0 1 22 44Z" fill="#fff" /></svg>
+        <Friendly key={i} name="cloud" lang={lang} className={[s.cloudA, s.cloudB, s.cloudC][i]}>
+          <svg viewBox="0 0 200 80" aria-hidden="true">
+            <g className={s.rain}>{[46, 74, 102, 130, 156].map((x, n) => <path key={x} d={`M${x} 78q-6 10 0 14q6-4 0-14`} style={{ animationDelay: `${n * 0.13}s` }} />)}</g>
+            <path d="M30 70a24 24 0 0 1 4-47a38 38 0 0 1 70-9a28 28 0 0 1 44 12a22 22 0 0 1 22 44Z" fill="#fff" />
+            <circle cx="80" cy="42" r="4" fill="#2b1608" /><circle cx="110" cy="42" r="4" fill="#2b1608" /><path d="M87 50Q95 58 103 50" fill="none" stroke="#2b1608" strokeWidth="3.5" strokeLinecap="round" />
+            <circle cx="70" cy="51" r="5.5" fill="#ffc4cd" /><circle cx="120" cy="51" r="5.5" fill="#ffc4cd" />
+          </svg>
+        </Friendly>
       ))}
-      <svg className={s.plane} viewBox="-60 -40 130 60">
-        <path d="M-46-22Q-50-32-42-32L-32-24H26Q46-22 46-14Q46-6 26-5H-30Q-44-7-46-22Z" fill="#fff" stroke="#b9ccd6" strokeWidth="2" />
-        <path d="M-8-13L10-13L-6 6H-18Z" fill="#ffd23e" /><circle cx="26" cy="-15" r="3.5" fill="#1c9ad6" />
-      </svg>
+      <Friendly name="plane" lang={lang}>
+        <span className={s.puffs} aria-hidden="true"><i /><i /><i /></span>
+        <Plane className={s.looper} />
+      </Friendly>
+      <Friendly name="seagull" lang={lang}>
+        <svg viewBox="0 0 120 90" aria-hidden="true">
+          <g className={s.wingBack}><path d="M60 46Q66 14 98 6Q92 34 74 50Z" fill="#c7d8e2" stroke="#8aa5b5" strokeWidth="2.5" strokeLinejoin="round" /></g>
+          <path d="M8 44L30 42Q48 30 72 34Q78 22 92 24Q104 26 104 38Q104 60 72 64Q40 68 26 54L8 56L16 50Z" fill="#fff" stroke="#8aa5b5" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M103 33L118 39L103 44Z" fill="#ffc21a" stroke="#c98a00" strokeWidth="1.5" strokeLinejoin="round" /><circle cx="93" cy="34" r="3.6" fill="#2b1608" /><circle cx="88" cy="43" r="4" fill="#ffb9c4" />
+          <g className={s.wing}><path d="M46 46Q40 12 8 2Q14 34 36 52Q56 58 66 48Z" fill="#dfeaf0" stroke="#8aa5b5" strokeWidth="2.5" strokeLinejoin="round" /></g>
+        </svg>
+      </Friendly>
     </div>
   );
 }
 const WAVE = "M0 30" + Array.from({ length: 12 }, () => "q50-26 100 0t100 0").join("") + "V120H0Z";
-function Sea() {
+/** Two rows of waves. With `lang`, animals live between them. */
+function Sea({ lang }: { lang?: Lang }) {
   return (
-    <div className={s.sea} aria-hidden="true">
-      <svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d={WAVE} fill="#6fd0ee" /></svg>
-      <svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d={WAVE} fill="#1c9ad6" /></svg>
+    <div className={`${s.sea} ${lang ? s.alive : ""}`}>
+      <svg className={s.waveBack} viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d={WAVE} fill="#6fd0ee" /></svg>
+      {lang && (
+        <>
+          <Friendly name="whale" lang={lang}>
+            <svg viewBox="-16 -44 224 170" aria-hidden="true">
+              <g className={s.spout} fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round"><path d="M122 6V-14Q120-32 100-30" /><path d="M122 6V-14Q124-32 146-30" /><path d="M90-14V-12M156-14V-12" /></g>
+              <path d="M34 66C18 54 12 40 14 26C2 26-8 18-10 4C6 2 18 8 23 18C28 8 40 4 54 8C50 22 40 28 31 28C32 40 42 46 58 46Z" fill="#17608c" />
+              <path d="M22 72C22 34 70 16 116 16C166 16 194 46 194 82C194 112 152 122 108 122C60 122 22 110 22 72Z" fill="#17608c" />
+              <path d="M193 76C196 110 152 122 108 122C76 122 48 116 32 100C80 110 140 104 193 76Z" fill="#e3f4fc" />
+              <path d="M60 116C72 108 84 108 92 111M106 121C114 109 126 106 134 108" fill="none" stroke="#a9cfe2" strokeWidth="4" strokeLinecap="round" />
+              <circle cx="152" cy="62" r="6.500" fill="#2b1608" /><circle cx="154" cy="60" r="2" fill="#fff" /><circle cx="140" cy="76" r="7" fill="#ff9fb0" opacity=".85" /><path d="M160 76Q170 82 180 73" fill="none" stroke="#2b1608" strokeWidth="4" strokeLinecap="round" />
+            </svg>
+          </Friendly>
+          <Friendly name="dolphin" lang={lang}>
+            <svg viewBox="-4 -4 146 88" aria-hidden="true">
+              <path d="M58 22C58 8 50 0 38-2C42 10 40 20 36 30Z" fill="#5d8fb3" />
+              <path d="M10 56C32 20 76 6 106 28C114 31 128 34 136 40C130 47 116 49 106 48C84 64 46 56 24 64C22 72 14 80 2 82C6 74 6 68 2 60C4 56 6 55 10 56Z" fill="#5d8fb3" />
+              <path d="M34 60C62 56 88 58 106 48C116 49 128 47 136 41C126 44 112 42 102 40C80 50 56 48 34 60Z" fill="#e3f4fc" />
+              <path d="M74 50C74 60 68 68 58 72C58 64 58 58 62 50Z" fill="#4a7a9d" /><circle cx="101" cy="33" r="4" fill="#2b1608" /><circle cx="94" cy="40" r="4" fill="#ff9fb0" opacity=".85" />
+            </svg>
+          </Friendly>
+        </>
+      )}
+      <svg className={s.waveFront} viewBox="0 0 2400 120" preserveAspectRatio="none" aria-hidden="true"><path d={WAVE} fill="#1c9ad6" /></svg>
+      {lang && (
+        <Friendly name="turtle" lang={lang}>
+          <svg viewBox="0 0 130 84" aria-hidden="true">
+            <path className={s.flipper} d="M38 56C30 62 22 72 10 78C16 64 20 54 30 48Z" fill="#8fcf6a" />
+            <path d="M98 50C98 34 112 28 121 34C130 41 127 56 114 58C106 60 98 58 94 56Z" fill="#8fcf6a" />
+            <path d="M16 56C18 26 38 10 60 10C84 10 102 28 104 56C90 66 34 68 16 56Z" fill="#3f9a56" />
+            <path d="M40 58L46 34L60 24L76 34L82 58M46 34L28 28M76 34L94 32M60 24V11" fill="none" stroke="#2c7741" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M12 54Q60 72 108 54" fill="none" stroke="#c9e58e" strokeWidth="7" strokeLinecap="round" />
+            <path className={s.flipper} d="M84 60C86 70 80 78 66 83C66 72 66 66 70 60Z" fill="#8fcf6a" />
+            <circle cx="115" cy="42" r="3.6" fill="#2b1608" /><path d="M114 51Q119 53 123 49" fill="none" stroke="#2b1608" strokeWidth="3" strokeLinecap="round" /><circle cx="107" cy="49" r="3.500" fill="#ff9fb0" />
+          </svg>
+        </Friendly>
+      )}
     </div>
   );
 }
 
-export default function Landing() {
-  const [lang, setLang] = useState<Lang>("en");
+/** A short film of the real game, over its still picture. It plays only while it is on screen. */
+function Clip({ id }: { id: string }) {
+  const [frame, seen] = useSeen<HTMLDivElement>(0.6);
+  const film = useRef<HTMLVideoElement>(null);
+  const [rolling, setRolling] = useState(false);
+  useEffect(() => {
+    if (!film.current || isCalm()) return;
+    if (seen) film.current.play().catch(() => {});
+    else film.current.pause();
+  }, [seen]);
+  return (
+    <div className={s.film} ref={frame}>
+      <img src={`/home/${id}.webp`} alt="" width={480} height={776} loading="lazy" />
+      <video ref={film} className={rolling ? s.rolling : ""} src={`/home/${id}.mp4`} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={() => setRolling(true)} />
+    </div>
+  );
+}
+
+/** `start` is set on /vi, /ko and /ja, which are built in that language. */
+export default function Landing({ start = "en" }: { start?: Lang }) {
+  const [lang, setLang] = useState<Lang>(start);
   useEffect(() => {
     let wanted = new URLSearchParams(location.search).get("lang");
-    try { wanted ??= localStorage.getItem("tingle-lang"); } catch { /* Storage may be off. */ }
-    wanted ??= navigator.language.slice(0, 2);
-    // The page is built once in English; the visitor's language is known only in the browser.
+    if (start === "en") {
+      try { wanted ??= localStorage.getItem("tingle-lang"); } catch { /* Storage may be off. */ }
+      wanted ??= navigator.language.slice(0, 2);
+    }
+    // The visitor's own language is known only in the browser.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (wanted === "vi" || wanted === "ko" || wanted === "ja") setLang(wanted);
-  }, []);
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  const choose = (value: Lang) => { setLang(value); try { localStorage.setItem("tingle-lang", value); } catch { /* Storage may be off. */ } };
+  }, [start]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    if (lang !== start) document.title = `${COPY[lang].title} | Tingle`;
+  }, [lang, start]);
+  // The page is built with motion on; what this device wants is known only in the browser.
+  const [motion, setMotion] = useState<Motion>("on");
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setMotion(motionNow()), []);
+  const switchMotion = () => {
+    const next = motion === "on" ? "off" : "on";
+    document.documentElement.dataset.motion = next;
+    setMotion(next);
+    try { localStorage.setItem("tingle-motion", next); } catch { /* Storage may be off. */ }
+  };
+  const choose = (value: Lang) => {
+    setLang(value);
+    if (Object.values(HOME).includes(location.pathname)) history.replaceState(null, "", HOME[value]);
+    try { localStorage.setItem("tingle-lang", value); } catch { /* Storage may be off. */ }
+  };
   const copy = COPY[lang], to = (path: string) => (lang === "en" ? path : `${path}?lang=${lang}`), play = to("/map");
   const strip = useRef<HTMLUListElement>(null) as RefObject<HTMLUListElement>;
   const slide = (by: number) => strip.current?.scrollBy({ left: by * strip.current.clientWidth * 0.8, behavior: isCalm() ? "auto" : "smooth" });
 
   return (
-    <main className={s.page}>
+    <main className={s.page} lang={lang}>
       <StampDefs />
       <header className={s.header}>
-        <a href="/" aria-label="Tingle"><img src="/tingle-wordmark-navy.png" alt="Tingle" width={90} height={30} /></a>
+        <a href={HOME[lang]} aria-label="Tingle"><img src="/tingle-wordmark-navy.png" alt="Tingle" width={90} height={30} /></a>
         <select value={lang} onChange={(e) => choose(e.target.value as Lang)} aria-label="Language">
           <option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option>
         </select>
         <a className={s.playSmall} href={play}>{copy.playShort}</a>
       </header>
 
-      <section className={s.hero}>
-        <Sky />
+      <Scene className={s.hero}>
+        <Sky lang={lang} />
         <div className={s.heroIn}>
           <div className={s.pitch}>
             <h1>{copy.title}</h1>
             <p>{copy.lead}</p>
-            <a className={s.go} href={play}>{copy.play}</a>
+            <div className={s.starts}>
+              <a className={s.go} href={play}>{copy.play}</a>
+              {motion !== "on" && <button type="button" className={s.motion} onClick={switchMotion}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500V19.500L20 12Z" /></svg>{copy.motionOn}</button>}
+            </div>
           </div>
-          <Puzzle copy={copy} />
+          <ul className={s.gains}>{copy.gains.map((gain) => <li key={gain}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#17935c" /><path d="M6.5 12.5l3.7 3.7l7.3-8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>{gain}</li>)}</ul>
+          <Puzzle key={motion} copy={copy} lang={lang} />
         </div>
-        <Sea />
-      </section>
+        <Sea lang={lang} />
+        {motion === "on" && <button type="button" className={`${s.motion} ${s.pause}`} onClick={switchMotion}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H10V20H6ZM14 4H18V20H14Z" /></svg>{copy.motionOff}</button>}
+      </Scene>
 
       <section className={s.passport}>
         <div className={s.passportIn}>
@@ -398,7 +653,7 @@ export default function Landing() {
             <h2>{copy.stampTitle}</h2>
             <p>{copy.stampText}</p>
           </div>
-          <Passport copy={copy} />
+          <Passport key={motion} copy={copy} />
         </div>
       </section>
 
@@ -413,7 +668,7 @@ export default function Landing() {
         <ul className={s.strip} ref={strip} tabIndex={0} aria-label={copy.gamesTitle}>
           {SCREENS.map((id, i) => (
             <li key={id}>
-              <img src={`/home/${id}.webp`} alt="" width={480} height={777} loading="lazy" />
+              <Clip key={motion} id={id} />
               <h3>{copy.games[i][0]}</h3><p>{copy.games[i][1]}</p>
             </li>
           ))}
@@ -422,7 +677,7 @@ export default function Landing() {
 
       <section className={s.printed}>
         <div className={s.printedIn}>
-          <PaperCard copy={copy} />
+          <PaperCard key={motion} copy={copy} />
           <div><h2>{copy.paperTitle}</h2><p>{copy.paperText}</p><p><b>{copy.paperSoon}</b></p><a className={s.more} href={to("/puzzle")}>{copy.paperMore}</a></div>
         </div>
       </section>
@@ -443,18 +698,24 @@ export default function Landing() {
       <section className={s.parents}>
         <h2>{copy.parentsTitle}</h2>
         <dl>{copy.parents.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+        <a className={s.quietLink} href={`${play}#parents`}>{copy.progress}</a>
       </section>
 
-      <section className={s.end}>
+      <section className={s.topics}>
+        <h2>{copy.topicsTitle}</h2>
+        <ul>{TOPICS.map((topic) => <li key={topic.id}><a href={topicPath(lang, topic.id)}><img src={`/archive-images/v1/cards/${topic.picture}.webp`} alt="" width={400} height={400} loading="lazy" />{topic.name[lang]}</a></li>)}</ul>
+      </section>
+
+      <Scene className={s.end}>
         <Sea />
         <div className={s.endIn}>
-          <img src={FRIEND} alt="" width={560} height={570} loading="lazy" />
+          <Friend />
           <div><h2>{copy.endTitle}</h2><p>{copy.endText}</p><a className={s.go} href={play}>{copy.play}</a></div>
         </div>
         <footer className={s.footer}>
           <a href={play}>Tingle Map</a><a href={to("/cards")}>{copy.cards}</a><a href={to("/puzzle")}>{copy.paperLink}</a><span>© 2026 Tingle</span>
         </footer>
-      </section>
+      </Scene>
     </main>
   );
 }

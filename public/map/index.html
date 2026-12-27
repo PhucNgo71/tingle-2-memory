@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Tingle Map</title>
-<link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="Fly to 25 cities and learn English words with ten small games. Free, with no ads or sign-up."><meta property="og:title" content="Tingle Map"><meta property="og:description" content="Fly to 25 cities and learn English words with ten small games."><meta property="og:image" content="https://tingle.digital/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<html lang="en"><head><meta charset="utf-8"><title>Tingle Map: free English word games for kids</title>
+<link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="Kids fly to 25 cities and learn English words with ten small games. Pictures, clear voices and passport stamps. Free, with no ads or sign-up."><meta property="og:title" content="Tingle Map"><meta property="og:description" content="Fly to 25 cities and learn English words with ten small games."><meta property="og:image" content="https://tingle.digital/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A travel game that teaches children English words. The player flies across a map through 25 cities, starting in the one nearest to them, and plays ten small games on the way, including jigsaw spelling, bubble pop, memory, word hunt and packing suitcases. Every city has five words that belong to it, such as pho in Hanoi and sushi in Tokyo, and three levels of difficulty. Finished cities add a passport stamp.">
+<script>(function(){var m;try{m=localStorage.getItem("tingle-motion")}catch(e){}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"soft":"on")})()</script>
+<!-- Counts page visits only: no names, no progress. --><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
+<link rel="alternate" hreflang="en" href="https://tingle.digital/map"><link rel="alternate" hreflang="vi" href="https://tingle.digital/map?lang=vi"><link rel="alternate" hreflang="ko" href="https://tingle.digital/map?lang=ko"><link rel="alternate" hreflang="ja" href="https://tingle.digital/map?lang=ja"><link rel="alternate" hreflang="x-default" href="https://tingle.digital/map">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Fredoka;src:url(/map/fredoka.woff2);font-weight:300 700;font-display:swap}@font-face{font-family:Nunito;src:url(/map/nunito.woff2);font-weight:200 1000;font-display:swap}
@@ -20,15 +23,15 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 :root:is(:lang(ko),:lang(ja)) body{word-break:keep-all;overflow-wrap:anywhere}:root:lang(ja) #care{word-break:normal}
 .tr{display:block;font:700 15px/1.45 Nunito,system-ui,sans-serif;margin-top:3px;color:#4d3422}.tr b{font:inherit;font-weight:800;background:#ffe08a;border-radius:5px;padding:0 1px}
 .mean{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;color:#7a5230}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html:not([data-motion=on]) :is(*),html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after{animation:none!important;transition:none!important}
 .big{background:var(--ink);color:#fff;border-radius:99px;padding:0 34px;min-height:56px;font-size:19px}
 </style></head><body><div id="app">
 <style>
 header{background:#fff;display:flex;align-items:center;gap:10px;padding:6px max(16px,calc(50vw - 700px));position:sticky;top:0;z-index:3}
 header>img{height:28px;width:auto}#me{background:#dcf2fc;border-radius:99px;padding:0 16px 0 7px;display:flex;align-items:center;gap:7px}#me img{width:34px;height:35px}#me span{max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#me:hover{background:#c6eafa}@media(max-width:520px){#me{padding:0 5px}#me span{display:none}#lang{max-width:118px;padding:0 6px 0 11px;font-size:14px}}header h1{font-size:18px;margin-right:auto;padding-top:1px}header h1::before{content:"";display:inline-block;width:2.5px;height:17px;border-radius:2px;background:var(--sunny);transform:rotate(16deg);margin:0 10px 0 0;vertical-align:-3px}
-#count{font-size:15px;white-space:nowrap}#lang{font:800 15px Nunito,sans-serif;color:var(--ink);background:#dcf2fc;border:0;border-radius:99px;min-height:44px;padding:0 12px;cursor:pointer}#lang:focus-visible{outline:3px solid var(--ink);outline-offset:2px}@media(max-width:520px){#count{display:none}}#home{background:#dcf2fc;border-radius:99px;padding:0 18px}
+#count{font-size:15px;white-space:nowrap}#lang{font:800 15px Nunito,sans-serif;color:var(--ink);background:#dcf2fc;border:0;border-radius:99px;min-height:44px;padding:0 12px;cursor:pointer}#lang:focus-visible{outline:3px solid var(--ink);outline-offset:2px}@media(max-width:520px){#count{display:none}}@media(max-width:430px){header{gap:7px;padding:6px 12px}header h1{display:none}header>img{margin-right:auto}#lang{max-width:118px;flex:0 1 auto}}#home{background:#dcf2fc;border-radius:99px;padding:0 18px}
 </style>
-<header><img src="/tingle-wordmark-navy.png" alt="Tingle" width="84" height="28"><h1>Map</h1><span id="count"></span><button id="me" hidden><img alt="" width="34" height="35"><span></span></button><select id="lang" aria-label="Help language"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option></select><button id="home" data-t="back" hidden>Back</button></header>
+<header><img src="/tingle-wordmark-navy.png" alt="Tingle" width="84" height="28"><h1>Map</h1><span id="count"></span><button id="pts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.300l-5.900 3.200 1.200-6.500L2.500 9.400l6.600-.900z" fill="#ffd23e" stroke="#c79a00" stroke-width="1.500" stroke-linejoin="round"/></svg><b id="ptsn">0</b></button><button id="me" hidden><img alt="" width="34" height="35"><span></span></button><select id="lang" aria-label="Help language"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option></select><button id="home" data-t="back" hidden>Back</button></header>
 
 <style>
 #world{flex:1;background:var(--sea)}
@@ -39,6 +42,13 @@ header>img{height:28px;width:auto}#me{background:#dcf2fc;border-radius:99px;padd
 .stop:focus-visible .ring{stroke:var(--ink)}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.4s infinite}@keyframes pulse{from{transform:scale(.8);opacity:.9}to{transform:scale(1.5);opacity:0}}
 #friend,#tag{pointer-events:none}#plane{opacity:0;transition:opacity .2s}.fly #plane{opacity:1}#friend image{animation:bob 1.2s infinite alternate ease-in-out}@keyframes bob{to{transform:translateY(-7px)}}
+.halo *{fill:#fff!important;stroke:#fff!important;stroke-width:5;stroke-linejoin:round}.sight.soon{filter:grayscale(.55);opacity:.62}.sight{transition:opacity .3s}.stop:hover .sight.seen .rise,.stop:hover .sight.next .rise{animation:hop .6s}.sky{pointer-events:none}
+.rise{transform-box:fill-box;transform-origin:50% 100%}.next .rise{animation:wave 2.4s infinite ease-in-out}@keyframes wave{50%{transform:scale(1.05,.97)}}.wait .rise,.wait .twinkle{opacity:0}.pop .rise{animation:sprout .8s cubic-bezier(.3,1.6,.5,1)}@keyframes sprout{from{transform:scale(.3,0)}}
+.twinkle path{animation:blink 1.6s infinite}@keyframes blink{50%{opacity:.15}}
+.sails{animation:sailA 34s infinite alternate ease-in-out}.sails.b{animation:sailB 41s infinite alternate ease-in-out}.sails.c{animation-duration:29s;animation-delay:-12s}@keyframes sailA{from{transform:translate(-46px,4px)}to{transform:translate(58px,-10px)}}@keyframes sailB{from{transform:translate(20px,-8px)}to{transform:translate(-26px,34px)}}
+.sails.whale{animation:surf 13s infinite}.sails.two{animation-delay:-6s}@keyframes surf{0%,12%{transform:translate(-30px,26px);opacity:0}22%,62%{transform:none;opacity:1}76%,100%{transform:translate(34px,26px);opacity:0}}.puff{animation:blink 2.2s infinite}
+.drift{animation:drift linear infinite}@keyframes drift{from{transform:translateX(-180px)}to{transform:translateX(1420px)}}.jet{animation:jet 38s linear infinite 3s both}@keyframes jet{0%{transform:translate(-120px,130px) rotate(-7deg)}35%{transform:translate(420px,40px) rotate(2deg)}70%,100%{transform:translate(1380px,150px) rotate(9deg)}}
+html:not([data-motion=on]) .jet{transform:translate(520px,120px)}html:not([data-motion=on]) .drift:nth-child(1){transform:translateX(330px)}html:not([data-motion=on]) .drift:nth-child(2){transform:translateX(700px)}html:not([data-motion=on]) .drift:nth-child(3){transform:translateX(1000px)}
 .go{position:sticky;bottom:0;display:flex;justify-content:center;padding:10px 16px max(16px,env(safe-area-inset-bottom));pointer-events:none}
 .go button{pointer-events:auto;background:var(--sunny);color:var(--ink);box-shadow:0 6px 0 #c79a00}
 .shelf{background:linear-gradient(#efc797,var(--wood));border-top:6px solid #f9ddb8;padding:24px max(16px,calc(50vw - 560px)) 40px}
@@ -57,7 +67,7 @@ header>img{height:28px;width:auto}#me{background:#dcf2fc;border-radius:99px;padd
 </style>
 <main id="world"><div id="sea"><svg id="map" role="group" aria-label="Map with 25 cities to visit"></svg></div>
  <div class="go"><button class="big" id="go"></button></div>
- <section class="shelf"><p id="intro" data-t="intro">Start near you, fly to 25 cities and learn the words that belong there. Every game you finish prints a stamp in your passport. To start somewhere else, tap that city on the map.</p><div id="mine"><h2 id="passh"></h2><div id="pass"></div><h2 id="gamesh"></h2><div id="games"></div><h2 id="shelfh"></h2><div id="all"></div></div><p id="care" data-t="care">For grown-ups: no ads, chat, links or sign-up. Names and progress are saved only on this device. The first city comes from the device’s time zone; we never ask for your location.</p></section>
+ <section class="shelf"><p id="intro" data-t="intro">Start near you, fly to 25 cities and learn the words that belong there. Every game you finish prints a stamp in your passport. To start somewhere else, tap that city on the map.</p><div id="mine"><h2 id="passh"></h2><div id="pass"></div><h2 id="gamesh"></h2><div id="games"></div><h2 id="shelfh"></h2><div id="all"></div></div><button class="pill" id="grown"></button><p id="care" data-t="care">For grown-ups: no ads, chat, links or sign-up. Names and progress are saved only on this device. The first city comes from the device’s time zone; we never ask for your location.</p></section>
 </main>
 
 <style>
@@ -114,12 +124,14 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 .cards .mean{margin-top:0}.cards img{width:100%;aspect-ratio:1;border-radius:12px;display:block}.cards b{display:block;min-height:26px;margin-top:4px}
 #pics.many>*{width:min(26vw,15vh,190px)}.many b{min-height:22px;line-height:1.15}.many .mean{font-size:12px;line-height:1.1}
 .cards .got{background:#ffe08a}
-.memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:min(100%,62vh,500px);margin:0 auto}
-.memo button{aspect-ratio:1;padding:0;border-radius:14px;background:var(--sea);box-shadow:0 5px 0 #126a96;font:600 clamp(13px,3.9vw,21px) var(--disp);overflow:hidden}
+.memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 auto}#pics.memo{width:min(100%,60dvh,500px)}
+/* On a wide screen the cards lie in two rows, one column for each pair. */
+@media(min-aspect-ratio:1/1){#pics.memo{grid-template-columns:repeat(var(--k),minmax(0,1fr));width:min(100%,calc(var(--k)*min(170px,29dvh)))}}
+.memo button{container-type:inline-size;aspect-ratio:1;padding:0;border-radius:14px;background:var(--sea);box-shadow:0 5px 0 #126a96;font:600 clamp(13px,3.9vw,21px) var(--disp);overflow:hidden}
 .memo button::before{content:"?";font-size:32px;color:#fff}.memo .up{background:#fff;box-shadow:0 5px 0 #a3cfe4}.memo .up::before{content:none}
-.memo img,.memo b{display:none;width:100%}.memo .up img,.memo .up b{display:block}.memo .got{background:#ffe08a}
+.memo img,.memo b{display:none;width:100%}.memo b{font-size:min(25px,15cqw)}.memo .up img,.memo .up b{display:block}.memo .got{background:#ffe08a}
 .hunt{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:3px;width:min(100%,45vh,440px);background:var(--wood2);padding:8px;border-radius:18px;margin:auto;box-shadow:0 7px 0 var(--edge);touch-action:none;user-select:none;-webkit-user-select:none}
-.hunt button{min-height:0;aspect-ratio:1;padding:0;border-radius:8px;background:var(--face);font:600 clamp(17px,calc(34vw/var(--k)),26px) var(--disp);touch-action:none}
+.hunt button{min-height:0;aspect-ratio:1;padding:0;line-height:1;overflow:hidden;border-radius:8px;background:var(--face);font:600 clamp(17px,calc(34vw/var(--k)),26px) var(--disp);touch-action:none}
 .hunt .sel{background:var(--sea);color:#fff}.hunt .got{background:#ffe08a}
 .clues{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:14px}.clues span{background:#fff;border-radius:12px;padding:3px;font:600 14px var(--disp);width:61px}.clues img{width:100%;border-radius:9px;display:block}.clues .got{background:#ffe08a}
 .peek{position:relative;width:min(70vw,38vh,340px);margin:auto;background:#fff;padding:10px;border-radius:22px;box-shadow:0 7px 0 #a3cfe4}.peek>img{width:100%;display:block;border-radius:14px}
@@ -132,6 +144,14 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 .bubbles .block.no{animation:no .35s}.bubbles .block.hop{animation:hop .6s 2}.bubbles .block.used{visibility:visible;animation:pop .25s forwards}@keyframes pop{to{transform:scale(1.6);opacity:0;visibility:hidden}}
 #rail button.block{cursor:pointer}#rail .sel{outline:4px solid var(--navy);outline-offset:1px;transform:translateY(-8px)}#rail .gave{opacity:.72}
 #card.small{width:min(60vw,25vh,300px)}
+/* Low screens: a small phone gets a smaller picture; a laptop or a phone on its side gets the letters beside the picture. */
+@media(max-height:700px){.stage{padding:8px 14px;gap:8px}.card{width:min(60vw,25dvh)}.tools{margin-top:2px}#say{font-size:16px;min-height:43px}.board{padding:14px 12px max(14px,env(safe-area-inset-bottom));gap:14px}#party{gap:10px;padding:10px 14px 14px}.hunt{width:min(100%,42dvh,440px)}}
+@media(max-height:700px) and (min-aspect-ratio:5/4){#play{flex-direction:row}.stage{flex:1 1 0;padding:12px 16px}.board{flex:1.1 1 0;min-width:0;align-content:center;border-top:0;border-left:6px solid #f9ddb8;gap:22px}.card,#card.small{width:min(30vw,42dvh,320px)}
+ #rail .slot,#rail .block{width:min(60px,calc((50vw - 48px - (var(--n) - 1)*6px)/var(--n)));font-size:min(34px,calc(30vw/var(--n)))}#next{justify-self:center}}
+@media(max-height:560px) and (min-aspect-ratio:5/4){.card,#card.small{width:min(26vw,32dvh)}#dots li{height:8px}#party h2{font-size:26px}#from{font-size:15px;margin:0 auto}#say2{min-height:20px;font-size:15px}
+ .trip{display:grid;grid-template-columns:auto auto;gap:0 26px;align-items:center;justify-content:center}.trip>img{width:32dvh}.trip>b{font-size:22px;margin:0}.bags{grid-column:2;grid-row:1/3}.bags button{width:min(24vw,34dvh)}
+ #pics:has(.hunt){display:flex;gap:18px;align-items:center;justify-content:center}.hunt{margin:0;width:min(56vw,calc(100dvh - 176px))}.hunt button{font-size:clamp(14px,calc(38dvh/var(--k)),26px)}.clues{margin:0;max-width:220px}#hear2{min-height:44px}
+ #pics:has(.peek){flex:none;display:flex;gap:24px;align-items:center;justify-content:center}.peek{margin:0;width:44dvh}.picks{flex-direction:column;margin:0}#pics.cards>*{width:min(20vw,27dvh)}#pics.many{max-width:none;gap:8px}#pics.many>*{width:min(10.5vw,24dvh)}#pics.many b{font-size:14px}.picks{gap:7px}.picks button{min-height:44px;font-size:18px}#hear2{padding:0 16px}}
 #done{gap:12px;position:relative;overflow:hidden;padding-top:26px}
 #book{position:relative;width:min(76vw,38vh,400px)}#book .book{font-size:16px}#book .book b{font-size:24px}#done.mid #book{width:min(86vw,52vh,470px)}
 #book .pal{position:absolute;width:32%;height:auto;right:-9%;bottom:-7%;z-index:1;pointer-events:none}#book .pal.yes{animation:hop .6s 3}
@@ -139,7 +159,7 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 .bit{position:absolute;left:50%;top:38%;width:13px;height:13px;border-radius:4px;pointer-events:none}
 </style>
 <main id="party" hidden><div><h2 id="ask"></h2><p id="from"></p></div><button class="pill" id="hear2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span data-t="hear">Hear it</span></button><div id="pics"></div><p id="say2" role="status"></p></main>
-<main id="done" hidden><div id="book"></div><h2 id="head" aria-live="polite"></h2><div class="cards" id="won"></div><p id="msg"></p><button class="big" id="on"></button><button class="pill" id="harder"></button></main>
+<main id="done" hidden><div id="book"></div><h2 id="head" aria-live="polite"></h2><div class="cards" id="won"></div><p id="msg"></p><button class="big" id="on"></button><button class="pill" id="harder"></button><div id="trip" hidden></div></main>
 
 <style>
 #sheet{border:0;border-radius:26px;padding:24px;width:min(440px,calc(100vw - 32px));color:var(--ink);background:#fff;text-align:center}#sheet::backdrop{background:#0b3a5599}
@@ -148,6 +168,53 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 .lv b{font-size:20px;display:block}.lv em{font:800 13px Nunito,sans-serif;background:#0f4f73;color:#ffd23e;border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:2px}#sheet #plusnow{margin:0 0 12px;font-size:14px}.lv i{font:600 24px var(--disp);width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}.lv.won i{background:var(--sunny);color:var(--ink)}
 </style>
 <dialog id="sheet" aria-labelledby="sheeth"><div id="sheetbook"></div><h2 id="sheeth"></h2><p id="sheetp"></p><div id="lvs"></div><p id="plusnow" data-t="plusnow">Plus levels are free to try for now.</p><button class="pill" id="shut" data-t="tomap">Back to the map</button></dialog>
+
+<style>
+/* Wrong and right */
+.wrong{outline:5px solid #e0453a!important;outline-offset:-2px;background-color:#ffd9d4!important}.block.wrong{background:linear-gradient(135deg,#ffe3de,#ffb9ae)!important}.glow{outline:5px solid #17935c!important;outline-offset:1px}
+/* The friend beside the game */
+.stage,#party{position:relative}
+#buddy{position:absolute;right:max(4px,calc(50% - 290px));bottom:-3px;width:64px;pointer-events:none;z-index:1}#buddy svg{display:block;width:100%;overflow:visible}
+#party #buddy{right:auto;left:10px;bottom:4px}
+#buddy .lid ellipse,#buddy .cover2{fill:var(--skin)}#buddy .lid,#buddy .glad,#buddy .puzzled{opacity:0}#buddy .glad path{fill:none;stroke:#2b1608;stroke-width:15;stroke-linecap:round}#buddy .puzzled path{fill:none;stroke:#5b2a18;stroke-width:12;stroke-linecap:round}#buddy .puzzled path:last-child{fill:#7fd0ee;stroke:none}
+#buddy.joy .lid,#buddy.joy .glad,#buddy.oops .puzzled{opacity:1}#buddy.joy svg{animation:hop .55s 3}#buddy.oops svg{animation:tilt .5s 2;transform-origin:50% 95%}@keyframes tilt{30%{transform:rotate(-11deg)}70%{transform:rotate(9deg)}}
+#buddy b{position:absolute;right:98%;bottom:22%;white-space:nowrap;background:#fff;border-radius:16px 16px 4px 16px;padding:3px 13px 5px;font:600 19px/1.2 Fredoka,Nunito,sans-serif;box-shadow:0 4px 0 #a3cfe4;opacity:0;transition:opacity .15s}#party #buddy b{right:auto;left:50%;bottom:100%;border-radius:16px 16px 16px 4px}#buddy.joy b,#buddy.oops b{opacity:1}#buddy.oops b{background:#fff0b8}
+/* Bigger pictures and letters on a computer: the letters stand beside the picture */
+@media(min-aspect-ratio:5/4){#play{flex-direction:row}.stage{flex:1 1 0;padding:16px}.board{flex:1.1 1 0;min-width:0;align-content:center;border-top:0;border-left:6px solid #f9ddb8;gap:clamp(20px,4dvh,44px)}.card,#card.small{width:min(36vw,52dvh,620px)}
+ #rail .slot,#rail .block{width:min(92px,11dvh,calc((50vw - 60px - (var(--n) - 1)*6px)/var(--n)));font-size:min(52px,6.4dvh,calc(28vw/var(--n)))}#tray{max-width:min(620px,46vw);gap:clamp(8px,1.4dvh,14px)}#tray .block{width:min(92px,11dvh,8.6vw);height:min(92px,11dvh,8.6vw);font-size:min(52px,6.4dvh,4.8vw);border-radius:20%}
+ #say{font-size:clamp(16px,2.3dvh,22px);max-width:560px}#buddy{width:clamp(60px,15dvh,150px);right:auto;left:14px}#buddy b{right:auto;left:62%;bottom:100%;border-radius:16px 16px 16px 4px;font-size:clamp(17px,2.6dvh,26px)}#party #buddy{left:max(14px,calc(50vw - 760px))}
+ .cards{max-width:min(1240px,82vw)}#pics.cards>*{width:min(14.5vw,31dvh,290px);font-size:clamp(16px,2.5dvh,24px)}#pics.many>*{width:min(12.5vw,23dvh,220px)}.peek{width:min(46vw,48dvh,560px)}.picks button{font-size:clamp(18px,2.8dvh,28px);min-height:clamp(44px,7.4dvh,70px)}.hunt{width:min(56vw,54dvh,620px)}.hunt button{font-size:calc(34dvh/var(--k))}.trip>img{width:min(40vw,34dvh,400px)}.bags{gap:26px}.bags button{width:min(24vw,29dvh,330px)}}
+@media(min-aspect-ratio:5/4) and (max-height:560px){.card,#card.small{width:min(26vw,32dvh)}#buddy{width:52px;left:6px}}
+/* The passport opens */
+#book{perspective:1200px}.cover{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:8%;border-radius:18px;background:#0f4f73;box-shadow:0 6px 0 #0b3a5540;color:#ffd23e;transform-origin:0 50%;animation:open .85s .02s cubic-bezier(.5,0,.3,1) both}.cover b{font:600 clamp(20px,4.2vw,32px)/1 Fredoka,sans-serif;letter-spacing:.06em}.cover svg{width:44%}.cover span{font:600 20px/1.2 var(--disp)}@keyframes open{0%,28%{transform:none}100%{transform:rotateY(-104deg);opacity:.2}}
+/* The ticket */
+#trip{width:min(100%,680px);display:grid;gap:22px;justify-items:center}.tk{display:grid;width:100%;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 10px 0 #a3cfe4;text-align:left;animation:in .5s cubic-bezier(.3,1.4,.5,1)}
+.view{position:relative;background:linear-gradient(#8fd8f3,#dcf2fc)}.view svg{display:block;width:100%;max-height:34dvh}.secret *{fill:#0f4f73!important}.secret [fill=none]{fill:none!important;stroke:#0f4f73!important}.secret{animation:wave2 2.6s infinite ease-in-out;transform-origin:0 0}@keyframes wave2{50%{transform:scale(1.04,.98)}}.view em{position:absolute;left:50%;top:40%;translate:-50% -20%;font:600 clamp(48px,9dvh,84px)/1 var(--disp);color:#ffd23e;-webkit-text-stroke:3px #0f4f73;paint-order:stroke}
+.tt{padding:18px 24px 22px;border-top:4px dashed #a3cfe4}.tt h2{font-size:clamp(28px,6vw,42px)!important;outline:0}.tt dl{display:flex;gap:30px;margin:10px 0 0}.tt dt{font-size:14px;color:#4a6472}.tt dd{margin:0;font:600 20px var(--disp)}.cl{margin-top:14px!important}.gs{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:7px}.gs span{display:flex;gap:3px}.gs i{width:23px;height:30px;border-radius:7px;background:#dcf2fc;font:600 21px/29px Fredoka,sans-serif;text-align:center}.gs i:first-child{background:#ffd23e}
+.tb{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}.tb p{width:100%;font:600 21px/1.35 var(--disp);text-wrap:balance}.tb .pill{min-height:56px;font-size:18px}
+@media(min-aspect-ratio:5/4){.tk{grid-template-columns:.9fr 1fr}.view{display:grid;align-items:end}.view svg{max-height:none}.tt{border-top:0;border-left:4px dashed #a3cfe4}#trip{width:min(100%,780px)}}
+#hail{position:fixed;left:50%;top:76px;translate:-50% 0;z-index:4;max-width:92vw;background:#fff;border-radius:99px;padding:10px 26px;font:600 22px/1.25 var(--disp);text-align:center;box-shadow:0 6px 0 #0b3a5540;animation:in .4s}
+/* For grown-ups */
+#grown{margin-top:34px;background:#fffaf0}#report{border:0;border-radius:26px;padding:24px;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff}#report::backdrop{background:#0b3a5599}#report h2{font-size:28px;line-height:1.15;padding-right:50px}#report h3{margin:24px 0 4px;font:600 21px/1.2 var(--disp)}#repx{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:#dcf2fc;display:grid;place-items:center}
+#report .note{font-size:14px;line-height:1.4;color:#4a3a2e}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 8px}.tiles div{background:#dcf2fc;border-radius:18px;padding:12px 10px;text-align:center;font-size:14px;line-height:1.25}.tiles strong{display:block;font:600 38px/1.1 var(--disp)}.tiles small{font-size:20px}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;margin:10px 0 8px;text-align:center;font-size:13px;line-height:1.25}.weeks div{display:grid;justify-items:center;gap:4px}.weeks b{font-size:19px}.weeks i{width:min(100%,64px);border-radius:10px 10px 4px 4px;background:#a3cfe4}.weeks i.on{background:var(--sea)}
+.chips,.sights{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;list-style:none;margin:10px 0;padding:0;text-align:center;font:600 15px/1.2 var(--disp)}.chips img{display:block;width:100%;border-radius:12px;margin-bottom:3px}.sights svg{display:block;width:100%;height:58px}
+</style>
+<dialog id="report" aria-labelledby="reph"><button id="repx" data-l="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2 id="reph"></h2><div id="repb"></div></dialog>
+
+<style>
+#pts{background:#fff0b8;border-radius:99px;padding:0 14px 0 9px;display:flex;align-items:center;gap:5px;font-size:18px}#pts svg{width:25px;height:25px}#pts b{font-variant-numeric:tabular-nums}
+.gain{position:fixed;left:0;top:0;z-index:9;pointer-events:none;font-size:38px;line-height:1.2;color:#fff;background:var(--navy);border-radius:99px;padding:2px 18px;border:4px solid var(--sunny)}
+#rank{border:0;border-radius:26px;padding:22px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff}#rank::backdrop{background:#0b3a5599}
+#rank h2{font-size:28px;line-height:1.15;text-align:center;padding:0 44px}#rankx{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:#dcf2fc;display:grid;place-items:center}
+#rankl{display:block;margin:14px 0 12px;font-size:15px}#rankl select{display:block;width:100%;margin-top:4px;min-height:48px;border:0;border-radius:16px;background:#dcf2fc;color:inherit;font:800 17px Nunito,sans-serif;padding:0 14px}
+#ranks{list-style:none;margin:0;padding:0;display:grid;gap:9px}#ranks li{display:grid;grid-template-columns:38px 52px 1fr auto;align-items:center;gap:10px;background:#eef8fd;border-radius:18px;padding:7px 16px 7px 10px}#ranks li.on{outline:3px solid var(--navy)}
+#ranks i{font:600 20px var(--disp);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#c6e4f2}#ranks li:nth-child(1) i{background:#ffd23e}#ranks li:nth-child(2) i{background:#d5dde2}#ranks li:nth-child(3) i{background:#e9b98a}#ranks li.zero i{background:#e3eef4}
+#ranks img{width:52px;height:53px}#ranks b{font-size:20px;line-height:1.15;overflow-wrap:anywhere}#ranks em{font:600 22px var(--disp);font-variant-numeric:tabular-nums}
+#rankh{margin:18px 0 8px;font:600 19px var(--disp)}#lands{display:grid;gap:7px;margin:0}#lands div{display:grid;grid-template-columns:9.5em 1fr 3.4em;gap:10px;align-items:center;font-size:15px;line-height:1.2}#lands dt,#lands dd{margin:0}#lands dd:last-child{text-align:right;font-variant-numeric:tabular-nums}#lands span{display:block;height:14px;border-radius:9px;background:var(--c);min-width:0}#lands dd:nth-child(2){background:#eef4f7;border-radius:9px}
+#rank .note{font-size:14px;line-height:1.4;margin:14px 0 0}#rankadd{margin-top:12px;width:100%;background:#fff0b8;border-radius:99px;min-height:50px}
+</style>
+<dialog id="rank" aria-labelledby="rankt"><button id="rankx" data-l="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2 id="rankt"></h2><label id="rankl"><span></span><select></select></label><ol id="ranks"></ol><p id="rankh"></p><dl id="lands"></dl><button id="rankadd"></button><p class="note" id="rankn"></p></dialog>
 
 <style>
 #kid{border:0;border-radius:26px;padding:20px 22px 22px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff;text-align:center}#kid::backdrop{background:#0b3a5599}
@@ -167,7 +234,7 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 
 
 </div>
-<script src="/map/map.js"></script><script src="/map/words.js"></script><script src="/map/lang.js"></script><script src="/map/start.js"></script>
+<script src="/map/map.js"></script><script src="/map/sights.js"></script><script src="/map/words.js"></script><script src="/map/lang.js"></script><script src="/map/start.js"></script>
 <script>
 {
 let clipNo=0;
@@ -180,7 +247,7 @@ const KIDS='tingle-kids-v1',tripOf=id=>'tingle-daily-v1'+(id&&'-'+id);
 let K={now:'',kids:[]};
 try{const k=JSON.parse(localStorage.getItem(KIDS));if(Array.isArray(k?.kids))K=k}catch{}
 const keepKids=()=>{try{localStorage.setItem(KIDS,JSON.stringify(K))}catch{}},kidNow=()=>K.kids.find(k=>k.id===K.now);
-const KEY=tripOf(kidNow()?.id??''),$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const KEY=tripOf(kidNow()?.id??''),$=i=>document.getElementById(i),calm=(document.documentElement.dataset.motion!=='on');
 let S={got:{},again:[],done:0,run:null,lv:{},met:[]};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
 if(!S.run?.games||!S.run.words.every(w=>WORDS.includes(w)))S.run=null;
@@ -198,9 +265,24 @@ else if(S.done||S.run){ // A trip from before Seoul was added: keep its order an
   const p=NAMES.filter(c=>c!=='Seoul');p.splice(Math.max(7,S.done+(S.run?.stop===S.done?1:0)),0,'Seoul');setPath(p)}
 else setPath(from(near()));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+// Points, counted for each city: S.pts={city:points}. A right word is 10, or 15 at the first try, times the level. The first stamp of a city is 50. Nothing takes points away.
+const sum=(p,land)=>Object.entries(p||{}).reduce((n,[c,v])=>n+(land===undefined||ALL.find(s=>s.city===c)?.land===land?v:0),0);
+// A trip from before there were points starts with what it has already earned.
+const early=x=>{const p={};for(const w of Object.keys(x.got||{})){const c=cityOf(w)?.city;if(c)p[c]=(p[c]||0)+10}(x.path||[]).slice(0,x.done||0).forEach(c=>p[c]=(p[c]||0)+50);return p};
+S.pts??=early(S);
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Texts for the ticket, wrong answers and the report for grown-ups.
+const TEXT2={
+en:{look:'Look, this one!',help:'Let me help you with this one.',where:'Where do we fly next?',tom:'Tomorrow we fly to',from:'From',who:'Traveler',clue:'Who can guess these words?',now:'Fly there now',later:'Fly tomorrow',bye:'See you tomorrow! Tell someone at home where we are flying.',map:'Back to the map',fly:'Today we fly to {c}!',
+ report:'For grown-ups: see the progress',title:'{k}’s learning',learned:'words learned',kept:'words remembered',cities:'cities visited',keptn:'Remembered means right at the first try on two different days.',review:'Words to practice again',reviewn:'They come back by themselves in the next city.',review0:'Nothing to practice right now.',weeks:'Progress by week',weekn:'New words each week',wk:['3 weeks ago','2 weeks ago','Last week','This week'],days:'{n} days played this week, {r} right answers',seen:'Cities explored',seen0:'The first stamp is still to come.',note:'All of this stays on this device. Dates are counted from the day this report was added.'},
+vi:{look:'Nhìn này, là chữ này!',help:'Để mình giúp con chữ này nhé.',where:'Mình bay đến đâu tiếp?',tom:'Ngày mai mình bay tới',from:'Từ',who:'Hành khách',clue:'Đố con đoán được những từ này!',now:'Bay luôn',later:'Để mai bay',bye:'Hẹn mai nhé! Con kể cho cả nhà nghe mình sắp bay tới đâu đi.',map:'Về bản đồ',fly:'Hôm nay mình bay tới {c}!',
+ report:'Phụ huynh xem tiến bộ của bé',title:'Kết quả học của {k}',learned:'từ đã học',kept:'từ đã ghi nhớ',cities:'thành phố đã tới',keptn:'Đã ghi nhớ nghĩa là đúng ngay lần đầu trong hai ngày khác nhau.',review:'Từ cần ôn lại',reviewn:'Những từ này sẽ tự quay lại ở thành phố tiếp theo.',review0:'Hiện chưa có từ nào cần ôn.',weeks:'Tiến bộ theo tuần',weekn:'Số từ mới mỗi tuần',wk:['3 tuần trước','2 tuần trước','Tuần trước','Tuần này'],days:'Tuần này chơi {n} ngày, đúng {r} lượt',seen:'Thành phố đã khám phá',seen0:'Con dấu đầu tiên đang chờ bé.',note:'Mọi số liệu chỉ nằm trên thiết bị này. Số theo ngày được tính từ khi có báo cáo.'},
+ko:{look:'여기, 이거예요!',help:'이건 제가 도와줄게요.',where:'다음엔 어디로 갈까요?',tom:'내일 우리가 갈 곳은',from:'출발',who:'여행자',clue:'이 단어들을 맞혀 볼까요?',now:'지금 출발',later:'내일 출발',bye:'내일 만나요! 어디로 가는지 가족에게 이야기해 주세요.',map:'지도로',fly:'오늘은 {c}(으)로 가요!',
+ report:'보호자용: 학습 기록 보기',title:'{k}의 학습 기록',learned:'배운 단어',kept:'기억한 단어',cities:'다녀온 도시',keptn:'서로 다른 두 날에 한 번에 맞힌 단어예요.',review:'다시 볼 단어',reviewn:'다음 도시에서 다시 나와요.',review0:'지금은 다시 볼 단어가 없어요.',weeks:'주별 기록',weekn:'매주 새로 배운 단어',wk:['3주 전','2주 전','지난주','이번 주'],days:'이번 주 {n}일 놀고 {r}번 맞혔어요',seen:'다녀온 도시',seen0:'첫 도장이 기다리고 있어요.',note:'모든 기록은 이 기기에만 있어요. 날짜별 기록은 이 기능이 생긴 날부터 세요.'},
+ja:{look:'ほら、これだよ！',help:'これは いっしょに やろう。',where:'つぎは どこへ いく？',tom:'あした いくのは',from:'しゅっぱつ',who:'たびびと',clue:'この ことば、わかるかな？',now:'いま いく',later:'あした いく',bye:'また あした！どこへ いくか、おうちの ひとに おしえてね。',map:'ちずへ',fly:'きょうは {c}へ いくよ！',
+ report:'保護者の方へ：学習の記録',title:'{k}の学習の記録',learned:'学んだ単語',kept:'おぼえた単語',cities:'訪れた街',keptn:'別々の2日に、1回目で正解した単語です。',review:'もう一度練習する単語',reviewn:'次の街でまた出てきます。',review0:'今は練習する単語がありません。',weeks:'週ごとの記録',weekn:'週ごとの新しい単語',wk:['3週間前','2週間前','先週','今週'],days:'今週は{n}日遊んで、{r}回正解',seen:'訪れた街',seen0:'最初のスタンプが待っています。',note:'記録はすべてこの端末の中だけにあります。日ごとの記録は、この機能ができた日から数えます。'}};
 // Help language. Words, sentences and voices stay in English; lang.js adds meanings and instructions.
-let lang='en';
+let lang='en',NEW;
 {let k=new URLSearchParams(location.search).get('lang');try{k??=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(LANG[k])lang=k}
 const t=(k,en,v={})=>{const x=LANG[lang]?.ui[k];return x===undefined?en:x.replace(/\{(\w)\}/g,(_,a)=>v[a])};
 const cityN=s=>LANG[lang]?.city[s.city][0]??s.city,placeN=s=>{const c=LANG[lang]?.city[s.city]??[s.city,s.country];return c[0]===c[1]?c[0]:c.join(', ')};
@@ -208,25 +290,31 @@ const mean=w=>LANG[lang]?`<span class="mean">${LANG[lang].word[w][0]}</span>`:''
 const inLang=(w,hide)=>LANG[lang]?`<span class="tr">${LANG[lang].word[w][1].replace(/\[(.+?)\]/,hide?'____':'<b>$1</b>')}</span>`:'';
 const fact=(w,hide)=>(hide?blank(w):cityOf(w).why[w])+inLang(w,hide);
 const wide=c=>/[\u3000-\u9fff\uac00-\ud7af]/.test(c);
-function setLang(k){lang=LANG[k]?k:'en';document.documentElement.lang=lang;$('lang').value=lang;for(const e of document.querySelectorAll('[data-t]')){e.dataset.en??=e.textContent;e.textContent=t(e.dataset.t,e.dataset.en)}for(const e of document.querySelectorAll('[data-l]'))e.ariaLabel=t(e.dataset.l,'Close');$('kidi').placeholder=t('kidph','Nickname')}
+function setLang(k){lang=LANG[k]?k:'en';NEW=TEXT2[lang];$('grown').textContent=NEW.report;document.documentElement.lang=lang;$('lang').value=lang;for(const e of document.querySelectorAll('[data-t]')){e.dataset.en??=e.textContent;e.textContent=t(e.dataset.t,e.dataset.en)}for(const e of document.querySelectorAll('[data-l]'))e.ariaLabel=t(e.dataset.l,'Close');$('kidi').placeholder=t('kidph','Nickname')}
 const src=w=>`/archive-images/v1/cards/${w}.webp`;
-const view=v=>{for(const k of['world','play','party','done'])$(k).hidden=k!==v;$('home').hidden=v==='world';$('count').hidden=$('lang').hidden=$('me').hidden=v!=='world';scrollTo(0,0)};
+const view=v=>{if(v==='done'){$('trip').hidden=true;for(const e of ['book','head','msg','on'])$(e).hidden=false}for(const k of['world','play','party','done'])$(k).hidden=k!==v;$('home').hidden=v==='world';$('count').hidden=$('lang').hidden=$('me').hidden=v!=='world';scrollTo(0,0)};
 
 // ---- The map ----
 const goal=()=>Math.min(S.done,END-1);
+// Regions that are still to come show a pale touch of their own color.
+const SOON=LANDS.map(l=>`color-mix(in srgb,${l[1]} 30%,#eef3e9)`);
 function drawMap(){
   const m=$('map'),open=new Set(STOPS.slice(0,goal()+1).map(s=>s.land)),fresh=!S.done;m.setAttribute('viewBox',`0 0 ${WORLD_W} ${WORLD_H}`);
   let h='';
   for(let i=0;i<46;i++){const x=(i*173)%WORLD_W,y=(i*i*61+40)%WORLD_H;h+=`<path d="M${x} ${y}q7-7 14 0t14 0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>`}
   h+=WORLD_LAND.map(d=>`<path d="${d}" fill="#6fd0ee" stroke="#6fd0ee" stroke-width="13" stroke-linejoin="round"/>`).join('')
     +WORLD_LAND.map(d=>`<path d="${d}" transform="translate(0 4)" fill="#c08a4a" stroke="#c08a4a" stroke-width="2"/>`).join('')
-    +WORLD_LAND.map((d,i)=>{const c=open.has(i)?LANDS[i][1]:'#e6efe6';return`<path d="${d}" fill="${c}" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/>`}).join('');
+    +WORLD_LAND.map((d,i)=>{const c=open.has(i)?LANDS[i][1]:SOON[i];return`<path d="${d}" fill="${c}" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/>`}).join('');
+  h+=LANDINGS.map(([d,x,y])=>`<g transform="translate(${x} ${y})">${d}</g>`).join('')
+    +[[ship,470,300,'a'],[sail,60,360,'b'],[ship,846,430,'c'],[sail,520,470,'a'],[sail,1170,300,'b'],[whale,150,455,'whale'],[whale,560,380,'whale two']].map(([d,x,y,c])=>`<g transform="translate(${x} ${y})"><g class="sails ${c}">${d}</g></g>`).join('');
   h+=legs.map((d,i)=>`<path d="${d}" fill="none" stroke="${i<S.done?'#0f4f73':'#2b1608'}" stroke-opacity="${i<S.done?1:.3}" stroke-width="${i<S.done?5:3}" stroke-linecap="round" ${i<S.done?'':'stroke-dasharray="1 9"'}/>`).join('');
-  STOPS.forEach((s,i)=>{const[x,y]=s.at,done=i<S.done,now=i===S.done,w=s.words[0];
-    h+=`<g class="stop" data-i="${i}" role="button" tabindex="${done||now||fresh?0:-1}" aria-disabled="${!(done||now||fresh)}" aria-label="${s.city}, ${s.country}${done?', visited':now?', play now':fresh?', start here instead':', not open yet'}">${now?`<circle class="pulse" cx="${x}" cy="${y}" r="26" fill="#fff"/>`:''}<circle cx="${x}" cy="${y}" r="24" fill="#0000"/><circle cx="${x}" cy="${y+3}" r="${done||now?21:15}" fill="#0003"/><circle class="ring" cx="${x}" cy="${y}" r="${done||now?19:13}" fill="${now?'#ffd23e':'#fff'}" stroke="${now?'#fff':done?'#0f4f73':'#c9d6d9'}" stroke-width="4"/>`
+  let last='';STOPS.forEach((s,i)=>{const[x,y]=s.at,done=i<S.done,now=i===S.done,w=s.words[0],[sx,sy,art]=SIGHTS[s.city],at=now?NOW_AT[s.city]||[x>WORLD_W-100?-60:58,16,1.45]:[sx,sy,.88];
+    const g=`<g class="stop" data-i="${i}" role="button" tabindex="${done||now||fresh?0:-1}" aria-disabled="${!(done||now||fresh)}" aria-label="${s.city}, ${s.country}${done?', visited':now?', play now':fresh?', start here instead':', not open yet'}">${now?`<circle class="pulse" cx="${x}" cy="${y}" r="26" fill="#fff"/>`:''}<circle cx="${x}" cy="${y}" r="24" fill="#0000"/><circle cx="${x}" cy="${y+3}" r="${done||now?21:15}" fill="#0003"/><circle class="ring" cx="${x}" cy="${y}" r="${done||now?19:13}" fill="${now?'#ffd23e':'#fff'}" stroke="${now?'#fff':done?'#0f4f73':'#c9d6d9'}" stroke-width="4"/>`
      +(done?`<clipPath id="s${i}"><circle cx="${x}" cy="${y}" r="17"/></clipPath><image href="${src(w)}" x="${x-18}" y="${y-18}" width="36" height="36" clip-path="url(#s${i})"/><circle cx="${x+14}" cy="${y+13}" r="9" fill="${S.lv[i]>1?'#ffd23e':'#17935c'}" stroke="#fff" stroke-width="2"/>${S.lv[i]>1?`<text x="${x+14}" y="${y+18}" font-size="13">${S.lv[i]}</text>`:`<path d="M${x+10} ${y+13}l3 3l5-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`}`
-       :`<text x="${x}" y="${y+5.5}" ${now?'font-size="18"':''}>${i+1}</text>`)+'</g>'});
+       :`<text x="${x}" y="${y+5.5}" ${now?'font-size="18"':''}>${i+1}</text>`)
+      +`<g class="sight ${done||fresh&&!now?'seen':now?'next':'soon'}" transform="translate(${x+at[0]} ${y+at[1]}) scale(${at[2]})"><g class="rise"><g class="halo">${art}</g>${art}</g>${now?'<g class="twinkle"><path d="M-25-34l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2zM22-46l1.500 4l4 1.500l-4 1.500l-1.500 4l-1.500-4l-4-1.500l4-1.500z" fill="#fff"/></g>':''}</g></g>`;now?last=g:h+=g});h+=last;
   h+=`<g id="tag"></g><g id="friend"><g id="plane"><path d="M-46-22Q-50-32-42-32L-32-24H26Q46-22 46-14Q46-6 26-5H-30Q-44-7-46-22Z" fill="#fff" stroke="#b9ccd6" stroke-width="2"/><path d="M-8-13L10-13L-6 6H-18Z" fill="#ffd23e"/><circle cx="26" cy="-15" r="3.5" fill="#1c9ad6"/></g><image class="mine" href="${ME}" x="-29" y="-79" width="58" height="59"/></g>`;
+  h+=`<g class="sky" aria-hidden="true">${[[80,60,1,70,-20],[60,250,.72,92,-55],[90,440,.9,80,-8],[40,150,.6,110,-90]].map(([x,y,k,d,w])=>`<g class="drift" style="animation-duration:${d}s;animation-delay:${w}s"><g transform="translate(${x} ${y}) scale(${k})">${puffy}</g></g>`).join('')}<g class="jet"><g transform="scale(.8)"><path d="M-46-10Q-50-20-42-20L-32-12H26Q46-10 46-2Q46 6 26 7H-30Q-44 5-46-10Z" fill="#fff" stroke="#8fb6c9" stroke-width="2"/><path d="M-8-1H10L-6 18H-18Z" fill="#ffd23e"/><circle cx="26" cy="-3" r="3.500" fill="#1c9ad6"/><path d="M-62 0H-54M-78 0H-70M-94 0H-86" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g></g>`;
   m.innerHTML=h;stand(STOPS[goal()].at);tag(goal());
 }
 function tag(i){const s=STOPS[i],name=cityN(s),w=name.length*(wide(name)?15.5:8.6)+24,x=Math.max(w/2+4,Math.min(WORLD_W-w/2-4,s.at[0])),y=s.at[1]+28;
@@ -234,7 +322,7 @@ function tag(i){const s=STOPS[i],name=cityN(s),w=name.length*(wide(name)?15.5:8.
 const stand=p=>$('friend').setAttribute('transform',`translate(${p[0]} ${p[1]})`);
 const look=x=>{const b=$('sea');b.scrollLeft=x*$('map').getBoundingClientRect().width/WORLD_W-b.clientWidth/2};
 function toMap(from){
-  hush();  view('world');drawMap();
+  hush();drawPts();$('pts').ariaLabel=BOARD[lang][6].replace('{n}',shownPts);  view('world');drawMap();
   const n=WORDS.filter(w=>S.got[w]);$('count').textContent=t('count',`${S.done} of ${END} cities`,{n:S.done,m:END});
   $('shelfh').textContent=n.length?t('words',`Words I can build: ${n.length} of ${WORDS.length}`,{n:n.length,m:WORDS.length}):t('words0','Words you build will live here');
   $('all').innerHTML=n.map(w=>`<button data-w="${w}" aria-label="Hear ${w}"><img src="${src(w)}" alt="" loading="lazy">${w}${mean(w)}<small>${cityN(cityOf(w))}</small></button>`).join('');
@@ -250,9 +338,9 @@ function toMap(from){
   look(here.at[0]);
   if(from!=null&&from<to&&!calm){
     const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',legs[from]);
-    const L=p.getTotalLength(),ms=1300+L*2.2,t0=performance.now(),f=$('friend');stand(STOPS[from].at);look(STOPS[from].at[0]);$('tag').innerHTML='';f.classList.add('fly');
+    const L=p.getTotalLength(),ms=1300+L*2.2,t0=performance.now(),f=$('friend');stand(STOPS[from].at);look(STOPS[from].at[0]);$('tag').innerHTML='';f.classList.add('fly');const next=$('map').querySelector('.sight.next');next?.classList.add('wait');
     const step=t=>{if(!f.isConnected||$('world').hidden)return;const k=Math.max(0,Math.min(1,(t-t0-500)/ms)),e=k*k*(3-2*k),q=p.getPointAtLength(L*e);stand([q.x,q.y]);look(q.x);
-      if(k<1)requestAnimationFrame(step);else{f.classList.remove('fly');tag(to)}};requestAnimationFrame(step);
+      if(k<1)requestAnimationFrame(step);else{f.classList.remove('fly');tag(to);next?.classList.replace('wait','pop');thud()}};requestAnimationFrame(step);
   }
 }
 $('map').onclick=e=>{const g=e.target.closest('.stop');if(!g)return;const i=+g.dataset.i;if(i===S.done)start(i,1);else if(i<S.done)sheet(i);else if(!S.done){setPath(from(STOPS[i].city));S.run=null;save();toMap()}};
@@ -289,7 +377,7 @@ function sheet(i){
 }
 $('shut').onclick=()=>$('sheet').close();
 
-let R,L,word,busy,slips,missed=new Set();
+let R,L,word,busy,slips,tries=0,missed=new Set();
 function start(i,lv=1,games){
   const same=S.run&&S.run.stop===i&&S.run.lv===lv&&!games&&!S.run.solo;
   if(!same){
@@ -318,7 +406,7 @@ const others=(w,n)=>{const seen=STOPS.slice(0,Math.max(S.done,R.stop+1)).flatMap
 // ---- Spelling games ----
 let G,need,pos,sel;
 function spell(g){
-  hush();  G=g;view('play');word=R.words[R.marks];pos=0;slips=0;busy=false;sel=null;
+  hush();  G=g;view('play');host();tries=0;word=R.words[R.marks];pos=0;slips=0;busy=false;sel=null;
   const all=[...word].map((_,i)=>i);
   need=g==='missing'?mix(all).slice(0,Math.max(1,Math.ceil(word.length*L.gap))).sort((a,b)=>a-b):all;
   const p=$('pic');p.dataset.w=word;$('card').className='card';void $('card').offsetWidth;$('card').classList.add('in');
@@ -345,7 +433,7 @@ function railSwap(){
   $('rail').style.setProperty('--n',word.length);
   $('rail').replaceChildren(...order2.map((c,i)=>{const b=block(c,'button');if(i===sel)b.classList.add('sel');b.disabled=busy;
     b.onclick=()=>{if(busy)return;click(420);if(sel===null){sel=i;railSwap();$('rail').children[i].focus();return}
-      [order2[i],order2[sel]]=[order2[sel],order2[i]];sel=null;const ok=order2.join('')===word;railSwap();$('rail').children[i].focus();if(ok)solved()};return b}));
+      [order2[i],order2[sel]]=[order2[sel],order2[i]];sel=null;const ok=order2.join('')===word;railSwap();$('rail').children[i].focus();if(ok)return solved();if(++tries>2){tries=0;react('oops');$('say').textContent=NEW.look;$('hint').onclick()}};return b}));
 }
 // A 3 by 3 jigsaw. Edge signs say which way each tab points.
 const V=[[1,-1,1],[-1,1,-1]],H=[[-1,1,-1],[1,-1,1]],C=400/3;
@@ -375,14 +463,15 @@ const right=()=>[...$('tray').children].find(b=>b.dataset.c===word[need[pos]]&&!
 function wiggle(b,k){if(!b)return;b.classList.remove('no','hop');void b.offsetWidth;b.classList.add(k)}
 function tap(b){
   if(busy||b.classList.contains('used'))return;
-  if(b.dataset.c!==word[need[pos]]){slips++;click(150);wiggle(b,'no');
-    if(R.lv<3)$('say').textContent=slips>1?t('hopwatch','Watch the block that hops.'):t('notyet','Not that one yet. Try another.');
-    if(slips>1)wiggle(right(),'hop');return}
-  b.classList.add('used');pos++;click(420+pos*50);rail();if(G==='jigsaw')snap();
+  // First a friendly no, then the right block shows itself, and the third time it goes in by itself, so nobody gets stuck.
+  if(b.dataset.c!==word[need[pos]]){slips++;tries++;wiggle(b,'no');flag(b,'wrong');const s=$('rail').children[need[pos]];flag(s,'wrong');wiggle(s,'no');react('oops');
+    if(tries>2){$('say').textContent=NEW.help;const r=right();busy=true;setTimeout(()=>{busy=false;if(r?.isConnected&&word[need[pos]]===r.dataset.c)tap(r)},900);r?.classList.add('glow');return}
+    $('say').textContent=tries>1?NEW.look:t('notyet','Not that one yet. Try another.');if(tries>1){right()?.classList.add('glow');wiggle(right(),'hop')}return}
+  tries=0;b.classList.remove('glow');b.classList.add('used');pos++;click(420+pos*50);rail();if(G==='jigsaw')snap();
   if(pos===need.length)solved();
 }
 function solved(){
-  busy=true;R.marks++;S.got[word]=1;S.again=S.again.filter(w=>w!==word);if(slips)S.again.push(word);
+  busy=true;R.marks++;learn(word,!slips);react('joy');earn(worth(!slips));S.got[word]=1;S.again=S.again.filter(w=>w!==word);if(slips)S.again.push(word);
   save();dots();if(G!=='jigsaw'){whole();$('card').classList.add('whole')}if(G==='swap'){railSwap()}
   $('say').innerHTML=fact(word);$('tray').hidden=true;$('hint').disabled=true;$('next').hidden=false;
   const last=R.marks>=R.words.length;$('next').textContent=!last?t('nextw','Next word'):R.games[R.step+1]?t('play',`Play ${nameOf(R.games[R.step+1])}`,{g:nameOf(R.games[R.step+1])}):t('finish','Finish');$('next').focus({preventScroll:true});
@@ -397,12 +486,31 @@ let left,hearAgain=()=>{};
 const el=(tag,cls,html='')=>{const e=document.createElement(tag);if(cls)e.className=cls;e.innerHTML=html;return e};
 const img=w=>`<img src="${src(w)}" alt="" draggable="false">`;
 function party(g){
-  view('party');G=g;busy=false;left=mix([...R.words,...R.extra]);$('say2').textContent='';$('from').textContent='';$('pics').className='';$('pics').replaceChildren();$('hear2').hidden=true;
+  view('party');host();tries=0;G=g;busy=false;left=mix([...R.words,...R.extra]);$('say2').textContent='';$('from').textContent='';$('pics').className='';$('pics').replaceChildren();$('hear2').hidden=true;
   ({find,memory,story,peek,pack,hunt})[g]();
 }
 const say2=x=>$('say2').innerHTML=x;
-function hit(w){click(620);S.got[w]=1;if(R.extra.includes(w)&&!missed.has(w))S.again=S.again.filter(x=>x!==w);say2(LANG[lang]?`${t('yes')} ${w}${mean(w)}`:`Yes, ${w}!`)}
-function miss(b,w){click(150);wiggle(b,'no');slip(w);say2(t('no','Not that one. Look again.'))}
+let shownPts=0;
+function drawPts(){shownPts=sum(S.pts);$('ptsn').textContent=shownPts.toLocaleString('en')}
+/** Adds points and lets them fly from the game to the star at the top. */
+function earn(n,wait=0){
+  const c=STOPS[R.stop].city,old=sum(S.pts);S.pts[c]=(S.pts[c]||0)+n;save();if(calm)return drawPts();
+  setTimeout(()=>fly(n,old),wait);
+}
+function fly(n,old){
+  const a=($('play').hidden?$('party').hidden?$('head'):$('pics'):$('card')).getBoundingClientRect(),z=$('pts').getBoundingClientRect(),b=el('b','gain','+'+n);b.ariaHidden='true';document.body.append(b);
+  const x=a.x+a.width/2-30,y=Math.max(70,Math.min(innerHeight-90,a.y+a.height/2-24)),go=b.animate([{transform:`translate(${x}px,${y+16}px) scale(.4)`,opacity:0},{transform:`translate(${x}px,${y-14}px) scale(1.25)`,opacity:1,offset:.25},{transform:`translate(${x}px,${y-20}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${z.x+z.width/2-30}px,${z.y-4}px) scale(.45)`,opacity:.9}],{duration:1050,easing:'ease-in-out'});
+  go.onfinish=()=>{b.remove();const to=sum(S.pts),t0=performance.now(),up=t=>{const k=Math.min(1,(t-t0)/350);$('ptsn').textContent=Math.round(old+(to-old)*k).toLocaleString('en');if(k<1)requestAnimationFrame(up);else drawPts()};requestAnimationFrame(up);$('pts').classList.remove('hop');void $('pts').offsetWidth;$('pts').classList.add('hop');click(760)};
+}
+const worth=clean=>(clean?15:10)*R.lv;
+// What the report for grown-ups needs. S.w: word -> [days in a row it was right at the first try, the last of them]. S.days: day -> [new words, right answers, new cities].
+const day=(back=0)=>{const d=new Date();d.setDate(d.getDate()-back);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function today(){S.days??={};const d=day();if(!S.days[d]){S.days[d]=[0,0,0];for(const k of Object.keys(S.days).sort().slice(0,-120))delete S.days[k]}return S.days[d]}
+function learn(w,clean){const m=(S.w??={})[w]??=[0,''],d=day();if(!clean){m[0]=0;m[1]=''}else if(m[1]!==d){m[0]++;m[1]=d}const x=today();x[1]++;if(!S.got[w])x[0]++}
+function hit(w){learn(w,!missed.has(w));react('joy');earn(worth(!missed.has(w)));click(620);S.got[w]=1;if(R.extra.includes(w)&&!missed.has(w))S.again=S.again.filter(x=>x!==w);tries=0;for(const g of $('pics').querySelectorAll('.glow'))g.classList.remove('glow');say2(LANG[lang]?`${t('yes')} ${w}${mean(w)}`:`Yes, ${w}!`)}
+function miss(b,w){wiggle(b,'no');flag(b,'wrong');slip(w);react('oops');say2(t('no','Not that one. Look again.'));
+  if(++tries>1){const r=$('pics').querySelector(`[data-w="${w}"],[data-city="${cityOf(w).city}"]`);if(r&&!r.classList.contains('hidden-w')){r.classList.add('glow');wiggle(r,'hop');say2(NEW.look)}}}
+const flag=(b,k)=>{if(!b)return;b.classList.add(k);setTimeout(()=>b.classList.remove(k),1100)};
 // Waits for the voice to finish (at most 7 seconds) so that no sentence is cut off.
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const nextOr=async(fn,ms=700,voice)=>{busy=true;const r=R,s=R.step;await Promise.all([wait(ms),Promise.race([voice,wait(7000)])]);if($('party').hidden||r!==R||s!==R.step)return;busy=false;left.length?fn():endGame()};
@@ -416,7 +524,7 @@ function find(){
 }
 function memory(){
   const pairs=[...left,...(R.lv===3?others('',2).filter(w=>!left.includes(w)):[])];$('ask').textContent=t('pairs','Match the pairs');$('from').textContent=t('pairs2','Turn over a word and its picture.');
-  const b=$('pics');b.className='memo';let up=[],n=pairs.length;
+  const b=$('pics');b.className='memo';b.style.setProperty('--k',pairs.length);let up=[],n=pairs.length;
   b.replaceChildren(...mix(pairs.flatMap(w=>[[w,0],[w,1]])).map(([w,text])=>{const c=el('button','',text?`<b>${w}</b>`:img(w));c.dataset.w=w;c.setAttribute('aria-label','Hidden card');
     c.onclick=()=>{if(busy||c.classList.contains('up'))return;c.classList.add('up');c.setAttribute('aria-label',w);click(420);const v=say(w,0);up.push(c);if(up.length<2)return;
       const[a,z]=up;up=[];if(a.dataset.w===w){hit(w);a.classList.add('got');z.classList.add('got');if(!--n){left=[];nextOr(memory,900,v)}}
@@ -456,7 +564,7 @@ function hunt(){
   let a=null,down=null;const line=(i,j)=>{const x=i%k,y=(i-x)/k,u=j%k,v=(j-u)/k,dx=Math.sign(u-x),dy=Math.sign(v-y),n=Math.max(Math.abs(u-x),Math.abs(v-y));if((u-x)&&(v-y)&&Math.abs(u-x)!==Math.abs(v-y))return[];return Array.from({length:n+1},(_,t)=>(y+dy*t)*k+x+dx*t)};
   const paint=l=>cells.forEach((c,i)=>c.classList.toggle('sel',l.includes(i)));
   const check=(i,j)=>{const l=line(i,j),got=l.map(c=>cells[c].textContent).join(''),w=left.find(w=>w===got||w===[...got].reverse().join(''));a=null;paint([]);
-    if(!w){click(150);say2(t('nohunt','No word there yet. Keep looking.'));return}hit(w);const v=say(w,0);l.forEach(c=>cells[c].classList.add('got'));const q=clues.querySelector(`[data-w="${w}"]`);q.classList.add('got');q.lastChild.replaceWith(w);left=left.filter(x=>x!==w);if(!left.length)nextOr(hunt,1000,v)};
+    if(!w){react('oops');l.forEach(c=>flag(cells[c],'wrong'));say2(t('nohunt','No word there yet. Keep looking.'));return}hit(w);const v=say(w,0);l.forEach(c=>cells[c].classList.add('got'));const q=clues.querySelector(`[data-w="${w}"]`);q.classList.add('got');q.lastChild.replaceWith(w);left=left.filter(x=>x!==w);if(!left.length)nextOr(hunt,1000,v)};
   const over=e=>{const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.hunt button');return c?+c.dataset.i:null};
   const pick=i=>{if(a===null){a=i;paint([i])}else if(a===i){a=null;paint([])}else check(a,i)};
   grid.onpointerdown=e=>{const i=over(e);if(i!==null&&!busy){down=i;e.preventDefault()}};
@@ -470,13 +578,13 @@ function hunt(){
 let came;
 function finish(g=R.games.at(-1)){
   const{stop:i,lv,solo}=R,here=STOPS[i],land=LANG[lang]?.land[here.land]??LANDS[here.land][0],first=!solo&&lv===1&&i===S.done;came=first?i:null;
-  if(first)S.done++;if(!solo)S.lv[i]=Math.max(S.lv[i]||0,lv);S.again=[...new Set([...S.again,...missed])];missed.clear();S.run=null;save();hush();view('done');$('done').className='';$('won').hidden=false;
+  if(first){S.done++;today()[2]++;earn(50,1700)}if(!solo)S.lv[i]=Math.max(S.lv[i]||0,lv);S.again=[...new Set([...S.again,...missed])];missed.clear();S.run=null;save();hush();view('done');$('done').className='';$('won').hidden=false;
   $('head').textContent=first&&S.done===END?t('all','You visited every city!'):first&&STOPS.every((s,k)=>s.land!==here.land||k<S.done)?t('land',`You explored ${land}!`,{l:land}):first?t('stamp',`${here.city} stamp earned!`,{c:cityN(here)}):!solo&&lv>1?t('level',`${here.city} level ${lv} done!`,{c:cityN(here),n:lv}):t('gstamp',`${nameOf(g)} stamp!`,{g:nameOf(g)});
   $('won').innerHTML=R.words.map(w=>`<div>${img(w)}${w}${mean(w)}</div>`).join('');
-  $('msg').textContent=first&&S.done<END?t('nextstop',`Next stop: ${placeN(STOPS[S.done])}.`,{c:placeN(STOPS[S.done])}):'';
+  $('msg').textContent='';
   $('on').textContent=first&&S.done<END?t('fly','Fly there'):t('tomap','Back to the map');
   $('harder').hidden=solo||lv===3||!PLUS_OPEN;$('harder').textContent=t('tryl',`Try level ${lv+1} in ${here.city}`,{c:cityN(here),n:lv+1});$('harder').onclick=()=>start(i,lv+1);
-  $('on').onclick=()=>toMap(came);$('on').focus({preventScroll:true});print(i,first?[g,'city']:[g]);
+  $('on').onclick=()=>first&&S.done<END?ticket(i):toMap(came);if(first&&S.done<END)$('on').textContent=NEW.where;$('on').focus({preventScroll:true});print(i,first?[g,'city']:[g]);
 }
 // ---- Passport ----
 // One page per city: a big stamp for the city and a small one for each of the ten games finished there.
@@ -502,6 +610,7 @@ const STAMPER=c=>`<rect x="-34" y="10" width="68" height="9" rx="4" fill="${c}"/
 const pal=()=>`<img class="pal mine" src="${ME}" alt="" width="560" height="570">`;
 async function print(i,ids){
   const box=$('book');box.innerHTML=page(i,calm?[]:ids)+pal();if(calm)return;
+  box.insertAdjacentHTML('beforeend',`<div class="cover" aria-hidden="true"><b>PASSPORT</b><svg viewBox="-60 -60 120 120"><g fill="none" stroke="#ffd23e" stroke-width="4"><circle r="44"/><ellipse rx="18" ry="44"/><path d="M-44 0H44M-38-22H38M-38 22H38"/></g></svg><span>${esc(kidNow()?.name||'Tingle')}</span></div>`);setTimeout(()=>thud(),380);await wait(850);box.querySelector('.cover')?.remove();
   const svg=box.querySelector('svg'),mine=()=>svg.isConnected&&!$('done').hidden;await wait(450);
   for(const id of ids){
     if(!mine())return;
@@ -522,6 +631,8 @@ function confetti(){for(let i=0;i<30;i++){const b=el('i','bit');b.style.backgrou
 
 // ---- The child's own wooden friend ----
 // friend-parts.webp marks what can be painted: red is the body, green the leaves, blue the hands and feet. The face stays as it is.
+// The round button at BUTTON is a fourth part. It always has the color that was picked last.
+const BUTTON=[369,381.5,17.5];
 const WOOD='/tingle-adventure-friend.webp',PAINT=['','#ef5a4c','#f7a1bd','#f6c73c','#8ccf4d','#35b7a0','#49a6ea','#8f74dc','#fffaf2','#7a5136'];
 let ME=WOOD;
 const esc=x=>x.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),kidName=k=>k.name||t('kidn',`Friend ${K.kids.indexOf(k)+1}`,{n:K.kids.indexOf(k)+1});
@@ -534,24 +645,28 @@ async function paint(c,cv=document.createElement('canvas')){
   for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;
     const f=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/196,lit=Math.max(0,f-1)*1.1,dim=Math.min(1,f)**1.25;
     for(let p=0;p<3;p++){const k=b[i+p]/255,q=rgb[p];if(!k||!q)continue;for(let j=0;j<3;j++){const v=q[j]*dim;d[i+j]+=(v+(255-v)*lit-d[i+j])*k}}}
+  if(rgb[3]){const[bx,by,br]=BUTTON,q=rgb[3];for(let py=Math.floor(by-br);py<=by+br;py++)for(let px=Math.floor(bx-br);px<=bx+br;px++){
+    const k=Math.max(0,Math.min(1,br-Math.hypot(px-bx,py-by))),i=(py*560+px)*4;if(!k)continue;const f=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/128,lit=Math.max(0,f-1)*.8,dim=Math.min(1,f)**.9;
+    for(let j=0;j<3;j++){const v=q[j]*dim;d[i+j]+=(v+(255-v)*lit-d[i+j])*k}}}
   x.putImageData(o,0,0);return cv}
 const faces={},faceOf=async c=>{const k=c.join();if(!c.some(Boolean))return WOOD;return faces[k]??=paint(c).then(v=>v.toDataURL('image/webp',.92)).catch(()=>WOOD)};
 async function showMe(){const k=kidNow();$('me').querySelector('span').textContent=k?kidName(k):t('kidnew','Make your wooden friend');$('me').ariaLabel=t('kidwho','Who is playing?')+(k?' '+kidName(k):'');
   $('me').firstChild.src=ME;ME=await faceOf(k?.c??['','','']);for(const e of document.querySelectorAll('.mine'))e.setAttribute(e.tagName==='IMG'?'src':'href',ME);$('me').firstChild.src=ME}
 let edit,brush=1,sure;
+const shade=i=>PAINT[i]||'#e9bd8c';
 function kidList(){edit=null;$('kidlist').hidden=false;$('kidform').hidden=true;$('kidh').textContent=t('kidwho','Who is playing?');$('kidadd').hidden=K.kids.length>5;
   $('kids').innerHTML=K.kids.map((k,i)=>{let n=0;try{n=JSON.parse(localStorage.getItem(tripOf(k.id)))?.done||0}catch{}const N=esc(kidName(k));
     return sure===i?`<div class="kidrow ask">${t('kidsure',`Remove ${N} and the whole trip? It cannot be undone.`,{k:N})}<br><button class="pill" data-a="yes" data-i="${i}">${t('kidyes','Remove')}</button><button class="pill" data-a="no" data-i="${i}">${t('kidno','Keep')}</button></div>`
     :`<div class="kidrow${k.id===K.now?' on':''}"><button data-a="play" data-i="${i}"${k.id===K.now?' aria-current="true"':''}><img src="${WOOD}" alt="" width="560" height="570"><span><b>${N}</b><small>${t('kidc',`${n} of ${END} cities`,{n,m:END})}</small></span></button><button class="pill" data-a="edit" data-i="${i}">${t('kidedit','Repaint')}</button><button class="pill" data-a="del" data-i="${i}">${t('kiddel','Remove')}</button></div>`}).join('');
   $('kids').querySelectorAll('img').forEach(async(e,i)=>{const k=K.kids[e.closest('.kidrow').querySelector('button').dataset.i];e.src=await faceOf(k.c)})}
-function kidMake(k){edit=k?{...k,c:[...k.c]}:{c:['','','']};$('kidlist').hidden=true;$('kidform').hidden=false;$('kidh').textContent=t('kidnew','Make your wooden friend');$('kidi').value=k?.name||'';$('kidok').textContent=k?t('kidsave','Save my friend'):t('kidgo','Start my trip');
-  $('pots').innerHTML=PAINT.map((c,i)=>`<button type="button" role="radio" aria-checked="${i===brush}" aria-label="${HUE[lang][i]}" style="--c:${c||'#e9bd8c'}"></button>`).join('');paint(edit.c,$('stagek').firstChild).catch(()=>{})}
+function kidMake(k){edit=k?{...k,c:[...k.c]}:{c:['','','']};if(edit.c[3])brush=Math.max(0,PAINT.findIndex((_,i)=>shade(i)===edit.c[3]));edit.c[3]=shade(brush);$('kidlist').hidden=true;$('kidform').hidden=false;$('kidh').textContent=t('kidnew','Make your wooden friend');$('kidi').value=k?.name||'';$('kidok').textContent=k?t('kidsave','Save my friend'):t('kidgo','Start my trip');
+  $('pots').innerHTML=PAINT.map((c,i)=>`<button type="button" role="radio" aria-checked="${i===brush}" aria-label="${HUE[lang][i]}" style="--c:${shade(i)}"></button>`).join('');paint(edit.c,$('stagek').firstChild).catch(()=>{})}
 const HUE={en:['Wood','Red','Pink','Yellow','Green','Teal','Blue','Purple','White','Brown'],vi:['Màu gỗ','Đỏ','Hồng','Vàng','Xanh lá','Xanh ngọc','Xanh dương','Tím','Trắng','Nâu'],ko:['나무색','빨강','분홍','노랑','초록','청록','파랑','보라','하양','갈색'],ja:['きの いろ','あか','ピンク','きいろ','みどり','あおみどり','あお','むらさき','しろ','ちゃいろ']};
 function openKid(){sure=null;K.kids.length?kidList():kidMake();$('kid').showModal();$('kid').scrollTop=0;}
 const dab=p=>{edit.c[p]=PAINT[brush];paint(edit.c,$('stagek').firstChild).catch(()=>{});click(420+p*90+brush*22);const s=$('stagek');s.classList.remove('hop');void s.offsetWidth;s.classList.add('hop')};
 $('me').onclick=openKid;$('kidx').onclick=()=>$('kid').close();
 $('kid').onclose=()=>{if(!K.kids.length)keepKids()}; // Closed without a name: play on, and do not ask again.
-$('pots').onclick=e=>{const b=e.target.closest('button');if(!b)return;brush=[...$('pots').children].indexOf(b);[...$('pots').children].forEach((x,i)=>x.ariaChecked=i===brush);click(420+brush*22)};
+$('pots').onclick=e=>{const b=e.target.closest('button');if(!b)return;brush=[...$('pots').children].indexOf(b);[...$('pots').children].forEach((x,i)=>x.ariaChecked=i===brush);click(420+brush*22);edit.c[3]=shade(brush);paint(edit.c,$('stagek').firstChild).catch(()=>{})};
 $('stagek').onclick=async e=>{if(e.target.dataset.p)return dab(+e.target.dataset.p);const r=$('stagek').firstChild.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*560),y=Math.floor((e.clientY-r.top)/r.height*570);if(x<0||y<0||x>559||y>569)return;
   const m=(await parts())[1].data,i=(y*560+x)*4,p=[1,2].find(p=>m[i+p]>120&&(p===1||y>420||x<117||x>443))??0;dab(p)};
 $('kidform').onsubmit=e=>{e.preventDefault();const name=$('kidi').value.trim().replace(/\s+/g,' '),old=K.kids.find(k=>k.id===edit.id);
@@ -559,6 +674,24 @@ $('kidform').onsubmit=e=>{e.preventDefault();const name=$('kidi').value.trim().r
   const id=K.kids.some(k=>k.id==='')?Date.now().toString(36):'';K.kids.push({id,name,c:edit.c});K.now=id;keepKids();
   if(id)return location.reload();$('kid').close();showMe();toMap()};
 $('kidadd').onclick=()=>kidMake();
+// ---- Points and the board. It ranks the children who play on this device; nothing is sent anywhere. ----
+const BOARD={en:['Leaderboard','Region','All regions','{k}’s points in each region','Add a child to play together','Only children on this device are listed. Names and points stay here.','{n} points. Open the leaderboard'],
+ vi:['Bảng xếp hạng','Khu vực','Tất cả khu vực','Điểm của {k} ở từng khu vực','Thêm bé để cùng thi','Bảng chỉ xếp các bé chơi trên thiết bị này. Tên và điểm không gửi đi đâu.','{n} điểm. Mở bảng xếp hạng'],
+ ko:['순위표','지역','모든 지역','지역별 {k}의 점수','함께 놀 아이 추가','이 기기에서 노는 아이만 보여요. 이름과 점수는 밖으로 보내지 않아요.','{n}점. 순위표 열기'],
+ ja:['ランキング','ちいき','すべての ちいき','{k}の ちいきごとの てん','いっしょに あそぶ こを ついか','この端末で遊ぶ子だけがのります。名前と点数は外に送りません。','{n}てん。ランキングを ひらく']};
+const landN=i=>{const n=LANG[lang]?.land[i]??LANDS[i][0];return n[0].toUpperCase()+n.slice(1)};
+const ptsOf=k=>{if(k.id===K.now)return S.pts;try{const x=JSON.parse(localStorage.getItem(tripOf(k.id)));return x?x.pts??early(x):{}}catch{return{}}};
+function board(){
+  const b=BOARD[lang],v=$('rankl').lastChild.value,land=v===''||v===undefined?undefined:+v,me=kidNow(),rows=(K.kids.length?K.kids:[{id:K.now,name:'',c:['','','']}]).map(k=>({k,n:sum(ptsOf(k),land)})).sort((a,z)=>z.n-a.n);
+  $('rankt').textContent=b[0];$('rankl').firstChild.textContent=b[1];$('rankl').lastChild.innerHTML=`<option value="">${b[2]}</option>`+LANDS.map((_,i)=>`<option value="${i}">${landN(i)}</option>`).join('');$('rankl').lastChild.value=v||'';
+  const name=k=>K.kids.length?kidName(k):t('kidn','Friend 1',{n:1});let place=0;
+  $('ranks').innerHTML=rows.map((r,i)=>{if(!i||r.n<rows[i-1].n)place=i+1;return`<li class="${r.k.id===K.now?'on':''}${r.n?'':' zero'}"><i>${r.n?place:'·'}</i><img src="${WOOD}" alt="" width="560" height="570"><b>${esc(name(r.k))}</b><em>${r.n.toLocaleString('en')}</em></li>`}).join('');
+  $('ranks').querySelectorAll('img').forEach(async(e,i)=>e.src=await faceOf(rows[i].k.c));
+  const mine=LANDS.map((_,i)=>sum(S.pts,i)),top=Math.max(1,...mine);$('rankh').textContent=b[3].replace('{k}',me?kidName(me):name(rows[0].k));
+  $('lands').innerHTML=LANDS.map((l,i)=>`<div><dt>${landN(i)}</dt><dd><span style="--c:${l[1]};width:${mine[i]/top*100}%"></span></dd><dd>${mine[i].toLocaleString('en')}</dd></div>`).join('');
+  $('rankadd').textContent=b[4];$('rankadd').hidden=K.kids.length>5;$('rankn').textContent=b[5]}
+$('pts').onclick=()=>{board();$('rank').showModal();$('rank').scrollTop=0};$('rankx').onclick=()=>$('rank').close();$('rankl').lastChild.onchange=board;
+$('rankadd').onclick=()=>{$('rank').close();sure=null;kidMake();$('kid').showModal();$('kid').scrollTop=0};
 $('kids').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,k=K.kids[i],a=b.dataset.a;
   if(a==='edit')return kidMake(k);if(a==='del'||a==='no'){sure=a==='del'?i:null;return kidList()}
   if(a==='yes'){try{localStorage.removeItem(tripOf(k.id))}catch{}K.kids.splice(i,1);const mine=k.id===K.now;if(mine)K.now=K.kids[0]?.id??'';keepKids();sure=null;return mine?location.reload():kidList()}
@@ -592,7 +725,45 @@ addEventListener('keydown',e=>{if($('play').hidden||busy||G==='swap'||e.ctrlKey|
   const c=e.key.toLowerCase(),b=[...$('tray').children].find(x=>x.dataset.c===c&&!x.classList.contains('used'));if(b)tap(b)});
 $('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('tingle-lang',lang)}catch{}toMap();showMe()};
 if(!S.st){S.st={};STOPS.forEach((s,i)=>{for(let l=S.lv[i]||(i<S.done?1:0);l;l--)(S.st[s.city]??=[]).push(...gamesFor(i,l))})}
-setLang(lang);toMap();showMe();
+// ---- The friend who watches the game ----
+// Stands beside the letters or the pictures, is glad about a right answer and gently puzzled by a wrong one.
+const buddy=el('div','');buddy.id='buddy';buddy.ariaHidden='true';
+buddy.innerHTML=`<svg viewBox="0 -30 560 610"><image class="mine" href="${WOOD}" width="560" height="570"/><g class="lid"><ellipse cx="224" cy="246" rx="27" ry="39"/><ellipse cx="358" cy="264" rx="27" ry="39"/></g><g class="glad"><path d="M200 256Q224 218 248 260M334 274Q358 236 382 278"/></g><g class="puzzled"><ellipse class="cover2" cx="284" cy="298" rx="40" ry="30"/><ellipse cx="284" cy="302" rx="13" ry="16" fill="#5b2a18"/><path d="M192 196Q214 178 242 190M338 208Q368 200 390 222"/><path d="M432 120q-20 32 0 42q20-10 0-42z" fill="#7fd0ee" stroke="none"/></g></svg><b></b>`;
+const host=()=>{($('play').hidden?$('party'):$('play').querySelector('.stage')).append(buddy);buddy.className='';buddy.querySelector('image').setAttribute('href',ME);buddy.style.setProperty('--skin',kidNow()?.c?.[0]||'#ecc195')};
+const CHEER=['Yes!','Great!','Wow!','Super!','You did it!'],aside=new Audio();let calmDown;
+function react(k){
+  clearTimeout(calmDown);buddy.className='';void buddy.offsetWidth;buddy.className=k;buddy.lastChild.textContent=k==='joy'?CHEER[Math.floor(Math.random()*CHEER.length)]:'Try again!';calmDown=setTimeout(()=>buddy.className='',k==='joy'?1700:1500);
+  if(k==='oops'){click(150);(packs[26]??=fetch('/map/voice/26.json').then(r=>r.json())).then(p=>{if(tries>2||!player.paused&&player.currentTime>0&&!player.ended)return;aside.src='data:audio/mpeg;base64,'+p['try'+(1+Math.floor(Math.random()*3))][0];return aside.play()}).catch(()=>{delete packs[26]})}
+}
+// ---- The ticket: where the trip goes next ----
+function ticket(i){
+  const to=STOPS[S.done],a=STOPS[i],k=kidNow(),letters=to.words.slice(0,3).map(w=>`<span>${[...w].map((c,j)=>`<i>${j?'':c}</i>`).join('')}</span>`).join('');
+  for(const e of ['book','head','won','msg','on','harder'])$(e).hidden=true;hush();
+  $('trip').innerHTML=`<div class="tk"><div class="view"><svg viewBox="-60 -72 120 84" role="img" aria-label="?"><g transform="translate(-34 -52) scale(.42)">${puffy}</g><g transform="translate(40 -40) scale(.34)">${puffy}</g><path d="M-60 12V2Q-30-6 0-2T60 0V12Z" fill="#7ccb57"/><g class="secret">${SIGHTS[to.city][2]}</g></svg><em>?</em></div>
+   <div class="tt"><p>${NEW.tom}</p><h2 tabindex="-1">${placeN(to)}</h2><dl><div><dt>${NEW.from}</dt><dd>${cityN(a)}</dd></div>${k?.name?`<div><dt>${NEW.who}</dt><dd>${esc(k.name)}</dd></div>`:''}</dl><p class="cl">${NEW.clue}</p><div class="gs" aria-hidden="true">${letters}</div></div></div>
+   <div class="tb"><button class="big" id="flynow">${NEW.now}</button><button class="pill" id="later">${NEW.later}</button></div>`;
+  $('trip').hidden=false;$('trip').querySelector('h2').focus({preventScroll:true});scrollTo(0,0);click(520);
+  $('flynow').onclick=()=>{S.ticket=null;save();toMap(came)};
+  $('later').onclick=()=>{S.ticket={to:to.city,day:day()};save();$('trip').querySelector('.tb').innerHTML=`<p>${NEW.bye}</p><button class="big">${NEW.map}</button>`;const b=$('trip').querySelector('.tb button');b.onclick=()=>toMap();b.focus({preventScroll:true})};
+}
+function hail(x){const h=el('div','',esc(x));h.id='hail';h.role='status';$('world').append(h);setTimeout(()=>h.remove(),6500)}
+// ---- For grown-ups: what the child has learned ----
+function report(){
+  const n=NEW,k=kidNow(),got=WORDS.filter(w=>S.got[w]),kept=got.filter(w=>(S.w?.[w]?.[0]||0)>1),again=S.again.filter(w=>S.got[w]||S.w?.[w]),d=S.days||{},dow=(new Date().getDay()+6)%7;
+  const weeks=[3,2,1,0].map(b=>{const r=[0,0,0];for(let j=0;j<7;j++){const back=dow-j+b*7,x=back<0?0:d[day(back)];if(x){r[0]+=x[0];r[1]+=x[1];r[2]++}}return r}),top=Math.max(1,...weeks.map(x=>x[0])),now=weeks[3];
+  $('reph').textContent=n.title.replace('{k}',k?kidName(k):t('kidn','Friend 1',{n:1}));
+  const tile=(a,b,c)=>`<div><strong>${a}</strong><span>${b}</span></div>`,chip=w=>`<li><img src="${src(w)}" alt="" loading="lazy">${w}${mean(w)}</li>`;
+  $('repb').innerHTML=`<div class="tiles">${tile(got.length,n.learned)}${tile(kept.length,n.kept)}${tile(`${S.done}<small>/${END}</small>`,n.cities)}</div><p class="note">${n.keptn}</p>
+   <h3>${n.weeks}</h3><p class="note">${n.weekn}</p><div class="weeks">${weeks.map((x,i)=>`<div><b>${x[0]}</b><i style="height:${Math.max(3,x[0]/top*84)}px"${i===3?' class="on"':''}></i><span>${n.wk[i]}</span></div>`).join('')}</div><p>${n.days.replace('{n}',now[2]).replace('{r}',now[1])}</p>
+   <h3>${n.review}</h3>${again.length?`<ul class="chips">${again.map(chip).join('')}</ul><p class="note">${n.reviewn}</p>`:`<p>${n.review0}</p>`}
+   <h3>${n.seen}</h3>${S.done?`<ul class="sights">${STOPS.slice(0,S.done).map(s=>`<li><svg viewBox="-28 -54 56 58" aria-hidden="true">${SIGHTS[s.city][2]}</svg>${cityN(s)}</li>`).join('')}</ul>`:`<p>${n.seen0}</p>`}<p class="note">${n.note}</p>`;
+  $('report').showModal();$('report').scrollTop=0}
+$('grown').onclick=report;$('repx').onclick=()=>$('report').close();
+setLang(lang);
+{ // A ticket from an earlier day: today the plane leaves.
+  const due=S.ticket&&S.ticket.day<day()&&STOPS[S.done]?.city===S.ticket.to&&!S.run;if(S.ticket&&(due||STOPS[S.done]?.city!==S.ticket.to)){S.ticket=null;save()}
+  toMap(due?S.done-1:undefined);if(due)hail(NEW.fly.replace('{c}',cityN(STOPS[S.done])))}
+showMe();if(location.hash==='#parents')report();
 {let fresh=!S.done&&!S.run&&!Object.keys(S.st).length;try{fresh&&=!localStorage.getItem(KIDS)}catch{fresh=false}if(fresh)openKid()}
 }
 </script></body></html>

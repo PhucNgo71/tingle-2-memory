@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/learn", "destination": "/cards", "permanent": false },
+    { "source": "/games", "destination": "/map", "permanent": false }
+  ]
+}
