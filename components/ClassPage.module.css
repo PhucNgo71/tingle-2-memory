@@ -1,0 +1,43 @@
+.desk, .how { padding: 34px max(20px, calc(50vw - 600px)); }
+.pick { display: block; font: 600 26px/1.25 "Baloo 2", Fredoka, var(--font-nunito), sans-serif; }
+.pick select { display: block; width: min(100%, 420px); min-height: 60px; margin-top: 10px; padding: 0 18px; border: 0; border-radius: 20px; background: #dcf2fc; color: inherit; font: 800 20px var(--font-nunito), Nunito, sans-serif; }
+.pick select:focus-visible, .plain:focus-visible { outline: 3px solid #2b1608; outline-offset: 3px; }
+.sheet { display: grid; gap: 28px; margin-top: 26px; padding: clamp(18px, 3vw, 34px); border-radius: 32px; background: #1c9ad6; }
+.code { padding: 18px; border-radius: 22px; background: #fff; text-align: center; }
+.code svg { display: block; width: min(100%, 380px); margin: 0 auto; }
+.code p { margin: 6px 0 0; font-size: 22px; line-height: 1.3; }
+.code strong { display: block; font-size: 38px; line-height: 1.15; }
+.words h2 { margin: 0 0 14px; font-size: 26px; color: #06283a; }
+.words ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.words li { padding: 8px 8px 12px; border-radius: 20px; background: #fff; text-align: center; line-height: 1.25; }
+.words img { display: block; width: 100%; height: auto; border-radius: 14px; margin-bottom: 6px; }
+.words strong { display: block; font-size: 22px; }
+.words span { color: #126a96; font-weight: 800; }
+@media (min-width: 900px) { .sheet { grid-template-columns: 400px 1fr; align-items: center; } .words ul { grid-template-columns: repeat(3, 1fr); } }
+.tools { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 26px; }
+.tools button { border: 0; cursor: pointer; font-family: inherit; color: inherit; }
+.plain { min-height: 60px; padding: 0 30px; border-radius: 99px; background: #dcf2fc; font-size: 18px; font-weight: 800; }
+.how { padding-top: 6px; padding-bottom: 60px; }
+.how h2 { margin: 0 0 14px; font-size: 32px; }
+.how ol { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.how ol li { display: grid; align-content: start; grid-template-columns: 48px 1fr; column-gap: 16px; counter-increment: step; }
+.how ol li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: #ffd23e; font: 600 24px Fredoka, sans-serif; }
+.how ol strong { font-size: 23px; line-height: 1.25; }
+.how ol p { margin: 2px 0 0; max-width: 36em; }
+.how ul { margin: 30px 0 0; padding: 22px 26px 22px 44px; border-radius: 26px; background: #dcf2fc; }
+.how ul li + li { margin-top: 6px; }
+@media (min-width: 900px) { .how ol { grid-template-columns: repeat(3, 1fr); gap: 30px; } }
+/* On paper only the sheet with the code and the words is left. */
+@media print {
+  .page > header, .top, .pick, .tools, .how { display: none; }
+  .desk { padding: 0; }
+  .sheet { display: block; margin: 0; padding: 0; background: none; }
+  .code svg { width: 11cm; }
+  .code strong { font-size: 34pt; }
+  .words { margin-top: 8mm; }
+  .words h2 { text-align: center; }
+  .words ul { grid-template-columns: repeat(5, 1fr); gap: 4mm; }
+  .words li { padding: 0; }
+}
+/* Fredoka has no Vietnamese letters. */
+.page:lang(vi) :is(.how, .code) strong { font-family: "Baloo 2", var(--font-nunito), sans-serif; }
