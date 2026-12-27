@@ -14,7 +14,7 @@ export default function WordTopic({ id, lang }: { id: string; lang: Lang }) {
     <main className={s.page} lang={lang}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs).replace(/</g, "\\u003c") }} />
       <header className={s.header}>
-        <a href={home} aria-label="Tingle"><img src="/tingle-wordmark-navy.png" alt="Tingle" width={90} height={30} /></a>
+        <a href={home} aria-label="Tingle"><img src="/tingle-logo.png" alt="Tingle" width={85} height={30} /></a>
         <a className={s.playSmall} href={to("/map")}>{text.play}</a>
       </header>
       <section className={s.top}>
