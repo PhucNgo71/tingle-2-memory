@@ -38,7 +38,7 @@ export type Copy = {
   stampTitle: string; stampText: string; stampHint: string;
   gamesTitle: string; gamesText: string; games: [string, string][]; prev: string; next: string;
   paperTitle: string; paperText: string; paperSoon: string; paperJoin: string; paperMix: string;
-  plansTitle: string; free: Plan; plus: Plan; plusNote: string;
+  plansTitle: string; free: Plan; plus: Plan; plusNote: string; plusPrice: string;
   parentsTitle: string; parents: [string, string][];
   endTitle: string; endText: string; cards: string; fruit: string; legal: string[];
 };
@@ -60,6 +60,7 @@ export const COPY: Record<Lang, Copy> = {
     plansTitle: "Play for free, go further with Plus",
     free: { name: "Free", line: "For every child, for as long as they like", items: ["The Easy level in all 25 cities", "Three words in every city, with pictures and voices", "All ten games and a stamp from every city"] },
     plus: { name: "Tingle Plus", line: "For children who want a challenge", items: ["The Medium and Hard levels in all 25 cities", "Five words in every city, extra letters and hidden pictures", "More word cards as we add them"] },
+    plusPrice: "{price}, paid once",
     plusNote: "Plus is not on sale yet. Until it is, the harder levels are free to try.",
     parentsTitle: "For grown-ups",
     parents: [
@@ -90,6 +91,7 @@ export const COPY: Record<Lang, Copy> = {
     plansTitle: "Chơi miễn phí, muốn khó hơn đã có Plus",
     free: { name: "Miễn phí", line: "Cho mọi bé, chơi bao lâu tùy thích", items: ["Cấp Dễ ở cả 25 thành phố", "Ba từ ở mỗi thành phố, có hình và tiếng đọc", "Đủ mười trò chơi và con dấu của mọi thành phố"] },
     plus: { name: "Tingle Plus", line: "Cho bé thích thử thách", items: ["Cấp Vừa và Khó ở cả 25 thành phố", "Năm từ ở mỗi thành phố, thêm chữ gây nhiễu, giấu hình", "Thêm thẻ từ mới mỗi khi chúng tôi làm xong"] },
+    plusPrice: "{price}, trả một lần",
     plusNote: "Plus chưa mở bán. Trong lúc chờ, bé được chơi thử các cấp khó miễn phí.",
     parentsTitle: "Dành cho phụ huynh",
     parents: [
@@ -120,6 +122,7 @@ export const COPY: Record<Lang, Copy> = {
     plansTitle: "무료로 놀고, 더 어려운 건 Plus로",
     free: { name: "무료", line: "모든 아이가 원하는 만큼", items: ["25개 도시의 쉬움 레벨", "도시마다 단어 3개, 그림과 음성 포함", "게임 10가지와 모든 도시의 도장"] },
     plus: { name: "Tingle Plus", line: "도전을 좋아하는 아이에게", items: ["25개 도시의 보통·어려움 레벨", "도시마다 단어 5개, 섞인 글자와 숨은 그림", "새로 만드는 단어 카드 추가"] },
+    plusPrice: "{price}, 한 번만 결제",
     plusNote: "Plus는 아직 판매하지 않아요. 그동안 어려운 레벨도 무료로 해 볼 수 있어요.",
     parentsTitle: "보호자께",
     parents: [
@@ -150,6 +153,7 @@ export const COPY: Record<Lang, Copy> = {
     plansTitle: "むりょうで あそんで、もっと むずかしくは Plus",
     free: { name: "無料", line: "どの子も、好きなだけ", items: ["25の街すべての「やさしい」", "街ごとに単語3つ、絵と音声つき", "10のゲームと、すべての街のスタンプ"] },
     plus: { name: "Tingle Plus", line: "もっと挑戦したい子に", items: ["25の街すべての「ふつう」と「むずかしい」", "街ごとに単語5つ、よぶんな文字とかくれた絵", "新しい単語カードを順次追加"] },
+    plusPrice: "{price}、1回払い",
     plusNote: "Plus はまだ販売していません。それまでは、むずかしいレベルも無料でためせます。",
     parentsTitle: "保護者の方へ",
     parents: [

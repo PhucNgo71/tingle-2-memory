@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { sellerReady } from "../content/seller";
+import { seller, sellerReady } from "../content/seller";
 import { CITIES, COPY, SCREENS, WORDS, type Copy, type Lang } from "./landingData";
 import s from "./Landing.module.css";
 
@@ -433,7 +433,7 @@ export default function Landing() {
             <article key={plan.name} className={`${s.ticket} ${i ? s.ticketPlus : ""}`}>
               <div className={s.stub}><h3>{plan.name}</h3><p>{plan.line}</p></div>
               <ul>{plan.items.map((item) => <li key={item}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5l10-12" /></svg>{item}</li>)}</ul>
-              {i === 0 ? <a className={s.go} href={play}>{copy.play}</a> : <p className={s.note}>{copy.plusNote}</p>}
+              {i === 0 ? <a className={s.go} href={play}>{copy.play}</a> : <div className={s.offer}>{seller.price && <p className={s.price}>{copy.plusPrice.replace("{price}", seller.price)}</p>}<p className={s.note}>{copy.plusNote}</p></div>}
             </article>
           ))}
         </div>

@@ -166,7 +166,9 @@
 .ticketPlus li svg { stroke: var(--sun); }
 .ticket .go { align-self: flex-start; margin-top: auto; }
 .plans:lang(ja) :is(li, p) { word-break: normal; }
-.page .note { margin-top: auto; text-wrap: pretty; font-size: 17px; line-height: 1.45; font-weight: 700; }
+.offer { margin-top: auto; }
+.price { font-family: var(--disp); font-size: 26px; font-weight: 600; line-height: 1.2; color: var(--sun); }
+.page .note { margin-top: 8px; text-wrap: pretty; font-size: 17px; line-height: 1.45; font-weight: 700; }
 
 .parents { background: #fff; padding: clamp(36px, 5vw, 70px) var(--gutter) clamp(56px, 8vw, 110px); }
 .parents dl { display: grid; gap: 26px 56px; margin: 30px 0 0; }

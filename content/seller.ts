@@ -8,9 +8,9 @@ export const seller = {
   address: "",
   country: "Vietnam",
   email: "",
-  /** For example "9.99 USD". */
-  price: "",
-  updated: "26 December 2026",
+  /** One payment, not a subscription. Shown on the homepage and in the terms. */
+  price: "3.99 USD",
+  updated: "27 December 2026",
 };
 
 export const sellerReady = Boolean(seller.name && seller.address && seller.email && seller.price);
