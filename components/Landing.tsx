@@ -640,6 +640,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
               {motion !== "on" && <button type="button" className={s.motion} onClick={switchMotion}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500V19.500L20 12Z" /></svg>{copy.motionOn}</button>}
             </div>
           </div>
+          <ul className={s.gains}>{copy.gains.map((gain) => <li key={gain}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#17935c" /><path d="M6.5 12.5l3.7 3.7l7.3-8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>{gain}</li>)}</ul>
           <Puzzle key={motion} copy={copy} lang={lang} />
         </div>
         <Sea lang={lang} />
@@ -697,6 +698,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
       <section className={s.parents}>
         <h2>{copy.parentsTitle}</h2>
         <dl>{copy.parents.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+        <a className={s.quietLink} href={`${play}#parents`}>{copy.progress}</a>
       </section>
 
       <section className={s.topics}>
