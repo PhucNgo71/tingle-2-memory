@@ -34,8 +34,11 @@ jobs:
           for d in "phone:iPhone [0-9]+ Pro \(" "pad:iPad Pro 13|iPad Air 13"; do
             name=${d%%:*}; id=$(pick "${d#*:}"); echo "$name $id"
             xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
-            xcrun simctl install "$id" "$APP"; xcrun simctl launch "$id" digital.tingle.app
-            for i in $(seq -w 1 24); do sleep 3; xcrun simctl io "$id" screenshot --type=jpeg "shots/$name-$i.jpg" > /dev/null 2>&1 || true; done
+            xcrun simctl install "$id" "$APP"
+            # The first start of a fresh simulator is slow, so it does not count.
+            xcrun simctl launch "$id" digital.tingle.app; sleep 25; xcrun simctl terminate "$id" digital.tingle.app; xcrun simctl uninstall "$id" digital.tingle.app; xcrun simctl install "$id" "$APP"
+            xcrun simctl io "$id" recordVideo --codec h264 --force "shots/$name.mp4" & rec=$!
+            sleep 4; xcrun simctl launch "$id" digital.tingle.app; sleep 95; kill -INT $rec; wait $rec || true
             xcrun simctl shutdown "$id"
           done
           ls -la shots
