@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tingle</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="/cards/page.css"><link rel="stylesheet" href="/app.css"><script src="/app.js"></script>
+<style>
+html,body{height:100%}body{display:grid;place-items:center;background:linear-gradient(#8fd8f3,#dcf2fc 60%);overflow:hidden}
+main{width:min(960px,100% - 32px);display:grid;gap:clamp(12px,2.4vh,26px);justify-items:center;text-align:center;padding:14px 0 max(18px,env(safe-area-inset-bottom))}
+#lang{position:fixed;right:14px;top:10px;background:#fff;z-index:1}.logo{height:clamp(44px,8vh,84px);width:auto}h1{font-size:clamp(20px,3vh,30px);line-height:1.2;text-wrap:balance}
+#pal{width:min(46vw,30vh);height:auto;animation:nod 2.6s infinite ease-in-out;transform-origin:50% 92%}@keyframes nod{50%{transform:rotate(3deg) translateY(-6px)}}html:not([data-motion=on]) #pal{animation:none}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(560px,100%)}nav a{display:grid;justify-items:center;align-content:center;gap:4px;background:#fff;border-radius:24px;box-shadow:0 7px 0 #a3cfe4;padding:12px 10px 13px;color:var(--ink);text-decoration:none;font:600 clamp(18px,2.6vh,24px)/1.15 var(--disp)}nav a small{font:800 14px Nunito,sans-serif;color:#4a6472}nav a:active{transform:translateY(5px);box-shadow:0 2px 0 #a3cfe4}
+nav .big{grid-column:1/-1;background:var(--sunny);box-shadow:0 7px 0 #c79a00;font-size:clamp(28px,4.6vh,42px);min-height:clamp(74px,11vh,112px)}nav img{height:clamp(54px,9vh,92px);width:auto;border-radius:14px}
+#up{min-height:44px;padding:0 18px;background:none;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+@media(min-aspect-ratio:5/4) and (max-height:560px){main{grid-template-columns:auto 1fr;gap:6px 30px;align-items:center}.logo{height:40px}#pal{width:auto;height:50vh;grid-row:2/5}h1{font-size:18px}.logo,h1{grid-column:2}nav{grid-column:2}nav img{height:44px}nav .big{min-height:58px;font-size:26px}#up{grid-column:2}.logo{grid-row:1}}
+</style></head><body><select id="lang" aria-label="Language"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option></select>
+<main><img class="logo" src="/tingle-logo.png" alt="Tingle" width="340" height="120"><h1></h1><img id="pal" src="/tingle-adventure-friend.webp" alt="" width="560" height="570">
+<nav><a class="big" href="/map"></a><a href="/puzzle"><img src="/archive-images/v1/cards/dumpling.webp" alt=""><span></span><small></small></a><a href="/cards"><img src="/archive-images/v1/cards/panda.webp" alt=""><span></span><small></small></a></nav><button id="up" data-grown></button></main>
+<script>
+{
+const T={en:['Learning new words in a new way','Play','Puzzle boxes','Word cards','For grown-ups'],vi:['Học từ mới theo cách mới','Chơi','Hộp ghép hình','Thẻ từ vựng','Dành cho phụ huynh'],ko:['새로운 단어를 새로운 방법으로','놀기','퍼즐 상자','단어 카드','보호자용'],ja:['あたらしい ことばを、あたらしい まなびかたで','あそぶ','パズルの はこ','ことばカード','保護者の方へ']};
+const $=s=>document.querySelector(s),read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};let lang='en';
+function draw(){const t=T[lang],kid=read('tingle-kids-v1')?.now||'',tail=kid&&'-'+kid,got=Object.keys(read('tingle-daily-v1'+tail)?.got||{}).length,box=Object.keys(read('tingle-boxes-v1'+tail)||{}).length;
+ document.documentElement.lang=lang;$('#lang').value=lang;$('h1').textContent=t[0];const a=document.querySelectorAll('nav a');a[0].textContent=t[1];a[1].children[1].textContent=t[2];a[1].children[2].textContent=box+'/35';a[2].children[1].textContent=t[3];a[2].children[2].textContent=got+'/165';$('#up').textContent=t[4]}
+$('#lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('tingle-lang',lang)}catch{}draw()};$('#up').onclick=()=>{location.href='/map/index.html#parents'};
+document.documentElement.dataset.motion=matchMedia('(prefers-reduced-motion: reduce)').matches?'soft':'on';
+bringBack().then(()=>{let k;try{k=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(T[k])lang=k;draw()});addEventListener('pageshow',draw);
+}
+</script></body></html>

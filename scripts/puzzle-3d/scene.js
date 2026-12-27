@@ -1,8 +1,8 @@
 // The paper puzzle and its box in 3D, for public/puzzle/index.html. All sizes are in centimeters, as in the drawing for the workshop.
 // The page loads the finished file, public/puzzle/scene3d.js. After a change here: cd scripts/puzzle-3d && npm install && npm run build
 import {
-  WebGLRenderer, Scene, PerspectiveCamera, HemisphereLight, DirectionalLight, PCFSoftShadowMap, SRGBColorSpace, CanvasTexture, Shape, Path, ExtrudeGeometry,
-  ShapeGeometry, MeshStandardMaterial, MeshBasicMaterial, ShadowMaterial, PlaneGeometry, Mesh, Group, Raycaster, Vector2, Vector3, Plane,
+  WebGLRenderer, Scene, PerspectiveCamera, HemisphereLight, DirectionalLight, SRGBColorSpace, CanvasTexture, Shape, Path, ExtrudeGeometry,
+  ShapeGeometry, MeshStandardMaterial, MeshBasicMaterial, PlaneGeometry, Mesh, Group, Raycaster, Vector2, Vector3, Plane,
 } from "three";
 
 // Middle of the picture = 0,0,0 on the table. The frame, and so the box, reaches further toward the player, because the words stand under the picture.
@@ -28,16 +28,21 @@ const sheet = (shape, t, w, h, bevel = 0.03) => {
 /** `cuts`: the nine outlines, in millimeters from the top left corner of the 150 mm picture. */
 export function start(canvas, { cuts, calm, onMove, onHome }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.outputColorSpace = SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.outputColorSpace = SRGBColorSpace;
   const scene = new Scene(), camera = new PerspectiveCamera(28, 1, 1, 400), all = new Group();
   scene.add(all, new HemisphereLight("#ffffff", "#cfe9f6", 2.15));
-  const sun = new DirectionalLight("#fff6e6", 1.55); sun.position.set(-16, 40, 14); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
-  Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 5, far: 90 }); scene.add(sun);
-  const floor = new Mesh(new PlaneGeometry(200, 200), new ShadowMaterial({ color: "#06344d", opacity: 0.3 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const sun = new DirectionalLight("#fff6e6", 1.55); sun.position.set(-16, 40, 14); scene.add(sun);
 
   const paper = (color, map) => new MeshStandardMaterial({ color, map: map ?? null, roughness: 0.82 });
-  const add = (g, m, parent = all) => { const x = new Mesh(g, m); x.castShadow = x.receiveShadow = true; parent.add(x); return x; };
+  const add = (g, m, parent = all) => { const x = new Mesh(g, m); parent.add(x); return x; };
   const drawing = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return { c, x: c.getContext("2d"), t }; };
+
+  // Shadows are soft pictures under each thing. Shadows worked out by the graphics chip come out as one dark field on some iPhones.
+  const shade = (w, h, r, soft, dark) => {
+    const k = 256 / Math.max(w + 4 * soft, h + 4 * soft), d = drawing(Math.round((w + 4 * soft) * k), Math.round((h + 4 * soft) * k)), far = 1000;
+    d.x.shadowColor = `rgba(6,52,77,${dark})`; d.x.shadowBlur = soft * k * 2; d.x.shadowOffsetX = far; d.x.beginPath(); d.x.roundRect(2 * soft * k - far, 2 * soft * k, w * k, h * k, r * k); d.x.fill();
+    const m = new Mesh(new PlaneGeometry(w + 4 * soft, h + 4 * soft).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: d.t, transparent: true, depthWrite: false })); all.add(m); return m;
+  };
 
   // ---- The box: a tray and a lid ----
   const ring = (w, h, r, wall) => { const s = round(w, h, r); s.holes.push(round(w - 2 * wall, h - 2 * wall, Math.max(0.1, r - wall), Path)); return s; };
@@ -52,9 +57,10 @@ export function start(canvas, { cuts, calm, onMove, onHome }) {
   const under = add(sheet(round(FRAME.w, FRAME.h, 2), BASE, 1, 1, 0.02), paper("#ffffff"), puzzle); under.position.set(0, FLOOR, FRAME.z);
   const hole = round(FRAME.w, FRAME.h, 2), cut = round(15.1, 15.1, 0.8, Path); cut.curves.forEach((c) => ["v0", "v1", "v2"].forEach((k) => { if (c[k]) c[k].y += FRAME.z; })); cut.currentPoint.y += FRAME.z; hole.holes.push(cut);
   add(sheet(hole, RIM, FRAME.w, FRAME.h, 0.04), [paper("#ffffff", white.t), paper("#ffffff")], puzzle).position.set(0, LEVEL, FRAME.z);
-  const ground = add(new PlaneGeometry(15.1, 15.1).rotateX(-Math.PI / 2), paper("#ffffff", bed.t), puzzle); ground.position.y = LEVEL + 0.005; ground.castShadow = false;
+  const ground = add(new PlaneGeometry(15.1, 15.1).rotateX(-Math.PI / 2), paper("#ffffff", bed.t), puzzle); ground.position.y = LEVEL + 0.005;
   const points = cuts.map((d) => [...d.matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((m) => [+m[1], +m[2]]));
   bed.x.fillStyle = "#fff3e4"; bed.x.fillRect(0, 0, 900, 900); bed.x.strokeStyle = "#dcb98f"; bed.x.lineWidth = 3; bed.x.setLineDash([9, 8]);
+  bed.x.save(); bed.x.setLineDash([]); bed.x.lineWidth = 26; bed.x.strokeStyle = "#c9a47a"; bed.x.globalAlpha = 0.16; for (const w of [30, 18, 8]) { bed.x.lineWidth = w; bed.x.strokeRect(0, 0, 900, 900); } bed.x.restore();
   for (const p of points) { bed.x.beginPath(); p.forEach(([a, b], i) => bed.x[i ? "lineTo" : "moveTo"]((a + 0.5) * 900 / 151, (b + 0.5) * 900 / 151)); bed.x.closePath(); bed.x.stroke(); }
   const picture = drawing(900, 900), front = paper("#ffffff", picture.t), side = paper("#fffaf0");
   const pieces = points.map((p, i) => {
@@ -65,13 +71,22 @@ export function start(canvas, { cuts, calm, onMove, onHome }) {
     return m;
   });
 
+  const under1 = shade(BOX.w, BOX.h, 0.5, 0.7, 0.5); under1.position.set(0.35, 0.004, FRAME.z + 0.35);
+  const lidShade = shade(LID.w, LID.h, 0.5, 1.6, 0.42), pieceShade = pieces.map(() => shade(5.2, 5.2, 1, 0.35, 0.5));
+  // Every shadow lies under its own thing, wider and paler the higher that thing is.
+  function shadows() {
+    const y = Math.max(0, lid.position.y), tilt = Math.cos(lid.rotation.x); lidShade.visible = lid.visible && (y > 0.05); lidShade.position.set(0.2 + y * 0.12, 0.006, lid.position.z + y * 0.1); lidShade.scale.set(1 + y * 0.012, 1, Math.max(0.12, tilt)); lidShade.material.opacity = Math.max(0, 1 - y / 22);
+    pieces.forEach((m, i) => { const q = pieceShade[i], { x, z } = m.position, on = Math.abs(x) < BOX.w / 2 && Math.abs(z - FRAME.z) < BOX.h / 2, low = on ? LEVEL + RIM + 0.02 : 0.008, h = Math.max(0, m.position.y - low);
+      q.visible = !(m.userData.home && h < 0.05); q.position.set(x + 0.1 + h * 0.18, low, z + 0.12 + h * 0.14); q.rotation.y = m.rotation.y; q.scale.setScalar(1 + h * 0.05); q.material.opacity = Math.max(0.15, 1 - h / 7); });
+  }
+
   // ---- Moving things ----
   const moves = new Set(); let asked = false;
   const draw = () => { if (!asked) { asked = true; requestAnimationFrame(frame); } };
   function frame(now) {
     asked = false;
     for (const m of [...moves]) { m.t0 ??= now + m.wait; const k = Math.max(0, Math.min(1, (now - m.t0) / m.ms)); if (now >= m.t0 || !m.wait) m.f(k); if (k >= 1) { moves.delete(m); m.done?.(); } }
-    look(); renderer.render(scene, camera); if (moves.size) draw();
+    look(); shadows(); renderer.render(scene, camera); if (moves.size) draw();
   }
   const move = (ms, f, wait = 0, tag) => new Promise((done) => {
     if (tag) for (const m of moves) if (m.tag === tag) { moves.delete(m); m.done(); }

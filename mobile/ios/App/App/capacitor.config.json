@@ -1,0 +1,15 @@
+{
+	"appId": "digital.tingle.app",
+	"appName": "Tingle",
+	"webDir": "www",
+	"backgroundColor": "#dcf2fc",
+	"ios": {
+		"contentInset": "never",
+		"scrollEnabled": true,
+		"allowsLinkPreview": false
+	},
+	"packageClassList": [
+		"HapticsPlugin",
+		"PreferencesPlugin"
+	]
+}
