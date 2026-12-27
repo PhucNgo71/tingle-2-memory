@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { MOTION } from "./motion";
 
@@ -12,7 +11,7 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tingle.digital"),
-  title: "Tingle — Discover it. Play it. Remember it.",
+  title: "Tingle | Learning new words in a new way",
   description:
     "Learn English in your browser with sketch cards, short vocabulary games, and daily recall.",
   openGraph: { siteName: "Tingle", type: "website", images: [{ url: "/map/share.jpg", width: 1200, height: 630, alt: "Tingle Map" }] },
@@ -27,7 +26,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className={nunito.variable}>
         {children}
-        <Analytics />
       </body>
     </html>
   );
