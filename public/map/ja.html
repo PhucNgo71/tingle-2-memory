@@ -352,7 +352,7 @@ function drawMap(){
   h+=`<g class="sky" aria-hidden="true">${[[80,60,1,70,-20],[60,250,.72,92,-55],[90,440,.9,80,-8],[40,150,.6,110,-90]].map(([x,y,k,d,w])=>`<g class="drift" style="animation-duration:${d}s;animation-delay:${w}s"><g transform="translate(${x} ${y}) scale(${k})">${puffy}</g></g>`).join('')}<g class="jet"><g transform="scale(.8)"><path d="M-46-10Q-50-20-42-20L-32-12H26Q46-10 46-2Q46 6 26 7H-30Q-44 5-46-10Z" fill="#fff" stroke="#8fb6c9" stroke-width="2"/><path d="M-8-1H10L-6 18H-18Z" fill="#ffd23e"/><circle cx="26" cy="-3" r="3.500" fill="#1c9ad6"/><path d="M-62 0H-54M-78 0H-70M-94 0H-86" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g></g>`;
   m.innerHTML=h;stand(STOPS[goal()].at);tag(goal());
 }
-function tag(i){const s=STOPS[i],name=cityN(s),w=name.length*(wide(name)?15.5:8.6)+24,x=Math.max(w/2+4,Math.min(WORLD_W-w/2-4,s.at[0])),y=s.at[1]+28;
+function tag(i){const s=STOPS[i],name=cityN(s),w=name.length*(wide(name)?15.5:8.6)+24,[ax,ay]=s.city==='Hanoi'?[w/2+30,-36]:[0,28],x=Math.max(w/2+4,Math.min(WORLD_W-w/2-4,s.at[0]+ax)),y=s.at[1]+ay; // Below Hanoi is Bangkok.
   $('tag').innerHTML=`<rect x="${x-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="#fff" stroke="#0f4f73" stroke-width="2"/><text x="${x}" y="${y+18}">${name}</text>`}
 const stand=p=>$('friend').setAttribute('transform',`translate(${p[0]} ${p[1]})`);
 const look=x=>{const b=$('sea');b.scrollLeft=x*$('map').getBoundingClientRect().width/WORLD_W-b.clientWidth/2};
