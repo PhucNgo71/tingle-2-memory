@@ -150,48 +150,9 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 <dialog id="sheet" aria-labelledby="sheeth"><div id="sheetbook"></div><h2 id="sheeth"></h2><p id="sheetp"></p><div id="lvs"></div><p id="plusnow" data-t="plusnow">Plus levels are free to try for now.</p><button class="pill" id="shut" data-t="tomap">Back to the map</button></dialog>
 
 </div>
-<script src="/map/map.js"></script><script src="/map/lang.js"></script><script src="/map/start.js"></script>
+<script src="/map/map.js"></script><script src="/map/words.js"></script><script src="/map/lang.js"></script><script src="/map/start.js"></script>
 <script>
 {
-// The trip: eight regions with three or four cities each. Regions are in the same order as WORLD_LAND in map.js.
-// City: name, country, how people say hello, then its own five words, each with the reason it belongs there.
-// Level 1 uses the first three words; levels 2 and 3 use all five.
-// To add a word, add its picture to the cards folder first (9 letters at most). The first word is the city's picture on the map.
-// Cities added later end with the number of their voice file; the others are numbered in this order.
-const LANDS=[
- ['Southeast Asia','#7ccb57',[
-  ['Hanoi','Vietnam','Xin chào',[['pho','Pho is Hanoi’s famous noodle soup.'],['lake','Hoan Kiem Lake is in the heart of Hanoi.'],['turtle','An old Hanoi story tells of a golden turtle in the lake.'],['rice','Green rice fields grow around Hanoi.'],['chair','People in Hanoi eat street food on tiny chairs.']]],
-  ['Manila','Philippines','Kumusta',[['coconut','The Philippines grows lots and lots of coconuts.'],['sun','The flag of the Philippines has a golden sun.'],['shoes','Marikina, next to Manila, is famous for making shoes.'],['pig','Roast pig is a party dish in the Philippines.'],['starfish','Starfish live in the warm seas of the Philippines.']]],
-  ['Singapore','Singapore','Hello',[['durian','Singapore has a theater that looks like a durian.'],['otter','Wild otters swim in Singapore’s rivers.'],['crab','Chili crab is a famous dish in Singapore.'],['city','Singapore is a city and a country at the same time.'],['hornbill','Wild hornbills fly around Singapore.']]]]],
- ['Oceania','#ffb14d',[
-  ['Perth','Australia','G’day',[['swan','Perth’s big river is called the Swan River.'],['whale','Whales swim past Perth every year.'],['dolphin','Dolphins live in the river in Perth.'],['hat','Perth is very sunny, so wear a hat.'],['sky','Perth has a blue sky on most days.']]],
-  ['Sydney','Australia','Hello',[['singer','Singers perform at the Sydney Opera House.'],['beach','Bondi Beach is a famous beach in Sydney.'],['cockatoo','Noisy cockatoos fly around Sydney.'],['octopus','The gloomy octopus lives in the sea around Sydney.'],['seahorse','Tiny seahorses live in Sydney Harbour.']]],
-  ['Auckland','New Zealand','Kia ora',[['volcano','Auckland is built on about 50 old volcanoes.'],['hill','One Tree Hill is a famous place in Auckland.'],['seagull','Seagulls fly over Auckland’s harbor.'],['farm','New Zealand is famous for its sheep farms.'],['jacket','Auckland’s weather changes fast, so bring a jacket.']]]]],
- ['East Asia','#ff8f9f',[
-  ['Tokyo','Japan','Konnichiwa',[['sushi','Tokyo is famous for its sushi.'],['tuna','Tokyo’s big fish market sells giant tuna.'],['wasabi','In Tokyo, people eat sushi with spicy wasabi.'],['crow','Big, clever crows live in Tokyo.'],['camera','Famous camera makers come from Tokyo.']]],
-  ['Seoul','South Korea','Annyeong',[['kimbap','Families in Seoul take kimbap on picnics.'],['moon','Families in Seoul make wishes on the big autumn moon.'],['rabbit','An old Korean story says a rabbit lives on the moon.'],['soup','On birthdays, families in Seoul eat seaweed soup.'],['backpack','People in Seoul take a backpack and hike in the mountains.']],25],
-  ['Beijing','China','Nǐ hǎo',[['panda','You can see giant pandas at Beijing Zoo.'],['duck','Roast duck is Beijing’s most famous dish.'],['dumpling','Families in Beijing make dumplings for New Year.'],['cabbage','Families in Beijing used to store cabbage for winter.'],['teapot','Tea houses in Beijing pour tea from a teapot.']]],
-  ['Ulaanbaatar','Mongolia','Sain baina uu',[['horse','Children in Mongolia learn to ride horses very young.'],['eagle','Some families in Mongolia train eagles.'],['desert','The Gobi Desert is in the south of Mongolia.'],['fox','Foxes live on Mongolia’s wide grasslands.'],['carpet','Round Mongolian tents have warm carpets inside.']]]]],
- ['South and West Asia','#c39bea',[
-  ['Kathmandu','Nepal','Namaste',[['mountain','Mount Everest, the highest mountain on Earth, is in Nepal.'],['dog','Nepal has a festival day when dogs get flowers.'],['rhino','Wild rhinos live in Nepal.'],['tiger','Wild tigers live in Nepal’s forests.'],['curry','Many families in Nepal eat rice with curry.']]],
-  ['Mumbai','India','Namaskar',[['peacock','The peacock is India’s national bird.'],['cinema','Mumbai loves the cinema and makes hundreds of movies.'],['flamingo','Thousands of flamingos visit Mumbai.'],['delivery','Mumbai is famous for its lunch box delivery.'],['necklace','A curved, shining road in Mumbai is called the Queen’s Necklace.']]],
-  ['Dubai','United Arab Emirates','Marhaba',[['oryx','The oryx lives in the desert near Dubai.'],['hotel','Dubai has some of the tallest hotels on Earth.'],['shark','Dubai has a giant aquarium with sharks in a mall.'],['pilot','Pilots land at Dubai’s very busy airport.'],['police','The police in Dubai have some super-fast cars.']]]]],
- ['Africa','#ffd34a',[
-  ['Cairo','Egypt','Ahlan',[['cat','Cats were very special in ancient Egypt.'],['river','The Nile River flows through Cairo.'],['museum','Cairo’s museums keep treasures of the pharaohs.'],['lamp','Colorful lamps glow in Cairo’s old market.'],['mirror','People in ancient Egypt used shiny metal mirrors.']]],
-  ['Nairobi','Kenya','Jambo',[['giraffe','You can feed giraffes in Nairobi.'],['elephant','Nairobi has a home for baby elephants.'],['savanna','Nairobi has a wild savanna park beside the city.'],['farmer','Farmers near Nairobi grow tea and coffee.'],['bracelet','Maasai people in Kenya make bright bead bracelets.']]],
-  ['Cape Town','South Africa','Molo',[['penguin','Penguins live on a beach near Cape Town.'],['table','Cape Town’s Table Mountain is flat like a table.'],['ostrich','Wild ostriches live near Cape Town.'],['grape','Grapes grow on farms near Cape Town.'],['seaweed','Tall seaweed forests grow in the sea by Cape Town.']]]]],
- ['South America','#4fbf86',[
-  ['Rio de Janeiro','Brazil','Olá',[['dancer','Dancers fill the streets at Rio’s Carnival.'],['monkey','Little monkeys live in Rio’s parks.'],['forest','Rio has a big forest inside the city.'],['papaya','Brazil grows lots of sweet papayas.'],['shorts','Rio is hot, so people wear shorts.']]],
-  ['Buenos Aires','Argentina','Hola',[['book','Buenos Aires has a bookshop in an old theater.'],['bakery','A bakery in Buenos Aires sells sweet little croissants.'],['sausage','A hot sausage sandwich is a favorite in Buenos Aires.'],['leg','Tango dancers in Buenos Aires move their legs very fast.'],['purple','Purple flowers cover Buenos Aires every November.']]],
-  ['Lima','Peru','Hola',[['potato','Peru grows thousands of kinds of potato.'],['corn','Peru grows corn in many colors.'],['pelican','Pelicans live by the sea in Lima.'],['onion','Lima’s famous fish dish, ceviche, comes with onion.'],['peanut','People in Peru grew peanuts thousands of years ago.']]]]],
- ['North America','#ff9a62',[
-  ['Mexico City','Mexico','Hola',[['taco','Tacos are a favorite food in Mexico City.'],['avocado','Mexico grows more avocados than any other country.'],['painter','The painter Frida Kahlo lived in Mexico City.'],['blue','Frida Kahlo’s home in Mexico City is called the Blue House.'],['pumpkin','People in Mexico have grown pumpkins for thousands of years.']]],
-  ['Vancouver','Canada','Hello',[['salmon','Salmon swim up the rivers near Vancouver.'],['goose','The Canada goose is a common bird in Vancouver’s parks.'],['umbrella','It rains a lot in Vancouver. Take an umbrella!'],['glove','Mountains near Vancouver get snow, so wear gloves.'],['mushroom','Mushrooms grow in the rainy forests near Vancouver.']]],
-  ['New York','United States','Hi',[['pizza','New York is famous for big slices of pizza.'],['apple','New York’s nickname is the Big Apple.'],['pigeon','Pigeons live all over New York.'],['yellow','New York’s famous taxis are yellow.'],['store','New York has little corner stores called bodegas.']]]]],
- ['Europe','#6fc7c0',[
-  ['Paris','France','Bonjour',[['cheese','France makes hundreds of kinds of cheese.'],['chef','Paris is famous for its great chefs.'],['rooster','The rooster is a symbol of France.'],['glass','The Louvre museum in Paris has a glass pyramid.'],['skirt','Paris is famous for fashion, like this skirt.']]],
-  ['Rome','Italy','Ciao',[['stadium','Rome’s Colosseum was a giant stadium long ago.'],['tomato','Many pasta sauces in Rome are made with tomato.'],['spaghetti','Spaghetti carbonara comes from Rome.'],['basil','Fresh basil goes on pasta and pizza in Rome.'],['garlic','People in Rome love spaghetti with garlic and oil.']]],
-  ['Stockholm','Sweden','Hej',[['island','Stockholm is built on 14 islands.'],['cake','Princess cake is a famous cake from Sweden.'],['candle','In December, Swedish children sing by candle light.'],['deer','Deer live on the islands around Stockholm.'],['socks','Stockholm’s winters are cold, so wear warm socks.']]]]]];
 let clipNo=0;
 const ALL=LANDS.flatMap((l,i)=>l[2].map(([city,country,hello,w,no])=>({land:i,city,country,hello,no:no??++clipNo,at:WORLD_AT[city],words:w.map(x=>x[0]),why:Object.fromEntries(w)}))),WORDS=ALL.flatMap(s=>s.words),END=ALL.length;
 const cityOf=w=>ALL.find(s=>s.words.includes(w));

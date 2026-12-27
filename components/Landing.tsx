@@ -362,7 +362,7 @@ export default function Landing() {
   }, []);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const choose = (value: Lang) => { setLang(value); try { localStorage.setItem("tingle-lang", value); } catch { /* Storage may be off. */ } };
-  const copy = COPY[lang], play = lang === "en" ? "/map" : `/map?lang=${lang}`;
+  const copy = COPY[lang], to = (path: string) => (lang === "en" ? path : `${path}?lang=${lang}`), play = to("/map");
   const strip = useRef<HTMLUListElement>(null) as RefObject<HTMLUListElement>;
   const slide = (by: number) => strip.current?.scrollBy({ left: by * strip.current.clientWidth * 0.8, behavior: isCalm() ? "auto" : "smooth" });
 
@@ -421,7 +421,7 @@ export default function Landing() {
       <section className={s.printed}>
         <div className={s.printedIn}>
           <PaperCard copy={copy} />
-          <div><h2>{copy.paperTitle}</h2><p>{copy.paperText}</p><p><b>{copy.paperSoon}</b></p></div>
+          <div><h2>{copy.paperTitle}</h2><p>{copy.paperText}</p><p><b>{copy.paperSoon}</b></p><a className={s.more} href={to("/puzzle")}>{copy.paperMore}</a></div>
         </div>
       </section>
 
@@ -450,7 +450,7 @@ export default function Landing() {
           <div><h2>{copy.endTitle}</h2><p>{copy.endText}</p><a className={s.go} href={play}>{copy.play}</a></div>
         </div>
         <footer className={s.footer}>
-          <a href={play}>Tingle Map</a><a href="/learn">{copy.cards}</a><a href="/games">{copy.fruit}</a><span>© 2026 Tingle</span>
+          <a href={play}>Tingle Map</a><a href={to("/cards")}>{copy.cards}</a><a href={to("/puzzle")}>{copy.paperLink}</a><span>© 2026 Tingle</span>
         </footer>
       </section>
     </main>
