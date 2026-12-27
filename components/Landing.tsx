@@ -337,7 +337,7 @@ function Sky() {
       ))}
       <svg className={s.plane} viewBox="-60 -40 130 60">
         <path d="M-46-22Q-50-32-42-32L-32-24H26Q46-22 46-14Q46-6 26-5H-30Q-44-7-46-22Z" fill="#fff" stroke="#b9ccd6" strokeWidth="2" />
-        <path d="M-8-13L10-13L-6 6H-18Z" fill="#ff6a13" /><circle cx="26" cy="-15" r="3.5" fill="#1c9ad6" />
+        <path d="M-8-13L10-13L-6 6H-18Z" fill="#ffd23e" /><circle cx="26" cy="-15" r="3.5" fill="#1c9ad6" />
       </svg>
     </div>
   );
@@ -372,7 +372,7 @@ export default function Landing() {
     <main className={s.page}>
       <StampDefs />
       <header className={s.header}>
-        <a href="/" aria-label="Tingle"><img src="/tingle-wordmark-official.png" alt="Tingle" width={90} height={30} /></a>
+        <a href="/" aria-label="Tingle"><img src="/tingle-wordmark-navy.png" alt="Tingle" width={90} height={30} /></a>
         <select value={lang} onChange={(e) => choose(e.target.value as Lang)} aria-label="Language">
           <option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option>
         </select>
