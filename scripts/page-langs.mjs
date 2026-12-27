@@ -16,9 +16,9 @@ const META = {
     ja: ["子どもの英単語カード339枚：絵と音声つき | Tingle", "テーマごとに集めた子ども向けの英単語カード339枚です。カードを押すと音声が流れ、意味が見られます。無料です。"],
   },
   puzzle: {
-    vi: ["Thẻ ghép hình bằng giấy có từ tiếng Anh cho bé | Tingle", "Hình trong trò chơi Tingle Map làm thành tấm ghép giấy 9 mảnh cho bé. Thử ghép ngay trên màn hình."],
-    ko: ["영어 단어가 있는 어린이 종이 퍼즐 | Tingle", "Tingle Map의 그림으로 만든 아홉 조각 종이 퍼즐이에요. 화면에서 바로 맞춰 보세요."],
-    ja: ["英単語つきの子ども用ペーパーパズル | Tingle", "Tingle Mapの絵を9ピースの紙パズルにしました。画面の上ですぐに試せます。"],
+    vi: ["Thẻ ghép hình bằng giấy có từ tiếng Anh cho bé | Tingle", "Hình trong Tingle Map làm thành tấm ghép giấy 9 mảnh cho bé. Mở hộp, ghép thử ở dạng 3D ngay trên màn hình và sưu tập đủ các hộp."],
+    ko: ["영어 단어가 있는 어린이 종이 퍼즐 | Tingle", "Tingle Map의 그림으로 만든 아홉 조각 종이 퍼즐이에요. 3D 상자를 열어 화면에서 바로 맞추고 상자를 모아 보세요."],
+    ja: ["英単語つきの子ども用ペーパーパズル | Tingle", "Tingle Mapの絵を9ピースの紙パズルにしました。3Dの箱を開けて画面の上ですぐに遊び、箱を集められます。"],
   },
 };
 const LANG = new Function(readFileSync("public/map/lang.js", "utf8") + ";return LANG")();
@@ -44,7 +44,7 @@ for (const [page, texts] of Object.entries(META)) for (const [lang, [title, abou
   if (page !== "map") {
     const ui = new Function("open", "G", `return ${list[1]}`)(false, 500)[lang];
     if (page === "cards") { put(/<h1 id="h">[^<]*/, `<h1 id="h">${esc(ui[0])}`); put(/<p id="p">[^<]*/, `<p id="p">${esc(ui[1])}`); }
-    else html = html.replace(/ data-u="(\d)">[^<]*</g, (_, n) => ` data-u="${n}">${esc(ui[n])}<`);
+    else html = html.replace(/ data-u="(\d)">[^<]*</g, (all, n) => (ui[n].includes("{") ? all : ` data-u="${n}">${esc(ui[n])}<`));
   }
   writeFileSync(`public/${page}/${lang}.html`, html);
 }
