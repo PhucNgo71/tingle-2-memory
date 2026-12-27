@@ -195,11 +195,12 @@ button.block:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
 #hail{position:fixed;left:50%;top:76px;translate:-50% 0;z-index:4;max-width:92vw;background:#fff;border-radius:99px;padding:10px 26px;font:600 22px/1.25 var(--disp);text-align:center;box-shadow:0 6px 0 #0b3a5540;animation:in .4s}
 /* For grown-ups */
 #grown{margin-top:34px;background:#fffaf0}#report{border:0;border-radius:26px;padding:24px;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff}#report::backdrop{background:#0b3a5599}#report h2{font-size:28px;line-height:1.15;padding-right:50px}#report h3{margin:24px 0 4px;font:600 21px/1.2 var(--disp)}#repx{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:#dcf2fc;display:grid;place-items:center}
+#invite{margin-top:22px;padding:16px;border-radius:20px;background:#fff0b8;text-align:center}#invite p{margin:0 0 10px}#invite span{display:block;font-size:15px;margin-top:8px;overflow-wrap:anywhere}#invite span:empty{display:none}
 #report .note{font-size:14px;line-height:1.4;color:#4a3a2e}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 8px}.tiles div{background:#dcf2fc;border-radius:18px;padding:12px 10px;text-align:center;font-size:14px;line-height:1.25}.tiles strong{display:block;font:600 38px/1.1 var(--disp)}.tiles small{font-size:20px}
 .weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;margin:10px 0 8px;text-align:center;font-size:13px;line-height:1.25}.weeks div{display:grid;justify-items:center;gap:4px}.weeks b{font-size:19px}.weeks i{width:min(100%,64px);border-radius:10px 10px 4px 4px;background:#a3cfe4}.weeks i.on{background:var(--sea)}
 .chips,.sights{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;list-style:none;margin:10px 0;padding:0;text-align:center;font:600 15px/1.2 var(--disp)}.chips img{display:block;width:100%;border-radius:12px;margin-bottom:3px}.sights svg{display:block;width:100%;height:58px}
 </style>
-<dialog id="report" aria-labelledby="reph"><button id="repx" data-l="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2 id="reph"></h2><div id="repb"></div></dialog>
+<dialog id="report" aria-labelledby="reph"><button id="repx" data-l="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2 id="reph"></h2><div id="repb"></div><div id="invite"><p></p><button class="big"></button><span role="status"></span></div></dialog>
 
 <style>
 #pts{background:#fff0b8;border-radius:99px;padding:0 14px 0 9px;display:flex;align-items:center;gap:5px;font-size:18px}#pts svg{width:25px;height:25px}#pts b{font-variant-numeric:tabular-nums}
@@ -262,6 +263,10 @@ if(S.path?.length===END&&NAMES.every(c=>S.path.includes(c)))setPath(S.path);
 else if(S.done||S.run){ // A trip from before Seoul was added: keep its order and make Seoul a stop that is still to come.
   const p=NAMES.filter(c=>c!=='Seoul');p.splice(Math.max(7,S.done+(S.run?.stop===S.done?1:0)),0,'Seoul');setPath(p)}
 else setPath(NAMES);
+// A class link, /map?city=Tokyo: a new trip starts in that city, and a trip that is under way gets a visit there.
+const CLASS=NAMES.find(c=>c===new URLSearchParams(location.search).get('city'));
+if(CLASS&&!S.done&&!S.run)setPath(from(CLASS));
+let visit=CLASS&&(S.done||S.run)&&STOPS[S.done]?.city!==CLASS?STOPS.findIndex(s=>s.city===CLASS):-1;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 // Points, counted for each city: S.pts={city:points}. A right word is 10, or 15 at the first try, times the level. The first stamp of a city is 50. Nothing takes points away.
 const sum=(p,land)=>Object.entries(p||{}).reduce((n,[c,v])=>n+(land===undefined||ALL.find(s=>s.city===c)?.land===land?v:0),0);
@@ -331,8 +336,8 @@ function toMap(from){
   $('mine').hidden=!stamped.length;$('intro').hidden=S.done>0;
   $('gamesh').textContent=t('games',`My games: ${S.met.length} of ${GAMES.length}`,{n:S.met.length,m:GAMES.length});
   $('games').innerHTML=GAMES.map(g=>S.met.includes(g.id)?`<button data-g="${g.id}">${nameOf(g.id)}<small>${LANG[lang]?.game[g.id][1]??g.how}</small></button>`:`<button disabled>?<small>${t('lock','Keep traveling to find this game')}</small></button>`).join('');
-  const to=goal(),here=STOPS[to];
-  $('go').textContent=S.done>=END?t('again','Travel again'):S.run?.stop===S.done&&!S.run.solo?t('keep',`Keep going in ${here.city}`,{c:cityN(here)}):t('playin',`Play in ${here.city}`,{c:cityN(here)});
+  const to=visit<0?goal():visit,here=STOPS[to];
+  $('go').textContent=visit<0&&S.done>=END?t('again','Travel again'):S.run?.stop===S.done&&!S.run.solo?t('keep',`Keep going in ${here.city}`,{c:cityN(here)}):t('playin',`Play in ${here.city}`,{c:cityN(here)});
   look(here.at[0]);
   if(from!=null&&from<to&&!calm){
     const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',legs[from]);
@@ -343,7 +348,7 @@ function toMap(from){
 }
 $('map').onclick=e=>{const g=e.target.closest('.stop');if(!g)return;const i=+g.dataset.i;if(i===S.done)start(i,1);else if(i<S.done)sheet(i);else if(!S.done){setPath(from(STOPS[i].city));S.run=null;save();toMap()}};
 $('map').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.stop');if(g){e.preventDefault();g.onclick||g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}};
-$('go').onclick=()=>{if(S.done<END)return start(S.done,1);const n=STOPS.findIndex((_,i)=>(S.lv[i]||1)<3);sheet(n<0?Math.floor(Math.random()*END):n)};
+$('go').onclick=()=>{if(visit>=0){const i=visit;visit=-1;return start(i,1,gamesFor(i,1))}if(S.done<END)return start(S.done,1);const n=STOPS.findIndex((_,i)=>(S.lv[i]||1)<3);sheet(n<0?Math.floor(Math.random()*END):n)};
 $('pass').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;i<S.done?sheet(i):start(i,1)};
 // A game picked from the shelf is played in a visited city that does not have its stamp yet, if there is one.
 $('games').onclick=e=>{const g=e.target.closest('[data-g]')?.dataset.g;if(!g||!S.done)return;const v=STOPS.slice(0,S.done).map((_,i)=>i),need=v.filter(i=>!S.st[STOPS[i].city]?.includes(g));start(mix(need.length?need:v)[0],1,[g])};
@@ -382,14 +387,20 @@ function start(i,lv=1,games){
   }
   R=S.run;L=LEVELS[R.lv];missed.clear();save();for(const w of[R.words[0],...R.extra])packOf(w).catch(()=>{});play();
 }
+// Two totals for the whole site: p, this device started its first game; g, a game was finished. The letter is all that is sent.
+// A device is marked as counted only once the site has really counted it.
+let asked=false;
+const count=k=>fetch('/api/count',{method:'POST',body:k,keepalive:true}).then(r=>r.status===204).catch(()=>false);
+const countMe=async()=>{try{if(asked||localStorage.getItem('tingle-counted'))return;asked=true;if(await count('p'))localStorage.setItem('tingle-counted','1')}catch{}};
 function play(){
   if(R.step>=R.games.length)return finish();
+  countMe();
   const g=R.games[R.step];if(!S.met.includes(g)){S.met.push(g);save()}
   SPELL.includes(g)?spell(g):party(g);
 }
 // Every finished game prints its stamp on the city's passport page.
 function endGame(){
-  const g=R.games[R.step],c=STOPS[R.stop].city,k=R;S.st[c]??=[];if(!S.st[c].includes(g))S.st[c].push(g);R.step++;R.marks=0;save();
+  const g=R.games[R.step],c=STOPS[R.stop].city,k=R;S.st[c]??=[];if(!S.st[c].includes(g))S.st[c].push(g);R.step++;R.marks=0;save();count('g');
   if(R.step>=R.games.length)return finish(g);
   hush();view('done');$('done').className='mid';$('won').hidden=$('harder').hidden=true;$('msg').textContent='';
   const n=nameOf(R.games[R.step]);$('head').textContent=t('gstamp',`${nameOf(g)} stamp!`,{g:nameOf(g)});$('on').textContent=t('play',`Play ${n}`,{g:n});
@@ -659,7 +670,7 @@ function kidList(){edit=null;$('kidcity').hidden=true;$('kidlist').hidden=false;
     return sure===i?`<div class="kidrow ask">${t('kidsure',`Remove ${N} and the whole trip? It cannot be undone.`,{k:N})}<br><button class="pill" data-a="yes" data-i="${i}">${t('kidyes','Remove')}</button><button class="pill" data-a="no" data-i="${i}">${t('kidno','Keep')}</button></div>`
     :`<div class="kidrow${k.id===K.now?' on':''}"><button data-a="play" data-i="${i}"${k.id===K.now?' aria-current="true"':''}><img src="${WOOD}" alt="" width="560" height="570"><span><b>${N}</b><small>${t('kidc',`${n} of ${END} cities`,{n,m:END})}</small></span></button><button class="pill" data-a="edit" data-i="${i}">${t('kidedit','Repaint')}</button><button class="pill" data-a="del" data-i="${i}">${t('kiddel','Remove')}</button></div>`}).join('');
   $('kids').querySelectorAll('img').forEach(async(e,i)=>{const k=K.kids[e.closest('.kidrow').querySelector('button').dataset.i];e.src=await faceOf(k.c)})}
-function kidMake(k){edit=k?{...k,c:[...k.c]}:{c:['','','']};if(edit.c[3])brush=Math.max(0,PAINT.findIndex((_,i)=>shade(i)===edit.c[3]));edit.c[3]=shade(brush);$('kidlist').hidden=true;$('kidcity').hidden=true;$('kidform').hidden=false;$('kidh').textContent=t('kidnew','Make your wooden friend');$('kidi').value=k?.name||'';$('kidok').textContent=k?t('kidsave','Save my friend'):K.kids.length||!S.done&&!S.run?CITY[lang][0]:t('kidgo','Start my trip');
+function kidMake(k){edit=k?{...k,c:[...k.c]}:{c:['','','']};if(edit.c[3])brush=Math.max(0,PAINT.findIndex((_,i)=>shade(i)===edit.c[3]));edit.c[3]=shade(brush);$('kidlist').hidden=true;$('kidcity').hidden=true;$('kidform').hidden=false;$('kidh').textContent=t('kidnew','Make your wooden friend');$('kidi').value=k?.name||'';$('kidok').textContent=k?t('kidsave','Save my friend'):!CLASS&&(K.kids.length||!S.done&&!S.run)?CITY[lang][0]:t('kidgo','Start my trip');
   $('pots').innerHTML=PAINT.map((c,i)=>`<button type="button" role="radio" aria-checked="${i===brush}" aria-label="${HUE[lang][i]}" style="--c:${shade(i)}"></button>`).join('');paint(edit.c,$('stagek').firstChild).catch(()=>{})}
 const HUE={en:['Wood','Red','Pink','Yellow','Green','Teal','Blue','Purple','White','Brown'],vi:['Màu gỗ','Đỏ','Hồng','Vàng','Xanh lá','Xanh ngọc','Xanh dương','Tím','Trắng','Nâu'],ko:['나무색','빨강','분홍','노랑','초록','청록','파랑','보라','하양','갈색'],ja:['きの いろ','あか','ピンク','きいろ','みどり','あおみどり','あお','むらさき','しろ','ちゃいろ']};
 function openKid(){sure=null;K.kids.length?kidList():kidMake();$('kid').showModal();$('kid').scrollTop=0;}
@@ -672,7 +683,8 @@ $('stagek').onclick=async e=>{if(e.target.dataset.p)return dab(+e.target.dataset
 $('kidform').onsubmit=e=>{e.preventDefault();const name=$('kidi').value.trim().replace(/\s+/g,' '),old=K.kids.find(k=>k.id===edit.id);
   if(old){old.name=name;old.c=edit.c;keepKids();$('kid').close();showMe();toMap();return}
   const id=K.kids.some(k=>k.id==='')?Date.now().toString(36):'';K.kids.push({id,name,c:edit.c});K.now=id;keepKids();
-  if(id||!S.done&&!S.run){if(!id){showMe();toMap()}return kidCity(id)}$('kid').close();showMe();toMap()};
+  if(CLASS&&id){try{localStorage.setItem(tripOf(id),JSON.stringify({path:from(CLASS)}))}catch{}return location.reload()}
+  if(!CLASS&&(id||!S.done&&!S.run)){if(!id){showMe();toMap()}return kidCity(id)}$('kid').close();showMe();toMap()};
 $('kidcity').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=from(b.dataset.city);click(620);if(newKid){try{localStorage.setItem(tripOf(newKid),JSON.stringify({path:p}))}catch{}}else{setPath(p);save();toMap()}$('kid').close()};
 $('kidadd').onclick=()=>kidMake();
 // ---- Points and the board. It ranks the children who play on this device; nothing is sent anywhere. ----
@@ -758,7 +770,11 @@ function report(){
    <h3>${n.weeks}</h3><p class="note">${n.weekn}</p><div class="weeks">${weeks.map((x,i)=>`<div><b>${x[0]}</b><i style="height:${Math.max(3,x[0]/top*84)}px"${i===3?' class="on"':''}></i><span>${n.wk[i]}</span></div>`).join('')}</div><p>${n.days.replace('{n}',now[2]).replace('{r}',now[1])}</p>
    <h3>${n.review}</h3>${again.length?`<ul class="chips">${again.map(chip).join('')}</ul><p class="note">${n.reviewn}</p>`:`<p>${n.review0}</p>`}
    <h3>${n.seen}</h3>${S.done?`<ul class="sights">${STOPS.slice(0,S.done).map(s=>`<li><svg viewBox="-28 -54 56 58" aria-hidden="true">${SIGHTS[s.city][2]}</svg>${cityN(s)}</li>`).join('')}</ul>`:`<p>${n.seen0}</p>`}<p class="note">${n.note}</p>`;
+  $('invite').firstChild.textContent=INVITE[lang][0];$('invite').children[1].textContent=INVITE[lang][1];$('invite').lastChild.textContent='';
   $('report').showModal();$('report').scrollTop=0}
+// Inviting another family is only in the part for grown-ups.
+const INVITE={en:['Do you know a family who would like this?','Invite them to play','The link is copied. Paste it into a message.','Tingle: learning new words in a new way. Free English word games for kids.'],vi:['Bạn biết gia đình nào sẽ thích trò chơi này không?','Mời họ cùng chơi','Đã chép link. Bạn dán vào tin nhắn nhé.','Tingle: học từ mới theo cách mới. Trò chơi tiếng Anh miễn phí cho bé.'],ko:['이 게임을 좋아할 가족이 있나요?','함께 놀자고 초대하기','링크를 복사했어요. 메시지에 붙여 넣으세요.','Tingle: 새로운 단어를 새로운 방법으로. 아이를 위한 무료 영어 단어 게임이에요.'],ja:['このゲームを気に入りそうなご家庭はありますか？','いっしょに遊ぼうと誘う','リンクをコピーしました。メッセージに貼り付けてください。','Tingle：新しい言葉を、新しい学び方で。子ども向けの無料英単語ゲームです。']};
+$('invite').querySelector('button').onclick=async()=>{const n=INVITE[lang],url='https://tingle.digital'+(lang==='en'?'/':'/'+lang),out=$('invite').lastChild;out.textContent='';if(navigator.share)try{return await navigator.share({title:'Tingle',text:n[3],url})}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(n[3]+' '+url);out.textContent=n[2]}catch{out.textContent=url}};
 $('grown').onclick=report;$('repx').onclick=()=>$('report').close();
 setLang(lang);
 { // A ticket from an earlier day: today the plane leaves.
