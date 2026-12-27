@@ -5,9 +5,7 @@ import vm from "node:vm";
 
 const read = (file) => readFileSync(new URL(`../public/${file}`, import.meta.url), "utf8");
 const box = vm.createContext({ window: {} });
-const cards = read("cards/index.html");
-const topics = cards.slice(cards.indexOf("const TOPICS=["), cards.indexOf("];", cards.indexOf("const TOPICS=[")) + 2);
-vm.runInContext(`${read("map/words.js")};${read("map/lang.js")};${read("cards/more.js")};${topics};globalThis.out={LANDS,LANG,MORE,TOPICS}`, box);
+vm.runInContext(`${read("map/words.js")};${read("map/lang.js")};${read("cards/more.js")};${read("map/topics.js")};globalThis.out={LANDS,LANG,MORE,TOPICS}`, box);
 const { LANDS, LANG, MORE, TOPICS } = box.out;
 
 const game = {};
