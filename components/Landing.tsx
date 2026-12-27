@@ -622,7 +622,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
     <main className={s.page} lang={lang}>
       <StampDefs />
       <header className={s.header}>
-        <a href={HOME[lang]} aria-label="Tingle"><img src="/tingle-wordmark-navy.png" alt="Tingle" width={90} height={30} /></a>
+        <a href={HOME[lang]} aria-label="Tingle"><img src="/tingle-logo.png" alt="Tingle" width={85} height={30} /></a>
         <select value={lang} onChange={(e) => choose(e.target.value as Lang)} aria-label="Language">
           <option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option>
         </select>
