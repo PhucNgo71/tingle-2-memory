@@ -27,6 +27,7 @@ export default function ClassPage({ lang, cities }: { lang: Lang; cities: ClassC
     if (i > 0) setAt(i);
   }, [cities]);
   const here = cities[at], path = `/map?city=${encodeURIComponent(here.city)}&lang=${lang}`, link = `https://tingle.digital${path}`;
+  const roomPath = `${lang === "en" ? "" : `/${lang}`}/room`;
   const copy = async () => { try { await navigator.clipboard.writeText(link); setCopied(true); } catch { setCopied(false); } };
   return (
     <main className={`${w.page} ${s.page}`} lang={lang}>
@@ -38,6 +39,17 @@ export default function ClassPage({ lang, cities }: { lang: Lang; cities: ClassC
         <h1>{text.title}</h1>
         <p>{text.lead}</p>
         <nav className={w.langs} aria-label="Language">{LANGS.map(([l, name]) => <a key={l} href={CLASS_PAGE[l]} hrefLang={l} lang={l} aria-current={l === lang ? "page" : undefined}>{name}</a>)}</nav>
+      </section>
+      <section className={s.room}>
+        <div>
+          <h2>{text.room[0]}</h2>
+          <p>{text.room[1]}</p>
+          <div className={s.roomGo}>
+            <a className={w.go} href={`${roomPath}?new`}>{text.room[2]}</a>
+            <a className={s.plain} href={roomPath}>{text.room[3]}</a>
+          </div>
+        </div>
+        <ol>{text.roomHow.map(([title, line]) => <li key={title}><strong>{title}</strong><p>{line}</p></li>)}</ol>
       </section>
       <section className={s.desk}>
         <label className={s.pick}>{text.pick}

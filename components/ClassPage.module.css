@@ -1,4 +1,17 @@
 .desk, .how { padding: 34px max(20px, calc(50vw - 600px)); }
+.room { display: grid; gap: 26px; margin: 34px max(20px, calc(50vw - 600px)) 0; padding: clamp(22px, 3.4vw, 40px); border-radius: 32px; background: #ffd23e; }
+.room h2 { margin: 0; font-size: clamp(32px, 4.6vw, 46px); line-height: 1.1; }
+.room > div > p { max-width: 32em; margin: 8px 0 20px; font-size: 19px; }
+.roomGo { display: flex; flex-wrap: wrap; gap: 14px; }
+.roomGo a { text-decoration: none; color: inherit; }
+.roomGo a:first-child { background: #2b1608; box-shadow: none; color: #fff; }
+.roomGo .plain { display: inline-flex; align-items: center; background: #fff; }
+.room ol { display: grid; align-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.room li { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; counter-increment: step; }
+.room li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 15px; background: #fff; font: 600 22px Fredoka, sans-serif; }
+.room li strong { font-size: 22px; line-height: 1.2; }
+.room li p { margin: 0; }
+@media (min-width: 900px) { .room { grid-template-columns: 1.15fr 1fr; align-items: center; } }
 .pick { display: block; font: 600 26px/1.25 "Baloo 2", Fredoka, var(--font-nunito), sans-serif; }
 .pick select { display: block; width: min(100%, 420px); min-height: 60px; margin-top: 10px; padding: 0 18px; border: 0; border-radius: 20px; background: #dcf2fc; color: inherit; font: 800 20px var(--font-nunito), Nunito, sans-serif; }
 .pick select:focus-visible, .plain:focus-visible { outline: 3px solid #2b1608; outline-offset: 3px; }
@@ -29,7 +42,7 @@
 @media (min-width: 900px) { .how ol { grid-template-columns: repeat(3, 1fr); gap: 30px; } }
 /* On paper only the sheet with the code and the words is left. */
 @media print {
-  .page > header, .top, .pick, .tools, .how { display: none; }
+  .page > header, .top, .room, .pick, .tools, .how { display: none; }
   .desk { padding: 0; }
   .sheet { display: block; margin: 0; padding: 0; background: none; }
   .code svg { width: 11cm; }
@@ -40,4 +53,4 @@
   .words li { padding: 0; }
 }
 /* Fredoka has no Vietnamese letters. */
-.page:lang(vi) :is(.how, .code) strong { font-family: "Baloo 2", var(--font-nunito), sans-serif; }
+.page:lang(vi) :is(.how, .code, .room) strong { font-family: "Baloo 2", var(--font-nunito), sans-serif; }
