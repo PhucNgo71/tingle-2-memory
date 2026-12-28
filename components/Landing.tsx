@@ -706,7 +706,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
       <section className={s.printed}>
         <div className={s.printedIn}>
           <PaperCard key={motion} copy={copy} />
-          <div><h2>{copy.paperTitle}</h2><p>{copy.paperText}</p><p><b>{copy.paperSoon}</b></p><a className={s.more} href={to("/puzzle")}>{copy.paperMore}</a></div>
+          <div><h2>{copy.paperTitle}</h2><p>{copy.paperText}</p><p><b>{copy.paperSoon}</b></p><a className={s.more} href={`${to("/puzzle")}#signup`}>{copy.paperMore}</a></div>
         </div>
       </section>
 

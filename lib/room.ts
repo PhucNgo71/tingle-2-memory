@@ -27,7 +27,7 @@ export type Answer = { status: number; body?: unknown };
 const memory = !process.env.VERCEL && process.env.TINGLE_ROOMS === "memory" ? ((globalThis as { tingleRooms?: Map<string, Map<string, string>> }).tingleRooms ??= new Map()) : null;
 
 /** null: the store is not connected or does not answer. */
-async function run<T>(...cmd: string[]): Promise<T | null> {
+export async function run<T>(...cmd: string[]): Promise<T | null> {
   if (!memory) return redis<T>(cmd);
   const [op, key, ...rest] = cmd, room = memory.get(key);
   const answer = () => {
@@ -37,6 +37,8 @@ async function run<T>(...cmd: string[]): Promise<T | null> {
       case "HSETNX": { if (room?.has(rest[0])) return 0; memory.set(key, (room ?? new Map()).set(rest[0], rest[1])); return 1; }
       case "HSET": { if (!room) { memory.set(key, new Map()); } const r = memory.get(key)!; for (let i = 0; i < rest.length; i += 2) r.set(rest[i], rest[i + 1]); return 1; }
       case "HDEL": rest.forEach((f) => room?.delete(f)); return 1;
+      case "HLEN": return room?.size ?? 0;
+      case "HVALS": return room ? [...room.values()] : [];
       case "DEL": return memory.delete(key) ? 1 : 0;
       default: return 1;
     }
