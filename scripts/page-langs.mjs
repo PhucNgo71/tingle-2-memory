@@ -11,9 +11,9 @@ const META = {
     ja: ["Tingle Map：子どものための無料英単語ゲーム", "33の街を飛びまわり、20種類の小さなゲームで英単語をおぼえます。絵とはっきりした音声、パスポートのスタンプつき。無料で、広告も登録もありません。"],
   },
   cards: {
-    vi: ["Flashcard tiếng Anh cho bé: 339 thẻ từ vựng có hình và tiếng đọc | Tingle", "339 thẻ từ vựng tiếng Anh cho bé, xếp theo chủ đề. Chạm vào thẻ để nghe từ và xem nghĩa tiếng Việt. Miễn phí."],
-    ko: ["어린이 영어 단어 카드 339개: 그림과 발음 | Tingle", "주제별로 모은 어린이 영어 단어 카드 339개예요. 카드를 누르면 발음이 나오고 뜻을 볼 수 있어요. 무료예요."],
-    ja: ["子どもの英単語カード339枚：絵と音声つき | Tingle", "テーマごとに集めた子ども向けの英単語カード339枚です。カードを押すと音声が流れ、意味が見られます。無料です。"],
+    vi: ["Flashcard tiếng Anh cho bé: 1.005 thẻ từ vựng có hình và tiếng đọc | Tingle", "1.005 thẻ từ vựng tiếng Anh cho bé, xếp theo chủ đề. Chạm vào thẻ để nghe từ và xem nghĩa tiếng Việt. Miễn phí."],
+    ko: ["어린이 영어 단어 카드 1,005개: 그림과 발음 | Tingle", "주제별로 모은 어린이 영어 단어 카드 1,005개예요. 카드를 누르면 발음이 나오고 뜻을 볼 수 있어요. 무료예요."],
+    ja: ["子どもの英単語カード1005枚：絵と音声つき | Tingle", "テーマごとに集めた子ども向けの英単語カード1005枚です。カードを押すと音声が流れ、意味が見られます。無料です。"],
   },
   puzzle: {
     vi: ["Thẻ ghép hình bằng giấy có từ tiếng Anh cho bé | Tingle", "Hình trong Tingle Map làm thành tấm ghép giấy 9 mảnh cho bé. Mở hộp, ghép thử ở dạng 3D ngay trên màn hình và sưu tập đủ các hộp."],
