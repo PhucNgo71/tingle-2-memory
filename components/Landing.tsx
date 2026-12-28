@@ -336,26 +336,6 @@ const Together = ({ lang }: { lang: Lang }) => (
   <a className={s.together} href={CLASS_PAGE[lang]}><span>{["red", "blue"].map((color) => <img key={color} src={`/home/friend-${color}.webp`} alt="" width={280} height={285} />)}</span>{CLASS_CARD[lang]}</a>
 );
 
-/** The picture on each of the four doors at the bottom of the page. Decoration: the name is beside it. */
-function DoorPicture({ kind }: { kind: "map" | "cards" | "puzzle" | "class" }) {
-  const picture = (word: string) => <img key={word} src={card(word)} alt="" width={400} height={400} loading="lazy" />;
-  if (kind === "map") return <span className={`${s.door} ${s.doorMap}`}>{picture("earth")}<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M8 84Q40 20 88 34" /><g transform="translate(92 34) rotate(14)"><path d="M-22-3C-26-3-28-14-24-15L-16-7H12C22-7 27-2 27 2C27 7 20 9 10 9H-10C-18 9-21 4-22-3Z" /><path d="M-2 2L-12 19H-4L10 2Z" /></g></svg></span>;
-  if (kind === "cards") return <span className={`${s.door} ${s.doorCards}`}>{["owl", "whale", "panda"].map(picture)}</span>;
-  if (kind === "class") return <span className={`${s.door} ${s.doorClass}`}>{picture("teacher")}{["red", "blue"].map((color) => <img key={color} src={`/home/friend-${color}.webp`} alt="" width={280} height={285} loading="lazy" />)}</span>;
-  return (
-    <span className={`${s.door} ${s.doorPuzzle}`}>
-      <svg viewBox="-34 -34 468 468" aria-hidden="true">
-        {PIECES.map((d, i) => (
-          <g key={i} style={{ transform: `translate(${((i % 3) - 1) * 14 + (i === 2 ? 14 : 0)}px,${(Math.floor(i / 3) - 1) * 14 - (i === 2 ? 14 : 0)}px) rotate(${i === 2 ? 14 : 0}deg)`, transformOrigin: "333px 67px" }}>
-            <clipPath id={`door-${i}`}><path d={d} /></clipPath>
-            <image href={card("giraffe")} width="400" height="400" clipPath={`url(#door-${i})`} /><path d={d} className={s.doorCut} />
-          </g>
-        ))}
-      </svg>
-    </span>
-  );
-}
-
 function PaperCard({ copy }: { copy: Copy }) {
   const [home, setHome] = useState<number[]>([4]);
   const [table, seen] = useSeen<HTMLDivElement>(0.6);
@@ -758,13 +738,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
         </div>
         <footer className={s.footer}>
           <Sea />
-          <ul className={s.doors}>
-            <li><a href={play}><DoorPicture kind="map" />Tingle Map</a></li>
-            <li><a href={to("/cards")}><DoorPicture kind="cards" />{copy.cards}</a></li>
-            <li><a href={to("/puzzle")}><DoorPicture kind="puzzle" />{copy.paperLink}</a></li>
-            <li><a href={CLASS_PAGE[lang]}><DoorPicture kind="class" />{CLASS_CARD[lang]}</a></li>
-          </ul>
-          <p className={s.floor}><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span></p>
+          <p className={s.floor}><a className={s.inMenu} href={to("/cards")}>{copy.cards}</a><a className={s.inMenu} href={to("/puzzle")}>{copy.paperLink}</a><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span></p>
         </footer>
       </Scene>
     </main>
