@@ -93,24 +93,43 @@ function draw(){
 const player=new Audio(),packs={};let turn=0;
 const clip=b=>new Promise((ok,no)=>{player.onended=()=>ok();player.onerror=no;player.src='data:audio/mpeg;base64,'+b;player.play().catch(no)});
 const pack=u=>packs[u]??=fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete packs[u];throw e});
-// New cards use the device's English voice until recorded clips are available.
+// The new and original packs are cached separately, so an older pack stays valid.
 function stopVoice(){
  player.pause();
  if(window.speechSynthesis)speechSynthesis.cancel();
  document.querySelector('.card.on')?.classList.remove('on');
 }
-async function say(card){const me=++turn,id=card.dataset.w,[k,f]=id.split('/');stopVoice();card.classList.add('on');
- if(card.classList.contains('illustrated')){
-  const done=()=>{if(me===turn)card.classList.remove('on')};
-  try{
-   const voice=new SpeechSynthesisUtterance(card.querySelector('.word').textContent);
-   voice.lang='en-US';voice.rate=.83;voice.onend=voice.onerror=done;
-   speechSynthesis.speak(voice);
-  }catch{done()}
-  return;
+async function recordings(id){
+ const [topic,file,illustration]=id.split('/');
+ if(illustration)return [(await pack('/cards/more-voice/illustrated-'+topic+'.json'))[illustration]];
+ if(file)return [(await pack('/cards/more-voice/'+topic+'.json'))[file]];
+ const city=no[info[id][0]];
+ return (await pack('/map/voice/'+city+'.json'))[id].slice(0,2);
+}
+async function say(card){
+ const me=++turn;
+ stopVoice();
+ card.classList.add('on');
+ const done=()=>{if(me===turn)card.classList.remove('on')};
+ try{
+  for(const c of await recordings(card.dataset.w)){
+   if(me!==turn)return;
+   if(!c)throw Error('Missing clip');
+   await clip(c);
+  }
+ }catch{
+  // An unavailable file or blocked audio should not leave a new card silent.
+  if(me===turn && card.classList.contains('illustrated') && window.speechSynthesis){
+   try{
+    const voice=new SpeechSynthesisUtterance(card.querySelector('.word').textContent);
+    voice.lang='en-US';voice.rate=.86;voice.onend=voice.onerror=done;
+    speechSynthesis.speak(voice);
+    return;
+   }catch{}
+  }
  }
- try{const clips=f?[(await pack(`/cards/more-voice/${k}.json`))[f]]:(await pack(`/map/voice/${no[info[id][0]]}.json`))[id].slice(0,2);for(const c of clips){if(me!==turn)return;await clip(c)}}catch{}
- if(me===turn)card.classList.remove('on')}
+ done();
+}
 $('all').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const open=c.ariaExpanded!=='true';c.ariaExpanded=open;c.children[0].ariaHidden=open;c.children[1].ariaHidden=!open;if(open)say(c);else{turn++;stopVoice()}};
 $('lang').onchange=e=>{turn++;stopVoice();lang=e.target.value;try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));const y=scrollY;draw();scrollTo({top:y,behavior:'instant'})};
 const spy=()=>{const all=[...document.querySelectorAll('.topic')],i=Math.max(0,all.findLastIndex(x=>x.getBoundingClientRect().top<180));[...$('nav').children].forEach((a,j)=>{if(j===i&&!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');const b=$('nav');b.scrollTo({left:a.offsetLeft-b.offsetLeft-20,behavior:'smooth'})}else if(j!==i)a.removeAttribute('aria-current')})};
