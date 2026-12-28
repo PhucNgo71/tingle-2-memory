@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CITIES, COPY, CREATURES, HOME, SCREENS, WORDS, type Copy, type Creature, type Lang } from "./landingData";
-import { HUB, HUB_LINK, topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
+import { topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
 import { CLASS_LINK, CLASS_PAGE } from "./classText";
 import { CONTACT, PRIVACY, PRIVACY_TEXT } from "./privacyText";
 import s from "./Landing.module.css";
@@ -330,6 +330,26 @@ const mixed = (): typeof TABLE => {
   do { for (let i = 8; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [at[i], at[j]] = [at[j], at[i]]; } } while (at.some((to, i) => to === i));
   return at.map((to, i) => [TABLE[to][0] + ((to % 3) - (i % 3)) * PW + askew(10), TABLE[to][1] + (Math.floor(to / 3) - Math.floor(i / 3)) * PH + askew(12), askew(26)]);
 };
+
+/** The picture on each of the four doors at the bottom of the page. Decoration: the name is beside it. */
+function DoorPicture({ kind }: { kind: "map" | "cards" | "puzzle" | "class" }) {
+  const picture = (word: string) => <img key={word} src={card(word)} alt="" width={400} height={400} loading="lazy" />;
+  if (kind === "map") return <span className={`${s.door} ${s.doorMap}`}>{picture("earth")}<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M8 84Q40 20 88 34" /><g transform="translate(92 34) rotate(14)"><path d="M-22-3C-26-3-28-14-24-15L-16-7H12C22-7 27-2 27 2C27 7 20 9 10 9H-10C-18 9-21 4-22-3Z" /><path d="M-2 2L-12 19H-4L10 2Z" /></g></svg></span>;
+  if (kind === "cards") return <span className={`${s.door} ${s.doorCards}`}>{["owl", "whale", "panda"].map(picture)}</span>;
+  if (kind === "class") return <span className={`${s.door} ${s.doorClass}`}>{picture("teacher")}</span>;
+  return (
+    <span className={`${s.door} ${s.doorPuzzle}`}>
+      <svg viewBox="-34 -34 468 468" aria-hidden="true">
+        {PIECES.map((d, i) => (
+          <g key={i} style={{ transform: `translate(${((i % 3) - 1) * 14 + (i === 2 ? 14 : 0)}px,${(Math.floor(i / 3) - 1) * 14 - (i === 2 ? 14 : 0)}px) rotate(${i === 2 ? 14 : 0}deg)`, transformOrigin: "333px 67px" }}>
+            <clipPath id={`door-${i}`}><path d={d} /></clipPath>
+            <image href={card("giraffe")} width="400" height="400" clipPath={`url(#door-${i})`} /><path d={d} className={s.doorCut} />
+          </g>
+        ))}
+      </svg>
+    </span>
+  );
+}
 
 function PaperCard({ copy }: { copy: Copy }) {
   const [home, setHome] = useState<number[]>([4]);
@@ -721,13 +741,19 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
       </section>
 
       <Scene className={s.end}>
-        <Sea />
         <div className={s.endIn}>
           <Friend />
           <div><h2>{copy.endTitle}</h2><p>{copy.endText}</p><a className={s.go} href={play}>{copy.play}</a></div>
         </div>
         <footer className={s.footer}>
-          <a href={play}>Tingle Map</a><a href={to("/cards")}>{copy.cards}</a><a href={HUB[lang]}>{HUB_LINK[lang]}</a><a href={to("/puzzle")}>{copy.paperLink}</a><a href={CLASS_PAGE[lang]}>{CLASS_LINK[lang]}</a><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span>
+          <Sea />
+          <ul className={s.doors}>
+            <li><a href={play}><DoorPicture kind="map" />Tingle Map</a></li>
+            <li><a href={to("/cards")}><DoorPicture kind="cards" />{copy.cards}</a></li>
+            <li><a href={to("/puzzle")}><DoorPicture kind="puzzle" />{copy.paperLink}</a></li>
+            <li><a href={CLASS_PAGE[lang]}><DoorPicture kind="class" />{CLASS_LINK[lang]}</a></li>
+          </ul>
+          <p className={s.floor}><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span></p>
         </footer>
       </Scene>
     </main>
