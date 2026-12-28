@@ -6,8 +6,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/cards/page.css">
 <style>
-html{scroll-padding-top:122px}
-nav{position:sticky;top:56px;z-index:2;background:#dcf2fc}nav .in{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}nav a{flex:none;background:#fff;border-radius:99px;min-height:44px;padding:0 16px;display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:800;font-size:15px}nav a::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}nav a[aria-current]{background:var(--ink);color:#fff}
+html{scroll-padding-top:128px}
+/* The bar names the topic on the screen. Its button drops down every topic, by group: all at once on a wide screen, one group at a time on a phone. */
+#bar{position:sticky;top:56px;z-index:2;background:#dcf2fc}#bar .in{position:relative;padding:9px 0}
+#pickt{display:flex;align-items:center;gap:10px;width:min(100%,400px);min-height:50px;background:#fff;border-radius:18px;padding:0 18px;font:600 19px/1.2 var(--disp);text-align:left;box-shadow:0 4px 0 #8cc6e2}#pickt small{font:800 14px Nunito,sans-serif;color:#4a6472;margin-left:auto;white-space:nowrap}
+#pickt::after,#dir summary::after{content:"";width:10px;height:10px;flex:none;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg);margin:-5px 3px 0 4px;transition:transform .2s}#pickt[aria-expanded=true]::after,#dir [open] summary::after{transform:rotate(-135deg);margin-top:5px}
+#dir{position:absolute;left:0;right:0;top:calc(100% - 2px);background:#fff;border-radius:24px;box-shadow:0 6px 0 #8cc6e2,0 24px 60px #0f4f7355;padding:6px 22px;overflow-y:auto;overscroll-behavior:contain}
+#dir details+details{border-top:2px solid #e6f4fb}#dir summary{display:flex;align-items:center;gap:12px;font:600 18px/1.2 var(--disp);list-style:none;cursor:pointer;min-height:58px}#dir summary::-webkit-details-marker{display:none}#dir summary:focus-visible{outline:3px solid var(--ink);outline-offset:-2px;border-radius:12px}#dir summary img{width:42px;height:42px;border-radius:12px;flex:none}
+#dir summary i{font:800 14px Nunito,sans-serif;margin-left:auto;background:#dcf2fc;border-radius:99px;padding:3px 11px}
+#dir nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 16px}#dir a{background:#e9f6fc;border-radius:99px;min-height:44px;padding:0 15px;display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:800;font-size:15px;transition:background .15s}#dir a:hover{background:var(--sunny)}#dir a::before,#now::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}#dir a[aria-current]{background:var(--ink);color:#fff}#now{display:flex;align-items:center;gap:10px}
+@media(min-width:820px){#dir details{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start;padding:8px 0}#dir details::details-content{display:contents}#dir summary{pointer-events:none;min-height:42px}#dir summary i,#dir summary::after{display:none}#dir nav{padding:0;gap:7px}#dir a{min-height:38px;padding:0 13px}}
+@media(max-width:560px){#dir{padding:4px 14px}#pickt{width:100%}}
 .topic{padding:14px 0 26px}.topic>h2{font-size:30px;line-height:1.1;margin:6px 0 2px}
 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:12px 0 6px}
 @media(max-width:900px){.row{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.row{grid-template-columns:repeat(2,1fr);gap:13px}.card{aspect-ratio:4/5}}
@@ -38,7 +47,7 @@ nav{position:sticky;top:56px;z-index:2;background:#dcf2fc}nav .in{display:flex;g
 </style></head><body>
 <header><div class="in"><a href="/" aria-label="Tingle"><img src="/tingle-logo.png" alt="Tingle" width="79" height="28"></a><select id="lang" aria-label="Help language"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option></select><a class="go" id="play" href="/map"></a></div></header>
 <div id="top"><div class="in"><h1 id="h">영어 단어 카드</h1><p id="p">그림과 소리가 있는 영어 단어 1,005개를 주제별로 모았어요. 카드를 누르면 소리가 나고 뒤집혀요.</p></div></div>
-<nav><div class="in" id="nav"></div></nav>
+<div id="bar"><div class="in"><button id="pickt" aria-expanded="false" aria-controls="dir"><span id="now"></span><small></small></button><div id="dir" hidden></div></div></div>
 <main class="in" id="all"></main>
 <footer><div class="in"><a id="home" href="/">Tingle</a><a id="map" href="/map">Tingle Map</a><a id="paper" href="/puzzle"></a><a id="priv" href="/privacy">Privacy</a><span>© 2026 Tingle</span></div></footer>
 <script src="/map/words.js"></script><script src="/cards/more.js"></script><script src="/map/topics.js"></script><script src="/map/lang.js"></script>
@@ -66,6 +75,20 @@ for(const {id,en,vi,ko,ja,color,words} of (typeof ILLUSTRATIONS==='undefined'?[]
  if(!topics.some(t=>t[0]===id))topics.push([id,color,{en,vi,ko,ja},'']);
  extras.set(id,words);
 }
+// The topics in groups that a parent would look under. A topic that is in no group yet goes to the last one by itself.
+const GROUPS=[
+ ['cat',{en:'Animals and nature',vi:'Con vật và thiên nhiên',ko:'동물과 자연',ja:'どうぶつと しぜん'},'animals young birds bugs sea dinosaurs nature flowers garden weather space'],
+ ['sushi',{en:'Food',vi:'Ăn uống',ko:'음식',ja:'たべもの'},'food fruits vegetables snacks mealtime dining kitchen'],
+ ['singer',{en:'People and clothes',vi:'Con người và quần áo',ko:'사람과 옷',ja:'ひとと ふく'},'people family careers body feelings health clothes accessories'],
+ ['chair',{en:'At home',vi:'Ở nhà',ko:'집',ja:'いえ'},'athome things furniture appliances bathitems chores tools'],
+ ['book',{en:'Learning',vi:'Học tập',ko:'배움',ja:'まなび'},'classroom schooltools numbers colors shapes days months positions describe opposites'],
+ ['dancer',{en:'Play and move',vi:'Vui chơi và vận động',ko:'놀이와 움직임',ja:'あそびと うごき'},'toys sports instruments art party fun actions movement'],
+ ['beach',{en:'Out and about',vi:'Đi chơi xa',ko:'나들이',ja:'おでかけ'},'places street transport travel camping seaside']
+].map(([w,name,ids])=>[w,name,ids.split(' ').map(k=>topics.find(t=>t[0]===k)).filter(Boolean)]);
+{const rest=topics.filter(t=>!GROUPS.some(g=>g[2].includes(t)));if(rest.length)GROUPS.push(['camera',{en:'More topics',vi:'Chủ đề khác',ko:'다른 주제',ja:'ほかの テーマ'},rest])}
+topics.splice(0,topics.length,...GROUPS.flatMap(g=>g[2]));
+const DIR={en:n=>`${n} topics`,vi:n=>`${n} chủ đề`,ko:n=>`주제 ${n}개`,ja:n=>`${n}テーマ`};
+const wide=matchMedia('(min-width:820px)');
 const artLabels={en:'AI-generated illustration',vi:'Tranh do AI tạo',ko:'AI로 만든 그림',ja:'AIで作成したイラスト'};
 function tripTag(w,lang){
  const g=w.scene;if(!g)return '';
@@ -75,10 +98,11 @@ function tripTag(w,lang){
  const label=place===country?place:place+' · '+country;
  return '<small class="trip" title="'+hint+' — '+g.country[lang]+'" aria-label="'+hint+' — '+place+', '+g.country[lang]+'"><svg viewBox="0 0 16 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0a8 8 0 0 0-8 8q0 4 8 12 8-8 8-12A8 8 0 0 0 8 0Zm0 4.6a3.3 3.3 0 1 0 .01 6.6A3.3 3.3 0 1 0 8 4.6Z"/></svg><span>'+label+'</span></small>'
 }
+let at=-1;
 function draw(){
  const L=LANG[lang],u=UI[lang],q=lang==='en'?'':'/'+lang,mine=Object.keys(got).length;document.documentElement.lang=lang;$('lang').value=lang;
  $('h').textContent=u[0];$('p').textContent=u[1]+(mine?' '+u[3]:'');$('play').textContent=u[2];$('play').href=$('map').href=q+'/map';$('home').href=q||'/';$('priv').href=q+'/privacy';$('priv').textContent={en:'Privacy',vi:'Quyền riêng tư',ko:'개인정보',ja:'プライバシー'}[lang];$('paper').href=q+'/puzzle';$('paper').textContent=u[4];
- $('nav').innerHTML=topics.map(([k,c,name])=>`<a href="#${k}" style="--c:${c}">${name[lang]}</a>`).join('');
+ $('dir').innerHTML=GROUPS.map(([w,name,list])=>`<details${wide.matches?' open':''}><summary${wide.matches?' tabindex="-1"':''}><img src="/archive-images/v1/cards/${w}.webp" alt="" width="400" height="400">${name[lang]}<i>${list.length}</i></summary><nav aria-label="${name[lang]}">${list.map(([k,c,n])=>`<a href="#${k}" style="--c:${c}">${n[lang]}</a>`).join('')}</nav></details>`).join('');$('pickt').lastChild.textContent=DIR[lang](topics.length);at=-1;
  const label=word=>{
   const size=word.length>=17?8:word.length>=14?9:word.length>=12?10:word.length>=10?12:14;
   return '<span style="--size:'+size+'cqw">'+word+'</span>';
@@ -131,8 +155,20 @@ async function say(card){
  done();
 }
 $('all').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const open=c.ariaExpanded!=='true';c.ariaExpanded=open;c.children[0].ariaHidden=open;c.children[1].ariaHidden=!open;if(open)say(c);else{turn++;stopVoice()}};
-$('lang').onchange=e=>{turn++;stopVoice();lang=e.target.value;try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));const y=scrollY;draw();scrollTo({top:y,behavior:'instant'})};
-const spy=()=>{const all=[...document.querySelectorAll('.topic')],i=Math.max(0,all.findLastIndex(x=>x.getBoundingClientRect().top<180));[...$('nav').children].forEach((a,j)=>{if(j===i&&!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');const b=$('nav');b.scrollTo({left:a.offsetLeft-b.offsetLeft-20,behavior:'smooth'})}else if(j!==i)a.removeAttribute('aria-current')})};
+$('lang').onchange=e=>{drop(false);turn++;stopVoice();lang=e.target.value;try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));const y=scrollY;draw();scrollTo({top:y,behavior:'instant'})};
+const spy=()=>{const i=Math.max(0,[...document.querySelectorAll('.topic')].findLastIndex(x=>x.getBoundingClientRect().top<180));if(i===at)return;at=i;const[,c,name]=topics[i];$('now').textContent=name[lang];$('now').style.setProperty('--c',c);
+ [...$('dir').querySelectorAll('a')].forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+// The list drops down over the cards, and closes with a choice, a tap beside it or Escape.
+const drop=on=>{const d=$('dir');d.hidden=!on;$('pickt').ariaExpanded=on;if(!on)return;const now=d.querySelector('[aria-current]');if(!wide.matches)for(const g of d.children)g.open=g.contains(now);
+ // The bar goes up under the header first, so that the list has the whole screen below it.
+ const top=$('top').offsetTop+$('top').offsetHeight-56;d.style.maxHeight=Math.max(200,innerHeight-56-$('bar').offsetHeight-14)+'px';if(scrollY<top)scrollTo({top});
+ if(now)d.scrollTop=now.closest('details').offsetTop-8};
+$('pickt').onclick=()=>drop($('dir').hidden);
+$('dir').onclick=e=>{const s=e.target.closest('summary');if(e.target.closest('a'))drop(false);else if(s&&!wide.matches)for(const g of $('dir').children)if(g!==s.parentNode)g.open=false};
+document.addEventListener('click',e=>{if(!$('dir').hidden&&!$('bar').firstChild.contains(e.target))drop(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dir').hidden){drop(false);$('pickt').focus()}});
+addEventListener('resize',()=>{if(!$('dir').hidden)drop(true)});
+wide.onchange=()=>{drop(false);draw()};
 addEventListener('scroll',spy,{passive:true});draw();
 }
 </script></body></html>
