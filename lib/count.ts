@@ -4,8 +4,9 @@ export type Kind = keyof typeof KEYS;
 export const isKind = (text: string): text is Kind => Object.hasOwn(KEYS, text);
 
 export async function redis<T>(command: string[]): Promise<T | null> {
-  const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
+  // The store "tingle-rooms" is connected with the prefix TINGLE_ROOMS_.
+  const url = process.env.TINGLE_ROOMS_KV_REST_API_URL ?? process.env.KV_REST_API_URL;
+  const token = process.env.TINGLE_ROOMS_KV_REST_API_TOKEN ?? process.env.KV_REST_API_TOKEN;
   if (!url || !token) return null;
   try {
     const answer = await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify(command), cache: "no-store", signal: AbortSignal.timeout(4000) });
