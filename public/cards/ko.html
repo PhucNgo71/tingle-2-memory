@@ -111,7 +111,7 @@ function draw(){
  const illustrated=(k,w)=>card(k+'/ai/'+w.id,'ai/'+w.id,w.en,lang==='en'?'':w[lang],
   '<em lang="en">'+w.example+'</em>'+(lang==='vi'?'<em>'+w.example_vi+'</em>':'')+tripTag(w,lang),true);
  $('all').innerHTML=topics.map(([k,,name,words])=>`<section class="topic" id="${k}"><h2>${name[lang]}</h2><div class="row">${words.split(' ').filter(Boolean).map(w=>card(w,w,w,L&&L.word[w][0],`<em>${info[w][1]}</em>${L?`<em>${L.word[w][1].replace(/[[\]]/g,'')}</em>`:''}`)).join('')+(MORE[k]||[]).map(([f,w,...m])=>card(k+'/'+f,f,w,L&&m[['vi','ko','ja'].indexOf(lang)])).join('')+(extras.get(k)||[]).map(w=>illustrated(k,w)).join('')}</div></section>`).join('');
- spy();if(at<0&&was>=0){at=was;$('dir').querySelectorAll('a')[at].setAttribute('aria-current','true')}}
+ spy();if(at<0&&was>=0)mark(was)}
 // Recorded voice: one file for each city, with the word and then its sentence.
 const player=new Audio(),packs={};let turn=0;
 const clip=b=>new Promise((ok,no)=>{player.onended=()=>ok();player.onerror=no;player.src='data:audio/mpeg;base64,'+b;player.play().catch(no)});
@@ -156,9 +156,12 @@ async function say(card){
 $('all').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const open=c.ariaExpanded!=='true';c.ariaExpanded=open;c.children[0].ariaHidden=open;c.children[1].ariaHidden=!open;if(open)say(c);else{turn++;stopVoice()}};
 $('lang').onchange=e=>{turn++;stopVoice();lang=e.target.value;try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));const y=scrollY;draw();scrollTo({top:y,behavior:'instant'})};
 // The bar names the topic on the screen, and leads back to the list, where the last topic stays marked.
-const spy=()=>{const all=[...document.querySelectorAll('.topic')],i=all.findLastIndex(x=>x.getBoundingClientRect().top<180);if(i===at||i<0&&at>=0)return;at=i;const[,c,name]=topics[Math.max(0,i)];$('now').textContent=name[lang];$('now').style.setProperty('--c',c);
+const mark=i=>{at=i;const[,c,name]=topics[Math.max(0,i)];$('now').textContent=name[lang];$('now').style.setProperty('--c',c);
  [...$('dir').querySelectorAll('a')].forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
-$('every').onclick=()=>{if(!wide.matches)for(const d of $('dir').querySelectorAll('details'))d.open=!!d.querySelector('[aria-current]');$('dir').scrollIntoView()};
+let from=null; // The topic that somebody left with the button, while the page is still on its way up.
+const spy=()=>{const i=[...document.querySelectorAll('.topic')].findLastIndex(x=>x.getBoundingClientRect().top<180);if(i<0&&from!==null){mark(from);from=null}else if(i!==at&&(i>=0||at<0))mark(i)};
+$('every').onclick=()=>{from=at;if(!wide.matches)for(const d of $('dir').querySelectorAll('details'))d.open=!!d.querySelector('[aria-current]');$('dir').scrollIntoView()};
+$('dir').addEventListener('click',()=>{from=null});
 wide.onchange=()=>draw();
 addEventListener('scroll',spy,{passive:true});draw();
 }
