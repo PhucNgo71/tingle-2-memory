@@ -20,7 +20,7 @@ const SPELL = ["jigsaw", "bubbles", "fish"], PICK = ["find", "shadow", "peek", "
 type Meta = { w: string[]; lv: number; g: [string, string]; t: string };
 type Round = { n: number; s: "wait" | "go" | "end"; at: number };
 export type Player = { id: string; n: string; c: string[]; d: number; ms: number };
-export type RoomState = { code: string; words: string[]; lv: number; games: string[]; round: number; state: Round["s"]; startsIn: number; total: number; players: Player[] };
+export type RoomState = { code: string; words: string[]; lv: number; games: string[]; round: number; state: Round["s"]; startsIn: number; total: number; t: number; players: Player[] };
 export type Answer = { status: number; body?: unknown };
 
 // Only for trying the rooms on a computer without a store. It never runs on the live site.
@@ -79,7 +79,8 @@ export async function openRoom(input: { words?: unknown; lv?: unknown }): Promis
 }
 
 export async function lookAt(code: string): Promise<RoomState | null | undefined> {
-  const flat = await run<string[] | Record<string, string>>("HGETALL", keyOf(code));
+  // The time the store was asked. A device ignores an answer that is older than the one it already has.
+  const asked = Date.now(), flat = await run<string[] | Record<string, string>>("HGETALL", keyOf(code));
   if (flat === null) return undefined;
   const all = Array.isArray(flat) ? Object.fromEntries(Array.from({ length: flat.length / 2 }, (_, i) => [flat[2 * i], flat[2 * i + 1]])) : flat;
   const m = read<Meta>(all.m), r = read<Round>(all.r);
@@ -88,7 +89,7 @@ export async function lookAt(code: string): Promise<RoomState | null | undefined
     const id = f.slice(2), p = read<{ n: string; c: string[]; j: number }>(all[f]), d = read<[number, number, number]>(all[`d:${id}`]);
     return { id, n: p?.n ?? "", c: p?.c ?? ["", "", ""], d: d?.[0] === r.n ? d[1] : 0, ms: d?.[0] === r.n ? d[2] : 0 };
   });
-  return { code, words: m.w, lv: m.lv, games: m.g, round: r.n, state: r.s, startsIn: r.s === "go" ? Math.max(0, r.at - Date.now()) : 0, total: m.w.length * 2, players };
+  return { code, words: m.w, lv: m.lv, games: m.g, round: r.n, state: r.s, startsIn: r.s === "go" ? Math.max(0, r.at - Date.now()) : 0, total: m.w.length * 2, t: asked, players };
 }
 
 type Move = { a?: unknown; key?: unknown; name?: unknown; c?: unknown; round?: unknown; done?: unknown; id?: unknown; words?: unknown; lv?: unknown };

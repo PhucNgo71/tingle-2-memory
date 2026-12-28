@@ -141,7 +141,7 @@ function lobby(){
       loadQr().then(()=>{const q=qrcode(0,'M');q.addData(link);q.make();const n=q.getModuleCount();let path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))path+=`M${x} ${y}h1v1h-1z`;k.querySelector('.qr').innerHTML=`<svg viewBox="-2 -2 ${n+4} ${n+4}" role="img" aria-label="${link}" shape-rendering="crispEdges"><path d="${path}"/></svg>`}).catch(()=>{});
       d.append(k,c);const go=btn('yes',t('start'),async()=>{go.disabled=true;const[s,a]=await send({a:'go'});if(s===200)take(a);else go.disabled=false});go.id='rgo';
       const row=el('div','rowb');row.append(go,btn('pill',t('other'),()=>{clearTimeout(timer);picked=[...now.words];pick()}),btn('pill',t('shut'),shut));add(d,setOf(),row);
-    }else{const h=el('h2'),p=el('p'),c=el('div','crowd','<h3 role="status"></h3><ul></ul>');h.textContent=t('hi',{k:now.players.find(x=>x.id===me)?.n||''});p.textContent=t('wait');c.style.width='min(100%,860px)';add(h,p,c)}
+    }else{T.wear(mem.c||['','','']);const h=el('h2'),p=el('p'),c=el('div','crowd','<h3 role="status"></h3><ul></ul>');h.textContent=t('hi',{k:now.players.find(x=>x.id===me)?.n||''});p.textContent=t('wait');c.style.width='min(100%,860px)';add(h,p,c)}
   }
   const n=now.players.length;main.querySelector('h3').textContent=n?t('here',{n}):t('nobody');main.querySelector('.crowd').classList.toggle('many',n>15);people(main.querySelector('ul'),teach);if(teach)$('rgo').disabled=!n;
 }
@@ -189,7 +189,8 @@ function over(){clearTimeout(timer);T.leave();now=null;lane.hidden=true;delete m
 
 // ---- What the room says ----
 function take(a){
-  if(!a?.players)return;const before=now;now=a;if(a.me)me=a.me;lost.hidden=true;
+  if(!a?.players||now&&a.code===now.code&&a.t<now.t)return; // The host may still hand out an answer from a second ago.
+  const before=now;now=a;if(a.me)me=a.me;lost.hidden=true;
   const sig=JSON.stringify([a.round,a.state,a.players.map(p=>[p.id,p.d])]);if(sig!==seen){seen=sig;calmSince=Date.now()}
   if(screen==='pick'||screen==='sure')return;
   if(teach){
