@@ -25,7 +25,7 @@ export default async function Numbers() {
         <p>Số người muốn có mỗi hình bằng giấy:</p>
         <ul className={s.wishes}>{wish.pictures.map(([word, n]) => <li key={word}><img src={`/archive-images/v1/cards/${word}.webp`} alt="" width={44} height={44} /><b>{word}</b><span>{show(n)} / {PUZZLES}</span></li>)}</ul>
       </section>}
-      <p className={s.note}>Mỗi thiết bị tính là một người chơi, một lần duy nhất. Nhiều bé chung một máy vẫn là một. Trang không lưu tên, địa điểm hay thời gian của ai.</p>
+      <p className={s.note}>Mỗi thiết bị tính là một người chơi, một lần duy nhất. Nhiều bé chung một máy vẫn là một. Bộ đếm không lưu tên, địa điểm hay thời gian của ai.</p>
     </main>
   );
 }
