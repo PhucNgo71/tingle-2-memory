@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CITIES, COPY, CREATURES, HOME, SCREENS, WORDS, type Copy, type Creature, type Lang } from "./landingData";
 import { topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
-import { CLASS_LINK, CLASS_PAGE } from "./classText";
+import { CLASS_CARD, CLASS_LINK, CLASS_PAGE } from "./classText";
 import { CONTACT, PRIVACY, PRIVACY_TEXT } from "./privacyText";
 import s from "./Landing.module.css";
 
@@ -331,12 +331,17 @@ const mixed = (): typeof TABLE => {
   return at.map((to, i) => [TABLE[to][0] + ((to % 3) - (i % 3)) * PW + askew(10), TABLE[to][1] + (Math.floor(to / 3) - Math.floor(i / 3)) * PH + askew(12), askew(26)]);
 };
 
+/** The way to the room where a class or a family plays the same words. In the top bar, and under it on a phone. */
+const Together = ({ lang }: { lang: Lang }) => (
+  <a className={s.together} href={CLASS_PAGE[lang]}><span>{["red", "blue"].map((color) => <img key={color} src={`/home/friend-${color}.webp`} alt="" width={280} height={285} />)}</span>{CLASS_CARD[lang]}</a>
+);
+
 /** The picture on each of the four doors at the bottom of the page. Decoration: the name is beside it. */
 function DoorPicture({ kind }: { kind: "map" | "cards" | "puzzle" | "class" }) {
   const picture = (word: string) => <img key={word} src={card(word)} alt="" width={400} height={400} loading="lazy" />;
   if (kind === "map") return <span className={`${s.door} ${s.doorMap}`}>{picture("earth")}<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M8 84Q40 20 88 34" /><g transform="translate(92 34) rotate(14)"><path d="M-22-3C-26-3-28-14-24-15L-16-7H12C22-7 27-2 27 2C27 7 20 9 10 9H-10C-18 9-21 4-22-3Z" /><path d="M-2 2L-12 19H-4L10 2Z" /></g></svg></span>;
   if (kind === "cards") return <span className={`${s.door} ${s.doorCards}`}>{["owl", "whale", "panda"].map(picture)}</span>;
-  if (kind === "class") return <span className={`${s.door} ${s.doorClass}`}>{picture("teacher")}</span>;
+  if (kind === "class") return <span className={`${s.door} ${s.doorClass}`}>{picture("teacher")}{["red", "blue"].map((color) => <img key={color} src={`/home/friend-${color}.webp`} alt="" width={280} height={285} loading="lazy" />)}</span>;
   return (
     <span className={`${s.door} ${s.doorPuzzle}`}>
       <svg viewBox="-34 -34 468 468" aria-hidden="true">
@@ -659,11 +664,17 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
       <StampDefs />
       <header className={s.header}>
         <a href={HOME[lang]} aria-label="Tingle"><img src="/tingle-logo.png" alt="Tingle" width={85} height={30} /></a>
+        <nav className={s.menu} aria-label="Tingle">
+          <a href={to("/cards")}><img src={card("panda")} alt="" width={400} height={400} />{copy.cards}</a>
+          <a href={to("/puzzle")}><img src={card("giraffe")} alt="" width={400} height={400} />{copy.paperLink}</a>
+          <Together lang={lang} />
+        </nav>
         <select value={lang} onChange={(e) => choose(e.target.value as Lang)} aria-label="Language">
           <option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option>
         </select>
         <a className={s.playSmall} href={play}>{copy.playShort}</a>
       </header>
+      <div className={s.band}><Together lang={lang} /></div>
 
       <Scene className={s.hero}>
         <Sky lang={lang} />
@@ -751,7 +762,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
             <li><a href={play}><DoorPicture kind="map" />Tingle Map</a></li>
             <li><a href={to("/cards")}><DoorPicture kind="cards" />{copy.cards}</a></li>
             <li><a href={to("/puzzle")}><DoorPicture kind="puzzle" />{copy.paperLink}</a></li>
-            <li><a href={CLASS_PAGE[lang]}><DoorPicture kind="class" />{CLASS_LINK[lang]}</a></li>
+            <li><a href={CLASS_PAGE[lang]}><DoorPicture kind="class" />{CLASS_CARD[lang]}</a></li>
           </ul>
           <p className={s.floor}><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span></p>
         </footer>
