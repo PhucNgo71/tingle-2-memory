@@ -4,6 +4,8 @@ export const CLASS_PAGE: Record<Lang, string> = { en: "/class", vi: "/vi/class",
 
 /** Shared by the class page and by the links that lead to it. */
 export const CLASS_LINK: Record<Lang, string> = { en: "For teachers", vi: "Cho giáo viên", ko: "선생님께", ja: "先生方へ" };
+/** The button in the top bar of the home page, which speaks to the whole class. */
+export const CLASS_CARD: Record<Lang, string> = { en: "Let’s play and learn together", vi: "Cùng chơi, cùng học nhé!", ko: "함께 놀며 배워요!", ja: "いっしょに あそんで まなぼう!" };
 
 type Text = {
   seo: string; about: string; title: string; lead: string; pick: string; scan: string; words: string; open: string; print: string; copy: string; copied: string;

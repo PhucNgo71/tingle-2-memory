@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CITIES, COPY, CREATURES, HOME, SCREENS, WORDS, type Copy, type Creature, type Lang } from "./landingData";
-import { HUB, HUB_LINK, topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
-import { CLASS_LINK, CLASS_PAGE } from "./classText";
+import { topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
+import { CLASS_CARD, CLASS_LINK, CLASS_PAGE } from "./classText";
 import { CONTACT, PRIVACY, PRIVACY_TEXT } from "./privacyText";
 import s from "./Landing.module.css";
 
@@ -331,6 +331,11 @@ const mixed = (): typeof TABLE => {
   return at.map((to, i) => [TABLE[to][0] + ((to % 3) - (i % 3)) * PW + askew(10), TABLE[to][1] + (Math.floor(to / 3) - Math.floor(i / 3)) * PH + askew(12), askew(26)]);
 };
 
+/** The way to the room where a class or a family plays the same words. In the top bar, and under it on a phone. */
+const Together = ({ lang }: { lang: Lang }) => (
+  <a className={s.together} href={CLASS_PAGE[lang]}><span>{["red", "blue"].map((color) => <img key={color} src={`/home/friend-${color}.webp`} alt="" width={280} height={285} />)}</span>{CLASS_CARD[lang]}</a>
+);
+
 function PaperCard({ copy }: { copy: Copy }) {
   const [home, setHome] = useState<number[]>([4]);
   const [table, seen] = useSeen<HTMLDivElement>(0.6);
@@ -639,11 +644,17 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
       <StampDefs />
       <header className={s.header}>
         <a href={HOME[lang]} aria-label="Tingle"><img src="/tingle-logo.png" alt="Tingle" width={85} height={30} /></a>
+        <nav className={s.menu} aria-label="Tingle">
+          <a href={to("/cards")}><img src={card("panda")} alt="" width={400} height={400} />{copy.cards}</a>
+          <a href={to("/puzzle")}><img src={card("giraffe")} alt="" width={400} height={400} />{copy.paperLink}</a>
+          <Together lang={lang} />
+        </nav>
         <select value={lang} onChange={(e) => choose(e.target.value as Lang)} aria-label="Language">
           <option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option>
         </select>
         <a className={s.playSmall} href={play}>{copy.playShort}</a>
       </header>
+      <div className={s.band}><Together lang={lang} /></div>
 
       <Scene className={s.hero}>
         <Sky lang={lang} />
@@ -721,13 +732,13 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
       </section>
 
       <Scene className={s.end}>
-        <Sea />
         <div className={s.endIn}>
           <Friend />
           <div><h2>{copy.endTitle}</h2><p>{copy.endText}</p><a className={s.go} href={play}>{copy.play}</a></div>
         </div>
         <footer className={s.footer}>
-          <a href={play}>Tingle Map</a><a href={to("/cards")}>{copy.cards}</a><a href={HUB[lang]}>{HUB_LINK[lang]}</a><a href={to("/puzzle")}>{copy.paperLink}</a><a href={CLASS_PAGE[lang]}>{CLASS_LINK[lang]}</a><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span>
+          <Sea />
+          <p className={s.floor}><a className={s.inMenu} href={to("/cards")}>{copy.cards}</a><a className={s.inMenu} href={to("/puzzle")}>{copy.paperLink}</a><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span></p>
         </footer>
       </Scene>
     </main>
