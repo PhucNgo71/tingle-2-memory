@@ -54,22 +54,22 @@ dl{margin:16px 0 50px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 
 {
 // The first pictures on offer, the same as PICTURES in lib/wish.ts. A short list, so that the wishes add up. Each needs a large original (1900 pixels) before it can be printed.
 const PICK=['dumpling','pho','sushi','kimbap','panda','turtle','whale','cat','elephant','penguin'];
-const $=i=>document.getElementById(i),G=500; // How many of one picture have to be asked for before it is made.
+const $=i=>document.getElementById(i),G=500; // How many people have to choose a picture before it is made.
 const UI={
 en:['Paper puzzles','The pictures of the game, made into nine-piece puzzles that children can hold. Under each picture is its name in English, Vietnamese, Japanese and Korean.','Enjoy the game free now','Mix the pieces','Put it together','How a picture becomes a puzzle','Your collection','Put a puzzle together and its box is yours. Collect all {n}. The first ten pictures are the ones we are preparing on paper.','About the puzzle',
- [['You choose','Pick one or more pictures and sign up on this page.'],[`${G} of one picture`,`When people have asked for ${G} of the same picture, we get it ready to make. A sample has to pass a toy safety test first.`],['We ship worldwide','We write to you with all the details for your country, and then you decide.']],
+ [['You choose','Pick one or more pictures and sign up on this page.'],[`${G} people, one picture`,`When ${G} people have chosen the same picture, we get it ready to make. A sample has to pass a toy safety test first.`],['We ship worldwide','We write to you with all the details for your country, and then you decide.']],
  [['Size','A white frame of about 17 × 19.5 cm, with nine pieces of about 5 cm each.'],['Material','Thick board with a printed picture, and a tray that holds the pieces.'],['Four languages','English in large letters, then Vietnamese, Japanese and Korean.'],['Still being made','We are preparing the first sample, so the size and the look can still change.']],
  'Play','Word cards'],
 vi:['Thẻ ghép hình bằng giấy','Những bức hình trong trò chơi, làm thành tấm ghép 9 mảnh để bé cầm trên tay. Dưới mỗi hình có tên bằng tiếng Anh, Việt, Nhật và Hàn.','Chơi miễn phí ngay','Trộn các mảnh','Ghép lại','Khi nào một hình được sản xuất?','Bộ sưu tập của bạn','Ghép xong một tấm là bạn có chiếc hộp đó. Hãy sưu tập đủ {n} hộp. Mười hình đầu tiên là những hình chúng tôi đang chuẩn bị làm bằng giấy.','Về tấm ghép',
- [['Bạn chọn hình','Chọn một hay nhiều hình rồi đăng ký ngay trên trang này.'],[`Đủ ${G} tấm một hình`,`Khi một hình có đủ ${G} tấm đăng ký, chúng tôi chuẩn bị sản xuất hình đó. Mẫu phải qua kiểm tra an toàn đồ chơi trước.`],['Giao toàn thế giới','Chúng tôi viết cho bạn đầy đủ chi tiết cho nước bạn, rồi bạn quyết định.']],
+ [['Bạn chọn hình','Chọn một hay nhiều hình rồi đăng ký ngay trên trang này.'],[`Đủ ${G} người chọn một hình`,`Khi một hình có đủ ${G} người chọn, chúng tôi chuẩn bị sản xuất hình đó. Mẫu phải qua kiểm tra an toàn đồ chơi trước.`],['Giao toàn thế giới','Chúng tôi viết cho bạn đầy đủ chi tiết cho nước bạn, rồi bạn quyết định.']],
  [['Kích thước','Khung trắng khoảng 17 × 19,5 cm, 9 mảnh, mỗi mảnh khoảng 5 cm.'],['Vật liệu','Bìa cứng dày in hình, có khay giữ các mảnh.'],['Bốn thứ tiếng','Tiếng Anh in lớn, kèm tiếng Việt, Nhật và Hàn.'],['Đang hoàn thiện','Chúng tôi đang chuẩn bị mẫu đầu tiên, nên kích thước và hình dáng còn có thể thay đổi.']],
  'Chơi','Thẻ từ vựng'],
 ko:['종이 퍼즐','게임 속 그림을 아이가 손에 쥐는 9조각 퍼즐로 만들어요. 그림 아래에 영어, 베트남어, 일본어, 한국어 이름이 있어요.','지금 무료로 놀기','조각 섞기','조각 맞추기','그림이 퍼즐이 되기까지','나의 컬렉션','퍼즐을 맞추면 그 상자가 내 것이 돼요. {n}개를 모두 모아 보세요. 처음 열 가지 그림은 종이로 준비하고 있어요.','퍼즐 소개',
- [['그림을 골라요','그림을 하나 이상 골라 이 페이지에서 신청해 주세요.'],[`한 그림에 ${G}개`,`같은 그림의 신청이 ${G}개가 되면 제작을 준비해요. 견본이 먼저 장난감 안전 검사를 통과해야 해요.`],['전 세계로 보내요','사는 나라에 맞는 자세한 내용을 알려 드리면, 보고 결정하시면 돼요.']],
+ [['그림을 골라요','그림을 하나 이상 골라 이 페이지에서 신청해 주세요.'],[`한 그림에 ${G}명`,`같은 그림을 고른 분이 ${G}명이 되면 제작을 준비해요. 견본이 먼저 장난감 안전 검사를 통과해야 해요.`],['전 세계로 보내요','사는 나라에 맞는 자세한 내용을 알려 드리면, 보고 결정하시면 돼요.']],
  [['크기','약 17 × 19.5 cm의 흰색 틀, 약 5 cm 조각 9개.'],['재료','그림을 인쇄한 두꺼운 종이판과 조각을 담는 판.'],['네 가지 언어','영어는 크게, 베트남어·일본어·한국어는 함께.'],['준비 중','첫 견본을 준비하고 있어서 크기와 모양이 바뀔 수 있어요.']],
  '놀기','단어 카드'],
 ja:['かみの パズル','ゲームの えを、てで もてる 9ピースの パズルに します。えの したに、英語・ベトナム語・日本語・韓国語の なまえが あります。','いますぐ 無料で あそぶ','ピースを まぜる','ピースを あわせる','えが パズルに なるまで','わたしの コレクション','パズルを かんせいすると、その はこが もらえるよ。ぜんぶで {n}こ。さいしょの 10この えは、かみの パズルを 準備しています。','パズルについて',
- [['えを えらぶ','えを1つ以上えらんで、このページで もうしこんでください。'],[`おなじ えが ${G}枚`,`おなじ えの希望が${G}枚になったら、製作の準備をします。見本がおもちゃの安全検査に合格してから お届けします。`],['世界中へ おとどけ','お住まいの国に合わせたくわしい内容をお知らせします。それを見てお決めください。']],
+ [['えを えらぶ','えを1つ以上えらんで、このページで もうしこんでください。'],[`おなじ えを ${G}人`,`おなじ えを えらんだ方が${G}人になったら、製作の準備をします。見本がおもちゃの安全検査に合格してから お届けします。`],['世界中へ おとどけ','お住まいの国に合わせたくわしい内容をお知らせします。それを見てお決めください。']],
  [['大きさ','白いわくは約17 × 19.5 cm。約5 cmのピースが9つ。'],['素材','えを印刷した厚い紙の板と、ピースを入れる台。'],['4つの言葉','英語を大きく、ベトナム語・日本語・韓国語もいっしょに。'],['準備中','最初の見本を準備しているため、大きさや形は変わることがあります。']],
  'あそぶ','ことばカード']};
 // Signing up for news. A grown-up leaves an email and, if they like, the pictures; the game itself never asks for one.
