@@ -5,6 +5,7 @@ const PAGES = ["map", "cards", "puzzle"], LANGS = ["vi", "ko", "ja"];
 // Every page is still built ahead of time. Only /api/count and /numbers run on the server.
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
+  poweredByHeader: false,
   // These three pages are plain files in public/, one file for each language.
   // scripts/page-langs.mjs makes the vi, ko and ja files from index.html before each build.
   rewrites: async () => ({
@@ -21,6 +22,14 @@ const nextConfig: NextConfig = {
   }),
   // Pictures and fonts stay on the player's device for a month, voices and films for a week, so that a second visit asks for little.
   headers: async () => [
+    // No other site may put Tingle in a frame, and no page may ask for the camera, the microphone or the place of a child.
+    { source: "/:path*", headers: [
+      { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+    ] },
     // A room is for one class and one hour, not for search engines.
     ...["/room", "/:lang(vi|ko|ja)/room"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex" }] })),
     ...["/archive-images/v1/:path*", "/map/:file(.*\\.(?:woff2|webp|png|jpg))", "/tingle-:file(.*\\.(?:png|webp))"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }] })),
