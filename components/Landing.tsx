@@ -591,9 +591,9 @@ function Sea({ lang }: { lang?: Lang }) {
   );
 }
 
-/** A short film of the real game, over its still picture. It plays only while it is on screen and it is its turn, or under the pointer. */
-function Clip({ id, turn }: { id: string; turn: boolean }) {
-  const [frame, seen] = useSeen<HTMLDivElement>(0.6);
+/** One mini game: a short film of the real game over its still picture. The film plays when it is its turn, or under the pointer, where the game also pops up. */
+function MiniGame({ id, name, text, href, turn, twin }: { id: string; name: string; text: string; href: string; turn: boolean; twin?: boolean }) {
+  const [frame, seen] = useSeen<HTMLSpanElement>(0.6);
   const film = useRef<HTMLVideoElement>(null);
   const [rolling, setRolling] = useState(false), [near, setNear] = useState(false);
   useEffect(() => {
@@ -602,43 +602,56 @@ function Clip({ id, turn }: { id: string; turn: boolean }) {
     else film.current.pause();
   }, [seen, turn, near]);
   return (
-    <div className={s.film} ref={frame} onPointerEnter={() => setNear(true)} onPointerLeave={() => setNear(false)}>
-      <img src={`/home/${id}.webp`} alt="" width={480} height={776} loading="lazy" />
-      <video ref={film} className={rolling ? s.rolling : ""} src={`/home/${id}.mp4`} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={() => setRolling(true)} />
-    </div>
+    <li aria-hidden={twin}>
+      {/* The link keeps its size, and what is in it pops up. So the pointer never loses it. */}
+      <a href={href} tabIndex={twin ? -1 : undefined} onPointerEnter={() => setNear(true)} onPointerLeave={() => setNear(false)} onFocus={() => setNear(true)} onBlur={() => setNear(false)}>
+        <span className={s.mini}>
+          <span className={s.film} ref={frame}>
+            <img src={`/home/${id}.webp`} alt="" width={480} height={776} loading="lazy" />
+            <video ref={film} className={rolling ? s.rolling : ""} src={`/home/${id}.mp4`} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={() => setRolling(true)} />
+          </span>
+          <b>{name}</b><small>{text}</small>
+        </span>
+      </a>
+    </li>
   );
 }
 
-/** All twenty games on wooden shelves. On a phone they are one row to swipe. */
-function Games({ copy }: { copy: Copy }) {
+/** All twenty mini games in one row on a shelf. With a mouse the row glides by itself and waits under the pointer. Elsewhere it is a row to swipe. */
+function Games({ copy, href }: { copy: Copy; href: string }) {
   const strip = useRef<HTMLUListElement>(null);
-  // On the shelves every fourth film plays, then the next ones: twenty at once are too much for the eye and for a small computer.
+  const [glide, setGlide] = useState(false);
+  // While the row glides, every fourth film plays, then the next ones: all at once are too much for the eye and for a small computer.
   const [turn, setTurn] = useState(-1);
   useEffect(() => {
-    const wide = matchMedia("(min-width: 760px)");
-    let clock: ReturnType<typeof setInterval> | undefined;
-    const set = () => { clearInterval(clock); if (!wide.matches) return setTurn(-1); setTurn(0); clock = setInterval(() => setTurn((n) => (n + 1) % 4), 5000); };
-    set(); wide.addEventListener("change", set);
-    return () => { clearInterval(clock); wide.removeEventListener("change", set); };
+    const mouse = matchMedia("(hover: hover) and (min-width: 760px)"), set = () => setGlide(mouse.matches && !isCalm());
+    set(); mouse.addEventListener("change", set);
+    return () => mouse.removeEventListener("change", set);
   }, []);
+  useEffect(() => {
+    if (!glide) return setTurn(-1);
+    setTurn(0);
+    const clock = setInterval(() => setTurn((n) => (n + 1) % 4), 5000);
+    return () => clearInterval(clock);
+  }, [glide]);
   const slide = (by: number) => strip.current?.scrollBy({ left: by * strip.current.clientWidth * 0.8, behavior: isCalm() ? "auto" : "smooth" });
+  // Someone who goes from game to game with the keyboard gets a row that stands still.
+  const still = (e: React.FocusEvent) => { const el = e.target; if (!glide || !el.matches(":focus-visible")) return; setGlide(false); requestAnimationFrame(() => el.scrollIntoView({ inline: "center", block: "nearest" })); };
+  const row = (twin?: boolean) => SCREENS.map((id, i) => <MiniGame key={`${id}${twin ? "-2" : ""}`} id={id} name={copy.games[i][0]} text={copy.games[i][1]} href={href} turn={turn < 0 || i % 4 === turn} twin={twin} />);
   return (
     <section className={s.games}>
       <div className={s.gamesTop}>
         <div><h2>{copy.gamesTitle}</h2><p>{copy.gamesText}</p></div>
-        <div className={s.arrows}>
-          <button type="button" onClick={() => slide(-1)} aria-label={copy.prev}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7l7 7" /></svg></button>
-          <button type="button" onClick={() => slide(1)} aria-label={copy.next}><svg viewBox="0 0 24 24"><path d="M9 5l7 7l-7 7" /></svg></button>
-        </div>
+        {!glide && (
+          <div className={s.arrows}>
+            <button type="button" onClick={() => slide(-1)} aria-label={copy.prev}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7l7 7" /></svg></button>
+            <button type="button" onClick={() => slide(1)} aria-label={copy.next}><svg viewBox="0 0 24 24"><path d="M9 5l7 7l-7 7" /></svg></button>
+          </div>
+        )}
       </div>
-      <ul className={s.strip} ref={strip} aria-label={copy.gamesTitle}>
-        {SCREENS.map((id, i) => (
-          <li key={id}>
-            <Clip id={id} turn={turn < 0 || i % 4 === turn} />
-            <h3>{copy.games[i][0]}</h3><p>{copy.games[i][1]}</p>
-          </li>
-        ))}
-      </ul>
+      <div className={s.shelf}>
+        <ul className={`${s.strip} ${glide ? s.glide : ""}`} ref={strip} aria-label={copy.gamesTitle} onFocus={still}>{row()}{glide && row(true)}</ul>
+      </div>
     </section>
   );
 }
@@ -746,7 +759,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
         </div>
       </section>
 
-      <Games key={`games-${motion}`} copy={copy} />
+      <Games key={`games-${motion}`} copy={copy} href={play} />
 
       <section className={s.printed}>
         <div className={s.printedIn}>
