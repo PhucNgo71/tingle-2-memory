@@ -309,26 +309,28 @@ function Puzzle({ copy, lang }: { copy: Copy; lang: Lang }) {
 }
 
 /* ---- A printed word card, cut like a jigsaw ---- */
-const PW = 100, PH = 130;
-const edge = (x: number, y: number, dx: number, dy: number, length: number, tab: number) => {
-  // The tab is the same size on every edge, in the middle of it.
-  const p = (a: number, b: number) => { const along = length / 2 + (a - 0.5) * 100; return `${(x + dx * along - dy * 100 * b * tab).toFixed(1)} ${(y + dy * along + dx * 100 * b * tab).toFixed(1)}`; };
-  const end = `L${(x + dx * length).toFixed(1)} ${(y + dy * length).toFixed(1)}`;
-  return tab ? `L${p(0.38, 0)}C${p(0.44, 0.06)} ${p(0.28, 0.24)} ${p(0.5, 0.24)}C${p(0.72, 0.24)} ${p(0.56, 0.06)} ${p(0.62, 0)}${end}` : end;
+// The card is 70 by 100 mm and has sixteen pieces, four across and four down. Here 4 units are 1 mm.
+const PW = 70, PH = 100, COLS = 4, ROWS = 4, COUNT = COLS * ROWS, colOf = (i: number) => i % COLS, rowOf = (i: number) => Math.floor(i / COLS);
+const cardEdge = (x: number, y: number, dx: number, dy: number, length: number, tab: number) => {
+  // The tab is the same size on every edge, in the middle of it: short and wide, so that it does not break off easily.
+  const p = (a: number, b: number) => `${(x + dx * (length / 2 + a) + dy * b * tab).toFixed(1)} ${(y + dy * (length / 2 + a) - dx * b * tab).toFixed(1)}`;
+  const end = `L${x + dx * length} ${y + dy * length}`;
+  return tab ? `L${p(-13, 0)}Q${p(-11, 0)} ${p(-11.4, 2)}L${p(-12.6, 7)}Q${p(-13.6, 12.4)} ${p(-8, 12.4)}L${p(8, 12.4)}Q${p(13.6, 12.4)} ${p(12.6, 7)}L${p(11.4, 2)}Q${p(11, 0)} ${p(13, 0)}${end}` : end;
 };
-const CARD_PIECES = Array.from({ length: 9 }, (_, i) => {
-  const c = i % 3, r = (i - c) / 3, x = c * PW, y = r * PH;
-  return `M${x} ${y}` + edge(x, y, 1, 0, PW, r ? ACROSS[r - 1][c] : 0) + edge(x + PW, y, 0, 1, PH, c < 2 ? DOWN[c][r] : 0)
-    + edge(x + PW, y + PH, -1, 0, PW, r < 2 ? -ACROSS[r][c] : 0) + edge(x, y + PH, 0, -1, PH, c ? -DOWN[c - 1][r] : 0) + "Z";
+const tabOf = (c: number, r: number, k: number) => ((c + r + k) % 2 ? 1 : -1), tabDown = (c: number, r: number) => (r < 0 || r > ROWS - 2 ? 0 : tabOf(c, r, 0)), tabRight = (c: number, r: number) => (c < 0 || c > COLS - 2 ? 0 : tabOf(c, r, 1));
+const CARD_PIECES = Array.from({ length: COUNT }, (_, i) => {
+  const c = colOf(i), r = rowOf(i), x = c * PW, y = r * PH;
+  return `M${x} ${y}` + cardEdge(x, y, 1, 0, PW, -tabDown(c, r - 1)) + cardEdge(x + PW, y, 0, 1, PH, tabRight(c, r)) + cardEdge(x + PW, y + PH, -1, 0, PW, tabDown(c, r)) + cardEdge(x, y + PH, 0, -1, PH, -tabRight(c - 1, r)) + "Z";
 });
-/** Where each piece lies on the table, away from its place in the card, and its turn in degrees. */
-const TABLE: [number, number, number][] = [[-158, 22, -18], [-12, -26, 9], [148, -8, 21], [-142, 38, 14], [10, 12, -11], [166, 6, -16], [-170, 24, 8], [-34, 48, -7], [140, 34, 13]];
+/** Where each piece lies on the table, as the place of its middle, and its turn in degrees. At first no piece lies in its own column and row. */
+const SPREAD = (to: number, askew = (_: number) => 0): [number, number, number] => [140 + (colOf(to) - 1.5) * 158 + askew(12), 200 + (rowOf(to) - 1.5) * 112 + askew(6), askew(26)];
+const TABLE = Array.from({ length: COUNT }, (_, i) => { const [x, y] = SPREAD((i * 7 + 5) % COUNT); return [x, y, ((i * 37) % 47) - 23] as [number, number, number]; });
 
 /** A new mix every time: each piece goes to the place of another one, a little askew. */
 const mixed = (): typeof TABLE => {
-  const at = TABLE.map((_, i) => i), askew = (n: number) => Math.round((Math.random() - 0.5) * 2 * n);
-  do { for (let i = 8; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [at[i], at[j]] = [at[j], at[i]]; } } while (at.some((to, i) => to === i));
-  return at.map((to, i) => [TABLE[to][0] + ((to % 3) - (i % 3)) * PW + askew(10), TABLE[to][1] + (Math.floor(to / 3) - Math.floor(i / 3)) * PH + askew(12), askew(26)]);
+  const at = TABLE.map((_, i) => i);
+  do { for (let i = COUNT - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [at[i], at[j]] = [at[j], at[i]]; } } while (at.some((to, i) => to === i));
+  return at.map((to) => SPREAD(to, (n) => Math.round((Math.random() - 0.5) * 2 * n)));
 };
 
 /** The way to the room where a class or a family plays the same words. In the top bar, and under it on a phone. */
@@ -337,53 +339,54 @@ const Together = ({ lang }: { lang: Lang }) => (
 );
 
 function PaperCard({ copy }: { copy: Copy }) {
-  const [home, setHome] = useState<number[]>([4]);
+  const [home, setHome] = useState<number[]>([5]);
   const [table, seen] = useSeen<HTMLDivElement>(0.6);
   const [spots, setSpots] = useState(TABLE);
   const shown = useRef(false);
-  const whole = home.length === 9;
+  const whole = home.length === COUNT;
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   // The first time it is on screen, the card comes together by itself, without sound.
   useEffect(() => {
     if (!seen || shown.current || isCalm()) return;
     shown.current = true;
-    timers.current = ORDER.slice(1).map((i, n) => setTimeout(() => setHome((old) => (old.includes(i) ? old : [...old, i])), 700 + n * 330));
+    timers.current = TABLE.map((_, i) => (i * 5 + 10) % COUNT).filter((i) => i !== 5).map((i, n) => setTimeout(() => setHome((old) => (old.includes(i) ? old : [...old, i])), 700 + n * 220));
   }, [seen]);
   const place = (i: number) => {
     shown.current = true;
     if (home.includes(i)) return;
-    tone(360 + home.length * 45, 370 + home.length * 45, 0.18, 0.1);
+    tone(360 + home.length * 28, 370 + home.length * 28, 0.18, 0.1);
     const next = [...home, i];
     setHome(next);
-    if (next.length === 9) say(14, "giraffe", true);
+    if (next.length === COUNT) say(14, "giraffe", true);
   };
   const all = () => {
     timers.current.forEach(clearTimeout);
     shown.current = true;
     if (whole) { setSpots(mixed()); return setHome([]); }
-    const rest = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((i) => !home.includes(i));
+    const rest = TABLE.map((_, i) => i).filter((i) => !home.includes(i));
     say(14, "giraffe", true);
-    timers.current = rest.map((i, n) => setTimeout(() => { tone(360 + n * 45, 370 + n * 45, 0.1, 0.08); setHome((old) => (old.includes(i) ? old : [...old, i])); }, isCalm() ? 0 : n * 130));
+    timers.current = rest.map((i, n) => setTimeout(() => { tone(360 + n * 28, 370 + n * 28, 0.1, 0.08); setHome((old) => (old.includes(i) ? old : [...old, i])); }, isCalm() ? 0 : n * 90));
   };
   // Pieces that are in place are drawn first, so loose ones lie on top.
-  const order = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort((a, b) => Number(home.includes(b)) - Number(home.includes(a)));
+  const order = TABLE.map((_, i) => i).sort((a, b) => Number(home.includes(b)) - Number(home.includes(a)));
   return (
     <div className={s.table} ref={table}>
-      <svg viewBox="-190 -50 680 490" className={whole ? s.wholeCard : ""} role="group" aria-label={copy.paperTitle}>
-        <rect x="-4" y="-4" width="308" height="398" rx="22" className={s.place} />
-        <clipPath id="card-shape"><rect width="300" height="390" rx="18" /></clipPath>
+      <svg viewBox="-160 -35 600 470" className={whole ? s.wholeCard : ""} role="group" aria-label={copy.paperTitle}>
+        <rect x="-4" y="-4" width="288" height="408" rx="20" className={s.place} />
+        <clipPath id="card-shape"><rect width="280" height="400" rx="16" /></clipPath>
+        <clipPath id="card-picture"><rect x="16" y="16" width="248" height="248" rx="16" /></clipPath>
         {order.map((i) => {
-          const [dx, dy, turn] = spots[i], set = home.includes(i);
+          const [x, y, turn] = spots[i], set = home.includes(i), cx = colOf(i) * PW + PW / 2, cy = rowOf(i) * PH + PH / 2;
           return (
-            <g key={i} className={`${s.cardPiece} ${set ? s.set : ""}`} style={{ transform: set ? "none" : `translate(${dx}px,${dy}px) rotate(${turn}deg)`, transformOrigin: `${(i % 3) * PW + PW / 2}px ${Math.floor(i / 3) * PH + PH / 2}px` }} onClick={() => place(i)}>
+            <g key={i} className={`${s.cardPiece} ${set ? s.set : ""}`} style={{ transform: set ? "none" : `translate(${x - cx}px,${y - cy}px) rotate(${turn}deg)`, transformOrigin: `${cx}px ${cy}px` }} onClick={() => place(i)}>
               <clipPath id={`card-${i}`}><path d={CARD_PIECES[i]} /></clipPath>
               <g clipPath={`url(#card-${i})`}><g clipPath="url(#card-shape)">
-                <rect width="300" height="390" fill="#fff" />
-                <image href={card("giraffe")} x="10" y="10" width="280" height="280" />
-                <text x="150" y="340" textAnchor="middle" fontSize="50" className={s.stampText} fill="#2b1608">giraffe</text>
+                <rect width="280" height="400" fill="#fff" />
+                <image href={card("giraffe")} x="16" y="16" width="248" height="248" clipPath="url(#card-picture)" />
+                <text x="140" y="322" textAnchor="middle" fontSize="50" className={s.stampText} fill="#2b1608">giraffe</text>
                 {/* The name in Vietnamese, Japanese and Korean, as on the printed card. */}
-                <g className={s.cardNames} textAnchor="middle" fontSize="18.5" fill="#0f6da0"><text x="78" y="373" lang="vi">hươu cao cổ</text><text x="177" y="373" lang="ja">キリン</text><text x="243" y="373" lang="ko">기린</text></g>
+                <g className={s.cardNames} textAnchor="middle" fontSize="18.5" fill="#0f6da0"><text x="72" y="368" lang="vi">hươu cao cổ</text><text x="165" y="368" lang="ja">キリン</text><text x="227" y="368" lang="ko">기린</text></g>
               </g></g>
               <path d={CARD_PIECES[i]} className={s.cardCut} />
             </g>
