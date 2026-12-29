@@ -591,21 +591,55 @@ function Sea({ lang }: { lang?: Lang }) {
   );
 }
 
-/** A short film of the real game, over its still picture. It plays only while it is on screen. */
-function Clip({ id }: { id: string }) {
+/** A short film of the real game, over its still picture. It plays only while it is on screen and it is its turn, or under the pointer. */
+function Clip({ id, turn }: { id: string; turn: boolean }) {
   const [frame, seen] = useSeen<HTMLDivElement>(0.6);
   const film = useRef<HTMLVideoElement>(null);
-  const [rolling, setRolling] = useState(false);
+  const [rolling, setRolling] = useState(false), [near, setNear] = useState(false);
   useEffect(() => {
     if (!film.current || isCalm()) return;
-    if (seen) film.current.play().catch(() => {});
+    if (seen && (turn || near)) film.current.play().catch(() => {});
     else film.current.pause();
-  }, [seen]);
+  }, [seen, turn, near]);
   return (
-    <div className={s.film} ref={frame}>
+    <div className={s.film} ref={frame} onPointerEnter={() => setNear(true)} onPointerLeave={() => setNear(false)}>
       <img src={`/home/${id}.webp`} alt="" width={480} height={776} loading="lazy" />
       <video ref={film} className={rolling ? s.rolling : ""} src={`/home/${id}.mp4`} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={() => setRolling(true)} />
     </div>
+  );
+}
+
+/** All twenty games on wooden shelves. On a phone they are one row to swipe. */
+function Games({ copy }: { copy: Copy }) {
+  const strip = useRef<HTMLUListElement>(null);
+  // On the shelves every fourth film plays, then the next ones: twenty at once are too much for the eye and for a small computer.
+  const [turn, setTurn] = useState(-1);
+  useEffect(() => {
+    const wide = matchMedia("(min-width: 760px)");
+    let clock: ReturnType<typeof setInterval> | undefined;
+    const set = () => { clearInterval(clock); if (!wide.matches) return setTurn(-1); setTurn(0); clock = setInterval(() => setTurn((n) => (n + 1) % 4), 5000); };
+    set(); wide.addEventListener("change", set);
+    return () => { clearInterval(clock); wide.removeEventListener("change", set); };
+  }, []);
+  const slide = (by: number) => strip.current?.scrollBy({ left: by * strip.current.clientWidth * 0.8, behavior: isCalm() ? "auto" : "smooth" });
+  return (
+    <section className={s.games}>
+      <div className={s.gamesTop}>
+        <div><h2>{copy.gamesTitle}</h2><p>{copy.gamesText}</p></div>
+        <div className={s.arrows}>
+          <button type="button" onClick={() => slide(-1)} aria-label={copy.prev}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7l7 7" /></svg></button>
+          <button type="button" onClick={() => slide(1)} aria-label={copy.next}><svg viewBox="0 0 24 24"><path d="M9 5l7 7l-7 7" /></svg></button>
+        </div>
+      </div>
+      <ul className={s.strip} ref={strip} aria-label={copy.gamesTitle}>
+        {SCREENS.map((id, i) => (
+          <li key={id}>
+            <Clip id={id} turn={turn < 0 || i % 4 === turn} />
+            <h3>{copy.games[i][0]}</h3><p>{copy.games[i][1]}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -656,8 +690,6 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
     try { localStorage.setItem("tingle-lang", value); } catch { /* Storage may be off. */ }
   };
   const copy = COPY[lang], to = (path: string) => (lang === "en" ? path : `/${lang}${path}`), play = to("/map");
-  const strip = useRef<HTMLUListElement>(null) as RefObject<HTMLUListElement>;
-  const slide = (by: number) => strip.current?.scrollBy({ left: by * strip.current.clientWidth * 0.8, behavior: isCalm() ? "auto" : "smooth" });
 
   return (
     <main className={s.page} lang={lang}>
@@ -714,23 +746,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
         </div>
       </section>
 
-      <section className={s.games}>
-        <div className={s.gamesTop}>
-          <div><h2>{copy.gamesTitle}</h2><p>{copy.gamesText}</p></div>
-          <div className={s.arrows}>
-            <button type="button" onClick={() => slide(-1)} aria-label={copy.prev}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7l7 7" /></svg></button>
-            <button type="button" onClick={() => slide(1)} aria-label={copy.next}><svg viewBox="0 0 24 24"><path d="M9 5l7 7l-7 7" /></svg></button>
-          </div>
-        </div>
-        <ul className={s.strip} ref={strip} tabIndex={0} aria-label={copy.gamesTitle}>
-          {SCREENS.map((id, i) => (
-            <li key={id}>
-              <Clip key={motion} id={id} />
-              <h3>{copy.games[i][0]}</h3><p>{copy.games[i][1]}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Games key={`games-${motion}`} copy={copy} />
 
       <section className={s.printed}>
         <div className={s.printedIn}>
