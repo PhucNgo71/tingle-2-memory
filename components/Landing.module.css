@@ -290,7 +290,7 @@
 .arrows { display: flex; gap: 8px; flex: none; }
 .arrows button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--sky); cursor: pointer; }
 .arrows svg { width: 24px; height: 24px; margin: auto; display: block; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 619px) { .arrows { display: none; } }
+@media (max-width: 619px), (min-width: 760px) { .arrows { display: none; } }
 .strip { list-style: none; margin: 0; display: flex; gap: clamp(18px, 2.4vw, 32px); padding: 34px var(--gutter) 26px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--gutter); scrollbar-width: none; }
 .strip::-webkit-scrollbar { display: none; }
 .strip li { flex: 0 0 min(62vw, 250px); scroll-snap-align: start; text-align: center; }
@@ -300,7 +300,19 @@
 .film .rolling { opacity: 1; }
 .strip h3 { position: relative; padding-top: 30px; }
 .strip h3::before { content: ""; position: absolute; top: 0; left: -40px; right: -40px; height: 16px; background: #d29a63; box-shadow: 0 6px 0 var(--edge); }
-.strip p { font-size: 16px; line-height: 1.4; }
+.strip p { font-size: 16px; line-height: 1.4; text-wrap: balance; }
+/* With room, all twenty stand on shelves that reach from side to side: five in a row, or seven on a wide screen. */
+@media (min-width: 760px) {
+  .games { overflow: hidden; overflow: clip; }
+  .gamesTop { justify-content: center; text-align: center; }
+  .strip { --row: 5; --gap: clamp(16px, 2vw, 34px); flex-wrap: wrap; justify-content: center; gap: 34px var(--gap); overflow: visible; max-width: 1600px; margin: 0 auto; padding: 34px clamp(24px, 4vw, 72px) 26px; }
+  .strip li { flex: 0 0 calc((100% - (var(--row) - 1) * var(--gap)) / var(--row)); }
+  .strip h3 { font-size: clamp(16px, 1.45vw, 21px); line-height: 1.25; }
+  .strip h3::before { left: -100vw; right: -100vw; }
+  .strip p { font-size: clamp(14px, 1.1vw, 16px); }
+  .film { border-width: clamp(5px, .5vw, 8px); border-bottom: 0; }
+}
+@media (min-width: 1100px) { .strip { --row: 7; } }
 
 /* Printed puzzle card on a table */
 .printed { background: var(--sky); padding: clamp(44px, 6vw, 84px) var(--gutter); margin-top: 40px; overflow: hidden; }
@@ -309,7 +321,6 @@
 @media (min-width: 900px) { .printedIn { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 60px; } }
 .table { display: grid; justify-items: center; gap: 14px; }
 .table svg { display: block; width: 100%; max-width: 640px; overflow: visible; }
-.place { fill: #ffffff70; stroke: var(--sea); stroke-opacity: .5; stroke-width: 3; stroke-dasharray: 5 11; stroke-linecap: round; }
 .cardPiece { cursor: pointer; transition: transform .5s cubic-bezier(.3, 1.4, .6, 1); filter: drop-shadow(0 4px 0 #126a9640); }
 .cardPiece:hover { filter: drop-shadow(0 7px 0 #126a9640); }
 .set { cursor: default; filter: none; }
