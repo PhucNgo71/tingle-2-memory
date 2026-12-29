@@ -1,10 +1,11 @@
 import type { Lang } from "./landingData";
 import { PRIVACY, PRIVACY_TEXT } from "./privacyText";
-import { HUB, TEXT, topicPath, TOPICS } from "./wordTopics";
+import { GROUPS, HUB, shortHeadingOf, show, TEXT, topicPath, TOPICS, type Topic } from "./wordTopics";
 import { TOPIC_LINKS } from "./topicLinks";
 import { LANGS, SITE } from "./WordTopic";
 import s from "./WordTopic.module.css";
 
+const pictureOf = (t: Topic) => TOPIC_LINKS.find((x) => x.id === t.id)?.picture ?? t.words[0].picture;
 export const WORDS_IN_ALL = TOPICS.reduce((n, t) => n + t.words.length, 0);
 
 /** All topics of words on one page. */
@@ -12,7 +13,7 @@ export default function WordHub({ lang }: { lang: Lang }) {
   const text = TEXT[lang], home = lang === "en" ? "/" : `/${lang}`, to = (path: string) => (lang === "en" ? path : `/${lang}${path}`);
   const data = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Tingle", home], [text.hub.title, HUB[lang]]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + path })) },
-    { "@context": "https://schema.org", "@type": "ItemList", name: text.hub.title, itemListElement: TOPICS.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: text.heading[t.id], url: SITE + topicPath(lang, t.id) })) },
+    { "@context": "https://schema.org", "@type": "ItemList", name: text.hub.title, itemListElement: TOPICS.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: shortHeadingOf(t.id, lang), url: SITE + topicPath(lang, t.id) })) },
   ];
   return (
     <main className={s.page} lang={lang}>
@@ -23,20 +24,24 @@ export default function WordHub({ lang }: { lang: Lang }) {
       </header>
       <section className={s.top}>
         <h1>{text.hub.title}</h1>
-        <p>{text.hub.lead(WORDS_IN_ALL)}</p>
+        <p>{text.hub.lead(show(WORDS_IN_ALL, lang))}</p>
         <nav className={s.langs} aria-label="Language">{LANGS.map(([l, name]) => <a key={l} href={HUB[l]} hrefLang={l} lang={l} aria-current={l === lang ? "page" : undefined}>{name}</a>)}</nav>
       </section>
-      <ul className={`${s.words} ${s.topics}`}>
-        {TOPICS.map((t, i) => (
-          <li key={t.id}>
-            <a href={topicPath(lang, t.id)} className={s.word}>
-              <img src={`/archive-images/v1/cards/${TOPIC_LINKS.find((x) => x.id === t.id)!.picture}.webp`} alt="" width={400} height={400} loading={i < 4 ? "eager" : "lazy"} />
-              <strong>{text.heading[t.id]}</strong>
-              <span>{text.hub.count(t.words.length)}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      {GROUPS.map((g, n) => (
+        <section key={g.picture} className={s.group}>
+          <h2>{g.name[lang]}</h2>
+          <ul>
+            {g.topics.map((id) => TOPICS.find((t) => t.id === id)!).map((t, i) => (
+              <li key={t.id}>
+                <a href={topicPath(lang, t.id)}>
+                  <img src={`/archive-images/v1/cards/${pictureOf(t)}.webp`} alt="" width={400} height={400} loading={n === 0 && i < 6 ? "eager" : "lazy"} />
+                  <span><strong>{shortHeadingOf(t.id, lang)}</strong>{text.hub.count(t.words.length)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       <section className={s.play}>
         <p>{text.playText}</p>
         <a className={s.go} href={to("/map")}>{text.play}</a>

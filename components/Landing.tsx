@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CITIES, COPY, CREATURES, HOME, SCREENS, WORDS, type Copy, type Creature, type Lang } from "./landingData";
-import { topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
+import { HUB, TOPIC_LINKS as TOPICS } from "./topicLinks";
 import { CLASS_CARD, CLASS_LINK, CLASS_PAGE } from "./classText";
 import { CONTACT, PRIVACY, PRIVACY_TEXT } from "./privacyText";
 import s from "./Landing.module.css";
@@ -662,11 +662,13 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
           <div className={s.pitch}>
             <h1>{copy.title}</h1>
             <p className={s.slogan}>{copy.slogan}</p>
-            <p>{copy.lead}</p>
+            <p className={s.counts}>{copy.counts.split(" · ").map((x, i) => <span key={x}>{i > 0 && "· "}{x} </span>)}</p>
             <div className={s.starts}>
               <a className={s.go} href={play}>{copy.play}</a>
+              <a className={`${s.go} ${s.toCards}`} href={to("/cards")}>{copy.cardsGo}</a>
               {motion !== "on" && <button type="button" className={s.motion} onClick={switchMotion}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500V19.500L20 12Z" /></svg>{copy.motionOn}</button>}
             </div>
+            <p className={s.calm}>{copy.calm}</p>
           </div>
           <ul className={s.gains}>{copy.gains.map((gain) => <li key={gain}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#17935c" /><path d="M6.5 12.5l3.7 3.7l7.3-8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>{gain}</li>)}</ul>
           <Puzzle key={motion} copy={copy} lang={lang} />
@@ -674,6 +676,13 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
         <Sea lang={lang} />
         {motion === "on" && <button type="button" className={`${s.motion} ${s.pause}`} onClick={switchMotion}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H10V20H6ZM14 4H18V20H14Z" /></svg>{copy.motionOff}</button>}
       </Scene>
+
+      <section className={s.topics} id="cards">
+        <h2>{copy.topicsTitle}</h2>
+        <p>{copy.topicsText}</p>
+        <ul>{TOPICS.map((topic) => <li key={topic.id}><a href={`${to("/cards")}#${topic.id}`}><img src={card(topic.picture)} alt="" width={400} height={400} loading="lazy" />{topic.name[lang]}</a></li>)}</ul>
+        <a className={s.more} href={HUB[lang]}>{copy.topicsAll}</a>
+      </section>
 
       <section className={s.passport}>
         <div className={s.passportIn}>
@@ -726,8 +735,6 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
       </section>
 
       <section className={s.topics}>
-        <h2>{copy.topicsTitle}</h2>
-        <ul>{TOPICS.map((topic) => <li key={topic.id}><a href={topicPath(lang, topic.id)}><img src={`/archive-images/v1/cards/${topic.picture}.webp`} alt="" width={400} height={400} loading="lazy" />{topic.name[lang]}</a></li>)}</ul>
         <Wish copy={copy} />
       </section>
 

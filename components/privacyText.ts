@@ -3,7 +3,7 @@ import type { Lang } from "./landingData";
 /** Where grown-ups can write to us. */
 export const CONTACT = "phuc.ngo@tingle.digital";
 /** Change this date whenever the text below changes. */
-const DATE: Record<Lang, string> = { en: "28 December 2026", vi: "28/12/2026", ko: "2026년 12월 28일", ja: "2026年12月28日" };
+const DATE: Record<Lang, string> = { en: "29 December 2026", vi: "29/12/2026", ko: "2026년 12월 29일", ja: "2026年12月29日" };
 
 export const PRIVACY: Record<Lang, string> = { en: "/privacy", vi: "/vi/privacy", ko: "/ko/privacy", ja: "/ja/privacy" };
 
@@ -20,7 +20,7 @@ export const PRIVACY_TEXT: Record<Lang, Text> = {
     link: "Privacy", title: "Privacy at Tingle", seo: "Privacy | Tingle", about: "What Tingle saves about a child, where it stays and what we do not collect.", date: `Updated ${DATE.en}`,
     short: ["Tingle only uses what you or your child enters: a nickname, colors and a first city. No real name is needed.", "Your child’s nickname and progress stay on your device, except in a class room that your child joins with a code.", "A grown-up can leave an email to get news from us. The game never asks for one.", "No account, no ads and no chat.", "We do not track location or visits, and we set no cookies."],
     parts: [
-      ["What stays on your device", "The nickname and colors your child picks, the words learned, points, stamps, collected puzzle boxes and settings are saved in your own browser. They are not sent to us, so we cannot see them.", "To delete them, clear the data of tingle.digital in your browser."],
+      ["What stays on your device", "The nickname and colors your child picks, the words learned, points, stamps, saved cards, collected puzzle boxes and settings are saved in your own browser. They are not sent to us, so we cannot see them.", "To delete them, clear the data of tingle.digital in your browser."],
       ["How the first city is chosen", "Your child picks it from a list of 33 cities. The choice is saved on the device only. We do not read the time zone and never ask for the location of the device."],
       ["What we count, and what we do not collect", "We keep two totals: how many devices have started a game, and how many games have been finished. When that happens, the page only sends “one more”. We do not store who it was, where or when. Your browser remembers that it has been counted, so it counts once.", "Outside a class room we receive no nickname, no words and no progress of any child. We never receive a location, and no tool on the site follows visitors."],
       ["When a class plays in a room", "A teacher can open a room and give the class a code. A player who joins sends us the nickname and friend colors entered for that room, and how many words were right and how fast. The teacher and the other players in the room see this. There is no chat, and no account is needed.", "The room and everything in it is deleted when the teacher closes it, at the latest three hours after it was opened. We keep no copy and use it for nothing else."],
@@ -33,7 +33,7 @@ export const PRIVACY_TEXT: Record<Lang, Text> = {
     link: "Quyền riêng tư", title: "Quyền riêng tư ở Tingle", seo: "Quyền riêng tư | Tingle", about: "Tingle lưu gì về bé, lưu ở đâu, và chúng tôi không thu thập gì.", date: `Cập nhật ${DATE.vi}`,
     short: ["Tingle chỉ dùng những gì bé hoặc bố mẹ tự nhập: biệt danh, màu sắc và thành phố đầu tiên. Không cần tên thật.", "Biệt danh và tiến độ của bé chỉ nằm trên thiết bị của bạn, trừ khi bé dùng mã để vào phòng chơi của lớp.", "Người lớn có thể để lại email để nhận tin mới từ chúng tôi. Trò chơi không bao giờ hỏi email.", "Không tài khoản, không quảng cáo, không trò chuyện.", "Chúng tôi không theo dõi vị trí hay lượt truy cập, và không dùng cookie."],
     parts: [
-      ["Những gì ở lại trên thiết bị của bạn", "Biệt danh và màu bé chọn, các từ đã học, điểm, con dấu, hộp ghép hình đã sưu tập và cài đặt được lưu trong chính trình duyệt của bạn. Chúng không được gửi về cho chúng tôi, nên chúng tôi không xem được.", "Muốn xóa, bạn xóa dữ liệu của tingle.digital trong trình duyệt."],
+      ["Những gì ở lại trên thiết bị của bạn", "Biệt danh và màu bé chọn, các từ đã học, điểm, con dấu, thẻ yêu thích, hộp ghép hình đã sưu tập và cài đặt được lưu trong chính trình duyệt của bạn. Chúng không được gửi về cho chúng tôi, nên chúng tôi không xem được.", "Muốn xóa, bạn xóa dữ liệu của tingle.digital trong trình duyệt."],
       ["Thành phố đầu tiên được chọn thế nào", "Bé tự chọn trong danh sách 33 thành phố. Lựa chọn này chỉ lưu trên thiết bị. Chúng tôi không đọc múi giờ và không bao giờ hỏi vị trí của thiết bị."],
       ["Những gì chúng tôi đếm và không thu thập", "Chúng tôi giữ hai con số tổng: bao nhiêu thiết bị đã bắt đầu chơi, và bao nhiêu trò chơi đã chơi xong. Khi đó trang chỉ gửi đi “thêm một”. Chúng tôi không lưu đó là ai, ở đâu hay lúc nào. Trình duyệt của bạn nhớ là đã được đếm, để chỉ đếm một lần.", "Ngoài phòng chơi của lớp, chúng tôi không nhận biệt danh, từ đã học hay tiến độ của bé nào. Chúng tôi không bao giờ nhận vị trí, và trang không có công cụ theo dõi người xem."],
       ["Khi cả lớp chơi trong một phòng", "Giáo viên có thể mở phòng và đưa mã cho lớp. Bạn nào vào phòng sẽ gửi cho chúng tôi biệt danh và màu bạn gỗ đã nhập cho phòng đó, cùng số từ đúng và thời gian hoàn thành. Giáo viên và các bạn trong phòng nhìn thấy những thông tin này. Không có trò chuyện và không cần tài khoản.", "Phòng và mọi thứ trong phòng bị xóa khi giáo viên đóng phòng, chậm nhất là ba giờ sau khi mở. Chúng tôi không giữ bản sao và không dùng vào việc nào khác."],
@@ -46,7 +46,7 @@ export const PRIVACY_TEXT: Record<Lang, Text> = {
     link: "개인정보", title: "Tingle의 개인정보 보호", seo: "개인정보 보호 | Tingle", about: "Tingle이 아이에 대해 무엇을 어디에 저장하고, 무엇을 수집하지 않는지 알려 드려요.", date: `${DATE.ko} 업데이트`,
     short: ["Tingle은 아이나 보호자가 직접 입력한 별명, 색깔, 첫 도시만 사용해요. 실명은 필요 없어요.", "아이의 별명과 진행 상황은 사용 중인 기기에만 있어요. 번호로 들어가는 수업용 방만 예외예요.", "어른은 새 소식을 받을 이메일을 남길 수 있어요. 게임에서는 이메일을 절대 묻지 않아요.", "계정, 광고, 채팅이 없어요.", "위치와 방문을 추적하지 않고, 쿠키도 쓰지 않아요."],
     parts: [
-      ["기기에만 남는 것", "아이가 고른 별명과 색깔, 배운 단어, 점수, 도장, 모은 퍼즐 상자, 설정은 사용 중인 브라우저에 저장돼요. 저희에게 전송되지 않으므로 저희는 볼 수 없어요.", "지우려면 브라우저에서 tingle.digital의 데이터를 삭제하세요."],
+      ["기기에만 남는 것", "아이가 고른 별명과 색깔, 배운 단어, 점수, 도장, 저장한 카드, 모은 퍼즐 상자, 설정은 사용 중인 브라우저에 저장돼요. 저희에게 전송되지 않으므로 저희는 볼 수 없어요.", "지우려면 브라우저에서 tingle.digital의 데이터를 삭제하세요."],
       ["첫 도시를 고르는 방법", "아이가 33개 도시 목록에서 직접 골라요. 고른 도시는 기기에만 저장돼요. 시간대를 읽지 않으며, 기기의 위치도 절대 묻지 않아요."],
       ["저희가 세는 것과 수집하지 않는 것", "저희는 합계 두 개만 보관해요. 게임을 시작한 기기 수와 끝낸 게임 수예요. 그때 페이지는 “하나 추가”만 보내요. 누가, 어디서, 언제 했는지는 저장하지 않아요. 브라우저가 이미 센 것을 기억해서 한 번만 세요.", "수업용 방이 아니면 아이의 별명, 배운 단어, 진행 상황은 저희에게 전달되지 않아요. 위치는 절대 받지 않으며, 사이트에는 방문자를 추적하는 도구가 없어요."],
       ["반 전체가 방에서 놀 때", "선생님은 방을 만들고 반에 번호를 알려 줄 수 있어요. 방에 들어오면 그 방에서 입력한 별명과 친구의 색깔, 맞힌 단어 수와 걸린 시간이 저희에게 전송돼요. 선생님과 방에 있는 친구들이 볼 수 있어요. 채팅이 없고 계정도 필요 없어요.", "선생님이 방을 닫으면 방과 그 안의 모든 내용이 삭제되며, 늦어도 만든 지 세 시간 뒤에는 지워져요. 사본을 남기지 않고 다른 용도로 쓰지 않아요."],
@@ -59,7 +59,7 @@ export const PRIVACY_TEXT: Record<Lang, Text> = {
     link: "プライバシー", title: "Tingleのプライバシー", seo: "プライバシー | Tingle", about: "Tingleがお子さまについて何をどこに保存し、何を集めないかをご説明します。", date: `${DATE.ja}更新`,
     short: ["Tingleが使うのは、お子さまや保護者の方が入力したニックネーム、色、最初の街だけです。本名は必要ありません。", "お子さまのニックネームと記録は、お使いの端末の中だけにあります。番号で入るクラスの部屋だけは例外です。", "大人の方は、お知らせ用にメールアドレスを残せます。ゲームの中でたずねることはありません。", "アカウント、広告、チャットはありません。", "位置や訪問は追跡せず、Cookieも使いません。"],
     parts: [
-      ["端末の中だけに残るもの", "お子さまが選んだニックネームと色、学んだ単語、ポイント、スタンプ、集めたパズルの箱、設定は、お使いのブラウザに保存されます。私たちには送られないため、見ることはできません。", "消すときは、ブラウザで tingle.digital のデータを削除してください。"],
+      ["端末の中だけに残るもの", "お子さまが選んだニックネームと色、学んだ単語、ポイント、スタンプ、保存したカード、集めたパズルの箱、設定は、お使いのブラウザに保存されます。私たちには送られないため、見ることはできません。", "消すときは、ブラウザで tingle.digital のデータを削除してください。"],
       ["最初の街の選び方", "お子さまが33の街の一覧から選びます。選んだ街は端末の中だけに保存されます。タイムゾーンは読み取らず、端末の位置情報を求めることもありません。"],
       ["私たちが数えるものと、集めないもの", "保存するのは2つの合計だけです。ゲームを始めた端末の数と、終わったゲームの数です。そのとき、ページは「1つ追加」とだけ送ります。だれが、どこで、いつ遊んだかは保存しません。一度だけ数えるために、数えたことをブラウザが覚えています。", "クラスの部屋以外で、お子さまのニックネーム、学んだ単語、記録が私たちに届くことはありません。位置を受け取ることは決してなく、訪問者を追跡するツールもありません。"],
       ["クラスで部屋を使うとき", "先生は部屋を作り、クラスに番号を伝えることができます。部屋に入ると、その部屋で入力したニックネームとともだちの色、正解した単語の数とかかった時間が私たちに送られます。先生と部屋にいる人が見ることができます。チャットはなく、アカウントもいりません。", "部屋とその中身は、先生が部屋を閉じたときに削除されます。遅くとも作ってから3時間後には消えます。写しは残さず、ほかの目的には使いません。"],

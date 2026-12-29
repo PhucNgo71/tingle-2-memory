@@ -1,18 +1,22 @@
 import data from "../content/word-topics.json";
 import ipa from "../content/word-ipa.json";
+import groups from "../content/word-groups.json";
 import type { Lang } from "./landingData";
+import { MORE_HEADINGS } from "./topicHeadings";
 
-export type TopicWord = { word: string; picture: string; voice: string[]; meaning: Record<Exclude<Lang, "en">, string>; sentence?: Record<Lang, string> };
+export type TopicWord = { word: string; picture: string; voice: string[]; meaning: Record<Exclude<Lang, "en">, string>; sentence?: { en: string } & Partial<Record<Lang, string>> };
 export type Topic = { id: string; color: string; name: Record<Lang, string>; words: TopicWord[] };
 /** Made by scripts/word-topics.mjs. */
 export const TOPICS = data as Topic[];
+/** The topics in groups, as on the page of the word cards. */
+export const GROUPS = groups as { picture: string; name: Record<Lang, string>; topics: string[] }[];
 export { HUB, topicPath } from "./topicLinks";
 
 type Text = {
   /** What the page is called: the words that parents type when they look for one. */
   heading: Record<string, string>; seo: (heading: string, n: number) => string; lead: (n: number, sample: string) => string;
   hear: string; play: string; playText: string; more: string; all: string; home: string; print: string;
-  hub: { seo: string; title: string; lead: (n: number) => string; count: (n: number) => string };
+  hub: { seo: string; title: string; lead: (n: string) => string; count: (n: number) => string };
 };
 export const TEXT: Record<Lang, Text> = {
   en: {
@@ -44,8 +48,11 @@ export const TEXT: Record<Lang, Text> = {
     hub: { seo: "テーマ別 子どもの英単語：絵と音声つき | Tingle", title: "テーマ別 子どもの英単語", lead: (n) => `絵と意味、発音記号、音声がついた英単語${n}語です。テーマを選んで、見て、聞いて、印刷できます。無料で、広告も登録もありません。`, count: (n) => `${n}語` },
   },
 };
-/** The heading of a topic's page. */
-export const headingOf = (id: string, lang: Lang) => (lang === "en" ? `${TEXT.en.heading[id]} in English` : TEXT[lang].heading[id]);
+/** The heading of a topic, and the longer one of its page. */
+export const shortHeadingOf = (id: string, lang: Lang) => TEXT[lang].heading[id] ?? MORE_HEADINGS[id][lang];
+export const headingOf = (id: string, lang: Lang) => (lang === "en" ? `${shortHeadingOf(id, lang)} in English` : shortHeadingOf(id, lang));
+/** Numbers as each language writes them: 1.005 in Vietnamese. */
+export const show = (n: number, lang: Lang) => n.toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
 /** How to say a word, in the letters that dictionaries use. Made by scripts/word-ipa.py. */
 export const ipaOf = (word: string) => (ipa as Record<string, string>)[word];
 export const sampleOf = (topic: Topic, lang: Lang) => topic.words.slice(0, 3).map((w) => (lang === "en" ? w.word : `${w.word} (${w.meaning[lang]})`)).join(lang === "ja" ? "、" : ", ");
