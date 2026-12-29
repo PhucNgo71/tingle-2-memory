@@ -1,0 +1,136 @@
+[
+ {
+  "picture": "cat",
+  "name": {
+   "en": "Animals and nature",
+   "vi": "Con vật và thiên nhiên",
+   "ko": "동물과 자연",
+   "ja": "どうぶつと しぜん"
+  },
+  "topics": [
+   "animals",
+   "young",
+   "birds",
+   "bugs",
+   "sea",
+   "dinosaurs",
+   "nature",
+   "flowers",
+   "garden",
+   "weather",
+   "space"
+  ]
+ },
+ {
+  "picture": "sushi",
+  "name": {
+   "en": "Food",
+   "vi": "Ăn uống",
+   "ko": "음식",
+   "ja": "たべもの"
+  },
+  "topics": [
+   "food",
+   "fruits",
+   "vegetables",
+   "snacks",
+   "mealtime",
+   "dining",
+   "kitchen"
+  ]
+ },
+ {
+  "picture": "singer",
+  "name": {
+   "en": "People and clothes",
+   "vi": "Con người và quần áo",
+   "ko": "사람과 옷",
+   "ja": "ひとと ふく"
+  },
+  "topics": [
+   "people",
+   "family",
+   "careers",
+   "body",
+   "feelings",
+   "health",
+   "clothes",
+   "accessories"
+  ]
+ },
+ {
+  "picture": "chair",
+  "name": {
+   "en": "At home",
+   "vi": "Ở nhà",
+   "ko": "집",
+   "ja": "いえ"
+  },
+  "topics": [
+   "athome",
+   "things",
+   "furniture",
+   "appliances",
+   "bathitems",
+   "chores",
+   "tools"
+  ]
+ },
+ {
+  "picture": "book",
+  "name": {
+   "en": "Learning",
+   "vi": "Học tập",
+   "ko": "배움",
+   "ja": "まなび"
+  },
+  "topics": [
+   "classroom",
+   "schooltools",
+   "numbers",
+   "colors",
+   "shapes",
+   "days",
+   "months",
+   "positions",
+   "describe",
+   "opposites"
+  ]
+ },
+ {
+  "picture": "dancer",
+  "name": {
+   "en": "Play and move",
+   "vi": "Vui chơi và vận động",
+   "ko": "놀이와 움직임",
+   "ja": "あそびと うごき"
+  },
+  "topics": [
+   "toys",
+   "sports",
+   "instruments",
+   "art",
+   "party",
+   "fun",
+   "actions",
+   "movement"
+  ]
+ },
+ {
+  "picture": "beach",
+  "name": {
+   "en": "Out and about",
+   "vi": "Đi chơi xa",
+   "ko": "나들이",
+   "ja": "おでかけ"
+  },
+  "topics": [
+   "places",
+   "street",
+   "transport",
+   "travel",
+   "camping",
+   "seaside"
+  ]
+ }
+]
