@@ -405,7 +405,19 @@ const GAMES=[
  {id:'shadow',name:'Shadows',how:'Guess what is in the dark'},{id:'train',name:'Letter train',how:'Which letter comes first?'},
  {id:'order',name:'Build a sentence',how:'Put the words in order'},{id:'odd',name:'Odd one out',how:'Find the one that is different'}];
 const SPELL=['jigsaw','bubbles','fish','swap','link','missing','maze','wheel','listen'],PLAY=['find','memory','sort','story','shadow','peek','train','pack','order','hunt','odd'],nameOf=id=>LANG[lang]?.game[id][0]??GAMES.find(g=>g.id===id).name;
-const gamesFor=(i,lv)=>[SPELL[(i+(lv-1)*4)%9],PLAY[(i+(lv-1)*4)%11]];
+// Every child's trip has the games in an order of its own: S.mix shuffles them, and the city where the trip starts moves them along.
+// Cities next to each other never start alike, and a city that is played again brings games that have no stamp there yet.
+S.mix??=1+Math.floor(Math.random()*1e6);
+const deck=(a,seed)=>{a=[...a];for(let i=a.length-1;i;i--){seed=seed*48271%2147483647;const j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const DECKS=[deck(SPELL,S.mix),deck(PLAY,S.mix+7)],GENTLE=['jigsaw','bubbles','fish','link','missing','find','memory','peek','shadow','sort'];
+function gamesFor(i,lv){
+  const had=new Set(S.st?.[STOPS[i].city]),k=ALL.indexOf(STOPS[0]);let two;
+  for(let l=1;l<=lv;l++){
+    // Each deck is moved along until an easy game comes first in the first city.
+    two=DECKS.map(d=>{const card=n=>d[(k+n)%d.length];let easy=0;while(!GENTLE.includes(card(easy)))easy++;const row=d.map((_,n)=>card(easy+i+(l-1)*4+n));return row.find(g=>!had.has(g))??row[0]});two.forEach(g=>had.add(g))}
+  // A city starts with spelling or with another kind of game, by turns.
+  return(i+k+lv+S.mix)%2&&GENTLE.includes(two[1])?two.reverse():two;
+}
 // Levels 2 and 3 are open to everyone.
 const LEVELS=[,{name:'Easy',words:3,extra:0,gap:.34},{name:'Medium',words:5,extra:2,gap:.5},{name:'Hard',words:5,extra:4,gap:.7}];
 
@@ -551,7 +563,7 @@ function puzzle(){
   order.forEach((k,i)=>{const s=i%2?1:-1;$('p'+k).style.transform=`translate(${(Math.random()*36-18).toFixed()}px,${(Math.random()*36-18).toFixed()}px) rotate(${s*(18+Math.random()*30).toFixed()}deg) scale(.86)`});
 }
 function snap(){const n=Math.round(9*pos/word.length);order.slice(0,n).forEach(k=>$('p'+k).style.transform='none');if(n===9)$('card').classList.add('whole')}
-function dots(){const one=SPELL.includes(R.games[0])?R.words.length:1,at=R.step?one:R.marks,n=one+R.games.length-1;$('dots').innerHTML=Array.from({length:n},(_,i)=>`<li class="${i<at?'good':i===at?'now':''}"></li>`).join('')}
+function dots(){const long=g=>SPELL.includes(g)?R.words.length:1,sum=a=>a.reduce((n,g)=>n+long(g),0),at=sum(R.games.slice(0,R.step))+(long(R.games[R.step])>1?R.marks:0),n=sum(R.games);$('dots').innerHTML=Array.from({length:n},(_,i)=>`<li class="${i<at?'good':i===at?'now':''}"></li>`).join('')}
 function block(c,tag='div'){const b=document.createElement(tag);b.className='block';b.textContent=c;b.dataset.c=c;b.style.setProperty('--c',COLORS[c.charCodeAt(0)%7]);return b}
 function rail(){
   $('rail').style.setProperty('--n',word.length);
@@ -883,7 +895,7 @@ $('all').onclick=e=>{const b=e.target.closest('button');if(b)say(b.dataset.w,0,1
 addEventListener('keydown',e=>{if($('play').hidden||busy||G==='swap'||G==='wheel'||e.ctrlKey||e.metaKey||e.altKey||!/^[a-z]$/i.test(e.key))return;
   const c=e.key.toLowerCase(),r=right(),b=r?.dataset.c===c?r:pads().find(x=>x.dataset.c===c&&!x.classList.contains('used'));if(b)b.click()});
 $('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));ROOM?ROOM.draw():toMap();showMe()};
-if(!S.st){S.st={};STOPS.forEach((s,i)=>{for(let l=S.lv[i]||(i<S.done?1:0);l;l--)(S.st[s.city]??=[]).push(...gamesFor(i,l))})}
+if(!S.st){S.st={};STOPS.forEach((s,i)=>{for(let l=S.lv[i]||(i<S.done?1:0);l;l--)(S.st[s.city]??=[]).push(SPELL[(i+(l-1)*4)%9],PLAY[(i+(l-1)*4)%11])})}
 // ---- The friend who watches the game ----
 // Stands beside the letters or the pictures, is glad about a right answer and gently puzzled by a wrong one.
 const buddy=el('div','');buddy.id='buddy';buddy.ariaHidden='true';
