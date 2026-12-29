@@ -1,6 +1,9 @@
 // Writes public/{map,cards,puzzle}/{vi,ko,ja}.html from index.html, with the title,
 // description and first texts already in that language. The page itself does the rest.
 // Runs before every build: edit index.html, never the files that this makes.
+// It also stamps every script link, in index.html too, with a mark of what is in that script (?v=...),
+// so that a browser never puts a new page together with an old script that it still keeps.
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const SITE = "https://tingle.digital", LOCALE = { vi: "vi_VN", ko: "ko_KR", ja: "ja_JP" };
@@ -23,6 +26,13 @@ const META = {
 };
 const LANG = new Function(readFileSync("public/map/lang.js", "utf8") + ";return LANG")();
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+const stamp = (file) => createHash("sha256").update(readFileSync(`public${file}`)).digest("hex").slice(0, 8);
+for (const page of Object.keys(META)) {
+  const file = `public/${page}/index.html`, html = readFileSync(file, "utf8");
+  const done = html.replace(/(src="|import\(')(\/[\w/-]+\.js)(?:\?v=\w+)?(["'])/g, (_, open, script, close) => `${open}${script}?v=${stamp(script)}${close}`);
+  if (done !== html) writeFileSync(file, done);
+}
 
 for (const [page, texts] of Object.entries(META)) for (const [lang, [title, about]] of Object.entries(texts)) {
   let html = readFileSync(`public/${page}/index.html`, "utf8");

@@ -49,7 +49,7 @@ dl{margin:16px 0 50px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 
 <section><h2 data-u="5">Khi nào một hình được sản xuất?</h2><ol id="how"></ol></section>
 <section><h2 data-u="8">Về tấm ghép</h2><dl id="facts"></dl></section></main>
 <footer><div class="in"><a id="home" href="/">Tingle</a><a id="map" href="/map">Tingle Map</a><a id="cards" href="/cards"></a><a id="priv" href="/privacy">Privacy</a><span>© 2026 Tingle</span></div></footer>
-<script src="/map/words.js"></script><script src="/map/lang.js"></script>
+<script src="/map/words.js?v=0c414273"></script><script src="/map/lang.js?v=5b9461c6"></script>
 <script>
 {
 // The first pictures on offer, the same as PICTURES in lib/wish.ts. A short list, so that the wishes add up. Each needs a large original (1900 pixels) before it can be printed.
@@ -145,7 +145,7 @@ async function choose(w,spoken){fair=false;told='';away.clear();if(!flat&&toy.op
 function way(f){fair=false;told='';away.clear();if(toy?.left())toy.shut();flat=f||!toy;$('stage').classList.toggle('d3',!flat);board();words()}
 $('w2').onclick=()=>way(true);$('w3').onclick=()=>way(false);
 // The 3D toy is a file of its own, asked for once the page stands. Without it, or without WebGL, the flat board stays.
-async function build(){try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')))throw 0;const{start}=await import('/puzzle/scene3d.js');$('stage').classList.add('d3');
+async function build(){try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')))throw 0;const{start}=await import('/puzzle/scene3d.js?v=268fa65c');$('stage').classList.add('d3');
  toy=start($('toy'),{cuts:PIECES,calm,onMove:()=>words(),onHome:(i,last)=>{tick(420+(N-toy.left())*28);if(last)whole();else words()}});flat=false;await dress();words()}catch{toy=null;flat=true;$('stage').classList.remove('d3');$('w3').parentNode.hidden=true;words()}}
 const link=()=>(lang==='en'?'':'/'+lang)+'/privacy';
 let listed=null,want=new Set();try{const l=JSON.parse(localStorage.getItem('tingle-wish-v1')||'null');if(Array.isArray(l))listed=l.filter(w=>PICK.includes(w))}catch{}
