@@ -36,6 +36,7 @@ export async function run<T>(...cmd: string[]): Promise<T | null> {
       case "HMGET": return rest.map((f) => room?.get(f) ?? null);
       case "HSETNX": { if (room?.has(rest[0])) return 0; memory.set(key, (room ?? new Map()).set(rest[0], rest[1])); return 1; }
       case "HSET": { if (!room) { memory.set(key, new Map()); } const r = memory.get(key)!; for (let i = 0; i < rest.length; i += 2) r.set(rest[i], rest[i + 1]); return 1; }
+      case "HINCRBY": { const r = room ?? new Map(), n = Number(r.get(rest[0]) ?? 0) + Number(rest[1]); memory.set(key, r.set(rest[0], String(n))); return n; }
       case "HDEL": rest.forEach((f) => room?.delete(f)); return 1;
       case "HLEN": return room?.size ?? 0;
       case "HVALS": return room ? [...room.values()] : [];

@@ -1,0 +1,5 @@
+.text ul { list-style: disc; margin: 0 0 14px; padding-left: 22px; }
+.text li { margin-bottom: 7px; }
+.text li::marker { color: #1c9ad6; }
+.text p a, .text li a { display: inline; }
+.blank { background: #ffe08a; color: inherit; border-radius: 5px; padding: 1px 7px; }

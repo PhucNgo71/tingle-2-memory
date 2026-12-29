@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Reac
 import { CITIES, COPY, CREATURES, HOME, SCREENS, WORDS, type Copy, type Creature, type Lang } from "./landingData";
 import { topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
 import { CLASS_CARD, CLASS_LINK, CLASS_PAGE } from "./classText";
+import { PLUS_HOME, PLUS_ON, PLUS_PAGE, PLUS_PAGES } from "./plusHome";
 import { CONTACT, PRIVACY, PRIVACY_TEXT } from "./privacyText";
 import s from "./Landing.module.css";
 
@@ -668,7 +669,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
               {motion !== "on" && <button type="button" className={s.motion} onClick={switchMotion}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500V19.500L20 12Z" /></svg>{copy.motionOn}</button>}
             </div>
           </div>
-          <ul className={s.gains}>{copy.gains.map((gain) => <li key={gain}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#17935c" /><path d="M6.5 12.5l3.7 3.7l7.3-8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>{gain}</li>)}</ul>
+          <ul className={s.gains}>{copy.gains.map((gain, i) => (PLUS_ON && i === 0 ? PLUS_HOME[lang].words : gain)).map((gain) => <li key={gain}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#17935c" /><path d="M6.5 12.5l3.7 3.7l7.3-8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>{gain}</li>)}</ul>
           <Puzzle key={motion} copy={copy} lang={lang} />
         </div>
         <Sea lang={lang} />
@@ -711,12 +712,13 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
       </section>
 
       <section className={s.plans} id="plans">
-        <h2>{copy.plansTitle}</h2>
+        <h2>{PLUS_ON ? PLUS_HOME[lang].plans : copy.plansTitle}</h2>
         <article className={s.ticket}>
           <div className={s.stub}><h3>{copy.free.name}</h3><p>{copy.free.line}</p></div>
-          <ul>{copy.free.items.map((item) => <li key={item}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5l10-12" /></svg>{item}</li>)}</ul>
+          <ul>{copy.free.items.map((item, i) => (PLUS_ON && i === 0 ? PLUS_HOME[lang].levels : item)).map((item) => <li key={item}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5l10-12" /></svg>{item}</li>)}</ul>
           <a className={s.go} href={play}>{copy.play}</a>
         </article>
+        {PLUS_ON && <p className={s.plus}><b>Tingle Plus</b> <span>{PLUS_HOME[lang].line}. {PLUS_HOME[lang].price}</span> <a className={s.more} href={PLUS_PAGE[lang]}>{PLUS_HOME[lang].more}</a></p>}
       </section>
 
       <section className={s.parents}>
@@ -738,7 +740,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
         </div>
         <footer className={s.footer}>
           <Sea />
-          <p className={s.floor}><a className={s.inMenu} href={to("/cards")}>{copy.cards}</a><a className={s.inMenu} href={to("/puzzle")}>{copy.paperLink}</a><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span></p>
+          <p className={s.floor}><a className={s.inMenu} href={to("/cards")}>{copy.cards}</a><a className={s.inMenu} href={to("/puzzle")}>{copy.paperLink}</a>{PLUS_PAGES && <><a href={PLUS_PAGE[lang]}>Tingle Plus</a><a href="/terms">{PLUS_HOME[lang].terms}</a><a href="/refunds">{PLUS_HOME[lang].refunds}</a></>}<a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span></p>
         </footer>
       </Scene>
     </main>

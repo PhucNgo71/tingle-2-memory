@@ -370,3 +370,7 @@
 :global(html[data-motion="soft"]) .page .blink { animation: blink 4.6s infinite !important; }
 :global(html[data-motion="soft"]) .page .armRight { animation: wave 5s infinite !important; }
 .cardNames { font-family: var(--font-nunito), Nunito, sans-serif; font-weight: 800; }
+/* Tingle Plus, only while it is on sale. */
+.plus { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 22px; padding: 18px 28px; background: #fff3c4; border-radius: 28px; font-size: 18px; }
+.plus b { font: 600 24px/1.2 Fredoka, var(--font-nunito), sans-serif; }
+.plus .more { margin: 0 0 0 auto; }
