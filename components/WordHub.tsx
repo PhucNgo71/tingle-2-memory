@@ -1,12 +1,11 @@
 import type { Lang } from "./landingData";
 import { PRIVACY, PRIVACY_TEXT } from "./privacyText";
-import { GROUPS, HUB, shortHeadingOf, show, TEXT, topicPath, TOPICS, type Topic } from "./wordTopics";
+import { ABOUT_ALL, GROUPS, HUB, shortHeadingOf, TEXT, topicPath, TOPICS, type Topic } from "./wordTopics";
 import { TOPIC_LINKS } from "./topicLinks";
 import { LANGS, SITE } from "./WordTopic";
 import s from "./WordTopic.module.css";
 
 const pictureOf = (t: Topic) => TOPIC_LINKS.find((x) => x.id === t.id)?.picture ?? t.words[0].picture;
-export const WORDS_IN_ALL = TOPICS.reduce((n, t) => n + t.words.length, 0);
 
 /** All topics of words on one page. */
 export default function WordHub({ lang }: { lang: Lang }) {
@@ -24,7 +23,7 @@ export default function WordHub({ lang }: { lang: Lang }) {
       </header>
       <section className={s.top}>
         <h1>{text.hub.title}</h1>
-        <p>{text.hub.lead(show(WORDS_IN_ALL, lang))}</p>
+        <p>{text.hub.lead(ABOUT_ALL)}</p>
         <nav className={s.langs} aria-label="Language">{LANGS.map(([l, name]) => <a key={l} href={HUB[l]} hrefLang={l} lang={l} aria-current={l === lang ? "page" : undefined}>{name}</a>)}</nav>
       </section>
       {GROUPS.map((g, n) => (

@@ -51,8 +51,8 @@ export const TEXT: Record<Lang, Text> = {
 /** The heading of a topic, and the longer one of its page. */
 export const shortHeadingOf = (id: string, lang: Lang) => TEXT[lang].heading[id] ?? MORE_HEADINGS[id][lang];
 export const headingOf = (id: string, lang: Lang) => (lang === "en" ? `${shortHeadingOf(id, lang)} in English` : shortHeadingOf(id, lang));
-/** Numbers as each language writes them: 1.005 in Vietnamese. */
-export const show = (n: number, lang: Lang) => n.toLocaleString(lang === "vi" ? "vi-VN" : "en-US");
+/** How many words there are, as every page says it. */
+export const ABOUT_ALL = `${Math.floor(TOPICS.reduce((n, t) => n + t.words.length, 0) / 1000) * 1000}+`;
 /** How to say a word, in the letters that dictionaries use. Made by scripts/word-ipa.py. */
 export const ipaOf = (word: string) => (ipa as Record<string, string>)[word];
 export const sampleOf = (topic: Topic, lang: Lang) => topic.words.slice(0, 3).map((w) => (lang === "en" ? w.word : `${w.word} (${w.meaning[lang]})`)).join(lang === "ja" ? "、" : ", ");

@@ -333,7 +333,7 @@ const mixed = (): typeof TABLE => {
 
 /** The way to the room where a class or a family plays the same words. In the top bar, and under it on a phone. */
 const Together = ({ lang }: { lang: Lang }) => (
-  <a className={s.together} href={CLASS_PAGE[lang]}><span>{["red", "blue"].map((color) => <img key={color} src={`/home/friend-${color}.webp`} alt="" width={280} height={285} />)}</span>{CLASS_CARD[lang]}</a>
+  <a className={s.together} href={CLASS_PAGE[lang]}><span>{["red", "blue"].map((color) => <img key={color} src={`/home/friend-${color}.webp?v=2`} alt="" width={280} height={285} />)}</span>{CLASS_CARD[lang]}</a>
 );
 
 function PaperCard({ copy }: { copy: Copy }) {
@@ -662,7 +662,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
           <div className={s.pitch}>
             <h1>{copy.title}</h1>
             <p className={s.slogan}>{copy.slogan}</p>
-            <p className={s.counts}>{copy.counts.split(" · ").map((x, i) => <span key={x}>{i > 0 && "· "}{x} </span>)}</p>
+            <p className={s.counts}>{copy.counts.split(" · ").map((x, i, all) => <span key={x}>{x}{i < all.length - 1 && " ·"} </span>)}</p>
             <div className={s.starts}>
               <a className={s.go} href={play}>{copy.play}</a>
               <a className={`${s.go} ${s.toCards}`} href={to("/cards")}>{copy.cardsGo}</a>

@@ -61,8 +61,8 @@ export type Copy = {
   endTitle: string; endText: string; cards: string;
 };
 
-/** How many words have a card. Counted by scripts/word-topics.mjs, and the same on every page. */
-const N = totals.words.toLocaleString("en-US"), TOPICS = totals.topics;
+/** How many words have a card, as every page says it: 1000+. Counted by scripts/word-topics.mjs. */
+const K = String(Math.floor(totals.words / 1000) * 1000), N = `${K}+`, TOPICS = totals.topics;
 
 export const COPY: Record<Lang, Copy> = {
   en: {
@@ -96,7 +96,7 @@ export const COPY: Record<Lang, Copy> = {
   vi: {
     title: "Khám phá thế giới qua tiếng Anh", slogan: "Học từ mới theo cách mới",
     lead: "Tingle là trò chơi miễn phí cho bé 4–9 tuổi. Ghép chữ, đóng dấu hộ chiếu rồi bay tới thành phố tiếp theo.",
-    play: "Chơi miễn phí", playShort: "Chơi", gains: [`Học, chơi và ôn lại thẻ từ theo ${TOPICS} chủ đề`, "Nghe, ghép chữ và hiểu nghĩa từng từ", "Từ chưa nhớ sẽ quay lại để bé ôn"], progress: "Xem tiến bộ của bé", topicsTitle: `${N.replace(",", ".")} thẻ từ vựng theo chủ đề`, topicsText: "Chủ đề nào cũng có ba cách: Học, Chơi và Ôn lại.", topicsAll: `Xem cả ${TOPICS} chủ đề`, counts: `33 thành phố · 20 trò chơi · ${N.replace(",", ".")} thẻ từ vựng`, cardsGo: "Khám phá thẻ từ", calm: "Miễn phí cho bé 4 đến 9 tuổi. Không quảng cáo, không cần đăng ký.", motionOn: "Bật hình động", motionOff: "Dừng hình động", tryIt: "Thử nhé: chạm các chữ cái để ghép thành từ.", another: "Từ khác",
+    play: "Chơi miễn phí", playShort: "Chơi", gains: [`Học, chơi và ôn lại thẻ từ theo ${TOPICS} chủ đề`, "Nghe, ghép chữ và hiểu nghĩa từng từ", "Từ chưa nhớ sẽ quay lại để bé ôn"], progress: "Xem tiến bộ của bé", topicsTitle: `${N} thẻ từ vựng theo chủ đề`, topicsText: "Chủ đề nào cũng có ba cách: Học, Chơi và Ôn lại.", topicsAll: `Xem cả ${TOPICS} chủ đề`, counts: `33 thành phố · 20 trò chơi · ${N} thẻ từ vựng`, cardsGo: "Khám phá thẻ từ", calm: "Miễn phí cho bé 4 đến 9 tuổi. Không quảng cáo, không cần đăng ký.", motionOn: "Bật hình động", motionOff: "Dừng hình động", tryIt: "Thử nhé: chạm các chữ cái để ghép thành từ.", another: "Từ khác",
     pictureLabel: "Bức hình bị chia thành các mảnh ghép", letter: "Chữ {x}",
     facts: ["Ở Ai Cập cổ đại, [mèo] là loài vật rất đặc biệt.", "Bạn có thể gặp [gấu trúc] ở Sở thú Bắc Kinh.", "[Pizza] là món ăn của nước Ý, và người Rome thích đế thật mỏng, thật giòn.", "Năm nào [cá voi] cũng bơi ngang qua Perth."],
     cities: ["Hà Nội", "Seoul", "Tokyo", "Sydney", "Kathmandu", "Cairo", "Nairobi", "Cape Town", "Lima", "Mexico City", "Paris", "Stockholm"],
@@ -108,7 +108,7 @@ export const COPY: Record<Lang, Copy> = {
     paperTitle: "Thẻ ghép hình bằng giấy", paperText: "Chúng tôi đang làm những tấm thẻ từ vựng in giấy, cắt thành mảnh như bộ xếp hình. Ghép các mảnh lại, bức hình và từ tiếng Anh sẽ hiện ra.",
     paperSoon: "Sắp ra mắt.", paperMore: "Đăng ký nhận tin", paperLink: "Thẻ ghép hình bằng giấy", paperJoin: "Ghép lại", paperMix: "Trộn mảnh",
     plansTitle: "Chơi miễn phí ngay",
-    free: { name: "Tingle Map", line: "Cho mọi bé, chơi bao lâu tùy thích", items: ["Cả ba cấp độ ở 33 thành phố", `${N.replace(",", ".")} thẻ từ vựng có hình và giọng đọc`, "Đủ hai mươi trò chơi và con dấu của mọi thành phố"] },
+    free: { name: "Tingle Map", line: "Cho mọi bé, chơi bao lâu tùy thích", items: ["Cả ba cấp độ ở 33 thành phố", `${N} thẻ từ vựng có hình và giọng đọc`, "Đủ hai mươi trò chơi và con dấu của mọi thành phố"] },
     wishTitle: "Bạn muốn Tingle làm thêm từ nào?", wishText: "Nếu bạn thích con vật hoặc từ nào chưa có ở đây, hãy để lại lời nhắn nhé. Nhờ người lớn gửi giúp qua email.", wishHint: "Con vật hoặc từ bạn thích", wishSend: "Gửi cho Tingle",
     parentsTitle: "Dành cho phụ huynh",
     parents: [
@@ -125,7 +125,7 @@ export const COPY: Record<Lang, Copy> = {
   ko: {
     title: "도시를 여행하며 영어 단어를 배워요", slogan: "새로운 단어를 새로운 방법으로",
     lead: "Tingle은 4~9세 아이를 위한 무료 게임이에요. 단어를 만들고, 여권에 도장을 찍고, 다음 도시로 날아가요.",
-    play: "무료로 놀기", playShort: "놀기", gains: [`${TOPICS}개 주제의 카드로 배우고, 놀고, 복습해요`, "단어마다 듣고, 만들고, 뜻을 익혀요", "틀린 단어는 다시 나와 복습해요"], progress: "아이의 학습 기록 보기", topicsTitle: `주제별 단어 카드 ${N}개`, topicsText: "주제마다 배우기, 놀기, 복습하기가 있어요.", topicsAll: `${TOPICS}개 주제 모두 보기`, counts: `도시 33곳 · 게임 20가지 · 단어 카드 ${N}개`, cardsGo: "단어 카드 보기", calm: "4~9세 아이에게 무료예요. 광고와 회원가입이 없어요.", motionOn: "움직임 켜기", motionOff: "움직임 끄기", tryIt: "글자를 순서대로 눌러 단어를 만들어 보세요.", another: "다른 단어",
+    play: "무료로 놀기", playShort: "놀기", gains: [`${TOPICS}개 주제의 카드로 배우고, 놀고, 복습해요`, "단어마다 듣고, 만들고, 뜻을 익혀요", "틀린 단어는 다시 나와 복습해요"], progress: "아이의 학습 기록 보기", topicsTitle: `주제별 단어 카드 ${K}개 이상`, topicsText: "주제마다 배우기, 놀기, 복습하기가 있어요.", topicsAll: `${TOPICS}개 주제 모두 보기`, counts: `도시 33곳 · 게임 20가지 · 단어 카드 ${K}개 이상`, cardsGo: "단어 카드 보기", calm: "4~9세 아이에게 무료예요. 광고와 회원가입이 없어요.", motionOn: "움직임 켜기", motionOff: "움직임 끄기", tryIt: "글자를 순서대로 눌러 단어를 만들어 보세요.", another: "다른 단어",
     pictureLabel: "퍼즐 조각으로 나뉜 그림", letter: "글자 {x}",
     facts: ["고대 이집트에서 [고양이]는 아주 특별했어요.", "베이징 동물원에서는 [판다]를 볼 수 있어요.", "[피자]는 이탈리아 음식이에요. 로마에서는 얇고 바삭하게 즐겨요.", "해마다 [고래]가 퍼스 앞바다를 지나가요."],
     cities: ["하노이", "서울", "도쿄", "시드니", "카트만두", "카이로", "나이로비", "케이프타운", "리마", "멕시코시티", "파리", "스톡홀름"],
@@ -137,7 +137,7 @@ export const COPY: Record<Lang, Copy> = {
     paperTitle: "같은 퍼즐을 종이 카드로도", paperText: "직소 퍼즐처럼 조각난 단어 카드를 만들고 있어요. 조각을 맞추면 그림과 단어가 나타나요.",
     paperSoon: "곧 만나요.", paperMore: "소식 받기", paperLink: "종이 퍼즐", paperJoin: "조각 맞추기", paperMix: "다시 섞기",
     plansTitle: "지금 무료로 즐겨요",
-    free: { name: "Tingle Map", line: "모든 아이가 원하는 만큼", items: ["33개 도시의 세 가지 레벨 모두", `그림과 음성이 있는 단어 카드 ${N}개`, "게임 20가지와 모든 도시의 도장"] },
+    free: { name: "Tingle Map", line: "모든 아이가 원하는 만큼", items: ["33개 도시의 세 가지 레벨 모두", `그림과 음성이 있는 단어 카드 ${K}개 이상`, "게임 20가지와 모든 도시의 도장"] },
     wishTitle: "다음에는 어떤 단어를 만들까요?", wishText: "아직 여기 없는 동물이나 단어가 있다면 의견을 남겨 주세요. 어른이 이메일로 보내 주면 돼요.", wishHint: "좋아하는 동물이나 단어", wishSend: "Tingle에 보내기",
     parentsTitle: "보호자께",
     parents: [
@@ -154,7 +154,7 @@ export const COPY: Record<Lang, Copy> = {
   ja: {
     title: "まちを めぐって、えいごを おぼえよう", slogan: "あたらしい ことばを、あたらしい まなびかたで",
     lead: "Tingle は 4〜9さいの こどもの ための むりょうゲームです。ことばを つくって、パスポートに スタンプを おして、つぎの まちへ とんでいこう。",
-    play: "むりょうで あそぶ", playShort: "あそぶ", gains: [`${TOPICS}テーマのカードで、まなぶ・あそぶ・ふくしゅう`, "聞いて、つづって、意味がわかる", "まちがえた単語は、また出てきて復習"], progress: "学習の記録を見る", topicsTitle: `テーマべつの ことばカード ${N}まい`, topicsText: "どのテーマにも「まなぶ」「あそぶ」「ふくしゅう」が あります。", topicsAll: `${TOPICS}テーマを ぜんぶ みる`, counts: `33の街 · 20のゲーム · ことばカード${N}枚`, cardsGo: "ことばカードを みる", calm: "4〜9さい むけ、むりょう。こうこくも とうろくも ありません。", motionOn: "うごきを つける", motionOff: "うごきを とめる", tryIt: "もじを じゅんばんに おして、ことばを つくってみよう。", another: "べつの ことば",
+    play: "むりょうで あそぶ", playShort: "あそぶ", gains: [`${TOPICS}テーマのカードで、まなぶ・あそぶ・ふくしゅう`, "聞いて、つづって、意味がわかる", "まちがえた単語は、また出てきて復習"], progress: "学習の記録を見る", topicsTitle: `テーマべつの ことばカード ${K}まい いじょう`, topicsText: "どのテーマにも「まなぶ」「あそぶ」「ふくしゅう」が あります。", topicsAll: `${TOPICS}テーマを ぜんぶ みる`, counts: `33の街 · 20のゲーム · ことばカード${K}枚以上`, cardsGo: "ことばカードを みる", calm: "4〜9さい むけ、むりょう。こうこくも とうろくも ありません。", motionOn: "うごきを つける", motionOff: "うごきを とめる", tryIt: "もじを じゅんばんに おして、ことばを つくってみよう。", another: "べつの ことば",
     pictureLabel: "パズルの ピースに わかれた え", letter: "もじ {x}",
     facts: ["おおむかしの エジプトで、[ネコ]は とても とくべつでした。", "ペキンの どうぶつえんでは、[パンダ]に あえます。", "[ピザ]は イタリアの たべものです。ローマでは うすくて パリパリが にんきです。", "まいとし、[クジラ]が パースの うみを とおります。"],
     cities: ["ハノイ", "ソウル", "とうきょう", "シドニー", "カトマンズ", "カイロ", "ナイロビ", "ケープタウン", "リマ", "メキシコシティ", "パリ", "ストックホルム"],
@@ -166,7 +166,7 @@ export const COPY: Record<Lang, Copy> = {
     paperTitle: "おなじ パズルを、かみの カードで", paperText: "ジグソーパズルのように きりわけた、ことばカードを つくっています。ピースを あわせると、えと ことばが あらわれます。",
     paperSoon: "もうすぐ とうじょう。", paperMore: "お知らせを うけとる", paperLink: "かみの パズル", paperJoin: "ピースを あわせる", paperMix: "もういちど まぜる",
     plansTitle: "いますぐ むりょうで たのしもう",
-    free: { name: "Tingle Map", line: "どの子も、好きなだけ", items: ["33の街で3つのレベルすべて", `絵と音声つきの単語カード${N}枚`, "20のゲームと、すべての街のスタンプ"] },
+    free: { name: "Tingle Map", line: "どの子も、好きなだけ", items: ["33の街で3つのレベルすべて", `絵と音声つきの単語カード${K}枚以上`, "20のゲームと、すべての街のスタンプ"] },
     wishTitle: "つぎは どんな ことばが いい？", wishText: "まだ ない どうぶつや ことばで すきな ものが あれば、コメントを のこしてね。おとなの ひとに メールで おくって もらおう。", wishHint: "すきな どうぶつや ことば", wishSend: "Tingleに おくる",
     parentsTitle: "保護者の方へ",
     parents: [

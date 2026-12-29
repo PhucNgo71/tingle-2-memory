@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import WordHub, { WORDS_IN_ALL } from "../components/WordHub";
+import WordHub from "../components/WordHub";
 import WordTopic from "../components/WordTopic";
-import { HUB, sampleOf, shortHeadingOf, show, TEXT, topicPath, TOPICS } from "../components/wordTopics";
+import { ABOUT_ALL, HUB, sampleOf, shortHeadingOf, TEXT, topicPath, TOPICS } from "../components/wordTopics";
 import type { Lang } from "../components/landingData";
 
 type Props = { params: Promise<{ topic: string }> };
@@ -23,7 +23,7 @@ export const topicPage = (lang: Lang) => async function TopicPage({ params }: Pr
 
 /** The pages /words, /vi/words, /ko/words and /ja/words, which list the topics. */
 export const hubMeta = (lang: Lang): Metadata => {
-  const { seo: title, lead } = TEXT[lang].hub, description = lead(show(WORDS_IN_ALL, lang));
+  const { seo: title, lead } = TEXT[lang].hub, description = lead(ABOUT_ALL);
   return {
     title, description,
     alternates: { canonical: HUB[lang], languages: { ...HUB, "x-default": HUB.en } },

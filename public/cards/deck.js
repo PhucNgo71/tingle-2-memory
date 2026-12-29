@@ -6,7 +6,7 @@ const T={
  vi:{of:'{a} / {b}',hear:'Nghe',prev:'Thẻ trước',next:'Thẻ sau',auto:'Tự động chạy',stop:'Tạm dừng',mix:'Xáo trộn',close:'Đóng',end:'Bạn đã xem hết {n} thẻ!',playn:'Chơi với các từ này',once:'Xem lại từ đầu',ask:'Nghe rồi chạm vào hình đúng',pic:'Hình {n}',good:'Đúng ngay lần đầu {a} / {b} từ!',keepat:'Các từ này chờ bạn ở mục Ôn lại:',more:'Chơi tiếp',rev:'Ôn lại ngay',done:'Xong',empty:'Chưa có từ nào cần ôn',emptyp:'Khi bạn chạm nhầm hình ở phần Chơi, từ đó sẽ nằm ở đây.',clear:'Từ nào cũng đúng. Giỏi quá!'},
  ko:{of:'{a} / {b}',hear:'듣기',prev:'이전 카드',next:'다음 카드',auto:'자동으로 넘기기',stop:'잠깐 멈춤',mix:'섞기',close:'닫기',end:'카드 {n}장을 모두 봤어요!',playn:'이 단어로 놀기',once:'처음부터 다시 보기',ask:'잘 듣고 알맞은 그림을 누르세요',pic:'그림 {n}',good:'{b}개 중 {a}개를 한 번에 맞혔어요!',keepat:'이 단어들은 복습에서 기다려요.',more:'한 번 더 놀기',rev:'지금 복습하기',done:'끝내기',empty:'아직 복습할 단어가 없어요',emptyp:'놀기에서 틀린 그림을 누르면 그 단어가 여기로 와요.',clear:'모두 맞혔어요. 참 잘했어요!'},
  ja:{of:'{a} / {b}',hear:'きく',prev:'まえの カード',next:'つぎの カード',auto:'じどうで すすむ',stop:'とめる',mix:'まぜる',close:'とじる',end:'{n}まい ぜんぶ みたよ！',playn:'この ことばで あそぶ',once:'さいしょから みる',ask:'よく きいて、あう えを タッチしてね',pic:'え {n}',good:'{b}こ のうち {a}こ、いっかいで せいかい！',keepat:'この ことばは「ふくしゅう」で まっているよ。',more:'もういちど あそぶ',rev:'いま ふくしゅうする',done:'おわる',empty:'ふくしゅうする ことばは まだ ないよ',emptyp:'「あそぶ」で まちがえた ことばが、ここに はいります。',clear:'ぜんぶ せいかい。すごい！'}};
-const C=window.Cards,ROUNDS=8,FRIEND='/home/friend-blue.webp';
+const C=window.Cards,ROUNDS=8,FRIEND='/home/friend-blue.webp?v=2';
 const t=(k,o={})=>T[C.lang()][k].replace(/\{(\w)\}/g,(_,x)=>o[x]);
 const src=id=>`/archive-images/v1/cards/${C.book.get(id).file}.webp`,wait=ms=>new Promise(r=>setTimeout(r,ms));
 let box,run=0,topic,auto=false;

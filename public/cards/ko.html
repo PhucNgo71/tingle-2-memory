@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>어린이 영어 단어 카드 1,005개: 그림과 발음 | Tingle</title>
-<link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="주제별로 모은 어린이 영어 단어 카드 1,005개예요. 카드를 누르면 발음이 나오고 뜻을 볼 수 있어요. 무료예요."><meta property="og:title" content="어린이 영어 단어 카드 1,005개: 그림과 발음 | Tingle"><meta property="og:locale" content="ko_KR"><meta property="og:description" content="주제별로 모은 어린이 영어 단어 카드 1,005개예요. 카드를 누르면 발음이 나오고 뜻을 볼 수 있어요. 무료예요."><meta property="og:image" content="https://tingle.digital/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<html lang="ko"><head><meta charset="utf-8"><title>어린이 영어 단어 카드 1000개 이상: 그림과 발음 | Tingle</title>
+<link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="주제별로 모은 어린이 영어 단어 카드가 1000개 넘게 있어요. 카드를 누르면 발음이 나오고 뜻을 볼 수 있어요. 무료예요."><meta property="og:title" content="어린이 영어 단어 카드 1000개 이상: 그림과 발음 | Tingle"><meta property="og:locale" content="ko_KR"><meta property="og:description" content="주제별로 모은 어린이 영어 단어 카드가 1000개 넘게 있어요. 카드를 누르면 발음이 나오고 뜻을 볼 수 있어요. 무료예요."><meta property="og:image" content="https://tingle.digital/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <script>(function(){var m;try{m=localStorage.getItem("tingle-motion")}catch(e){}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"soft":"on")})()</script>
 <link rel="canonical" href="https://tingle.digital/ko/cards"><link rel="alternate" hreflang="en" href="https://tingle.digital/cards"><link rel="alternate" hreflang="vi" href="https://tingle.digital/vi/cards"><link rel="alternate" hreflang="ko" href="https://tingle.digital/ko/cards"><link rel="alternate" hreflang="ja" href="https://tingle.digital/ja/cards"><link rel="alternate" hreflang="x-default" href="https://tingle.digital/cards">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -55,7 +55,7 @@ html{scroll-padding-top:128px}
 @container(max-width:165px){.illustrated>span+span{gap:2px;padding:4px}.illustrated em{font-size:10.8px}.illustrated i{font-size:12px}.illustrated em+em{padding-top:3px}}
 </style></head><body>
 <header><div class="in"><a href="/" aria-label="Tingle"><img src="/tingle-logo.png" alt="Tingle" width="79" height="28"></a><select id="lang" aria-label="Help language"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option></select><a class="go" id="play" href="/map"></a></div></header>
-<div id="top"><div class="in"><h1 id="h">영어 단어 카드</h1><p id="p">그림과 소리가 있는 영어 단어 1,005개를 주제별로 모았어요. 카드를 누르면 소리가 나고 뒤집혀요.</p></div></div>
+<div id="top"><div class="in"><h1 id="h">영어 단어 카드</h1><p id="p">그림과 소리가 있는 영어 단어 1000개 이상을 주제별로 모았어요. 카드를 누르면 소리가 나고 뒤집혀요.</p></div></div>
 <div id="bar"><div class="in"><button id="pickt" aria-expanded="false" aria-controls="dir"><span id="now"></span><small></small></button><form id="search" role="search" hidden><input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><button type="button" id="unfind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></form><button id="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 10.500a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15L20 20"/></svg></button><button id="saved" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L14.600 9L20.600 9.700L16.200 13.900L17.300 19.900L12 17L6.700 19.900L7.800 13.900L3.400 9.700L9.400 9Z"/></svg><b></b></button><div id="dir" hidden></div></div></div>
 <main class="in"><div id="all"></div><div id="found" hidden></div></main>
 <footer><div class="in"><a id="home" href="/">Tingle</a><a id="map" href="/map">Tingle Map</a><a id="paper" href="/puzzle"></a><a id="priv" href="/privacy">Privacy</a><span>© 2026 Tingle</span></div></footer>
@@ -65,10 +65,10 @@ html{scroll-padding-top:128px}
 {
 const $=i=>document.getElementById(i);
 const UI={
- en:['English word cards','1,005 English words with pictures and voices. Tap a card to hear it and turn it over.','Play','A green tick marks the words you have built in the game.','Paper puzzles'],
- vi:['Thẻ từ vựng tiếng Anh','1.005 từ tiếng Anh có hình và giọng đọc, xếp theo chủ đề. Chạm vào thẻ để nghe và lật xem nghĩa.','Chơi','Dấu xanh là những từ bạn đã ghép được trong trò chơi.','Thẻ ghép hình bằng giấy'],
- ko:['영어 단어 카드','그림과 소리가 있는 영어 단어 1,005개를 주제별로 모았어요. 카드를 누르면 소리가 나고 뒤집혀요.','놀기','초록색 표시는 게임에서 만든 단어예요.','종이 퍼즐'],
- ja:['えいごの ことばカード','えと こえの ある えいごの ことば 1005こを、テーマごとに あつめました。カードを タッチすると、よみあげて うらがえります。','あそぶ','みどりの しるしは、ゲームで つくった ことばです。','かみの パズル']};
+ en:['English word cards','1000+ English words with pictures and voices. Tap a card to hear it and turn it over.','Play','A green tick marks the words you have built in the game.','Paper puzzles'],
+ vi:['Thẻ từ vựng tiếng Anh','1000+ từ tiếng Anh có hình và giọng đọc, xếp theo chủ đề. Chạm vào thẻ để nghe và lật xem nghĩa.','Chơi','Dấu xanh là những từ bạn đã ghép được trong trò chơi.','Thẻ ghép hình bằng giấy'],
+ ko:['영어 단어 카드','그림과 소리가 있는 영어 단어 1000개 이상을 주제별로 모았어요. 카드를 누르면 소리가 나고 뒤집혀요.','놀기','초록색 표시는 게임에서 만든 단어예요.','종이 퍼즐'],
+ ja:['えいごの ことばカード','えと こえの ある えいごの ことば 1000こ いじょうを、テーマごとに あつめました。カードを タッチすると、よみあげて うらがえります。','あそぶ','みどりの しるしは、ゲームで つくった ことばです。','かみの パズル']};
 const HERE=location.pathname.match(/^\/(?:(vi|ko|ja)\/)?(map|cards|puzzle)$/); // Each language has an address of its own: /cards, /vi/cards and so on.
 let lang='en';{let k=HERE?.[1]??new URLSearchParams(location.search).get('lang');try{k??=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(UI[k])lang=k}
 // Words built in the game by the child who is playing on this device.
