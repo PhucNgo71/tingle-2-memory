@@ -71,8 +71,8 @@ const UI={
  ja:['えいごの ことばカード','えと こえの ある えいごの ことば 1000こ いじょうを、テーマごとに あつめました。カードを タッチすると、よみあげて うらがえります。','あそぶ','みどりの しるしは、ゲームで つくった ことばです。','かみの パズル']};
 const HERE=location.pathname.match(/^\/(?:(vi|ko|ja)\/)?(map|cards|puzzle)$/); // Each language has an address of its own: /cards, /vi/cards and so on.
 let lang='en';{let k=HERE?.[1]??new URLSearchParams(location.search).get('lang');try{k??=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(UI[k])lang=k}
-// Words built in the game by the child who is playing on this device.
-let got={},kid='';try{const k=kid=JSON.parse(localStorage.getItem('tingle-kids-v1')||'null')?.now;got=JSON.parse(localStorage.getItem('tingle-daily-v1'+(k?'-'+k:''))||'{}').got||{}}catch{}
+// Words built in the game by the child who is playing on this device, and that child's wooden friend.
+let got={},kid='',friend={c:['','',''],wear:'',name:''};try{const all=JSON.parse(localStorage.getItem('tingle-kids-v1')||'null'),k=kid=all?.now,trip=JSON.parse(localStorage.getItem('tingle-daily-v1'+(k?'-'+k:''))||'{}'),me=all?.kids?.find(x=>x.id===k);got=trip.got||{};friend={c:me?.c||friend.c,wear:trip.wear||'',name:me?.f||''}}catch{}
 let n=0;const no={},info={};for(const l of LANDS)for(const c of l[2]){no[c[0]]=c[4]??++n;for(const[w,why]of c[3])info[w]=[c[0],why]}
 // The same cuts as the jigsaw in the game.
 const CUT=(()=>{const D=[[1,-1,1],[-1,1,-1]],A=[[-1,1,-1],[1,-1,1]],E=[[.38,0],[.44,.06],[.28,.24],[.5,.24],[.72,.24],[.56,.06],[.62,0],[1,0]];let d='';
@@ -188,7 +188,7 @@ function star(id){
  return on;
 }
 // The window that shows one card after another, and the game with the cards: /cards/deck.js.
-window.Cards={book,my,keep,due,idsOf,star,speak,mix,icon,hush(){turn++;stopVoice()},lang:()=>lang,topic:k=>k==='*'?say2('saved'):topics.find(t=>t[0]===k)[2][lang],word:say2,
+window.Cards={book,my,keep,due,idsOf,star,speak,mix,icon,hush(){turn++;stopVoice()},lang:()=>lang,friend,topic:k=>k==='*'?say2('saved'):topics.find(t=>t[0]===k)[2][lang],word:say2,
  refresh(){for(const a of document.querySelectorAll('.acts')){const b=a.querySelector('[data-do=review]'),n=due(a.dataset.k).length;b.querySelector('b')?.remove();if(n)b.insertAdjacentHTML('beforeend',`<b>${n}</b>`)}if(view==='saved')look()}};
 const tap=e=>{
  const a=e.target.closest('[data-do]');if(a){const k=a.parentNode.dataset.k;if(a.dataset.do!=='mix')return Deck.open(a.dataset.do,k);
