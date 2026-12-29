@@ -1,0 +1,28 @@
+.top { display: grid; gap: 28px; align-items: center; }
+.price { font: 600 clamp(38px, 6vw, 54px)/1 Fredoka, sans-serif; margin: 20px 0 8px !important; }
+.buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+.buttons button { min-height: 58px; padding: 0 30px; border: 0; border-radius: 99px; color: inherit; font: inherit; font-weight: 800; font-size: 19px; cursor: pointer; touch-action: manipulation; }
+.buttons .buy { background: #ffd23e; box-shadow: 0 5px 0 #c79a00; }
+.buttons .buy:active { transform: translateY(3px); box-shadow: 0 2px 0 #c79a00; }
+.buttons .have { background: #fff; }
+.mine { margin-top: 22px; }
+.mine b { display: inline-block; margin: 10px 0; padding: 16px 22px; background: #fff; border: 3px dashed #1c9ad6; border-radius: 20px; font: 600 clamp(26px, 7vw, 36px)/1 ui-monospace, Menlo, Consolas, monospace; user-select: all; }
+.fan { display: flex; justify-content: center; padding: 14px 0; }
+.fan img { width: min(33%, 210px); height: auto; border: 7px solid #fff; border-radius: 28px; box-shadow: 0 7px 0 #8cc6e2; }
+.fan img + img { margin-left: -26px; }
+.fan img:first-child { transform: rotate(-7deg); }
+.fan img:nth-child(2) { position: relative; z-index: 1; }
+.fan img:last-child { transform: rotate(7deg); }
+.sides { display: grid; gap: 34px; padding: 44px var(--gutter) 12px; }
+.sides h2 { margin: 0 0 14px; font-size: 29px; line-height: 1.15; }
+.sides ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sides li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; line-height: 1.4; }
+.sides li svg { width: 24px; height: 24px; fill: none; stroke: #17935c; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.more { background: #fff3c4; border-radius: 28px; padding: 26px 28px 30px; }
+.parts { padding: 34px var(--gutter) 60px; }
+.parts dl { display: grid; gap: 24px 48px; margin: 0; }
+.parts dt { font-weight: 800; font-size: 20px; }
+.parts dd { margin: 4px 0 0; max-width: 60ch; }
+.parts nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 30px; }
+.parts nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; text-underline-offset: 4px; }
+@media (min-width: 820px) { .top { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .sides, .parts dl { grid-template-columns: 1fr 1fr; } .sides > div:first-child { padding: 26px 0; } }

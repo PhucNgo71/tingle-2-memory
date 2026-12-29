@@ -1,4 +1,5 @@
 import { HOME, type Lang } from "./landingData";
+import { PLUS_PAGES, PLUS_PRIVACY } from "./plusText";
 import { CONTACT, PRIVACY, PRIVACY_TEXT } from "./privacyText";
 import w from "./WordTopic.module.css";
 import s from "./Privacy.module.css";
@@ -19,7 +20,7 @@ export default function Privacy({ lang }: { lang: Lang }) {
         <nav className={w.langs} aria-label="Language">{LANGS.map(([l, name]) => <a key={l} href={PRIVACY[l]} hrefLang={l} lang={l} aria-current={l === lang ? "page" : undefined}>{name}</a>)}</nav>
       </section>
       <article className={s.text}>
-        {text.parts.map(([title, ...lines]) => <section key={title}><h2>{title}</h2>{lines.map((line) => <p key={line}>{line}</p>)}</section>)}
+        {(PLUS_PAGES ? [...text.parts, PLUS_PRIVACY[lang]] : text.parts).map(([title, ...lines]) => <section key={title}><h2>{title}</h2>{lines.map((line) => <p key={line}>{line}</p>)}</section>)}
         <section><h2>{text.ask}</h2><p>{text.askText}</p><p><a href={`mailto:${CONTACT}`}>{CONTACT}</a></p></section>
         <p className={s.date}>{text.date}</p>
         <p><a href={HOME[lang]}>{text.home}</a></p>

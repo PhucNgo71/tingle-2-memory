@@ -4,6 +4,7 @@
 <script>(function(){var m;try{m=localStorage.getItem("tingle-motion")}catch(e){}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"soft":"on")})()</script>
 <link rel="canonical" href="https://tingle.digital/cards"><link rel="alternate" hreflang="en" href="https://tingle.digital/cards"><link rel="alternate" hreflang="vi" href="https://tingle.digital/vi/cards"><link rel="alternate" hreflang="ko" href="https://tingle.digital/ko/cards"><link rel="alternate" hreflang="ja" href="https://tingle.digital/ja/cards"><link rel="alternate" hreflang="x-default" href="https://tingle.digital/cards">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="tingle-plus" content="off">
 <link rel="stylesheet" href="/cards/page.css">
 <style>
 html{scroll-padding-top:128px}
@@ -30,6 +31,8 @@ html{scroll-padding-top:128px}
 .only b{font-size:25px!important;text-wrap:balance}.only i{font-size:18px!important}.word{font:600 21px/1.15 Fredoka,Nunito,sans-serif;padding:7px 0 3px}.card b{font:600 21px/1.15 Fredoka,Nunito,sans-serif}.card i{font:700 16px/1.3 Nunito,sans-serif;color:#0f6da0}.card em{font:700 14px/1.38 Nunito,sans-serif;text-wrap:pretty}.card em+em{color:#4d3422;border-top:2px solid #dcf2fc;padding-top:6px}
 .on .word::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--navy);margin-left:7px;vertical-align:2px;animation:p .7s infinite alternate}@keyframes p{to{transform:scale(1.5)}}
 .mine::after{content:"";position:absolute;right:-6px;top:-6px;width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:#17935c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 13l4 4l8-10'/%3E%3C/svg%3E") center/18px no-repeat}
+/* A card of Tingle Plus that is not open yet. */
+.locked::after{content:"";position:absolute;right:-6px;top:-6px;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M5.5 9V6.500a4.500 4.500 0 0 1 9 0V9' fill='none' stroke='%23fff' stroke-width='2.600'/%3E%3Crect x='2' y='9' width='16' height='12' rx='3.500' fill='%23fff'/%3E%3C/svg%3E") center/14px no-repeat}
 @media(max-width:560px){.only b{font-size:21px!important}.only i{font-size:16px!important}.word{font-size:18.5px}.card>span+span{padding:8px 9px;gap:4px}.card em{font-size:12.6px;line-height:1.32}.card b{font-size:19px}.card i{font-size:15px}}
 
 .pic .by-ai{position:absolute;right:3%;bottom:3%;width:clamp(20px,11%,22px);aspect-ratio:2;background:url(/cards/ai.svg) center/contain no-repeat;print-color-adjust:exact}
@@ -89,6 +92,13 @@ const GROUPS=[
 topics.splice(0,topics.length,...GROUPS.flatMap(g=>g[2]));
 const DIR={en:n=>`${n} topics`,vi:n=>`${n} chủ đề`,ko:n=>`주제 ${n}개`,ja:n=>`${n}テーマ`};
 const wide=matchMedia('(min-width:820px)');
+// Tingle Plus. The switch is "stage" in content/plus.json; scripts/page-langs.mjs writes it into the meta tag of this page.
+// While it is not "on", everything is open and nothing more is loaded. A trial copy of the site can be locked with ?plus=try.
+const PLUS=document.querySelector('meta[name=tingle-plus]').content==='on'||/^localhost$|\.vercel\.app$/.test(location.hostname)&&(()=>{try{if(/[?&]plus=try\b/.test(location.search))sessionStorage.setItem('tingle-plus-try','1');return sessionStorage.getItem('tingle-plus-try')==='1'}catch{return false}})();
+if(PLUS)document.head.append(Object.assign(document.createElement('script'),{src:'/plus/plus.js'}));
+const locked=()=>{if(!PLUS)return false;try{return!localStorage.getItem('tingle-plus')}catch{return true}};
+const askPlus=()=>window.TinglePlus?TinglePlus.open():(location.href='/plus',Promise.resolve(false));
+const PLUSTEXT={en:(a,b)=>`${a} cards are open to everyone. The other ${b} are part of Tingle Plus.`,vi:(a,b)=>`${a} thẻ mở cho mọi người. ${b} thẻ còn lại thuộc Tingle Plus.`,ko:(a,b)=>`카드 ${a}개는 누구나 볼 수 있어요. 나머지 ${b}개는 Tingle Plus예요.`,ja:(a,b)=>`${a}まいは だれでも あそべます。のこりの ${b}まいは Tingle Plus です。`};
 const artLabels={en:'AI-generated illustration',vi:'Tranh do AI tạo',ko:'AI로 만든 그림',ja:'AIで作成したイラスト'};
 function tripTag(w,lang){
  const g=w.scene;if(!g)return '';
@@ -98,17 +108,17 @@ function tripTag(w,lang){
  const label=place===country?place:place+' · '+country;
  return '<small class="trip" title="'+hint+' — '+g.country[lang]+'" aria-label="'+hint+' — '+place+', '+g.country[lang]+'"><svg viewBox="0 0 16 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0a8 8 0 0 0-8 8q0 4 8 12 8-8 8-12A8 8 0 0 0 8 0Zm0 4.6a3.3 3.3 0 1 0 .01 6.6A3.3 3.3 0 1 0 8 4.6Z"/></svg><span>'+label+'</span></small>'
 }
-let at=-1;
+let at=-1,shut=false;
 function draw(){
  const L=LANG[lang],u=UI[lang],q=lang==='en'?'':'/'+lang,mine=Object.keys(got).length;document.documentElement.lang=lang;$('lang').value=lang;
- $('h').textContent=u[0];$('p').textContent=u[1]+(mine?' '+u[3]:'');$('play').textContent=u[2];$('play').href=$('map').href=q+'/map';$('home').href=q||'/';$('priv').href=q+'/privacy';$('priv').textContent={en:'Privacy',vi:'Quyền riêng tư',ko:'개인정보',ja:'プライバシー'}[lang];$('paper').href=q+'/puzzle';$('paper').textContent=u[4];
+ $('h').textContent=u[0];$('p').textContent=u[1]+(mine?' '+u[3]:'');shut=locked();if(shut){const b=[...extras.values()].flat().length;$('p').append(' '+PLUSTEXT[lang](TOPICS.reduce((n,t)=>n+t[3].split(' ').filter(Boolean).length,0)+Object.values(MORE).flat().length,b))}$('play').textContent=u[2];$('play').href=$('map').href=q+'/map';$('home').href=q||'/';$('priv').href=q+'/privacy';$('priv').textContent={en:'Privacy',vi:'Quyền riêng tư',ko:'개인정보',ja:'プライバシー'}[lang];$('paper').href=q+'/puzzle';$('paper').textContent=u[4];
  $('dir').innerHTML=GROUPS.map(([w,name,list])=>`<details${wide.matches?' open':''}><summary${wide.matches?' tabindex="-1"':''}><img src="/archive-images/v1/cards/${w}.webp" alt="" width="400" height="400">${name[lang]}<i>${list.length}</i></summary><nav aria-label="${name[lang]}">${list.map(([k,c,n])=>`<a href="#${k}" style="--c:${c}">${n[lang]}</a>`).join('')}</nav></details>`).join('');$('pickt').lastChild.textContent=DIR[lang](topics.length);at=-1;
  const label=word=>{
   const size=word.length>=17?8:word.length>=14?9:word.length>=12?10:word.length>=10?12:14;
   return '<span style="--size:'+size+'cqw">'+word+'</span>';
  };
  const badge='<span class="by-ai" role="img" aria-label="'+artLabels[lang]+'" title="'+artLabels[lang]+'"></span>';
- const card=(id,file,word,mean,lines,ai=false)=>`<button class="card${ai?(word.length>12?" illustrated long":" illustrated"):""}${got[id]?' mine':''}" data-w="${id}" aria-expanded="false"><span><span class="pic"><img src="/archive-images/v1/cards/${file}.webp" alt="" width="400" height="400" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${CUT}"/></svg>${ai?badge:""}</span><span class="word">${ai?label(word):word}</span></span><span aria-hidden="true"${lines?'':' class="only"'}><b>${word}</b>${mean?`<i>${mean}</i>`:''}${lines||''}</span></button>`;
+ const card=(id,file,word,mean,lines,ai=false)=>`<button class="card${ai?(word.length>12?" illustrated long":" illustrated"):""}${got[id]?' mine':''}${ai&&shut?' locked':''}" data-w="${id}" aria-expanded="false"><span><span class="pic"><img src="/archive-images/v1/cards/${file}.webp" alt="" width="400" height="400" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${CUT}"/></svg>${ai?badge:""}</span><span class="word">${ai?label(word):word}</span></span><span aria-hidden="true"${lines?'':' class="only"'}><b>${word}</b>${mean?`<i>${mean}</i>`:''}${lines||''}</span></button>`;
  const illustrated=(k,w)=>card(k+'/ai/'+w.id,'ai/'+w.id,w.en,lang==='en'?'':w[lang],
   '<em lang="en">'+w.example+'</em>'+(lang==='vi'?'<em>'+w.example_vi+'</em>':'')+tripTag(w,lang),true);
  $('all').innerHTML=topics.map(([k,,name,words])=>`<section class="topic" id="${k}"><h2>${name[lang]}</h2><div class="row">${words.split(' ').filter(Boolean).map(w=>card(w,w,w,L&&L.word[w][0],`<em>${info[w][1]}</em>${L?`<em>${L.word[w][1].replace(/[[\]]/g,'')}</em>`:''}`)).join('')+(MORE[k]||[]).map(([f,w,...m])=>card(k+'/'+f,f,w,L&&m[['vi','ko','ja'].indexOf(lang)])).join('')+(extras.get(k)||[]).map(w=>illustrated(k,w)).join('')}</div></section>`).join('');
@@ -154,7 +164,7 @@ async function say(card){
  }
  done();
 }
-$('all').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const open=c.ariaExpanded!=='true';c.ariaExpanded=open;c.children[0].ariaHidden=open;c.children[1].ariaHidden=!open;if(open)say(c);else{turn++;stopVoice()}};
+$('all').onclick=e=>{const c=e.target.closest('.card');if(!c)return;if(c.classList.contains('locked')){turn++;stopVoice();askPlus();return}const open=c.ariaExpanded!=='true';c.ariaExpanded=open;c.children[0].ariaHidden=open;c.children[1].ariaHidden=!open;if(open)say(c);else{turn++;stopVoice()}};
 $('lang').onchange=e=>{drop(false);turn++;stopVoice();lang=e.target.value;try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));const y=scrollY;draw();scrollTo({top:y,behavior:'instant'})};
 const spy=()=>{const i=Math.max(0,[...document.querySelectorAll('.topic')].findLastIndex(x=>x.getBoundingClientRect().top<180));if(i===at)return;at=i;const[,c,name]=topics[i];$('now').textContent=name[lang];$('now').style.setProperty('--c',c);
  [...$('dir').querySelectorAll('a')].forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
@@ -169,6 +179,7 @@ document.addEventListener('click',e=>{if(!$('dir').hidden&&!$('bar').firstChild.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dir').hidden){drop(false);$('pickt').focus()}});
 addEventListener('resize',()=>{if(!$('dir').hidden)drop(true)});
 wide.onchange=()=>{drop(false);draw()};
+addEventListener('tingle-plus',()=>{const y=scrollY;draw();scrollTo({top:y,behavior:'instant'})});
 addEventListener('scroll',spy,{passive:true});draw();
 }
 </script></body></html>

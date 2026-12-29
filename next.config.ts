@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import plus from "./content/plus.json";
 
 const PAGES = ["map", "cards", "puzzle"], LANGS = ["vi", "ko", "ja"];
+
+// Apple Pay and Google Pay inside the window of Paddle, only while Tingle Plus is on sale or on a trial copy.
+const PAY = plus.stage === "on" || process.env.VERCEL_ENV !== "production" ? '(self "https://buy.paddle.com" "https://sandbox-buy.paddle.com")' : "()";
 
 // Every page is still built ahead of time. Only /api/count and /numbers run on the server.
 const nextConfig: NextConfig = {
@@ -28,7 +32,7 @@ const nextConfig: NextConfig = {
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "SAMEORIGIN" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
+      { key: "Permissions-Policy", value: `camera=(), microphone=(), geolocation=(), payment=${PAY}` },
     ] },
     // A room is for one class and one hour, not for search engines.
     ...["/room", "/:lang(vi|ko|ja)/room"].map((source) => ({ source, headers: [{ key: "X-Robots-Tag", value: "noindex" }] })),

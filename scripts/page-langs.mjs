@@ -22,6 +22,14 @@ const META = {
   },
 };
 const LANG = new Function(readFileSync("public/map/lang.js", "utf8") + ";return LANG")();
+// The switch of Tingle Plus. Only this one line of index.html is written here.
+const { stage } = JSON.parse(readFileSync("content/plus.json", "utf8"));
+if (!["off", "pages", "on"].includes(stage)) throw new Error(`content/plus.json: "${stage}" is not a stage`);
+for (const page of ["map", "cards"]) {
+  const file = `public/${page}/index.html`, html = readFileSync(file, "utf8"), next = html.replace(/<meta name="tingle-plus" content="\w+">/, `<meta name="tingle-plus" content="${stage === "on" ? "on" : "off"}">`);
+  if (!html.includes('<meta name="tingle-plus"')) throw new Error(`${page}: the switch of Tingle Plus is missing`);
+  if (next !== html) writeFileSync(file, next);
+}
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 for (const [page, texts] of Object.entries(META)) for (const [lang, [title, about]] of Object.entries(texts)) {
