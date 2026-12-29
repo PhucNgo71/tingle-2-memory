@@ -309,7 +309,6 @@
 @media (min-width: 900px) { .printedIn { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 60px; } }
 .table { display: grid; justify-items: center; gap: 14px; }
 .table svg { display: block; width: 100%; max-width: 640px; overflow: visible; }
-.place { fill: #ffffff70; stroke: var(--sea); stroke-opacity: .5; stroke-width: 3; stroke-dasharray: 5 11; stroke-linecap: round; }
 .cardPiece { cursor: pointer; transition: transform .5s cubic-bezier(.3, 1.4, .6, 1); filter: drop-shadow(0 4px 0 #126a9640); }
 .cardPiece:hover { filter: drop-shadow(0 7px 0 #126a9640); }
 .set { cursor: default; filter: none; }
