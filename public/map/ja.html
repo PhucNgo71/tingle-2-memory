@@ -51,6 +51,9 @@ html:not([data-motion=on]) .jet{transform:translate(520px,120px)}html:not([data-
 .go button{pointer-events:auto;background:var(--sunny);color:var(--ink);box-shadow:0 6px 0 #c79a00}
 .shelf{background:linear-gradient(#efc797,var(--wood));border-top:6px solid #f9ddb8;padding:24px max(16px,calc(50vw - 560px)) 40px}
 .shelf h2{font-size:26px;margin-bottom:14px}.shelf h2:not(:first-child){margin-top:34px}
+#pts{white-space:nowrap;flex:none}#closet{display:grid;gap:16px;align-items:start}#fit{background:#fffaf0;border-radius:24px;padding:14px;text-align:center;box-shadow:0 6px 0 #a96f3c55}#fit img{display:block;width:min(56vw,230px);height:auto;margin:auto}#fit img.on{animation:hop .55s 2}#fit p{font:600 19px/1.25 var(--disp);margin-top:8px;min-height:48px;text-wrap:balance}
+#things{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}#things button{background:#fffaf0;border-radius:18px;padding:8px 4px 9px;font:700 13.5px/1.2 Nunito,sans-serif;display:grid;justify-items:center;align-content:start;gap:4px;overflow-wrap:anywhere;box-shadow:0 4px 0 #a96f3c55}#things img{width:74px;height:58px;object-fit:contain}#things [aria-disabled]{background:#a96f3c30;box-shadow:none}#things [aria-disabled] img{filter:brightness(0);opacity:.2}#things [aria-pressed=true]{background:var(--sunny);box-shadow:0 4px 0 #c79a00}
+@media(min-width:760px){#closet{grid-template-columns:270px 1fr}#fit{position:sticky;top:70px}}#gift{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:4px 20px 4px 12px;font-size:18px;text-align:left;box-shadow:0 4px 0 #a3cfe4;animation:gift .5s 2.4s both cubic-bezier(.3,1.6,.5,1)}#gift img{width:52px;height:42px;object-fit:contain}@keyframes gift{from{transform:scale(0)}}
 #games{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}#games button{background:#fffaf0;border-radius:16px;padding:10px 12px;font:600 18px/1.2 var(--disp);text-align:left;min-height:74px}#games small{display:block;font:700 14px/1.3 Nunito,sans-serif;margin-top:3px}#games button:disabled{background:#a96f3c30;cursor:default}
 #pass{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 #pass button{background:none;padding:0;text-align:center;border-radius:18px;transition:transform .2s}#pass button:hover{transform:translateY(-4px) rotate(-1deg)}
@@ -65,7 +68,7 @@ html:not([data-motion=on]) .jet{transform:translate(520px,120px)}html:not([data-
 </style>
 <main id="world"><div id="sea"><svg id="map" role="group" aria-label="Map with 33 cities to visit"></svg></div>
  <div class="go"><button class="big" id="go"></button></div>
- <section class="shelf"><p id="intro" data-t="intro" data-en="Pick your first city, fly to all 33 and learn the words that belong there. Every game you finish prints a stamp in your passport. To start somewhere else, tap that city on the map.">さいしょの まちを えらんで しゅっぱつ！33の まちへ とんで、そこの えいごの ことばを おぼえよう。ゲームを クリアするたびに、パスポートに スタンプが おされます。べつの まちから はじめたい ときは、ちずで その まちを おしてね。</p><div id="mine"><h2 id="passh"></h2><div id="pass"></div><h2 id="gamesh"></h2><div id="games"></div><h2 id="shelfh"></h2><div id="all"></div></div><button class="pill" id="grown"></button><p id="care" data-t="care" data-en="For grown-ups: no ads, chat, links or sign-up. The nickname and progress are saved only on this device. Your child picks the first city; we do not track where you are.">保護者の方へ：広告、チャット、外部リンク、会員登録はありません。お子さまのニックネームと進み具合はこの端末にだけ保存されます。最初のまちはお子さまが選びます。位置は追跡しません。</p><a id="priv" href="/privacy">Privacy at Tingle</a></section>
+ <section class="shelf"><p id="intro" data-t="intro" data-en="Pick your first city, fly to all 33 and learn the words that belong there. Every game you finish prints a stamp in your passport. To start somewhere else, tap that city on the map.">さいしょの まちを えらんで しゅっぱつ！33の まちへ とんで、そこの えいごの ことばを おぼえよう。ゲームを クリアするたびに、パスポートに スタンプが おされます。べつの まちから はじめたい ときは、ちずで その まちを おしてね。</p><div id="mine"><h2 id="closeth"></h2><div id="closet"><div id="fit"><img class="mine" src="/tingle-adventure-friend.webp" alt="" width="560" height="570"><p role="status"></p></div><div id="things"></div></div><h2 id="passh"></h2><div id="pass"></div><h2 id="gamesh"></h2><div id="games"></div><h2 id="shelfh"></h2><div id="all"></div></div><button class="pill" id="grown"></button><p id="care" data-t="care" data-en="For grown-ups: no ads, chat, links or sign-up. The nickname and progress are saved only on this device. Your child picks the first city; we do not track where you are.">保護者の方へ：広告、チャット、外部リンク、会員登録はありません。お子さまのニックネームと進み具合はこの端末にだけ保存されます。最初のまちはお子さまが選びます。位置は追跡しません。</p><a id="priv" href="/privacy">Privacy at Tingle</a></section>
 </main>
 
 <style>
@@ -251,7 +254,7 @@ html:not([data-motion=on]) :is(.fish,.bubbles) .block.used{visibility:hidden}
 #kid p{text-wrap:balance}#stagek{position:relative;width:min(56vw,27dvh,240px);margin:6px auto 2px}#stagek canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}#stagek.hop canvas{animation:khop .42s cubic-bezier(.3,1.6,.5,1)}@keyframes khop{0%{transform:none}30%{transform:scale(1.08,.9)}65%{transform:translateY(-10px) scale(.96,1.06)}}
 #stagek button{position:absolute;left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;white-space:nowrap;background:#fff;border-radius:99px;padding:0 14px}#stagek button:focus-visible{opacity:1}#stagek button:nth-of-type(1){top:45%}#stagek button:nth-of-type(2){top:0}#stagek button:nth-of-type(3){bottom:0}
 #pots{display:grid;grid-template-columns:repeat(5,48px);gap:8px 10px;justify-content:center;margin:10px 0 14px}#pots button{width:48px;height:48px;border-radius:15px;background:var(--c);box-shadow:inset 0 -5px 0 #0002;transition:transform .15s}#pots button[aria-checked=true]{outline:3px solid var(--ink);outline-offset:3px;transform:translateY(-3px)}
-#kname{display:flex;align-items:center;gap:10px;background:#dcf2fc;border-radius:18px;padding:4px 6px 4px 16px;text-align:left}#kname input{flex:1;width:0;font:600 20px var(--disp);color:var(--ink);background:#fff;border:0;border-radius:13px;min-height:46px;padding:0 14px}#kname input::placeholder{color:#7b6a5f;font-weight:500}#kname input:focus-visible{outline:3px solid var(--ink)}
+#knames{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kname{display:block;text-align:left;font-size:15px;line-height:1.25}.kname span{display:block;margin:0 0 5px 6px}.kname input{width:100%;font:600 20px var(--disp);color:var(--ink);background:#dcf2fc;border:0;border-radius:15px;min-height:50px;padding:0 14px}.kname input::placeholder{color:#5f6f79;font-weight:500}.kname input:focus-visible{outline:3px solid var(--ink)}
 #kidcity{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:16px}#kidcity[hidden]{display:none}#kidcity button{display:grid;justify-items:center;align-content:end;gap:4px;padding:8px 4px 10px;border-radius:18px;background:#dcf2fc;font:600 16px/1.15 var(--disp);overflow-wrap:anywhere}#kidcity button:hover{background:#ffe08a}@media(max-width:400px){#kidcity button{font-size:13.5px;padding:8px 1px 10px}}#kidcity svg{width:62px;height:64px;overflow:visible}
 #kid .note{font-size:13.5px;line-height:1.4;margin:8px 0 12px}#kid .big{width:100%}#quick{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:56px;margin:12px 0 8px;border-radius:99px;background:var(--sunny);box-shadow:0 5px 0 #c79a00;font-size:20px}#quick svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round}#quick:active{transform:translateY(3px);box-shadow:0 2px 0 #c79a00}@media(max-height:700px){#kid:has(#quick:not([hidden])) #stagek{width:min(44vw,20dvh,240px)}}
 #kids{display:grid;gap:10px;margin:14px 0 12px}.kidrow{display:flex;align-items:center;gap:6px;background:#dcf2fc;border-radius:18px;padding:6px 8px 6px 6px}.kidrow.on{outline:3px solid var(--navy)}.kidrow>button:first-child{flex:1;display:flex;align-items:center;gap:12px;background:none;text-align:left;min-height:64px;border-radius:14px}.kidrow img{width:58px;height:59px;flex:none}.kidrow b{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}.kidrow small{font:700 14px Nunito,sans-serif;white-space:nowrap}.kidrow .pill{background:#fff;border-radius:99px;padding:0 14px;font-size:15px}.kidrow.ask{display:block;padding:12px 14px}.kidrow.ask .pill{margin:8px 4px 0}
@@ -260,11 +263,11 @@ html:not([data-motion=on]) :is(.fish,.bubbles) .block.used{visibility:hidden}
 <dialog id="kid" aria-labelledby="kidh"><button id="kidx" data-l="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2 id="kidh" tabindex="-1" autofocus></h2>
 <div id="kidlist"><div id="kids"></div><button id="kidadd" data-t="kidadd" data-en="Add a child">こどもを ついか</button></div>
 <form id="kidform" method="dialog"><button type="button" id="quick" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500V19.500L20 12Z"/></svg><span></span></button><p data-t="kidhow" data-en="Pick a color, then tap your friend to paint it.">いろを えらんで、ともだちを タッチして ぬろう。</p><div id="stagek"><canvas width="560" height="570"></canvas><button type="button" data-p="0" data-t="kidpart0" data-en="Paint the body">からだを ぬる</button><button type="button" data-p="1" data-t="kidpart1" data-en="Paint the leaves">はっぱを ぬる</button><button type="button" data-p="2" data-t="kidpart2" data-en="Paint the hands and feet">てと あしを ぬる</button></div><div id="pots" role="radiogroup"></div>
-<label id="kname"><span data-t="kidname" data-en="My nickname">ニックネーム</span><input id="kidi" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><p class="note" data-t="kidnote" data-en="The nickname and colors stay on this device. Please do not use a full name.">ニックネームと いろは この端末にだけ保存されます。本名は つかわないでください。</p><button class="big" id="kidok"></button></form><div id="kidcity" hidden></div></dialog>
+<div id="knames"><label class="kname"><span id="kidfl"></span><input id="kidf" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next"></label><label class="kname"><span data-t="kidname" data-en="My nickname">ニックネーム</span><input id="kidi" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label></div><p class="note" data-t="kidnote" data-en="The names and colors stay on this device. Please do not use a full name.">なまえと いろは この端末にだけ保存されます。本名は つかわないでください。</p><button class="big" id="kidok"></button></form><div id="kidcity" hidden></div></dialog>
 
 
 </div>
-<script src="/map/map.js"></script><script src="/map/sights.js"></script><script src="/map/words.js"></script><script src="/map/topics.js"></script><script src="/map/lang.js"></script>
+<script src="/map/friend.js"></script><script src="/map/map.js"></script><script src="/map/sights.js"></script><script src="/map/words.js"></script><script src="/map/topics.js"></script><script src="/map/lang.js"></script>
 <script>
 {
 let clipNo=0;
@@ -365,7 +368,7 @@ function toMap(from){
   $('passh').textContent=S.done||Object.keys(S.st).length?who?t('kidpass',`${who}’s passport: ${S.done} of ${END} cities`,{n:S.done,m:END,k:who}):t('pass',`My passport: ${S.done} of ${END} cities`,{n:S.done,m:END}):t('pass0','My passport is ready for stamps');
   const stamped=STOPS.map((_,i)=>i).filter(i=>i<S.done||S.st[STOPS[i].city]);
   $('pass').innerHTML=stamped.map(i=>`<button data-i="${i}">${page(i)}</button>`).join('');
-  $('mine').hidden=!stamped.length;$('intro').hidden=S.done>0;
+  drawCloset();$('mine').hidden=!stamped.length;$('intro').hidden=S.done>0;
   $('gamesh').textContent=t('games',`My games: ${S.met.length} of ${GAMES.length}`,{n:S.met.length,m:GAMES.length});
   $('games').innerHTML=GAMES.map(g=>S.met.includes(g.id)?`<button data-g="${g.id}">${nameOf(g.id)}<small>${LANG[lang]?.game[g.id][1]??g.how}</small></button>`:`<button disabled>?<small>${t('lock','Keep traveling to find this game')}</small></button>`).join('');
   const to=visit<0?goal():visit,here=STOPS[to];
@@ -720,10 +723,10 @@ function phrase(){
 let came;
 function finish(g=R.games.at(-1)){
   const{stop:i,lv,solo}=R,here=STOPS[i],land=LANG[lang]?.land[here.land]??LANDS[here.land][0],first=!solo&&lv===1&&i===S.done;came=first?i:null;
-  if(first){S.done++;today()[2]++;earn(50,1700)}if(!solo)S.lv[i]=Math.max(S.lv[i]||0,lv);S.again=[...new Set([...S.again,...missed])];missed.clear();S.run=null;save();hush();view('done');$('done').className='';$('won').hidden=false;
+  if(first){S.done++;S.wear=here.city;today()[2]++;earn(50,1700);showMe()}if(!solo)S.lv[i]=Math.max(S.lv[i]||0,lv);S.again=[...new Set([...S.again,...missed])];missed.clear();S.run=null;save();hush();view('done');$('done').className='';$('won').hidden=false;
   $('head').textContent=first&&S.done===END?t('all','You visited every city!'):first&&STOPS.every((s,k)=>s.land!==here.land||k<S.done)?t('land',`You explored ${land}!`,{l:land}):first?t('stamp',`${here.city} stamp earned!`,{c:cityN(here)}):!solo&&lv>1?t('level',`${here.city} level ${lv} done!`,{c:cityN(here),n:lv}):t('gstamp',`${nameOf(g)} stamp!`,{g:nameOf(g)});
   $('won').innerHTML=R.words.map(w=>`<div>${img(w)}${w}${mean(w)}</div>`).join('');
-  $('msg').textContent='';
+  $('msg').innerHTML=first?`<span id="gift"><img src="${Friend.icon(here.city,true)}" alt="" width="440" height="340">${esc(closet('gift',{f:friendName(),w:thing(here.city)}))}</span>`:'';
   $('on').textContent=first&&S.done<END?t('fly','Fly there'):t('tomap','Back to the map');
   $('harder').hidden=solo||lv===3;$('harder').textContent=t('tryl',`Try level ${lv+1} in ${here.city}`,{c:cityN(here),n:lv+1});$('harder').onclick=()=>start(i,lv+1);
   if(first&&!K.kids.length){$('harder').textContent=t('kidnew','Make your wooden friend');$('harder').onclick=openKid}
@@ -775,31 +778,28 @@ function confetti(){for(let i=0;i<30;i++){const b=el('i','bit');b.style.backgrou
   b.animate([{transform:'none',opacity:1},{transform:`translate(${x*.7}px,${h}px) rotate(${x}deg)`,offset:.35,easing:'ease-in'},{transform:`translate(${x}px,${innerHeight*.6}px) rotate(${x*3}deg)`,opacity:0}],{duration:1500+Math.random()*900,easing:'ease-out',fill:'both'}).onfinish=()=>b.remove()}}
 
 // ---- The child's own wooden friend ----
-// friend-parts.webp marks what can be painted: red is the body, green the leaves, blue the hands and feet. The face stays as it is.
-// The round button at BUTTON is a fourth part. It always has the color that was picked last.
-const BUTTON=[369,381.5,17.5];
-const WOOD='/tingle-adventure-friend.webp',PAINT=['','#ff4a3d','#ff86bd','#ffd01a','#76dc34','#12cdb2','#2ba6ff','#a26bff','#e8f1ff','#c2703a'];
+// Its paint, its face and the things it wears are in friend.js.
+const{WOOD,PAINT,parts,paint,face:faceOf}=Friend;
 // The colors before 29 December 2026 were duller. A friend that was painted with one gets the bright one.
 const BEFORE=['','#ef5a4c','#f7a1bd','#f6c73c','#8ccf4d','#35b7a0','#49a6ea','#8f74dc','#fffaf2','#7a5136'];
 for(const k of K.kids)k.c=(k.c||['','','']).map(c=>PAINT[BEFORE.indexOf(c)]??c);
 let ME=WOOD;
 const esc=x=>x.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),kidName=k=>k.name||t('kidn',`Friend ${K.kids.indexOf(k)+1}`,{n:K.kids.indexOf(k)+1});
-const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
-let art;
-const parts=()=>art??=Promise.all([load(WOOD),load('/map/friend-parts.webp')]).then(a=>a.map(i=>{const c=document.createElement('canvas');c.width=560;c.height=570;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,560,570);return x.getImageData(0,0,560,570)}));
-async function paint(c,cv=document.createElement('canvas')){
-  const[w,m]=await parts();cv.width=560;cv.height=570;const x=cv.getContext('2d'),o=x.createImageData(560,570),a=w.data,b=m.data,d=o.data;
-  const rgb=c.map(h=>h&&[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));d.set(a);
-  for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;
-    const f=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/182,lit=Math.max(0,f-1)*.95,s=1-Math.min(1,f);
-    for(let p=0;p<3;p++){const k=b[i+p]/255,q=rgb[p];if(!k||!q)continue;for(let j=0;j<3;j++){const v=255*(q[j]/255)**(1+1.3*s)*(1-.6*s);d[i+j]+=(v+(255-v)*lit-d[i+j])*k}}} // A shadow is a deeper tone of the same color, not a gray one.
-  if(rgb[3]){const[bx,by,br]=BUTTON,q=rgb[3];for(let py=Math.floor(by-br);py<=by+br;py++)for(let px=Math.floor(bx-br);px<=bx+br;px++){
-    const k=Math.max(0,Math.min(1,br-Math.hypot(px-bx,py-by))),i=(py*560+px)*4;if(!k)continue;const f=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/128,lit=Math.max(0,f-1)*.8,dim=Math.min(1,f)**.9;
-    for(let j=0;j<3;j++){const v=q[j]*dim;d[i+j]+=(v+(255-v)*lit-d[i+j])*k}}}
-  x.putImageData(o,0,0);return cv}
-const faces={},faceOf=async c=>{const k=c.join();if(!c.some(Boolean))return WOOD;return faces[k]??=paint(c).then(v=>v.toDataURL('image/webp',.92)).catch(()=>WOOD)};
+// ---- What the friend wears ----
+// Each city gives one thing, together with its stamp. S.wear is the city of the thing that is on.
+const CLOSET={en:{name:'My friend’s name',like:'Like Nutty',my:'My friend',title:'{f}’s closet: {n} of {m}',on:'{w}, from {c}',off:'Tap something to wear it.',wait:'{w} is waiting in {c}.',gift:'New for {f}: {w}!'},
+ vi:{name:'Tên bạn gỗ',like:'Ví dụ: Mộc',my:'bạn gỗ',title:'Tủ đồ của {f}: {n} / {m}',on:'{w}, quà từ {c}',off:'Chạm vào một món để mặc thử nhé.',wait:'{w} đang chờ bạn ở {c}.',gift:'Quà cho {f}: {w}!'},
+ ko:{name:'나무 친구 이름',like:'예: 콩이',my:'나무 친구',title:'{f}의 옷장: {n} / {m}',on:'{w}, {c}에서 받은 선물',off:'하나를 눌러 입혀 보세요.',wait:'{c}에서 {w}|이/가 기다려요.',gift:'{f}의 새 선물: {w}!'},
+ ja:{name:'ともだちの なまえ',like:'れい：モコ',my:'きの ともだち',title:'{f}の クローゼット：{n} / {m}',on:'{w}、{c}の プレゼント',off:'タッチして きせてみよう。',wait:'{w}が {c}で まっているよ。',gift:'{f}に プレゼント：{w}！'}};
+const closet=(k,o)=>CLOSET[lang][k].replace(/\{(\w)\}(\|이\/가)?/g,(_,x,j)=>o[x]+(j?(o[x].charCodeAt(o[x].length-1)-44032)%28?'이':'가':'')),friendName=()=>kidNow()?.f||CLOSET[lang].my,thing=c=>Friend.name(c,lang);
+function drawCloset(){
+  $('closeth').textContent=closet('title',{f:friendName(),n:S.done,m:END});
+  $('things').innerHTML=STOPS.map((s,i)=>`<button data-c="${s.city}"${i<S.done?` aria-pressed="${S.wear===s.city}"`:' aria-disabled="true"'}><img src="${Friend.icon(s.city,true)}" alt="" width="440" height="340" loading="lazy">${i<S.done?thing(s.city):cityN(s)}</button>`).join('');fitText()}
+const fitText=c=>{const w=c||S.wear;$('fit').lastChild.textContent=w?closet(c?'wait':'on',{w:thing(w),c:cityN(STOPS.find(s=>s.city===w))}):CLOSET[lang].off};
+$('things').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;if(b.ariaDisabled)return fitText(c);
+  S.wear=S.wear===c?'':c;save();click(620);for(const x of $('things').children)if(!x.ariaDisabled)x.ariaPressed=x.dataset.c===S.wear;fitText();await showMe();const f=$('fit').firstChild;f.classList.remove('on');void f.offsetWidth;f.classList.add('on')};
 async function showMe(){const k=kidNow();$('me').querySelector('span').textContent=k?kidName(k):t('kidnew','Make your wooden friend');$('me').ariaLabel=t('kidwho','Who is playing?')+(k?' '+kidName(k):'');
-  $('me').firstChild.src=ME;ME=await faceOf(k?.c??['','','']);for(const e of document.querySelectorAll('.mine'))e.setAttribute(e.tagName==='IMG'?'src':'href',ME);$('me').firstChild.src=ME}
+  $('me').firstChild.src=ME;ME=await faceOf(k?.c??['','',''],S.wear);for(const e of document.querySelectorAll('.mine'))e.setAttribute(e.tagName==='IMG'?'src':'href',ME);$('me').firstChild.src=ME}
 let edit,brush=1,sure;
 const shade=i=>PAINT[i]||'#e9bd8c';
 // First the friend and the nickname, then the first city.
@@ -810,11 +810,11 @@ $('quick').onclick=()=>{if(!CLASS)setPath(from(QUICK[lang][1]));save();$('kid').
 let newKid; // The id of a child who was just added and still has to pick a city.
 function kidCity(id){newKid=id;$('kidform').hidden=true;$('kidcity').hidden=false;$('kidh').textContent=CITY[lang][1];$('kidcity').innerHTML=ALL.map(s=>`<button type="button" data-city="${s.city}"><svg viewBox="-28 -54 56 58" aria-hidden="true">${SIGHTS[s.city][2]}</svg>${cityN(s)}</button>`).join('');$('kid').scrollTop=0;$('kidh').focus()}
 function kidList(){edit=null;$('kidcity').hidden=true;$('kidlist').hidden=false;$('kidform').hidden=true;$('kidh').textContent=t('kidwho','Who is playing?');$('kidadd').hidden=K.kids.length>5;
-  $('kids').innerHTML=K.kids.map((k,i)=>{let n=0;try{n=JSON.parse(localStorage.getItem(tripOf(k.id)))?.done||0}catch{}const N=esc(kidName(k));
+  $('kids').innerHTML=K.kids.map((k,i)=>{let n=0;try{const x=JSON.parse(localStorage.getItem(tripOf(k.id)));n=x?.done||0;k.on=x?.wear}catch{}const N=esc(kidName(k));
     return sure===i?`<div class="kidrow ask">${t('kidsure',`Remove ${N} and the whole trip? It cannot be undone.`,{k:N})}<br><button class="pill" data-a="yes" data-i="${i}">${t('kidyes','Remove')}</button><button class="pill" data-a="no" data-i="${i}">${t('kidno','Keep')}</button></div>`
-    :`<div class="kidrow${k.id===K.now?' on':''}"><button data-a="play" data-i="${i}"${k.id===K.now?' aria-current="true"':''}><img src="${WOOD}" alt="" width="560" height="570"><span><b>${N}</b><small>${t('kidc',`${n} of ${END} cities`,{n,m:END})}</small></span></button><button class="pill" data-a="edit" data-i="${i}">${t('kidedit','Repaint')}</button><button class="pill" data-a="del" data-i="${i}">${t('kiddel','Remove')}</button></div>`}).join('');
-  $('kids').querySelectorAll('img').forEach(async(e,i)=>{const k=K.kids[e.closest('.kidrow').querySelector('button').dataset.i];e.src=await faceOf(k.c)})}
-function kidMake(k){edit=k?{...k,c:[...k.c]}:{c:['','','']};if(edit.c[3])brush=Math.max(0,PAINT.findIndex((_,i)=>shade(i)===edit.c[3]));edit.c[3]=shade(brush);$('kidlist').hidden=true;$('kidcity').hidden=true;$('kidform').hidden=false;$('kidh').textContent=t('kidnew','Make your wooden friend');$('quick').hidden=!!(k||K.kids.length||S.done||S.run);$('quick').lastChild.textContent=QUICK[lang][0];$('kidi').value=k?.name||'';$('kidok').textContent=k?t('kidsave','Save my friend'):!CLASS&&(K.kids.length||!S.done&&!S.run)?CITY[lang][0]:t('kidgo','Start my trip');
+    :`<div class="kidrow${k.id===K.now?' on':''}"><button data-a="play" data-i="${i}"${k.id===K.now?' aria-current="true"':''}><img src="${WOOD}" alt="" width="560" height="570"><span><b>${N}</b><small>${k.f?esc(k.f)+'<br>':''}${t('kidc',`${n} of ${END} cities`,{n,m:END})}</small></span></button><button class="pill" data-a="edit" data-i="${i}">${t('kidedit','Repaint')}</button><button class="pill" data-a="del" data-i="${i}">${t('kiddel','Remove')}</button></div>`}).join('');
+  $('kids').querySelectorAll('img').forEach(async(e,i)=>{const k=K.kids[e.closest('.kidrow').querySelector('button').dataset.i];e.src=await faceOf(k.c,k.on);delete k.on})}
+function kidMake(k){edit=k?{...k,c:[...k.c]}:{c:['','','']};if(edit.c[3])brush=Math.max(0,PAINT.findIndex((_,i)=>shade(i)===edit.c[3]));edit.c[3]=shade(brush);$('kidlist').hidden=true;$('kidcity').hidden=true;$('kidform').hidden=false;$('kidh').textContent=t('kidnew','Make your wooden friend');$('quick').hidden=!!(k||K.kids.length||S.done||S.run);$('quick').lastChild.textContent=QUICK[lang][0];$('kidi').value=k?.name||'';$('kidf').value=k?.f||'';$('kidfl').textContent=CLOSET[lang].name;$('kidf').placeholder=CLOSET[lang].like;$('kidok').textContent=k?t('kidsave','Save my friend'):!CLASS&&(K.kids.length||!S.done&&!S.run)?CITY[lang][0]:t('kidgo','Start my trip');
   $('pots').innerHTML=PAINT.map((c,i)=>`<button type="button" role="radio" aria-checked="${i===brush}" aria-label="${HUE[lang][i]}" style="--c:${shade(i)}"></button>`).join('');paint(edit.c,$('stagek').firstChild).catch(()=>{})}
 const HUE={en:['Wood','Red','Pink','Yellow','Green','Teal','Blue','Purple','White','Brown'],vi:['Màu gỗ','Đỏ','Hồng','Vàng','Xanh lá','Xanh ngọc','Xanh dương','Tím','Trắng','Nâu'],ko:['나무색','빨강','분홍','노랑','초록','청록','파랑','보라','하양','갈색'],ja:['きの いろ','あか','ピンク','きいろ','みどり','あおみどり','あお','むらさき','しろ','ちゃいろ']};
 function openKid(){sure=null;K.kids.length?kidList():kidMake();$('kid').showModal();$('kid').scrollTop=0;}
@@ -824,9 +824,9 @@ $('kid').onclose=()=>{if(!K.kids.length)keepKids();if(newKid)location.reload()};
 $('pots').onclick=e=>{const b=e.target.closest('button');if(!b)return;brush=[...$('pots').children].indexOf(b);[...$('pots').children].forEach((x,i)=>x.ariaChecked=i===brush);click(420+brush*22);edit.c[3]=shade(brush);paint(edit.c,$('stagek').firstChild).catch(()=>{})};
 $('stagek').onclick=async e=>{if(e.target.dataset.p)return dab(+e.target.dataset.p);const r=$('stagek').firstChild.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*560),y=Math.floor((e.clientY-r.top)/r.height*570);if(x<0||y<0||x>559||y>569)return;
   const m=(await parts())[1].data,i=(y*560+x)*4,p=[1,2].find(p=>m[i+p]>120&&(p===1||y>420||x<117||x>443))??0;dab(p)};
-$('kidform').onsubmit=e=>{e.preventDefault();const name=$('kidi').value.trim().replace(/\s+/g,' '),old=K.kids.find(k=>k.id===edit.id);
-  if(old){old.name=name;old.c=edit.c;keepKids();$('kid').close();showMe();toMap();return}
-  const id=K.kids.some(k=>k.id==='')?Date.now().toString(36):'';K.kids.push({id,name,c:edit.c});K.now=id;keepKids();
+$('kidform').onsubmit=e=>{e.preventDefault();const name=$('kidi').value.trim().replace(/\s+/g,' '),f=$('kidf').value.trim().replace(/\s+/g,' '),old=K.kids.find(k=>k.id===edit.id);
+  if(old){old.name=name;old.f=f;old.c=edit.c;keepKids();$('kid').close();showMe();toMap();return}
+  const id=K.kids.some(k=>k.id==='')?Date.now().toString(36):'';K.kids.push({id,name,f,c:edit.c});K.now=id;keepKids();
   if(CLASS&&id){try{localStorage.setItem(tripOf(id),JSON.stringify({path:from(CLASS)}))}catch{}return location.reload()}
   if(!CLASS&&(id||!S.done&&!S.run)){if(!id){showMe();toMap()}return kidCity(id)}$('kid').close();showMe();toMap()};
 $('kidcity').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=from(b.dataset.city);click(620);if(newKid){try{localStorage.setItem(tripOf(newKid),JSON.stringify({path:p}))}catch{}}else{setPath(p);save();toMap()}$('kid').close()};
@@ -886,7 +886,7 @@ if(!S.st){S.st={};STOPS.forEach((s,i)=>{for(let l=S.lv[i]||(i<S.done?1:0);l;l--)
 // ---- The friend who watches the game ----
 // Stands beside the letters or the pictures, is glad about a right answer and gently puzzled by a wrong one.
 const buddy=el('div','');buddy.id='buddy';buddy.ariaHidden='true';
-buddy.innerHTML=`<svg viewBox="0 -30 560 610"><image class="mine" href="${WOOD}" width="560" height="570"/><g class="lid"><ellipse cx="224" cy="246" rx="27" ry="39"/><ellipse cx="358" cy="264" rx="27" ry="39"/></g><g class="glad"><path d="M200 256Q224 218 248 260M334 274Q358 236 382 278"/></g><g class="puzzled"><ellipse class="cover2" cx="284" cy="298" rx="40" ry="30"/><ellipse cx="284" cy="302" rx="13" ry="16" fill="#5b2a18"/><path d="M192 196Q214 178 242 190M338 208Q368 200 390 222"/><path d="M432 120q-20 32 0 42q20-10 0-42z" fill="#7fd0ee" stroke="none"/></g></svg><b></b>`;
+buddy.innerHTML=Friend.look(WOOD)+'<b></b>';
 const host=()=>{($('play').hidden?$('party'):$('play').querySelector('.stage')).append(buddy);buddy.className='';buddy.querySelector('image').setAttribute('href',ME);buddy.style.setProperty('--skin',(ROOM?.colors??kidNow()?.c)?.[0]||'#ecc195')};
 const CHEER=['Yes!','Great!','Wow!','Super!','You did it!'],aside=new Audio();let calmDown;
 function react(k){
