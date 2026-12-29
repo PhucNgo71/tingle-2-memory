@@ -1,11 +1,11 @@
 // The window over the word cards. Learn: one card after another, by hand or by itself. Play: hear a word and choose its picture.
-// Review: the same game with the words that went wrong. Uses window.Cards from the page.
+// Review: the same game with the words that went wrong. Build: put the words of a sentence in order. Uses window.Cards from the page.
 window.Deck=(()=>{
 const T={
- en:{of:'{a} of {b}',hear:'Hear it',prev:'Previous card',next:'Next card',auto:'Play by itself',stop:'Pause',mix:'Shuffle',close:'Close',end:'You have seen all {n} cards!',playn:'Play with these words',once:'See them again',ask:'Listen, then tap the right picture',pic:'Picture {n}',good:'{a} of {b} right the first time!',keepat:'These words will wait for you in Review:',more:'Play again',rev:'Review them now',done:'Done',empty:'Nothing to review here yet',emptyp:'When you tap a wrong picture in Play, that word comes here.',clear:'Every word is right. Well done!'},
- vi:{of:'{a} / {b}',hear:'Nghe',prev:'Thẻ trước',next:'Thẻ sau',auto:'Tự động chạy',stop:'Tạm dừng',mix:'Xáo trộn',close:'Đóng',end:'Bạn đã xem hết {n} thẻ!',playn:'Chơi với các từ này',once:'Xem lại từ đầu',ask:'Nghe rồi chạm vào hình đúng',pic:'Hình {n}',good:'Đúng ngay lần đầu {a} / {b} từ!',keepat:'Các từ này chờ bạn ở mục Ôn lại:',more:'Chơi tiếp',rev:'Ôn lại ngay',done:'Xong',empty:'Chưa có từ nào cần ôn',emptyp:'Khi bạn chạm nhầm hình ở phần Chơi, từ đó sẽ nằm ở đây.',clear:'Từ nào cũng đúng. Giỏi quá!'},
- ko:{of:'{a} / {b}',hear:'듣기',prev:'이전 카드',next:'다음 카드',auto:'자동으로 넘기기',stop:'잠깐 멈춤',mix:'섞기',close:'닫기',end:'카드 {n}장을 모두 봤어요!',playn:'이 단어로 놀기',once:'처음부터 다시 보기',ask:'잘 듣고 알맞은 그림을 누르세요',pic:'그림 {n}',good:'{b}개 중 {a}개를 한 번에 맞혔어요!',keepat:'이 단어들은 복습에서 기다려요.',more:'한 번 더 놀기',rev:'지금 복습하기',done:'끝내기',empty:'아직 복습할 단어가 없어요',emptyp:'놀기에서 틀린 그림을 누르면 그 단어가 여기로 와요.',clear:'모두 맞혔어요. 참 잘했어요!'},
- ja:{of:'{a} / {b}',hear:'きく',prev:'まえの カード',next:'つぎの カード',auto:'じどうで すすむ',stop:'とめる',mix:'まぜる',close:'とじる',end:'{n}まい ぜんぶ みたよ！',playn:'この ことばで あそぶ',once:'さいしょから みる',ask:'よく きいて、あう えを タッチしてね',pic:'え {n}',good:'{b}こ のうち {a}こ、いっかいで せいかい！',keepat:'この ことばは「ふくしゅう」で まっているよ。',more:'もういちど あそぶ',rev:'いま ふくしゅうする',done:'おわる',empty:'ふくしゅうする ことばは まだ ないよ',emptyp:'「あそぶ」で まちがえた ことばが、ここに はいります。',clear:'ぜんぶ せいかい。すごい！'}};
+ en:{build:'Tap the cards in the right order',next1:'Next sentence',built:'{a} of {b} sentences right the first time!',builtp:'You can make sentences in English now!',last:'Finish',mute:'This device has no English voice, so you can read the sentences yourself.',of:'{a} of {b}',hear:'Hear it',prev:'Previous card',next:'Next card',auto:'Play by itself',stop:'Pause',mix:'Shuffle',close:'Close',end:'You have seen all {n} cards!',playn:'Play with these words',once:'See them again',ask:'Listen, then tap the right picture',pic:'Picture {n}',good:'{a} of {b} right the first time!',keepat:'These words will wait for you in Review:',more:'Play again',rev:'Review them now',done:'Done',empty:'Nothing to review here yet',emptyp:'When you tap a wrong picture in Play, that word comes here.',clear:'Every word is right. Well done!'},
+ vi:{build:'Chạm các thẻ theo đúng thứ tự để thành câu',next1:'Câu tiếp theo',built:'Ghép đúng ngay lần đầu {a} / {b} câu!',builtp:'Bạn đã tự ghép được câu tiếng Anh rồi!',last:'Hoàn thành',mute:'Máy này chưa có giọng đọc tiếng Anh, bạn tự đọc câu lên nhé.',of:'{a} / {b}',hear:'Nghe',prev:'Thẻ trước',next:'Thẻ sau',auto:'Tự động chạy',stop:'Tạm dừng',mix:'Xáo trộn',close:'Đóng',end:'Bạn đã xem hết {n} thẻ!',playn:'Chơi với các từ này',once:'Xem lại từ đầu',ask:'Nghe rồi chạm vào hình đúng',pic:'Hình {n}',good:'Đúng ngay lần đầu {a} / {b} từ!',keepat:'Các từ này chờ bạn ở mục Ôn lại:',more:'Chơi tiếp',rev:'Ôn lại ngay',done:'Xong',empty:'Chưa có từ nào cần ôn',emptyp:'Khi bạn chạm nhầm hình ở phần Chơi, từ đó sẽ nằm ở đây.',clear:'Từ nào cũng đúng. Giỏi quá!'},
+ ko:{build:'카드를 순서대로 눌러 문장을 만드세요',next1:'다음 문장',built:'{b}문장 중 {a}문장을 한 번에 만들었어요!',builtp:'이제 영어 문장을 만들 수 있어요!',last:'마치기',mute:'이 기기에는 영어 음성이 없어요. 문장을 직접 읽어 보세요.',of:'{a} / {b}',hear:'듣기',prev:'이전 카드',next:'다음 카드',auto:'자동으로 넘기기',stop:'잠깐 멈춤',mix:'섞기',close:'닫기',end:'카드 {n}장을 모두 봤어요!',playn:'이 단어로 놀기',once:'처음부터 다시 보기',ask:'잘 듣고 알맞은 그림을 누르세요',pic:'그림 {n}',good:'{b}개 중 {a}개를 한 번에 맞혔어요!',keepat:'이 단어들은 복습에서 기다려요.',more:'한 번 더 놀기',rev:'지금 복습하기',done:'끝내기',empty:'아직 복습할 단어가 없어요',emptyp:'놀기에서 틀린 그림을 누르면 그 단어가 여기로 와요.',clear:'모두 맞혔어요. 참 잘했어요!'},
+ ja:{build:'カードを じゅんばんに タッチして、ぶんを つくろう',next1:'つぎの ぶん',built:'{b}ぶんの うち {a}ぶん、いっかいで できた！',builtp:'えいごの ぶんが つくれたね！',last:'おわり',mute:'この きかいには えいごの こえが ありません。じぶんで よんでみてね。',of:'{a} / {b}',hear:'きく',prev:'まえの カード',next:'つぎの カード',auto:'じどうで すすむ',stop:'とめる',mix:'まぜる',close:'とじる',end:'{n}まい ぜんぶ みたよ！',playn:'この ことばで あそぶ',once:'さいしょから みる',ask:'よく きいて、あう えを タッチしてね',pic:'え {n}',good:'{b}こ のうち {a}こ、いっかいで せいかい！',keepat:'この ことばは「ふくしゅう」で まっているよ。',more:'もういちど あそぶ',rev:'いま ふくしゅうする',done:'おわる',empty:'ふくしゅうする ことばは まだ ないよ',emptyp:'「あそぶ」で まちがえた ことばが、ここに はいります。',clear:'ぜんぶ せいかい。すごい！'}};
 const C=window.Cards,ROUNDS=8;
 // The same wooden friend as in the map, with its paint and its clothes. /map/friend.js draws it.
 let face='/tingle-adventure-friend.webp';
@@ -32,8 +32,15 @@ function ready(){
 #deck .end{display:grid;gap:12px;justify-items:center;margin-top:16px}#deck .end .yes{min-height:58px;width:100%;border-radius:99px;font-size:19px;background:var(--sunny);box-shadow:0 5px 0 #c79a00}#deck .end .pill2{border-radius:99px;background:#dcf2fc;padding:0 24px;min-height:48px;font-size:16px}
 #deck :is(button,h2):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 html[data-motion=on] #deck .hop{animation:dhop .5s 2}html[data-motion=on] #deck .huh{animation:dhuh .5s}html[data-motion=on] #deck .bigp,html[data-motion=on] #deck .four button{animation:dpop .35s cubic-bezier(.3,1.4,.5,1)}html[data-motion=on] #deck .four .no{animation:dno .4s}
+#deck .scene{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 6px}#deck .scene .bigp{width:min(46%,26dvh);margin:0;flex:none}#deck .scene .hear{width:68px;height:68px;flex:none}#deck .scene .pal2{width:74px;height:76px;flex:none}
+#deck .line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:9px;min-height:122px;padding:14px 10px 18px;margin:8px 0 4px;border-radius:22px;background:#f7e3c6;box-shadow:inset 0 -8px 0 #dfb27c}
+#deck .wcard{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:5px 15px;border-radius:15px;background:#fff;color:var(--ink);font:600 22px/1.1 Fredoka,Nunito,sans-serif;box-shadow:0 4px 0 #b98a55}#deck .wcard img{width:38px;height:38px;border-radius:10px;margin-left:-8px;object-fit:cover}
+#deck .gap{width:62px;height:50px;border-radius:15px;border:3px dashed #b98a55}
+#deck .heap{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;min-height:64px;padding:12px 0 6px}#deck .heap .wcard{box-shadow:0 0 0 2px #cbe7f4,0 5px 0 #8cc6e2}#deck .heap .wcard.no{box-shadow:0 0 0 3px #f2a33a,0 5px 0 #f2a33a}#deck .heap .wcard.tip{background:var(--sunny);box-shadow:0 5px 0 #c79a00}
+#deck .line.whole .wcard{box-shadow:0 0 0 3px #17935c,0 4px 0 #17935c}#deck .line .now{background:var(--sunny)}#deck .said{min-height:27px;font-size:18px;line-height:1.4;color:#0f6da0;text-wrap:balance}#deck .goon{min-height:58px;width:100%;border-radius:99px;font-size:19px;background:var(--sunny);box-shadow:0 5px 0 #c79a00;margin:10px 0 4px}#deck .note{font-size:15px;color:#4a6472}
+html[data-motion=on] #deck .line .fresh{animation:dpop .3s cubic-bezier(.3,1.5,.5,1)}html[data-motion=on] #deck .heap .no{animation:dno .4s}html[data-motion=on] #deck .heap .tip{animation:dhop .6s 2}
 @keyframes dhop{50%{transform:translateY(-14px) rotate(4deg)}}@keyframes dhuh{30%{transform:rotate(-12deg)}70%{transform:rotate(10deg)}}@keyframes dpop{from{transform:scale(.9)}}@keyframes dno{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-@media(max-height:640px){#deck .bigp{width:min(100%,38dvh)}#deck h2{font-size:28px}#deck .mean{font-size:18px}#deck .pal2{width:66px;height:68px}#deck .hear{width:62px;height:62px}#deck .lines{min-height:0}#deck .opt{margin-top:12px}}`}));
+@media(max-height:700px){#deck .line{min-height:76px;padding:8px 8px 14px}#deck .wcard{font-size:19px;min-height:46px}#deck .gap{height:46px}#deck .heap{padding-top:8px}}@media(max-height:640px){#deck .bigp{width:min(100%,38dvh)}#deck h2{font-size:28px}#deck .mean{font-size:18px}#deck .pal2{width:66px;height:68px}#deck .hear{width:62px;height:62px}#deck .lines{min-height:0}#deck .opt{margin-top:12px}}`}));
  box=document.createElement('dialog');box.id='deck';box.style.setProperty('--skin',C.friend.c[0]||'#ecc195');dress().catch(()=>{});box.setAttribute('aria-labelledby','deckh');document.body.append(box);
  box.addEventListener('close',()=>{run++;auto=false;C.hush();C.refresh()});
  // A swipe turns the card.
@@ -60,7 +67,7 @@ function learn(k,ids=C.idsOf(k),i=0){
    {hear:step,next,prev,star(b){const v=C.star(c.id);b.ariaPressed=v;b.ariaLabel=C.word(v?'unstar':'star',{w:c.word})},auto(b){auto=!auto;b.ariaPressed=auto;b.innerHTML=(auto?PAUSE:C.icon('play'))+t(auto?'stop':'auto');if(auto)step();else{run++;C.hush()}},mix(){ids=C.mix(ids);i=0;show()}});
   $('#deckh').focus({preventScroll:true});box.scrollTop=0;if(ids[i+1])new Image().src=src(ids[i+1]);step();
  };
- const end=()=>{auto=false;run++;C.hush();put(`<div class="dtop"><b>${C.topic(k)}</b>${cross()}</div>${bye('hop')}<h2 class="h" id="deckh" tabindex="-1">${t('end',{n:ids.length})}</h2><div class="end"><button class="yes" data-a="play">${t('playn')}</button><button class="pill2" data-a="once">${t('once')}</button></div>`,{play:()=>play(k),once(){i=0;show()}});$('#deckh').focus()};
+ const end=()=>{auto=false;run++;C.hush();put(`<div class="dtop"><b>${C.topic(k)}</b>${cross()}</div>${bye('hop')}<h2 class="h" id="deckh" tabindex="-1">${t('end',{n:ids.length})}</h2><div class="end"><button class="yes" data-a="play">${t('playn')}</button>${line(k).length?`<button class="pill2" data-a="build">${C.word('build')}</button>`:''}<button class="pill2" data-a="once">${t('once')}</button></div>`,{play:()=>play(k),build:()=>build(k),once(){i=0;show()}});$('#deckh').focus()};
  show();
 }
 const PAUSE='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5V19M16 5V19"/></svg>';
@@ -97,6 +104,53 @@ function play(k,review=false){
  };
  round();
 }
+
+// ---- Build a sentence ----
+// The words of a sentence as cards. A long sentence gets no more than seven: small words go together with the next one.
+const line=k=>C.idsOf(k).filter(id=>C.book.get(id).lines[0]);
+function cardsOf(text){
+ const w=text.split(' '),small=/^(a|an|the|to|in|on|of|at|my|its|with|from|for|and|by|is|are|has|have)$/i;
+ while(w.length>7){let at=-1,best=99;w.forEach((x,i)=>{if(i<w.length-1){const n=x.length+w[i+1].length+(small.test(x)?0:20)+(x.includes(' ')?12:0)+(/[.,!?]$/.test(x)?30:0);if(n<best){best=n;at=i}}});w.splice(at,2,w[at]+' '+w[at+1])}
+ return w;
+}
+const bare=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'');
+function build(k){
+ topic=k;auto=false;
+ // Six sentences, the short ones first.
+ const ids=C.mix(line(k)).slice(0,6).sort((a,b)=>C.book.get(a).lines[0].length-C.book.get(b).lines[0].length),marks=[];let i=0;
+ if(!ids.length)return learn(k);
+ countMe();
+ const round=()=>{
+  const id=ids[i],c=C.book.get(id),text=c.lines[0],parts=cardsOf(text),me=++run;let at=0,slips=0,miss=0,over=false;
+  // The card of the topic word shows its picture too.
+  const key=parts.findIndex(p=>bare(p).split(' ').some(x=>x.startsWith(bare(c.word).split(' ')[0].slice(0,-1)||bare(c.word)))),face1=n=>`${n===key?`<img src="${src(id)}" alt="" width="38" height="38">`:''}<span>${parts[n]}</span>`;
+  let order;do order=C.mix(parts.keys());while(parts.length>2&&order.every((n,j)=>parts[n]===parts[j]));
+  const say=()=>{
+   const spots=[];let from=0;parts.forEach((p,n)=>{spots[n]=from;from+=p.length+1});
+   const mark=n=>box.querySelectorAll('.line .wcard').forEach((x,j)=>x.classList.toggle('now',j===n));
+   return(c.ai?C.tell(text,over?ch=>mark(spots.findLastIndex(s=>s<=ch)):null):C.speak(id,2,1)).then(ok=>{if(over&&me===run)mark(-1);return ok})};
+  put(`<div class="dtop"><div class="dots" role="img" aria-label="${t('of',{a:i+1,b:ids.length})}">${ids.map((_,n)=>`<i class="${n<i?marks[n]:n===i?'now':''}"></i>`).join('')}</div>${cross()}</div>
+   <div class="scene">${pal()}<span class="bigp"><img src="${src(id)}" alt="${c.word}" width="400" height="400">${c.ai?'<span class="by-ai" aria-hidden="true"></span>':''}</span><button class="hear" data-a="hear" aria-label="${t('hear')}">${C.icon('again')}</button></div>
+   <p class="q" id="deckh">${t('build')}</p><div class="line" lang="en" role="status"><span class="gap" aria-hidden="true"></span></div><p class="said">${c.lines[1]||c.mean||''}</p>
+   <div class="heap" lang="en">${order.map(n=>`<button class="wcard" data-a="pick" data-n="${n}">${face1(n)}</button>`).join('')}</div>${c.ai&&!C.canTell()?`<p class="note">${t('mute')}</p>`:''}`,
+   {hear:say,go(){i++;i<ids.length?round():done()},async pick(b){
+    if(over)return;const pal=$('.pal2'),act=n=>{clearTimeout(calm);pal.className='pal2';void pal.offsetWidth;pal.className='pal2 '+n;if(n)calm=setTimeout(()=>pal.className='pal2',1400)};
+    // Two cards with the same word are equal.
+    if(parts[b.dataset.n]!==parts[at]){slips++;miss++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');act('oops huh');cheer(false);setTimeout(()=>b.classList.remove('no'),700);
+     if(miss>1)[...box.querySelectorAll('.heap .wcard')].find(x=>parts[x.dataset.n]===parts[at])?.classList.add('tip');return}
+    miss=0;const near=b.nextElementSibling||b.previousElementSibling;$('.gap').insertAdjacentHTML('beforebegin',`<span class="wcard fresh">${b.innerHTML}</span>`);b.remove();for(const x of box.querySelectorAll('.tip'))x.classList.remove('tip');at++;
+    if(at<parts.length){near?.focus({preventScroll:true});tick(at);if(c.ai)C.tell(parts[at-1].replace(/[.,!?]/g,''));return}
+    over=true;marks[i]=slips?'no':'ok';$('.gap').remove();$('.line').classList.add('whole');$('.q').textContent=c.word+(c.mean?' = '+c.mean:'');if(!c.lines[1])$('.said').textContent='';$('.heap').innerHTML=`<button class="goon" data-a="go" lang="${C.lang()}">${t(i<ids.length-1?'next1':'last')}</button>`;$('.goon').focus({preventScroll:true});act('joy hop');cheer(true);
+    await wait(500);if(me===run)say()}});
+  $('.hear').focus({preventScroll:true});box.scrollTop=0;if(ids[i+1])new Image().src=src(ids[i+1]);say();
+ };
+ const done=()=>{
+  run++;C.hush();count('g');const good=marks.filter(m=>m==='ok').length;
+  put(`<div class="dtop"><b>${C.topic(k)}</b>${cross()}</div>${bye('hop')}<h2 class="h" id="deckh" tabindex="-1">${t('built',{a:good,b:ids.length})}</h2><p>${t('builtp')}</p><div class="end"><button class="yes" data-a="more">${t('more')}</button><button class="pill2" data-a="close">${t('done')}</button></div>`,{more:()=>build(k)});$('#deckh').focus();
+ };
+ round();
+}
+const tick=n=>{try{const a=cheer.a??=new AudioContext(),o=a.createOscillator(),g=a.createGain(),s=a.currentTime;o.frequency.value=380+n*50;g.gain.setValueAtTime(.12,s);g.gain.exponentialRampToValueAtTime(.001,s+.14);o.connect(g).connect(a.destination);o.start(s);o.stop(s+.16)}catch{}};
 function empty(k){put(`<div class="dtop"><b>${C.topic(k)}</b>${cross()}</div>${bye()}<h2 class="h" id="deckh" tabindex="-1">${t('empty')}</h2><p>${t('emptyp')}</p><div class="end"><button class="yes" data-a="play">${C.word('play')}</button></div>`,{play:()=>play(k)});$('#deckh').focus()}
-return{open(what,k){ready();box.lang=C.lang();if(!box.open)box.showModal();what==='learn'?learn(k):play(k,what==='review')}};
+return{open(what,k){ready();box.lang=C.lang();if(!box.open)box.showModal();what==='learn'?learn(k):what==='build'?build(k):play(k,what==='review')}};
 })();

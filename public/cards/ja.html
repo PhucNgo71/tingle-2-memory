@@ -115,12 +115,12 @@ const idsOf=k=>k==='*'?my.star.filter(id=>book.has(id)):[...book.values()].filte
 const MY='tingle-cards-v1'+(kid?'-'+kid:'');let my={star:[],again:[]};try{const m=JSON.parse(localStorage.getItem(MY)||'{}');for(const k in my)if(Array.isArray(m[k]))my[k]=m[k]}catch{}
 const keep=()=>{try{localStorage.setItem(MY,JSON.stringify(my))}catch{}};
 const due=k=>{const ids=new Set(idsOf(k));return my.again.filter(id=>ids.has(id))};
-const DO={en:{learn:'Learn',play:'Play',review:'Review',mix:'Shuffle the cards',star:'Save {w}',unstar:'Remove {w} from saved cards',again:'Hear {w} again',find:'Find a word',hint:'Type a word in English',none:'There is no card for “{q}” yet.',n:'{n} cards found',saved:'Saved cards',nosaved:'Turn over a card and tap the star to save it here.',back:'All topics'},
- vi:{learn:'Học',play:'Chơi',review:'Ôn lại',mix:'Xáo trộn thẻ',star:'Lưu từ {w}',unstar:'Bỏ lưu từ {w}',again:'Nghe lại từ {w}',find:'Tìm từ',hint:'Gõ từ tiếng Anh hoặc tiếng Việt',none:'Chưa có thẻ nào cho “{q}”.',n:'Tìm thấy {n} thẻ',saved:'Thẻ yêu thích',nosaved:'Lật một thẻ rồi chạm vào ngôi sao để lưu vào đây.',back:'Mọi chủ đề'},
- ko:{learn:'배우기',play:'놀기',review:'복습',mix:'카드 섞기',star:'{w} 저장',unstar:'{w} 저장 취소',again:'{w} 다시 듣기',find:'단어 찾기',hint:'영어나 한국어로 입력하세요',none:'“{q}” 카드는 아직 없어요.',n:'카드 {n}개를 찾았어요',saved:'저장한 카드',nosaved:'카드를 뒤집고 별을 누르면 여기에 저장돼요.',back:'모든 주제'},
- ja:{learn:'まなぶ',play:'あそぶ',review:'ふくしゅう',mix:'カードを まぜる',star:'{w} を ほぞん',unstar:'{w} の ほぞんを やめる',again:'{w} を もういちど きく',find:'ことばを さがす',hint:'えいごか にほんごで いれてね',none:'「{q}」の カードは まだ ありません。',n:'カードが {n}まい みつかりました',saved:'ほぞんした カード',nosaved:'カードを うらがえして、ほしを タッチすると ここに ほぞんされます。',back:'すべての テーマ'}};
+const DO={en:{learn:'Learn',play:'Play',build:'Sentences',review:'Review',mix:'Shuffle the cards',star:'Save {w}',unstar:'Remove {w} from saved cards',again:'Hear {w} again',find:'Find a word',hint:'Type a word in English',none:'There is no card for “{q}” yet.',n:'{n} cards found',saved:'Saved cards',nosaved:'Turn over a card and tap the star to save it here.',back:'All topics'},
+ vi:{learn:'Học',play:'Chơi',build:'Ghép câu',review:'Ôn lại',mix:'Xáo trộn thẻ',star:'Lưu từ {w}',unstar:'Bỏ lưu từ {w}',again:'Nghe lại từ {w}',find:'Tìm từ',hint:'Gõ từ tiếng Anh hoặc tiếng Việt',none:'Chưa có thẻ nào cho “{q}”.',n:'Tìm thấy {n} thẻ',saved:'Thẻ yêu thích',nosaved:'Lật một thẻ rồi chạm vào ngôi sao để lưu vào đây.',back:'Mọi chủ đề'},
+ ko:{learn:'배우기',play:'놀기',build:'문장 만들기',review:'복습',mix:'카드 섞기',star:'{w} 저장',unstar:'{w} 저장 취소',again:'{w} 다시 듣기',find:'단어 찾기',hint:'영어나 한국어로 입력하세요',none:'“{q}” 카드는 아직 없어요.',n:'카드 {n}개를 찾았어요',saved:'저장한 카드',nosaved:'카드를 뒤집고 별을 누르면 여기에 저장돼요.',back:'모든 주제'},
+ ja:{learn:'まなぶ',play:'あそぶ',build:'ぶんを つくる',review:'ふくしゅう',mix:'カードを まぜる',star:'{w} を ほぞん',unstar:'{w} の ほぞんを やめる',again:'{w} を もういちど きく',find:'ことばを さがす',hint:'えいごか にほんごで いれてね',none:'「{q}」の カードは まだ ありません。',n:'カードが {n}まい みつかりました',saved:'ほぞんした カード',nosaved:'カードを うらがえして、ほしを タッチすると ここに ほぞんされます。',back:'すべての テーマ'}};
 const say2=(k,o={})=>DO[lang][k].replace(/\{(\w)\}/g,(_,x)=>o[x]);
-const I={learn:'<path d="M4 5.500C7 4 10 4.500 12 6.500C14 4.500 17 4 20 5.500V18.500C17 17 14 17.500 12 19.500C10 17.500 7 17 4 18.500ZM12 6.500V19"/>',play:'<path d="M7 4.500V19.500L20 12Z" fill="currentColor"/>',review:'<path d="M5 12a7 7 0 1 1 2.200 5M5 18.500V13.500H10"/>',mix:'<path d="M3 7H7C11 7 12 17 16 17H20M3 17H7C8.500 17 9.600 15.600 10.500 14M13 9.500C13.900 8 14.900 7 16 7H20M17.500 4L20.500 7L17.500 10M17.500 14L20.500 17L17.500 20"/>',star:'<path d="M12 3.500L14.600 9L20.600 9.700L16.200 13.900L17.300 19.900L12 17L6.700 19.900L7.800 13.900L3.400 9.700L9.400 9Z"/>',again:'<path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500ZM15.500 9A4.200 4.200 0 0 1 15.500 15M18 6.500A8 8 0 0 1 18 17.500"/>',find:'<path d="M4.500 10.500a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15L20 20"/>',close:'<path d="M6 6L18 18M18 6L6 18"/>'};
+const I={learn:'<path d="M4 5.500C7 4 10 4.500 12 6.500C14 4.500 17 4 20 5.500V18.500C17 17 14 17.500 12 19.500C10 17.500 7 17 4 18.500ZM12 6.500V19"/>',play:'<path d="M7 4.500V19.500L20 12Z" fill="currentColor"/>',review:'<path d="M5 12a7 7 0 1 1 2.200 5M5 18.500V13.500H10"/>',build:'<path d="M3 7.500H10V13H3ZM12.500 7.500H21V13H12.500ZM3 18.500H21"/>',mix:'<path d="M3 7H7C11 7 12 17 16 17H20M3 17H7C8.500 17 9.600 15.600 10.500 14M13 9.500C13.900 8 14.900 7 16 7H20M17.500 4L20.500 7L17.500 10M17.500 14L20.500 17L17.500 20"/>',star:'<path d="M12 3.500L14.600 9L20.600 9.700L16.200 13.900L17.300 19.900L12 17L6.700 19.900L7.800 13.900L3.400 9.700L9.400 9Z"/>',again:'<path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500ZM15.500 9A4.200 4.200 0 0 1 15.500 15M18 6.500A8 8 0 0 1 18 17.500"/>',find:'<path d="M4.500 10.500a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15L20 20"/>',close:'<path d="M6 6L18 18M18 6L6 18"/>'};
 const icon=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 let at=-1;
 const label=word=>`<span style="--size:${word.length>=17?8:word.length>=14?9:word.length>=12?10:word.length>=10?12:14}cqw">${word}</span>`;
@@ -129,7 +129,7 @@ function slot(id){
  return `<div class="slot"><button class="card${ai?(word.length>12?' illustrated long':' illustrated'):''}${got[id]?' mine':''}" data-w="${id}" aria-expanded="false"><span><span class="pic"><img src="/archive-images/v1/cards/${c.file}.webp" alt="" width="400" height="400" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${CUT}"/></svg>${ai?`<span class="by-ai" role="img" aria-label="${artLabels[lang]}" title="${artLabels[lang]}"></span>`:''}</span><span class="word">${ai?label(word):word}</span></span><span aria-hidden="true"${lines?'':' class="only"'}><b>${word}</b>${mean?`<i>${mean}</i>`:''}${lines}</span></button>`
   +`<button class="star" aria-pressed="${on}" aria-label="${say2(on?'unstar':'star',{w:word})}">${icon('star')}</button><button class="again" aria-label="${say2('again',{w:word})}">${icon('again')}</button></div>`;
 }
-const acts=(k,n=due(k).length)=>`<div class="acts" data-k="${k}">${['learn','play','review'].map(d=>`<button data-do="${d}">${icon(d)}${say2(d)}${d==='review'&&n?`<b>${n}</b>`:''}</button>`).join('')}<button data-do="mix" class="mix" aria-label="${say2('mix')}" title="${say2('mix')}">${icon('mix')}</button></div>`;
+const acts=(k,n=due(k).length)=>`<div class="acts" data-k="${k}">${['learn','play',...(idsOf(k).some(id=>book.get(id).lines[0])?['build']:[]),'review'].map(d=>`<button data-do="${d}">${icon(d)}${say2(d)}${d==='review'&&n?`<b>${n}</b>`:''}</button>`).join('')}<button data-do="mix" class="mix" aria-label="${say2('mix')}" title="${say2('mix')}">${icon('mix')}</button></div>`;
 function draw(){
  const u=UI[lang],q=lang==='en'?'':'/'+lang,mine=Object.keys(got).length;document.documentElement.lang=lang;$('lang').value=lang;fill();
  $('h').textContent=u[0];$('p').textContent=u[1]+(mine?' '+u[3]:'');$('play').textContent=u[2];$('play').href=$('map').href=q+'/map';$('home').href=q||'/';$('priv').href=q+'/privacy';$('priv').textContent={en:'Privacy',vi:'Quyền riêng tư',ko:'개인정보',ja:'プライバシー'}[lang];$('paper').href=q+'/puzzle';$('paper').textContent=u[4];
@@ -168,18 +168,31 @@ async function recordings(id){
  return (await pack('/map/voice/'+city+'.json'))[id].slice(0,2);
 }
 const QUIET='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA';let awake=false;
-// Says a word, and then its sentence if parts is 2. True when it was not interrupted.
-async function speak(id,parts=1){
+// Says a word, and then its sentence if parts is 2, or the sentence alone if from is 1 too. True when it was not interrupted.
+async function speak(id,parts=1,from=0){
  const me=++turn;stopVoice();
  // The first sound starts inside the tap itself, so that a phone lets the later ones through.
  if(!awake){awake=true;player.src=QUIET;player.play().catch(()=>{awake=false})}
- try{for(const c of(await recordings(id)).slice(0,parts)){if(me!==turn)return false;if(!c)throw Error('Missing clip');await clip(c)}}
+ try{for(const c of(await recordings(id)).slice(from,parts)){if(me!==turn)return false;if(!c)throw Error('Missing clip');await clip(c)}}
  catch{
   // An unavailable file or blocked audio should not leave a card silent.
-  if(me===turn&&window.speechSynthesis)await new Promise(ok=>{try{const v=new SpeechSynthesisUtterance(book.get(id).word);v.lang='en-US';v.rate=.86;v.onend=v.onerror=ok;setTimeout(ok,4000);speechSynthesis.speak(v)}catch{ok()}});
+  if(me===turn&&window.speechSynthesis)await utter(from?book.get(id).lines[0]:book.get(id).word);
  }
  return me===turn;
 }
+// The device's own English voice, for sentences that have no recording. The best one it has, never one of the joke voices of a Mac.
+const VOICE=()=>{const good=v=>(/^en[-_]US/i.test(v.lang)?4:0)+(/natural|neural|premium|enhanced|siri/i.test(v.name)?3:0)+(/google us|samantha|\bava\b|jenny|aria|allison/i.test(v.name)?2:0)+(v.default?1:0)-(/albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grand|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox/i.test(v.name)?20:0);
+ return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>good(b)-good(a))[0]};
+let speech;
+const utter=(text,word)=>new Promise(ok=>{try{const v=speech=new SpeechSynthesisUtterance(text),own=VOICE();v.lang='en-US';if(own){v.voice=own;v.lang=own.lang}v.rate=.86;v.onend=v.onerror=ok;v.onboundary=e=>{if(e.name!=='sentence')word?.(e.charIndex)};setTimeout(ok,2500+text.length*130);speechSynthesis.speak(v)}catch{ok()}});
+// word is called with the place of each word in the text as it is said, on devices that tell.
+async function tell(text,word){
+ const busy=window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending),me=++turn;stopVoice();if(!window.speechSynthesis)return true;
+ if(busy)await new Promise(r=>setTimeout(r,80)); // Some browsers drop a voice that starts in the same moment as another one stops.
+ if(me===turn)await utter(text,at=>{if(me===turn)word?.(at)});return me===turn;
+}
+// False only when the device has voices, and none of them speaks English.
+const canTell=()=>{if(!window.speechSynthesis)return false;const v=speechSynthesis.getVoices();return !v.length||v.some(x=>/^en/i.test(x.lang))};
 async function say(card){const p=speak(card.dataset.w,2);card.classList.add('on');if(await p)card.classList.remove('on')}
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function star(id){
@@ -188,7 +201,7 @@ function star(id){
  return on;
 }
 // The window that shows one card after another, and the game with the cards: /cards/deck.js.
-window.Cards={book,my,keep,due,idsOf,star,speak,mix,icon,hush(){turn++;stopVoice()},lang:()=>lang,friend,topic:k=>k==='*'?say2('saved'):topics.find(t=>t[0]===k)[2][lang],word:say2,
+window.Cards={book,my,keep,due,idsOf,star,speak,tell,canTell,mix,icon,hush(){turn++;stopVoice()},lang:()=>lang,friend,topic:k=>k==='*'?say2('saved'):topics.find(t=>t[0]===k)[2][lang],word:say2,
  refresh(){for(const a of document.querySelectorAll('.acts')){const b=a.querySelector('[data-do=review]'),n=due(a.dataset.k).length;b.querySelector('b')?.remove();if(n)b.insertAdjacentHTML('beforeend',`<b>${n}</b>`)}if(view==='saved')look()}};
 const tap=e=>{
  const a=e.target.closest('[data-do]');if(a){const k=a.parentNode.dataset.k;if(a.dataset.do!=='mix')return Deck.open(a.dataset.do,k);
@@ -216,4 +229,4 @@ addEventListener('resize',()=>{if(!$('dir').hidden)drop(true)});
 wide.onchange=()=>{drop(false);draw()};
 addEventListener('scroll',spy,{passive:true});draw();
 }
-</script><script src="/cards/deck.js?v=60597c98"></script></body></html>
+</script><script src="/cards/deck.js?v=b14daa0e"></script></body></html>
