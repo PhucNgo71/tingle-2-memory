@@ -16,9 +16,9 @@ const META = {
     ja: ["子どもの英単語カード1000枚以上：絵と音声つき | Tingle", "テーマごとに集めた子ども向けの英単語カード1000枚以上です。カードを押すと音声が流れ、意味が見られます。無料です。"],
   },
   puzzle: {
-    vi: ["Thẻ ghép hình bằng giấy có từ tiếng Anh cho bé | Tingle", "Hình trong Tingle Map làm thành tấm ghép giấy 9 mảnh cho bé. Mở hộp, ghép thử ở dạng 3D ngay trên màn hình và sưu tập đủ các hộp."],
-    ko: ["영어 단어가 있는 어린이 종이 퍼즐 | Tingle", "Tingle Map의 그림으로 만든 아홉 조각 종이 퍼즐이에요. 3D 상자를 열어 화면에서 바로 맞추고 상자를 모아 보세요."],
-    ja: ["英単語つきの子ども用ペーパーパズル | Tingle", "Tingle Mapの絵を9ピースの紙パズルにしました。3Dの箱を開けて画面の上ですぐに遊び、箱を集められます。"],
+    vi: ["Thẻ ghép hình bằng giấy có từ tiếng Anh cho bé | Tingle", "Hình trong Tingle Map làm thành tấm thẻ giấy 16 mảnh cho bé. Mở hộp, ghép thử ở dạng 3D ngay trên màn hình và sưu tập đủ các hộp."],
+    ko: ["영어 단어가 있는 어린이 종이 퍼즐 | Tingle", "Tingle Map의 그림으로 만든 열여섯 조각 종이 퍼즐이에요. 3D 상자를 열어 화면에서 바로 맞추고 상자를 모아 보세요."],
+    ja: ["英単語つきの子ども用ペーパーパズル | Tingle", "Tingle Mapの絵を16ピースの紙パズルにしました。3Dの箱を開けて画面の上ですぐに遊び、箱を集められます。"],
   },
 };
 const LANG = new Function(readFileSync("public/map/lang.js", "utf8") + ";return LANG")();
