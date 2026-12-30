@@ -5,7 +5,7 @@
   const bad = JSON.parse(sessionStorage.bad ?? "[]"), note = (x) => { bad.push(x); sessionStorage.bad = JSON.stringify(bad); };
   addEventListener("error", (e) => note(e.message ? `${e.message} ${e.filename}:${e.lineno}` : `not loaded: ${e.target.src || e.target.href}`), true);
   addEventListener("unhandledrejection", (e) => note(`promise: ${e.reason?.message ?? e.reason}`));
-  let heard = 0; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.addEventListener("playing", () => { if (this.duration > 0.1) heard++; }, { once: true }); return play.call(this); };
+  let heard = 0, asked = 0; const quiet = {}; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.addEventListener("playing", () => { if (this.duration > 0.1) heard++; }, { once: true }); asked++; const r = play.call(this); r?.catch((e) => { quiet[e.name] = (quiet[e.name] || 0) + 1; }); return r; };
   const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
   const until = async (f, s = 12) => { for (let i = 0; i < s * 10; i++) { const x = f(); if (x) return x; await wait(0.1); } throw new Error(`waited for ${f}`); };
   const cities = ["Hanoi", "Manila", "Singapore", "Perth", "Sydney", "Auckland"];
@@ -44,7 +44,7 @@ const all = LANDS.flatMap((l) => l[2]), words = cities.flatMap((c, i) => all.fin
     }
     try { await SCENES[want.scene][1](); } catch (e) { note(`scene ${want.scene}: ${e.message}`); }
     await wait(1.5);
-    await plug("set", { key: "report", value: JSON.stringify({ ...want, heard, voices: window.speechSynthesis?.getVoices().filter((v) => /^en/i.test(v.lang)).length ?? -1, saved: Object.keys(localStorage).length, bad }) });
+    await plug("set", { key: "report", value: JSON.stringify({ ...want, asked, quiet, heard, voices: window.speechSynthesis?.getVoices().filter((v) => /^en/i.test(v.lang)).length ?? -1, saved: Object.keys(localStorage).length, bad }) });
     document.title = `done ${JSON.stringify({ heard, bad })}`;
   });
 })();
