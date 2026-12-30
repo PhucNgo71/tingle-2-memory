@@ -1,4 +1,4 @@
-# Builds the iPhone and iPad app for the simulator and takes pictures of it. Nothing is signed and nothing goes to Apple.
+# Builds the iPhone and iPad app and takes pictures of it in four languages. Nothing is signed and nothing goes to Apple.
 name: iOS app
 on:
   workflow_dispatch:
@@ -10,44 +10,72 @@ concurrency:
   group: ios-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  simulator:
-    runs-on: macos-latest
-    timeout-minutes: 45
+  # The app as it would go to the App Store, only without a signature.
+  release:
+    runs-on: macos-26
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with: { node-version: 24 }
-      - run: xcodebuild -version && xcrun simctl list devices available | head -60
+      - run: xcodebuild -version && xcrun --sdk iphoneos --show-sdk-version
+      - working-directory: mobile
+        run: npm ci && npm run build
+      - name: Archive
+        working-directory: mobile/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build/Tingle.xcarchive CODE_SIGNING_ALLOWED=NO archive | tee build.log | grep -E "error:|warning: .*App/App/|ARCHIVE" || (tail -60 build.log; exit 1)
+          APP=build/Tingle.xcarchive/Products/Applications/App.app; du -sh "$APP"
+          plutil -p "$APP/Info.plist" | grep -E "Identifier|ShortVersion|BundleVersion|MinimumOS|DTXcode |DTSDKName|DisplayName"; ls "$APP" | head -40
+          test -f "$APP/PrivacyInfo.xcprivacy" && test ! -e "$APP/public/demo.js"
+  pictures:
+    runs-on: macos-26
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 24 }
       - working-directory: mobile
         run: npm ci && node build.mjs --demo && npx cap sync ios
       - name: Build
         working-directory: mobile/ios/App
         run: |
           set -o pipefail
-          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|warning: .*App/App/|BUILD" || (tail -60 build.log; exit 1)
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|BUILD" || (tail -60 build.log; exit 1)
       - name: Pictures
         working-directory: mobile/ios/App
         run: |
-          mkdir -p shots
-          APP=$(find build/Build/Products -name "App.app" -maxdepth 3 | head -1)
+          ID=digital.tingle.app; APP=$(find build/Build/Products -name "App.app" -maxdepth 3 | head -1); mkdir -p shots; : > shots/report.txt
           pick() { xcrun simctl list devices available | grep -E "$1" | tail -1 | grep -oE "[0-9A-F-]{36}"; }
-          for d in "phone:iPhone [0-9]+ Pro \(" "pad:iPad Pro 13|iPad Air 13"; do
-            name=${d%%:*}; id=$(pick "${d#*:}"); echo "$name $id"
+          for d in "phone:iPhone [0-9]+ Pro \(:home map game cards sentence puzzle closet garden gate" "pad:iPad Pro 13|iPad Air 13:home map game cards sentence puzzle closet garden"; do
+            name=${d%%:*}; rest=${d#*:}; scenes=${rest##*:}; id=$(pick "${rest%:*}"); xcrun simctl list devices available | grep "$id"
             xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
-            xcrun simctl install "$id" "$APP"
-            # The first start of a fresh simulator is slow, so it does not count.
-            xcrun simctl launch "$id" digital.tingle.app; sleep 25; xcrun simctl terminate "$id" digital.tingle.app; xcrun simctl uninstall "$id" digital.tingle.app; xcrun simctl install "$id" "$APP"
-            xcrun simctl io "$id" recordVideo --codec h264 --force "shots/$name.mp4" & rec=$!
-            sleep 4; xcrun simctl launch "$id" digital.tingle.app; sleep 95; kill -INT $rec; wait $rec || true
+            xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+            # The first start on a fresh simulator is slow, so it does not count.
+            xcrun simctl install "$id" "$APP"; xcrun simctl launch "$id" $ID; sleep 30; xcrun simctl terminate "$id" $ID
+            for lang in en vi ko ja; do for scene in $scenes; do
+              xcrun simctl spawn "$id" defaults delete $ID CapacitorStorage.report 2>/dev/null || true
+              xcrun simctl spawn "$id" defaults write $ID CapacitorStorage.scene "{\"scene\":\"$scene\",\"lang\":\"$lang\"}"
+              xcrun simctl launch "$id" $ID > /dev/null; said=""
+              for i in $(seq 45); do sleep 1; said=$(xcrun simctl spawn "$id" defaults read $ID CapacitorStorage.report 2>/dev/null) && break; done
+              echo "$name $lang $scene ${said:-NO ANSWER}" | tee -a shots/report.txt
+              xcrun simctl io "$id" screenshot --type=png "shots/$name-$lang-$scene.png" > /dev/null 2>&1; xcrun simctl terminate "$id" $ID
+            done; done
             xcrun simctl shutdown "$id"
           done
-          ls -la shots
+          ls shots | wc -l
+      - name: The app for a simulator in the browser
+        working-directory: mobile
+        run: |
+          node build.mjs && npx cap copy ios && cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build2 CODE_SIGNING_ALLOWED=NO build | grep -E "error:|BUILD"
+          cd build2/Build/Products/Debug-iphonesimulator && ditto -c -k --sequesterRsrc --keepParent App.app "$GITHUB_WORKSPACE/Tingle-simulator.zip"; ls -la "$GITHUB_WORKSPACE/Tingle-simulator.zip"
+      - uses: actions/upload-artifact@v6
+        with: { name: Tingle-simulator, path: Tingle-simulator.zip, retention-days: 14 }
       - uses: actions/upload-artifact@v6
         with: { name: pictures, path: mobile/ios/App/shots, retention-days: 7 }
       - name: Keep the pictures where they can be looked at
         run: |
-          mkdir /tmp/p && cd mobile/ios/App/shots
-          for f in *.mp4; do avconvert --preset PresetMediumQuality --source "$f" --output "/tmp/p/${f%.mp4}.mov" || true; done
-          find /tmp/p -size +20M -delete; cd /tmp/p; ls -la
-          git init -q -b ios-pictures && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Pictures of ${GITHUB_SHA::7}"
+          cd mobile/ios/App/shots && git init -q -b ios-pictures && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Pictures of ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ios-pictures

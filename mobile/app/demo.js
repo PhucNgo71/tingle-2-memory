@@ -1,20 +1,51 @@
-// Only in the test on GitHub (node build.mjs --demo): the app walks through its own pages, so that the pictures show each of them.
+// Only in the test on GitHub (node build.mjs --demo). The test writes the name of a scene and a language into the settings of the app, starts it, and takes a picture.
+// The app then shows that scene by itself, and writes back what went wrong and whether a voice was heard.
 (() => {
-  addEventListener("error", (e) => { const b = document.createElement("pre"); b.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:99;margin:0;padding:12px;background:#b00020;color:#fff;font:14px monospace;white-space:pre-wrap"; b.textContent = `${e.message} ${e.filename}:${e.lineno}`; (document.body ?? document.documentElement).append(b); });
-  const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), $ = (s) => document.querySelector(s), page = location.pathname.split("/")[1] || "home", go = (p, n) => { sessionStorage.demo = n; location.href = p; };
-  const at = +(sessionStorage.demo ?? 0);
+  const plug = (m, o) => window.Capacitor?.nativePromise ? window.Capacitor.nativePromise("Preferences", m, o) : Promise.resolve({ value: m === "get" ? sessionStorage.getItem("wish") : null });
+  const bad = JSON.parse(sessionStorage.bad ?? "[]"), note = (x) => { bad.push(x); sessionStorage.bad = JSON.stringify(bad); };
+  addEventListener("error", (e) => note(e.message ? `${e.message} ${e.filename}:${e.lineno}` : `not loaded: ${e.target.src || e.target.href}`), true);
+  addEventListener("unhandledrejection", (e) => note(`promise: ${e.reason?.message ?? e.reason}`));
+  let heard = 0; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.addEventListener("playing", () => { if (this.duration > 0.1) heard++; }, { once: true }); return play.call(this); };
+  const wait = (s) => new Promise((r) => setTimeout(r, s * 1000)), $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const until = async (f, s = 12) => { for (let i = 0; i < s * 10; i++) { const x = f(); if (x) return x; await wait(0.1); } throw new Error(`waited for ${f}`); };
+  const cities = ["Hanoi", "Manila", "Singapore", "Perth", "Sydney", "Auckland"];
+  const child = (lang) => {
+    const words = ["pho", "lake", "turtle", "rice", "chair", "coconut", "sun", "shoes", "pig", "starfish", "otter", "crab", "swan", "whale", "dolphin", "octopus", "seahorse", "seagull", "sushi"], got = Object.fromEntries(words.map((w) => [w, 1]));
+    localStorage.setItem("tingle-lang", lang);
+    localStorage.setItem("tingle-kids-v1", JSON.stringify({ now: "", kids: [{ id: "", name: "Bo", f: { ko: "모모", ja: "モモ" }[lang] ?? "Momo", c: ["#ffd23e", "#17935c", "#ff6a13", ""] }] }));
+    localStorage.setItem("tingle-daily-v1", JSON.stringify({ got, again: [], done: 6, run: null, lv: { 0: 2, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 }, met: ["jigsaw", "bubbles", "find", "memory"], mix: 7, wear: "Hanoi", st: Object.fromEntries(cities.map((c, i) => [c, [["jigsaw", "find", "bubbles", "memory"], ["fish", "sort"], ["link", "peek"], ["missing", "story"], ["swap", "train"], ["wheel", "pack"]][i]])) }));
+    localStorage.setItem("tingle-boxes-v1", JSON.stringify({ dumpling: 1, pho: 1, sushi: 1, panda: 1, turtle: 1, reef: 1 }));
+    localStorage.setItem("tingle-garden-v1", JSON.stringify({ seen: got, correct: got, city: "Singapore" }));
+  };
+  const SCENES = {
+    home: ["/index.html", async () => {}],
+    gate: ["/index.html", async () => { $("#up").click(); await until(() => $("#gate")); }],
+    map: ["/map/index.html", async () => {}],
+    game: ["/map/index.html", async () => {
+      const t = JSON.parse(localStorage["tingle-daily-v1"]);
+      if (!t.run) { t.run = { stop: 6, lv: 1, games: ["jigsaw", "find"], step: 0, words: LANDS.flatMap((l) => l[2]).find((c) => c[0] === "Tokyo")[3].slice(0, 3).map((x) => x[0]), extra: [], marks: 2 }; localStorage.setItem("tingle-daily-v1", JSON.stringify(t)); sessionStorage.skipSeed = 1; location.reload(); return new Promise(() => {}); }
+      await until(() => $("#go")?.offsetParent); $("#go").click(); await until(() => $$("#tray .block").length);
+      const word = t.run.words[2]; for (const c of word.slice(0, -2)) { (await until(() => $$("#tray .block:not(.used)").find((b) => b.dataset.c === c))).click(); await wait(0.6); }
+    }],
+    cards: ["/cards/index.html#animals", async () => {}],
+    sentence: ["/cards/index.html", async () => {
+      Math.random = () => 0.42; (await until(() => $("#animals [data-do=build]"))).click(); await until(() => $("#deck .heap .wcard"));
+      const s = $("#deck .scene .bigp img").getAttribute("src").replace("/archive-images/v1/cards/", "").replace(".webp", ""), text = [...Cards.book.values()].find((c) => c.file === s).lines[0];
+      let put = ""; for (let i = 0; i < 2; i++) { const left = text.slice(put.length).trim(), b = $$("#deck .heap .wcard").find((x) => `${left} `.startsWith(`${x.innerText.trim()} `)); b.click(); put += `${put ? " " : ""}${b.innerText.trim()}`; await wait(1.2); }
+    }],
+    puzzle: ["/puzzle/index.html", async () => { await wait(3); $("#lid")?.offsetParent && $("#lid").click(); await wait(3); $("#mix").click(); await wait(3); }],
+    closet: ["/map/index.html", async () => { (await until(() => $("#closeth"))).scrollIntoView(); $$("#things button")[0]?.click(); }],
+    garden: ["/play/index.html", async () => { await until(() => typeof garden === "function"); garden(); }],
+  };
   addEventListener("load", async () => {
-    if (page === "index.html" || page === "home") {
-      if (at === 0) { localStorage.setItem("tingle-lang", "vi"); await wait(6); return go("/map/index.html", 1); }
-      await wait(3); $("#up").click(); await wait(8); return;
+    let want = JSON.parse(sessionStorage.scene ?? "null");
+    if (!want) {
+      want = JSON.parse((await plug("get", { key: "scene" })).value ?? "null"); if (!want) return;
+      localStorage.clear(); sessionStorage.scene = JSON.stringify(want); child(want.lang); location.href = SCENES[want.scene][0]; if (SCENES[want.scene][0].startsWith("/index.html")) location.reload(); return;
     }
-    if (page === "map") {
-      await wait(4); if ($("#kid").open) { $("#kidi").value = "Bông"; $("#kidform button.big, #kidok").click(); await wait(4); $('#kidcity [data-city="London"]')?.click(); }
-      await wait(5); $("#go").click(); await wait(3);
-      for (const c of "teacup") { [...document.querySelectorAll("#tray .block:not(.used)")].find((b) => b.dataset.c === c)?.click(); await wait(0.6); }
-      await wait(4); return go("/puzzle/index.html", 2);
-    }
-    if (page === "puzzle") { await wait(6); $("#lid").click(); await wait(5); $("#mix").click(); await wait(6); $("#mix").click(); await wait(5); $("#choose").scrollIntoView(); await wait(4); return go("/cards/index.html", 3); }
-    if (page === "cards") { await wait(4); return go("/index.html", 4); }
+    try { await SCENES[want.scene][1](); } catch (e) { note(`scene ${want.scene}: ${e.message}`); }
+    await wait(1.5);
+    await plug("set", { key: "report", value: JSON.stringify({ ...want, heard, voices: window.speechSynthesis?.getVoices().filter((v) => /^en/i.test(v.lang)).length ?? -1, saved: Object.keys(localStorage).length, bad }) });
+    document.title = `done ${JSON.stringify({ heard, bad })}`;
   });
 })();

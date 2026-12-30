@@ -50,7 +50,7 @@ html[data-motion=on] #deck .line .fresh{animation:dpop .3s cubic-bezier(.3,1.5,.
 }
 const cross=()=>`<button class="x" data-a="close" aria-label="${t('close')}">${C.icon('close')}</button>`;
 function put(html,does){box.innerHTML=html;box.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='close')return box.close();does[b.dataset.a]?.(b)}}
-const cheer=ok=>{try{const a=cheer.a??=new AudioContext(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime;o.type='sine';ok?[523,659,784].forEach((f,i)=>o.frequency.setValueAtTime(f,n+i*.09)):o.frequency.setValueAtTime(210,n);g.gain.setValueAtTime(.16,n);g.gain.exponentialRampToValueAtTime(.001,n+(ok?.4:.2));o.connect(g).connect(a.destination);o.start(n);o.stop(n+.42)}catch{}};
+const cheer=ok=>{dispatchEvent(new CustomEvent('tingle',{detail:ok?'joy':'oops'}));try{const a=cheer.a??=new AudioContext(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime;o.type='sine';ok?[523,659,784].forEach((f,i)=>o.frequency.setValueAtTime(f,n+i*.09)):o.frequency.setValueAtTime(210,n);g.gain.setValueAtTime(.16,n);g.gain.exponentialRampToValueAtTime(.001,n+(ok?.4:.2));o.connect(g).connect(a.destination);o.start(n);o.stop(n+.42)}catch{}};
 
 // ---- Learn ----
 function learn(k,ids=C.idsOf(k),i=0){

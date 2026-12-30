@@ -1,6 +1,6 @@
 // Reuse the route, translations, artwork and voice packs maintained by Tingle Map.
 const prefix = location.pathname.match(/^\/(vi|ko|ja)\//)?.[1];
-const lang = prefix || 'en';
+const lang = prefix || window.TINGLE_LANG || 'en'; // The iPhone app has no language in its addresses, so it says which one it is.
 const base = prefix ? '/' + prefix : '';
 document.documentElement.lang = lang;
 const t = Object.fromEntries(Object.entries(PLAY_TEXT).map(([key, values]) => [key, values[['vi', 'en', 'ko', 'ja'].indexOf(lang)]]));

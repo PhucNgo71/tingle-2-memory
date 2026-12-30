@@ -9,6 +9,8 @@
     ja: ["保護者の方へ", "続けるには答えを入力してください：", "続ける", "もどる", "ちがいます。新しい問題をどうぞ。"],
   };
   const lang = () => { const k = root.lang; return TEXT[k] ? k : "en"; };
+  const keptLang = () => { let k; try { k = localStorage.getItem("tingle-lang"); } catch {} k ??= (navigator.language || "en").slice(0, 2); return TEXT[k] ? k : "en"; };
+  window.TINGLE_LANG = keptLang();
   let open = 0; // Until when a grown-up who has answered may go on without a new question.
   /** Asks a sum that small children cannot do yet, and says whether the answer was right. */
   const grownUp = () => Date.now() < open ? Promise.resolve(true) : new Promise((done) => {
@@ -27,7 +29,7 @@
     const gate = e.target.closest?.("[data-grown], #grown");
     if (gate && Date.now() >= open) { e.preventDefault(); e.stopImmediatePropagation(); if (await grownUp()) gate.click(); return; }
     const a = e.target.closest?.("a[href]"); if (!a) return;
-    const u = new URL(a.getAttribute("href"), location.href), m = u.pathname.match(/^\/(?:(vi|ko|ja)\/?)?(map|cards|puzzle|privacy)?$/); if (!m && u.origin === location.origin) return;
+    const u = new URL(a.getAttribute("href"), location.href), m = u.pathname.match(/^\/(?:(vi|ko|ja)\/?)?(map|cards|puzzle|play|privacy)?$/); if (!m && u.origin === location.origin) return;
     e.preventDefault(); e.stopImmediatePropagation();
     if (m && u.origin === location.origin && m[2] !== "privacy") { location.href = m[2] ? `/${m[2]}/index.html${u.search}${u.hash}` : "/index.html"; return; }
     if (await grownUp()) window.open(m ? "https://tingle.digital" + u.pathname : u.href, "_blank");
@@ -46,6 +48,13 @@
   const keep = () => { try { const now = mine(); if (now !== "{}" && now !== kept) { kept = now; native("Preferences", "set", { key: "progress", value: now }); } } catch {} };
   addEventListener("pagehide", keep); document.addEventListener("visibilitychange", keep); setInterval(keep, 15e3);
   window.bringBack = async () => { try { if (mine() !== "{}") return; const v = (await native("Preferences", "get", { key: "progress" }))?.value; if (v) for (const [k, x] of Object.entries(JSON.parse(v))) localStorage[k] = x; } catch {} };
+
+  // The puzzle page of the website is also about paper cards and has a form for grown-ups. In the app it is only the game.
+  const BOXES = { en: "Puzzle boxes", vi: "Hộp ghép hình", ko: "퍼즐 상자", ja: "パズルの はこ" };
+  if (location.pathname.startsWith("/puzzle")) addEventListener("DOMContentLoaded", () => {
+    const h = document.querySelector("h1[data-u]"), set = () => { const x = BOXES[keptLang()]; if (h && h.textContent !== x) h.textContent = x; };
+    if (h) { new MutationObserver(set).observe(h, { childList: true, characterData: true, subtree: true }); set(); }
+  });
 
   // The logo leads to the first page everywhere.
   addEventListener("DOMContentLoaded", () => { const logo = document.querySelector("header > img"); if (logo) { logo.onclick = () => { location.href = "/index.html"; }; logo.style.cursor = "pointer"; } });
