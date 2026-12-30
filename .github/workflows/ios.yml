@@ -48,6 +48,8 @@ jobs:
         run: |
           ID=digital.tingle.app; APP=$(find build/Build/Products -name "App.app" -maxdepth 3 | head -1); mkdir -p shots; : > shots/report.txt
           pick() { xcrun simctl list devices available | grep -E "$1" | tail -1 | grep -oE "[0-9A-F-]{36}"; }
+          # The app writes what it saw into its settings, which stand in its own folder.
+          report() { defaults read "$(xcrun simctl get_app_container "$id" $ID data)/Library/Preferences/$ID.plist" CapacitorStorage.report 2>/dev/null || true; }
           for d in "phone:iPhone [0-9]+ Pro \(:home map game cards sentence puzzle closet garden gate" "pad:iPad Pro 13|iPad Air 13:home map game cards sentence puzzle closet garden"; do
             name=${d%%:*}; rest=${d#*:}; scenes=${rest##*:}; id=$(pick "${rest%:*}"); xcrun simctl list devices available | grep "$id"
             xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
@@ -55,12 +57,10 @@ jobs:
             # The first start on a fresh simulator is slow, so it does not count.
             xcrun simctl install "$id" "$APP"; xcrun simctl launch "$id" $ID; sleep 30; xcrun simctl terminate "$id" $ID
             for lang in en vi ko ja; do for scene in $scenes; do
-              xcrun simctl spawn "$id" defaults delete $ID CapacitorStorage.report 2>/dev/null || true
-              xcrun simctl spawn "$id" defaults write $ID CapacitorStorage.scene "{\"scene\":\"$scene\",\"lang\":\"$lang\"}"
-              xcrun simctl launch "$id" $ID > /dev/null; said=""
-              for i in $(seq 45); do sleep 1; said=$(xcrun simctl spawn "$id" defaults read $ID CapacitorStorage.report 2>/dev/null) && break; done
+              xcrun simctl launch "$id" $ID -CapacitorStorage.scene "$scene.$lang" > /dev/null || true; said=""
+              for i in $(seq 45); do sleep 1; said=$(report); case "$said" in *"\"scene\":\"$scene\",\"lang\":\"$lang\""*) break;; esac; said=""; done
               echo "$name $lang $scene ${said:-NO ANSWER}" | tee -a shots/report.txt
-              xcrun simctl io "$id" screenshot --type=png "shots/$name-$lang-$scene.png" > /dev/null 2>&1; xcrun simctl terminate "$id" $ID
+              xcrun simctl io "$id" screenshot --type=png "shots/$name-$lang-$scene.png" > /dev/null 2>&1; xcrun simctl terminate "$id" $ID || true
             done; done
             xcrun simctl shutdown "$id"
           done

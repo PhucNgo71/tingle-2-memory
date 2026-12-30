@@ -28,9 +28,9 @@ const LANG = new Function(readFileSync("public/map/lang.js", "utf8") + ";return 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 const stamp = (file) => createHash("sha256").update(readFileSync(`public${file}`, "utf8").replaceAll("\r\n", "\n")).digest("hex").slice(0, 8);
-for (const page of [...Object.keys(META), "play"]) {
+for (const page of Object.keys(META)) {
   const file = `public/${page}/index.html`, html = readFileSync(file, "utf8");
-  const done = html.replace(/href="(\/play\/play\.css)(?:\?v=\w+)?"/g, (_, css) => `href="${css}?v=${stamp(css)}"`).replace(/(src="|import\(')(\/[\w/-]+\.js)(?:\?v=\w+)?(["'])/g, (_, open, script, close) => `${open}${script}?v=${stamp(script)}${close}`);
+  const done = html.replace(/(src="|import\(')(\/[\w/-]+\.js)(?:\?v=\w+)?(["'])/g, (_, open, script, close) => `${open}${script}?v=${stamp(script)}${close}`);
   if (done !== html) writeFileSync(file, done);
 }
 

@@ -11,7 +11,7 @@ const offered = new Function(`return ${text("puzzle/index.html").match(/const PI
 const boxes = offered.length + LANDS.flatMap((l) => l[2]).filter((c) => !c[3].some((w) => offered.includes(w[0]))).length;
 
 const skip = /share\.jpg$|(vi|ko|ja)\.html$/;
-for (const dir of ["map", "cards", "puzzle", "play"]) cpSync(new URL(dir, from), new URL(dir, to), { recursive: true, filter: (f) => !skip.test(f) });
+for (const dir of ["map", "cards", "puzzle"]) cpSync(new URL(dir, from), new URL(dir, to), { recursive: true, filter: (f) => !skip.test(f) });
 mkdirSync(new URL("archive-images/v1/cards/ai/", to), { recursive: true });
 for (const p of pictures) cpSync(new URL(`archive-images/v1/cards/${p}.webp`, from), new URL(`archive-images/v1/cards/${p}.webp`, to));
 mkdirSync(new URL("home/", to));
@@ -19,7 +19,7 @@ for (const f of ["tingle-logo.png", "tingle-adventure-friend.webp", "home/friend
 for (const f of ["app.js", "app.css", ...(demo ? ["demo.js"] : [])]) cpSync(new URL(`./app/${f}`, import.meta.url), new URL(f, to));
 
 const head = `<script src="/app.js"></script>${demo ? '<script src="/demo.js"></script>' : ""}`;
-for (const page of ["map", "cards", "puzzle", "play"]) {
+for (const page of ["map", "cards", "puzzle"]) {
   const f = new URL(`${page}/index.html`, to); let h = readFileSync(f, "utf8");
   h = h.replace(/<link rel="(canonical|alternate)"[^>]*>/g, "").replace(/<meta (name="(description|claude:search|twitter:card)"|property="og:[^"]*")[^>]*>\n?/g, "").replace(/width=device-width, ?initial-scale=1/, "width=device-width,initial-scale=1,viewport-fit=cover");
   if (!h.includes("viewport-fit=cover")) throw new Error(`${page}: no viewport`);

@@ -10,12 +10,11 @@
   const until = async (f, s = 12) => { for (let i = 0; i < s * 10; i++) { const x = f(); if (x) return x; await wait(0.1); } throw new Error(`waited for ${f}`); };
   const cities = ["Hanoi", "Manila", "Singapore", "Perth", "Sydney", "Auckland"];
   const child = (lang) => {
-    const words = ["pho", "lake", "turtle", "rice", "chair", "coconut", "sun", "shoes", "pig", "starfish", "otter", "crab", "swan", "whale", "dolphin", "octopus", "seahorse", "seagull", "sushi"], got = Object.fromEntries(words.map((w) => [w, 1]));
+const all = LANDS.flatMap((l) => l[2]), words = cities.flatMap((c, i) => all.find((x) => x[0] === c)[3].slice(0, i < 4 ? 5 : 3).map((x) => x[0])), got = Object.fromEntries(words.map((w) => [w, 1]));
     localStorage.setItem("tingle-lang", lang);
     localStorage.setItem("tingle-kids-v1", JSON.stringify({ now: "", kids: [{ id: "", name: "Bo", f: { ko: "모모", ja: "モモ" }[lang] ?? "Momo", c: ["#ffd23e", "#17935c", "#ff6a13", ""] }] }));
     localStorage.setItem("tingle-daily-v1", JSON.stringify({ got, again: [], done: 6, run: null, lv: { 0: 2, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1 }, met: ["jigsaw", "bubbles", "find", "memory"], mix: 7, wear: "Hanoi", st: Object.fromEntries(cities.map((c, i) => [c, [["jigsaw", "find", "bubbles", "memory"], ["fish", "sort"], ["link", "peek"], ["missing", "story"], ["swap", "train"], ["wheel", "pack"]][i]])) }));
     localStorage.setItem("tingle-boxes-v1", JSON.stringify({ dumpling: 1, pho: 1, sushi: 1, panda: 1, turtle: 1, reef: 1 }));
-    localStorage.setItem("tingle-garden-v1", JSON.stringify({ seen: got, correct: got, city: "Singapore" }));
   };
   const SCENES = {
     home: ["/index.html", async () => {}],
@@ -35,12 +34,12 @@
     }],
     puzzle: ["/puzzle/index.html", async () => { await wait(3); $("#lid")?.offsetParent && $("#lid").click(); await wait(3); $("#mix").click(); await wait(3); }],
     closet: ["/map/index.html", async () => { (await until(() => $("#closeth"))).scrollIntoView(); $$("#things button")[0]?.click(); }],
-    garden: ["/play/index.html", async () => { await until(() => typeof garden === "function"); garden(); }],
+    garden: ["/map/index.html", async () => { (await until(() => $("#gardenh"))).scrollIntoView(); }],
   };
   addEventListener("load", async () => {
     let want = JSON.parse(sessionStorage.scene ?? "null");
     if (!want) {
-      want = JSON.parse((await plug("get", { key: "scene" })).value ?? "null"); if (!want) return;
+      const [scene, lang] = ((await plug("get", { key: "scene" })).value ?? "").split("."); if (!SCENES[scene]) return; want = { scene, lang };
       localStorage.clear(); sessionStorage.scene = JSON.stringify(want); child(want.lang); location.href = SCENES[want.scene][0]; if (SCENES[want.scene][0].startsWith("/index.html")) location.reload(); return;
     }
     try { await SCENES[want.scene][1](); } catch (e) { note(`scene ${want.scene}: ${e.message}`); }

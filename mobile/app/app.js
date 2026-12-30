@@ -29,7 +29,7 @@
     const gate = e.target.closest?.("[data-grown], #grown");
     if (gate && Date.now() >= open) { e.preventDefault(); e.stopImmediatePropagation(); if (await grownUp()) gate.click(); return; }
     const a = e.target.closest?.("a[href]"); if (!a) return;
-    const u = new URL(a.getAttribute("href"), location.href), m = u.pathname.match(/^\/(?:(vi|ko|ja)\/?)?(map|cards|puzzle|play|privacy)?$/); if (!m && u.origin === location.origin) return;
+    const u = new URL(a.getAttribute("href"), location.href), m = u.pathname.match(/^\/(?:(vi|ko|ja)\/?)?(map|cards|puzzle|privacy)?$/); if (!m && u.origin === location.origin) return;
     e.preventDefault(); e.stopImmediatePropagation();
     if (m && u.origin === location.origin && m[2] !== "privacy") { location.href = m[2] ? `/${m[2]}/index.html${u.search}${u.hash}` : "/index.html"; return; }
     if (await grownUp()) window.open(m ? "https://tingle.digital" + u.pathname : u.href, "_blank");

@@ -1,6 +1,6 @@
 # Tingle for iPhone and iPad
 
-The app holds the pages of the website (map, word cards, puzzles) and works without a connection. Nothing in it is sent anywhere.
+The app holds the pages of the website (the map with its garden, word cards, puzzles) and works without a connection. Nothing in it is sent anywhere.
 
 - `app/`: what only the app has: its first page, the question for grown-ups, taps in the hand, a spare copy of the progress.
 - `build.mjs`: copies the pages from `public/` into `www/`. Edit the website, never `www/`.

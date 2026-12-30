@@ -13,9 +13,6 @@ const nextConfig: NextConfig = {
       { source: `/${page}`, destination: `/${page}/index.html` },
       ...LANGS.map((lang) => ({ source: `/${lang}/${page}`, destination: `/${page}/${lang}.html` })),
     ]).concat([
-      // Free Play and Growth share one shell. Its language follows the address.
-      { source: "/play", destination: "/play/index.html" },
-      ...LANGS.map((lang) => ({ source: `/${lang}/play`, destination: "/play/index.html" })),
       // The room is the game with room.js on top of it.
       { source: "/room", destination: "/map/index.html" },
       ...LANGS.map((lang) => ({ source: `/${lang}/room`, destination: `/map/${lang}.html` })),
@@ -43,6 +40,9 @@ const nextConfig: NextConfig = {
     ...(process.env.VERCEL_ENV === "production" ? [{
       source: "/:path*", has: [{ type: "host" as const, value: "(?<copy>.+)\\.vercel\\.app" }], destination: "https://tingle.digital/:path*", permanent: true,
     }] : []),
+    // There is one game, the map. The garden that had a page of its own on 30 December 2026 is a part of it.
+    { source: "/play", destination: "/map", permanent: false },
+    ...LANGS.map((lang) => ({ source: `/${lang}/play`, destination: `/${lang}/map`, permanent: false })),
     // Older links, such as printed class codes, still carry ?lang=.
     ...[...PAGES, "room"].flatMap((page) => LANGS.map((lang) => ({
     source: `/${page}`, has: [{ type: "query" as const, key: "lang", value: lang }], destination: `/${lang}/${page}`, permanent: true,
