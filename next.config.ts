@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
     ...(process.env.VERCEL_ENV === "production" ? [{
       source: "/:path*", has: [{ type: "host" as const, value: "(?<copy>.+)\\.vercel\\.app" }], destination: "https://tingle.digital/:path*", permanent: true,
     }] : []),
-    // There is one game, the map. The garden that had a page of its own on 30 December 2026 is a part of it.
+    // Keep old play links pointing to the map.
     { source: "/play", destination: "/map", permanent: false },
     ...LANGS.map((lang) => ({ source: `/${lang}/play`, destination: `/${lang}/map`, permanent: false })),
     // Older links, such as printed class codes, still carry ?lang=.
