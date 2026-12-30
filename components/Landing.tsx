@@ -702,7 +702,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
     if (Object.values(HOME).includes(location.pathname)) history.replaceState(null, "", HOME[value]);
     try { localStorage.setItem("tingle-lang", value); } catch { /* Storage may be off. */ }
   };
-  const copy = COPY[lang], to = (path: string) => (lang === "en" ? path : `/${lang}${path}`), play = to("/map");
+  const copy = COPY[lang], to = (path: string) => (lang === "en" ? path : `/${lang}${path}`), play = to("/play"), map = to("/map");
 
   return (
     <main className={s.page} lang={lang}>
@@ -733,6 +733,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
               <a className={`${s.go} ${s.toCards}`} href={to("/cards")}>{copy.cardsGo}</a>
               {motion !== "on" && <button type="button" className={s.motion} onClick={switchMotion}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500V19.500L20 12Z" /></svg>{copy.motionOn}</button>}
             </div>
+            <div className={s.playModes}><a href={play}>Free Play &amp; Growth</a><a href={map}>Tingle Map</a></div>
             <p className={s.calm}>{copy.calm}</p>
           </div>
           <ul className={s.gains}>{copy.gains.map((gain) => <li key={gain}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#17935c" /><path d="M6.5 12.5l3.7 3.7l7.3-8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>{gain}</li>)}</ul>
@@ -780,7 +781,7 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
       <section className={s.parents}>
         <h2>{copy.parentsTitle}</h2>
         <dl>{copy.parents.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
-        <div className={s.quietLinks}><a className={s.quietLink} href={`${play}#parents`}>{copy.progress}</a><a className={s.quietLink} href={CLASS_PAGE[lang]}>{CLASS_LINK[lang]}</a><a className={s.quietLink} href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].title}</a></div>
+        <div className={s.quietLinks}><a className={s.quietLink} href={`${map}#parents`}>{copy.progress}</a><a className={s.quietLink} href={CLASS_PAGE[lang]}>{CLASS_LINK[lang]}</a><a className={s.quietLink} href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].title}</a></div>
       </section>
 
       <section className={s.topics}>

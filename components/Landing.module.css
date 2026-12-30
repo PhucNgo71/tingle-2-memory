@@ -153,6 +153,8 @@
 .pitch .counts { margin: 16px 0 24px; font-weight: 800; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.4; text-wrap: balance; }
 .pitch .counts { display: flex; flex-wrap: wrap; gap: 0 .35em; }
 .counts span { white-space: nowrap; }
+.playModes { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 17px 0 -10px; }
+.playModes a { padding: 4px 0; color: #11577d; font-size: 15px; font-weight: 850; text-decoration: underline; text-underline-offset: 3px; }
 .pitch .calm { margin: 20px 0 0; font-size: 16px; text-wrap: balance; }
 /* The friend looks over the board, to the right of this line. */
 @media (max-width: 959px) { .pitch .calm { max-width: calc(100% - 150px); min-height: 74px; } }

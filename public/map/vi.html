@@ -23,7 +23,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .mean{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;color:#7a5230}
 html:not([data-motion=on]) :is(*),html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after{animation:none!important;transition:none!important}
 .big{background:var(--ink);color:#fff;border-radius:99px;padding:0 34px;min-height:56px;font-size:19px}
-</style></head><body><div id="app">
+</style><link rel="stylesheet" href="/map/modes.css?v=fa16823f"></head><body><div id="app">
 <style>
 header{background:#fff;display:flex;align-items:center;gap:10px;padding:6px max(16px,calc(50vw - 700px));position:sticky;top:0;z-index:3}
 #logo{display:flex;align-items:center;flex:none;min-height:44px;border-radius:10px}#logo img{height:28px;width:auto}#me{background:#dcf2fc;border-radius:99px;padding:0 16px 0 7px;display:flex;align-items:center;gap:7px}#me img{width:34px;height:35px}#me span{max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#me:hover{background:#c6eafa}@media(max-width:520px){#me{padding:0 5px}#me span{display:none}#lang{max-width:118px;padding:0 6px 0 11px;font-size:14px}}header h1{font-size:18px;margin-right:auto;padding-top:1px}header h1::before{content:"";display:inline-block;width:2.5px;height:17px;border-radius:2px;background:var(--sunny);transform:rotate(16deg);margin:0 10px 0 0;vertical-align:-3px}
@@ -66,8 +66,9 @@ html:not([data-motion=on]) .jet{transform:translate(520px,120px)}html:not([data-
 #all button{background:#fff;border-radius:14px;padding:5px 5px 6px;font:600 16px var(--disp)}#all small{display:block;font:700 13px Nunito,sans-serif;color:#7a5230}#all img{width:100%;aspect-ratio:1;display:block;border-radius:10px;margin-bottom:3px}
 #care{margin-top:22px;font-size:15px}#priv{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-size:15px;font-weight:800}#intro{font:600 21px/1.4 var(--disp);max-width:560px}
 </style>
+<main id="modes" hidden></main>
 <main id="world"><div id="sea"><svg id="map" role="group" aria-label="Map with 33 cities to visit"></svg></div>
- <div class="go"><button class="big" id="go"></button></div>
+ <div class="go"><button class="big" id="go"></button><button id="switch-mode"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="9" height="9" rx="2"/><rect x="13" y="2" width="9" height="9" rx="2"/><rect x="2" y="13" width="9" height="9" rx="2"/><rect x="13" y="13" width="9" height="9" rx="2"/></svg><span></span></button></div>
  <section class="shelf"><p id="intro" data-t="intro" data-en="Pick your first city, fly to all 33 and learn the words that belong there. Every game you finish prints a stamp in your passport. To start somewhere else, tap that city on the map.">Bạn chọn thành phố đầu tiên, rồi bay tới đủ 33 thành phố và học những từ tiếng Anh gắn với nơi đó. Xong mỗi trò chơi, hộ chiếu có thêm một con dấu. Muốn bắt đầu ở nơi khác, hãy chạm vào thành phố đó trên bản đồ.</p><div id="mine"><h2 id="closeth"></h2><div id="closet"><div id="fit"><img class="mine" src="/tingle-adventure-friend.webp" alt="" width="560" height="570"><p role="status"></p></div><div id="things"></div></div><h2 id="passh"></h2><div id="pass"></div><h2 id="gamesh"></h2><div id="games"></div><h2 id="shelfh"></h2><div id="all"></div></div><button class="pill" id="grown"></button><p id="care" data-t="care" data-en="For grown-ups: no ads, chat, links or sign-up. The nickname and progress are saved only on this device. Your child picks the first city; we do not track where you are.">Dành cho phụ huynh: không quảng cáo, không trò chuyện, không liên kết ra ngoài, không cần đăng ký. Biệt danh của bé và tiến độ chỉ lưu trên thiết bị này. Bé tự chọn thành phố đầu tiên; chúng tôi không theo dõi vị trí.</p><a id="priv" href="/privacy">Privacy at Tingle</a></section>
 </main>
 
@@ -267,7 +268,7 @@ html:not([data-motion=on]) :is(.fish,.bubbles) .block.used{visibility:hidden}
 
 
 </div>
-<script src="/map/friend.js?v=36e91aef"></script><script src="/map/map.js?v=cbc86420"></script><script src="/map/sights.js?v=012f4d79"></script><script src="/map/words.js?v=0c414273"></script><script src="/map/topics.js?v=3994e248"></script><script src="/map/lang.js?v=5b9461c6"></script>
+<script src="/map/modes.js?v=a1a847e4"></script><script src="/map/friend.js?v=36e91aef"></script><script src="/map/map.js?v=cbc86420"></script><script src="/map/sights.js?v=012f4d79"></script><script src="/map/words.js?v=0c414273"></script><script src="/map/topics.js?v=3994e248"></script><script src="/map/lang.js?v=5b9461c6"></script>
 <script>
 {
 let clipNo=0;
@@ -324,7 +325,7 @@ ja:{look:'ほら、これだよ！',help:'これは いっしょに やろう。
  report:'保護者の方へ：学習の記録',title:'{k}の学習の記録',learned:'学んだ単語',kept:'おぼえた単語',cities:'訪れた街',keptn:'別々の2日に、1回目で正解した単語です。',review:'もう一度練習する単語',reviewn:'次の街でまた出てきます。',review0:'今は練習する単語がありません。',weeks:'週ごとの記録',weekn:'週ごとの新しい単語',wk:['3週間前','2週間前','先週','今週'],days:'今週は{n}日遊んで、{r}回正解',seen:'訪れた街',seen0:'最初のスタンプが待っています。',note:'記録はすべてこの端末の中だけにあります。日ごとの記録は、この機能ができた日から数えます。'}};
 // Help language. Words, sentences and voices stay in English; lang.js adds meanings and instructions.
 let lang='en',NEW;
-const HERE=location.pathname.match(/^\/(?:(vi|ko|ja)\/)?(map|cards|puzzle|room)$/); // Each language has an address of its own: /cards, /vi/cards and so on.
+const HERE=location.pathname.match(/^\/(?:(vi|ko|ja)\/)?(map|cards|puzzle|room|play)$/); // Each language has an address of its own: /cards, /vi/cards and so on.
 {let k=HERE?.[1]??new URLSearchParams(location.search).get('lang');try{k??=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(LANG[k])lang=k}
 const t=(k,en,v={})=>{const x=LANG[lang]?.ui[k];return x===undefined?en:x.replace(/\{(\w)\}/g,(_,a)=>v[a])};
 const cityN=s=>LANG[lang]?.city[s.city][0]??s.city,placeN=s=>{const c=LANG[lang]?.city[s.city]??[s.city,s.country];return c[0]===c[1]?c[0]:c.join(', ')};
@@ -334,7 +335,7 @@ const fact=(w,hide)=>(hide?blank(w):cityOf(w).why[w])+inLang(w,hide);
 const wide=c=>/[\u3000-\u9fff\uac00-\ud7af]/.test(c);
 function setLang(k){lang=LANG[k]?k:'en';NEW=TEXT2[lang];$('grown').textContent=NEW.report;$('priv').href=(lang==='en'?'':'/'+lang)+'/privacy';$('logo').href=lang==='en'?'/':'/'+lang;$('priv').textContent={en:'Privacy at Tingle',vi:'Quyền riêng tư ở Tingle',ko:'Tingle의 개인정보 보호',ja:'Tingleのプライバシー'}[lang];document.documentElement.lang=lang;$('lang').value=lang;for(const e of document.querySelectorAll('[data-t]')){e.dataset.en??=e.textContent;e.textContent=t(e.dataset.t,e.dataset.en)}for(const e of document.querySelectorAll('[data-l]'))e.ariaLabel=t(e.dataset.l,'Close');$('kidi').placeholder=t('kidph','Nickname')}
 const src=w=>`/archive-images/v1/cards/${w}.webp`;
-const view=v=>{ROOM?.view(v);if(v==='done'){$('trip').hidden=true;for(const e of ['book','head','msg','on'])$(e).hidden=false}for(const k of['world','play','party','done'])$(k).hidden=k!==v;$('home').hidden=v==='world';$('count').hidden=$('lang').hidden=$('me').hidden=v!=='world';scrollTo(0,0)};
+const view=v=>{ROOM?.view(v);if(v==='done'){$('trip').hidden=true;for(const e of ['book','head','msg','on'])$(e).hidden=false}for(const k of['world','play','party','done','modes'])$(k).hidden=k!==v;$('home').hidden=v==='world'||v==='modes';$('count').hidden=$('lang').hidden=$('me').hidden=v!=='world'&&v!=='modes';scrollTo(0,0)};
 
 // ---- The map ----
 const goal=()=>Math.min(S.done,END-1);
@@ -364,7 +365,7 @@ function tag(i){const s=STOPS[i],name=cityN(s),w=name.length*(wide(name)?15.5:8.
 const stand=p=>$('friend').setAttribute('transform',`translate(${p[0]} ${p[1]})`);
 const look=x=>{const b=$('sea');b.scrollLeft=x*$('map').getBoundingClientRect().width/WORLD_W-b.clientWidth/2};
 function toMap(from){
-  hush();drawPts();$('pts').ariaLabel=BOARD[lang][6].replace('{n}',shownPts);  view('world');drawMap();
+  hush();drawPts();$('switch-mode').ariaLabel=$('switch-mode').lastElementChild.textContent=menu.label();$('pts').ariaLabel=BOARD[lang][6].replace('{n}',shownPts);  view('world');drawMap();
   const n=WORDS.filter(hasWord);$('count').textContent=t('count',`${S.done} of ${END} cities`,{n:S.done,m:END});
   $('shelfh').textContent=n.length?t('words',`Words I can build: ${n.length} of ${WORDS.length}`,{n:n.length,m:WORDS.length}):t('words0','Words you build will live here');
   $('all').innerHTML=n.map(w=>`<button data-w="${w}" aria-label="Hear ${w}"><img src="${src(w)}" alt="" loading="lazy">${w}${mean(w)}<small>${cityN(cityOf(w))}</small></button>`).join('');
@@ -388,9 +389,13 @@ function toMap(from){
 $('map').onclick=e=>{const g=e.target.closest('.stop');if(!g)return;const i=+g.dataset.i;if(i===S.done)start(i,1);else if(i<S.done)sheet(i);else if(!S.done){setPath(from(STOPS[i].city));S.run=null;save();toMap()}};
 $('map').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.stop');if(g){e.preventDefault();g.onclick||g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}};
 $('go').onclick=()=>{if(visit>=0){const i=visit;visit=-1;return start(i,1,gamesFor(i,1))}if(S.done<END)return start(S.done,1);const n=STOPS.findIndex((_,i)=>(S.lv[i]||1)<3);sheet(n<0?Math.floor(Math.random()*END):n)};
-$('pass').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;i<S.done?sheet(i):start(i,1)};
+$('pass').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;i<S.done?sheet(i):i===S.done?start(i,1):menu.pickGame(i)};
 // A game picked from the shelf is played in a visited city that does not have its stamp yet, if there is one.
-$('games').onclick=e=>{const g=e.target.closest('[data-g]')?.dataset.g;if(!g||!S.done)return;const v=STOPS.slice(0,S.done).map((_,i)=>i),need=v.filter(i=>!S.st[STOPS[i].city]?.includes(g));start(mix(need.length?need:v)[0],1,[g])};
+$('games').onclick=e=>{const g=e.target.closest('[data-g]')?.dataset.g;if(!g)return;
+  const v=STOPS.map((_,i)=>i).filter(i=>i<S.done||S.st[STOPS[i].city]?.includes(g));
+  if(!v.length)return;
+  const need=v.filter(i=>!S.st[STOPS[i].city]?.includes(g));
+  start(mix(need.length?need:v)[0],1,[g],true)};
 addEventListener('resize',()=>{if(!$('world').hidden)look(STOPS[goal()].at[0])});
 
 // ---- Games ----
@@ -437,13 +442,15 @@ $('shut').onclick=()=>$('sheet').close();
 // A room, where a class plays the same words at the same time. room.js fills this in, only at the address /room.
 let ROOM=null;
 let R,L,word,busy,slips,tries=0,missed=new Set();
-function start(i,lv=1,games){
+function start(i,lv=1,games,free=false){
   const same=S.run&&S.run.stop===i&&S.run.lv===lv&&!games&&!S.run.solo;
   if(!same){
     const own=STOPS[i].words.slice(0,LEVELS[lv].words),slipped=S.again.filter(w=>!own.includes(w)).slice(0,2);
-    S.run={stop:i,lv,solo:!!games,games:games||gamesFor(i,lv),step:0,words:own,extra:slipped.length?slipped:i?[mix(STOPS[i-1].words.slice(0,3))[0]]:[],marks:0};
-  }
-  R=S.run;L=LEVELS[R.lv];missed.clear();save();for(const w of[R.words[0],...R.extra])packOf(w).catch(()=>{});play();
+    R={stop:i,lv,free,solo:!!games,games:games||gamesFor(i,lv),step:0,words:own,extra:free?[]:slipped.length?slipped:i?[mix(STOPS[i-1].words.slice(0,3))[0]]:[],marks:0};
+    // Free Play is a separate round. Never replace an unfinished route.
+    if(!free)S.run=R;
+  }else R=S.run;
+  L=LEVELS[R.lv];missed.clear();save();for(const w of[R.words[0],...R.extra])packOf(w).catch(()=>{});play();
 }
 // Two totals for the whole site: p, this device started its first game; g, a game was finished. The letter is all that is sent.
 // A device is marked as counted only once the site has really counted it.
@@ -454,6 +461,8 @@ function play(){
   if(R.step>=R.games.length)return finish();
   countMe();
   const g=R.games[R.step];if(!S.met.includes(g)){S.met.push(g);save()}
+  // A child can leave after solving the last word, before tapping Next.
+  if(SPELL.includes(g)&&R.marks>=R.words.length)return endGame();
   SPELL.includes(g)?spell(g):party(g);
 }
 // Every finished game prints its stamp on the city's passport page.
@@ -739,12 +748,17 @@ function phrase(){
 let came;
 function finish(g=R.games.at(-1)){
   const{stop:i,lv,solo}=R,here=STOPS[i],land=LANG[lang]?.land[here.land]??LANDS[here.land][0],first=!solo&&lv===1&&i===S.done;came=first?i:null;
-  if(first){S.done++;S.wear=here.city;today()[2]++;earn(50,1700);showMe()}if(!solo)S.lv[i]=Math.max(S.lv[i]||0,lv);S.again=[...new Set([...S.again,...missed])];missed.clear();S.run=null;save();hush();view('done');$('done').className='';$('won').hidden=false;
+  if(first){S.done++;S.wear=here.city;today()[2]++;earn(50,1700);showMe()}if(!solo)S.lv[i]=Math.max(S.lv[i]||0,lv);S.again=[...new Set([...S.again,...missed])];missed.clear();if(S.run===R)S.run=null;save();hush();view('done');$('done').className='';$('won').hidden=false;
   $('head').textContent=first&&S.done===END?t('all','You visited every city!'):first&&STOPS.every((s,k)=>s.land!==here.land||k<S.done)?t('land',`You explored ${land}!`,{l:land}):first?t('stamp',`${here.city} stamp earned!`,{c:cityN(here)}):!solo&&lv>1?t('level',`${here.city} level ${lv} done!`,{c:cityN(here),n:lv}):t('gstamp',`${nameOf(g)} stamp!`,{g:nameOf(g)});
   $('won').innerHTML=R.words.map(w=>`<div>${img(w)}${w}${mean(w)}</div>`).join('');
   $('msg').innerHTML=first?`<span id="gift"><img src="${Friend.icon(here.city,true)}" alt="" width="440" height="340">${esc(closet('gift',{f:friendName(),w:thing(here.city)}))}</span>`:'';
   $('on').textContent=first&&S.done<END?t('fly','Fly there'):t('tomap','Back to the map');
   $('harder').hidden=solo||lv===3;$('harder').textContent=t('tryl',`Try level ${lv+1} in ${here.city}`,{c:cityN(here),n:lv+1});$('harder').onclick=()=>start(i,lv+1);
+  if(R.free){
+    $('on').textContent=menu.gamesLabel();
+    $('on').onclick=()=>menu.pickGame(i);
+    $('on').focus({preventScroll:true});print(i,[g]);return;
+  }
   if(first&&!K.kids.length){$('harder').textContent=t('kidnew','Make your wooden friend');$('harder').onclick=openKid}
   $('on').onclick=()=>first&&S.done<END?ticket(i):toMap(came);if(first&&S.done<END)$('on').textContent=NEW.where;$('on').focus({preventScroll:true});print(i,first?[g,'city']:[g]);
 }
@@ -893,11 +907,11 @@ let ac;
 function click(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.1)}catch{}}
 function thud(big){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(big?150:210,t);o.frequency.exponentialRampToValueAtTime(48,t+.14);g.gain.setValueAtTime(big?.55:.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.21)}catch{}}
 $('hear').onclick=()=>say(word,0);$('hear2').onclick=()=>hearAgain();
-$('home').onclick=()=>toMap();
+$('home').onclick=()=>R?.free?menu.pickGame(R.stop):toMap();
 $('all').onclick=e=>{const b=e.target.closest('button');if(b)say(b.dataset.w,0,1)};
 addEventListener('keydown',e=>{if($('play').hidden||busy||G==='swap'||G==='wheel'||e.ctrlKey||e.metaKey||e.altKey||!/^[a-z]$/i.test(e.key))return;
   const c=e.key.toLowerCase(),r=right(),b=r?.dataset.c===c?r:pads().find(x=>x.dataset.c===c&&!x.classList.contains('used'));if(b)b.click()});
-$('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));ROOM?ROOM.draw():toMap();showMe()};
+$('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));ROOM?ROOM.draw():!$('modes').hidden?menu.redraw():toMap();showMe()};
 if(!S.st){S.st={};STOPS.forEach((s,i)=>{for(let l=S.lv[i]||(i<S.done?1:0);l;l--)(S.st[s.city]??=[]).push(SPELL[(i+(l-1)*4)%9],PLAY[(i+(l-1)*4)%11])})}
 // ---- The friend who watches the game ----
 // Stands beside the letters or the pictures, is glad about a right answer and gently puzzled by a wrong one.
@@ -937,6 +951,16 @@ function report(){
 const INVITE={en:['Do you know a family who would like this?','Invite them to play','The link is copied. Paste it into a message.','Tingle: learning new words in a new way. Free English word games for kids.'],vi:['Bạn biết gia đình nào sẽ thích trò chơi này không?','Mời họ cùng chơi','Đã chép link. Bạn dán vào tin nhắn nhé.','Tingle: học từ mới theo cách mới. Trò chơi tiếng Anh miễn phí cho bé.'],ko:['이 게임을 좋아할 가족이 있나요?','함께 놀자고 초대하기','링크를 복사했어요. 메시지에 붙여 넣으세요.','Tingle: 새로운 단어를 새로운 방법으로. 아이를 위한 무료 영어 단어 게임이에요.'],ja:['このゲームを気に入りそうなご家庭はありますか？','いっしょに遊ぼうと誘う','リンクをコピーしました。メッセージに貼り付けてください。','Tingle：新しい言葉を、新しい学び方で。子ども向けの無料英単語ゲームです。']};
 $('invite').querySelector('button').onclick=async()=>{const n=INVITE[lang],url='https://tingle.digital'+(lang==='en'?'/':'/'+lang),out=$('invite').lastChild;out.textContent='';if(navigator.share)try{return await navigator.share({title:'Tingle',text:n[3],url})}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(n[3]+' '+url);out.textContent=n[2]}catch{out.textContent=url}};
 $('grown').onclick=report;$('repx').onclick=()=>$('report').close();
+const menu=createPlayMenu({
+  root:$('modes'), state:S, stops:()=>STOPS, games:GAMES, levels:LEVELS,
+  language:()=>lang, cityName:cityN, country:s=>LANG[lang]?.city[s.city][1]??s.country,
+  gameName:nameOf, gameHint:g=>LANG[lang]?.game[g.id]?.[1]??g.how,
+  levelName:l=>t('l'+l,LEVELS[l].name), sight:s=>SIGHTS[s.city][2],
+  picture:src, listen:w=>say(w,0), recommended:gamesFor,
+  enter(){hush();drawPts();view('modes')}, world:()=>toMap(),
+  playFree:(i,l,g)=>start(i,l,[g],true), playRoute:(i,l)=>start(i,l)
+});
+$('switch-mode').onclick=menu.menu;
 setLang(lang);
 if(HERE?.[2]==='room'){
   // What room.js needs of the game.
@@ -947,9 +971,11 @@ if(HERE?.[2]==='room'){
 }else{
 { // A ticket from an earlier day: today the plane leaves.
   const due=S.ticket&&S.ticket.day<day()&&STOPS[S.done]?.city===S.ticket.to&&!S.run;if(S.ticket&&(due||STOPS[S.done]?.city!==S.ticket.to)){S.ticket=null;save()}
-  toMap(due?S.done-1:undefined);if(due)hail(NEW.fly.replace('{c}',cityN(STOPS[S.done])))}
+  if(HERE?.[2]==='play'&&!CLASS&&!['#parents','#profiles'].includes(location.hash))menu.menu();
+  else{toMap(due?S.done-1:undefined);if(due)hail(NEW.fly.replace('{c}',cityN(STOPS[S.done])))}}
+
 showMe();if(location.hash==='#parents')report();
-{let fresh=!S.done&&!S.run&&!Object.keys(S.st).length;try{fresh&&=!localStorage.getItem(KIDS)}catch{fresh=false}if(fresh||location.hash==='#profiles')openKid()}
+{let fresh=!S.done&&!S.run&&!Object.keys(S.st).length;try{fresh&&=!localStorage.getItem(KIDS)}catch{fresh=false}if((fresh&&$('modes').hidden&&!location.hash)||location.hash==='#profiles')openKid()}
 }
 }
 </script></body></html>
