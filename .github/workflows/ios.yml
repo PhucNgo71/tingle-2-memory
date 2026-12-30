@@ -3,7 +3,7 @@ name: iOS app
 on:
   workflow_dispatch:
   push:
-    paths: ["mobile/**", ".github/workflows/ios.yml"]
+    paths: ["mobile/**", "!mobile/android/**", ".github/workflows/ios.yml"]
 permissions:
   contents: write
 concurrency:

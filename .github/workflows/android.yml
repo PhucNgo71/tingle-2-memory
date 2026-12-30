@@ -4,7 +4,7 @@ name: Android app
 on:
   workflow_dispatch:
   push:
-    paths: ["mobile/**", ".github/workflows/android.yml"]
+    paths: ["mobile/**", "!mobile/ios/**", ".github/workflows/android.yml"]
 permissions:
   contents: write
 concurrency:

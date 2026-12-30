@@ -22,7 +22,8 @@ scene() { # name language scene
 }
 for size in "phone 1080x2400 420" "tablet 1600x2560 320"; do
   read -r name wh dpi <<< "$size"; adb shell wm size "$wh"; adb shell wm density "$dpi"; sleep 5; bar
-  for lang in en vi ko ja; do for s in home map game cards sentence puzzle closet modes free growth gate; do scene $name $lang $s; done; done
+  langs="en vi ko ja"; [ $name = tablet ] && langs="en vi"
+  for lang in $langs; do for s in home map game cards sentence puzzle closet modes free growth gate; do scene $name $lang $s; done; done
   # The back button: from the games of a city up to the first page, and out of the app.
   if [ $name = phone ]; then scene phone vi free; for n in 1 2 3 4; do adb shell input keyevent 4; sleep 4; snap "back-$n"; done; adb shell dumpsys activity activities | grep -m1 topResumedActivity | tee -a shots/report.txt; fi
 done

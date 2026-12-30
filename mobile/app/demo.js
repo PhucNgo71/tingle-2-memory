@@ -46,7 +46,9 @@ const all = LANDS.flatMap((l) => l[2]), words = cities.flatMap((c, i) => all.fin
       localStorage.clear(); sessionStorage.scene = JSON.stringify(want); child(want.lang); location.href = SCENES[want.scene][0]; if (SCENES[want.scene][0].startsWith("/index.html")) location.reload(); return;
     }
     try { await SCENES[want.scene][1](); } catch (e) { note(`scene ${want.scene}: ${e.message}`); }
-    await wait(1.5);
+    // A slow test machine needs a while to draw the pictures that are in view.
+    const here = [...document.images].filter((i) => { const r = i.getBoundingClientRect(); return i.offsetParent && r.top < innerHeight && r.bottom > 0; });
+    await Promise.race([Promise.all(here.map((i) => i.decode().catch(() => {}))), wait(10)]); await wait(1.5);
     await plug("set", { key: "report", value: JSON.stringify({ ...want, asked, quiet, heard, voices: window.speechSynthesis?.getVoices().filter((v) => /^en/i.test(v.lang)).length ?? -1, saved: Object.keys(localStorage).length, bad }) });
     document.title = `done ${JSON.stringify({ heard, bad })}`;
   });
