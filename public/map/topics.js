@@ -13,3 +13,13 @@ const TOPICS=[
  ['numbers','#4fb8a8',{en:'Numbers',vi:'Số đếm',ko:'숫자',ja:'すうじ'},''],
  ['days','#ffb14d',{en:'Days',vi:'Ngày trong tuần',ko:'요일',ja:'ようび'},''],
  ['months','#c39bea',{en:'Months',vi:'Tháng',ko:'달',ja:'つき'},'']];
+// The topics of the word cards in groups that a parent would look under: a picture, the name, the topics.
+const TOPIC_GROUPS=[
+ ['cat',{en:'Animals and nature',vi:'Con vật và thiên nhiên',ko:'동물과 자연',ja:'どうぶつと しぜん'},'animals young birds bugs sea dinosaurs nature flowers garden weather space'],
+ ['sushi',{en:'Food',vi:'Ăn uống',ko:'음식',ja:'たべもの'},'food fruits vegetables snacks mealtime dining kitchen'],
+ ['singer',{en:'People and clothes',vi:'Con người và quần áo',ko:'사람과 옷',ja:'ひとと ふく'},'people family careers body feelings health clothes accessories'],
+ ['chair',{en:'At home',vi:'Ở nhà',ko:'집',ja:'いえ'},'athome things furniture appliances bathitems chores tools'],
+ ['book',{en:'Learning',vi:'Học tập',ko:'배움',ja:'まなび'},'classroom schooltools numbers colors shapes days months positions describe opposites'],
+ ['dancer',{en:'Play and move',vi:'Vui chơi và vận động',ko:'놀이와 움직임',ja:'あそびと うごき'},'toys sports instruments art party fun actions movement'],
+ ['beach',{en:'Out and about',vi:'Đi chơi xa',ko:'나들이',ja:'おでかけ'},'places street transport travel camping seaside']
+];

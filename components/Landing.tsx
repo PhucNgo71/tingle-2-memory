@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CITIES, COPY, CREATURES, HOME, SCREENS, WORDS, type Copy, type Creature, type Lang } from "./landingData";
-import { HUB, HUB_LINK, topicPath, TOPIC_LINKS as TOPICS } from "./topicLinks";
-import { CLASS_LINK, CLASS_PAGE } from "./classText";
+import { HUB, TOPIC_LINKS as TOPICS } from "./topicLinks";
+import { CLASS_CARD, CLASS_LINK, CLASS_PAGE } from "./classText";
 import { CONTACT, PRIVACY, PRIVACY_TEXT } from "./privacyText";
 import s from "./Landing.module.css";
 
@@ -309,77 +309,102 @@ function Puzzle({ copy, lang }: { copy: Copy; lang: Lang }) {
 }
 
 /* ---- A printed word card, cut like a jigsaw ---- */
-const PW = 100, PH = 130;
-const edge = (x: number, y: number, dx: number, dy: number, length: number, tab: number) => {
-  // The tab is the same size on every edge, in the middle of it.
-  const p = (a: number, b: number) => { const along = length / 2 + (a - 0.5) * 100; return `${(x + dx * along - dy * 100 * b * tab).toFixed(1)} ${(y + dy * along + dx * 100 * b * tab).toFixed(1)}`; };
-  const end = `L${(x + dx * length).toFixed(1)} ${(y + dy * length).toFixed(1)}`;
-  return tab ? `L${p(0.38, 0)}C${p(0.44, 0.06)} ${p(0.28, 0.24)} ${p(0.5, 0.24)}C${p(0.72, 0.24)} ${p(0.56, 0.06)} ${p(0.62, 0)}${end}` : end;
-};
-const CARD_PIECES = Array.from({ length: 9 }, (_, i) => {
-  const c = i % 3, r = (i - c) / 3, x = c * PW, y = r * PH;
-  return `M${x} ${y}` + edge(x, y, 1, 0, PW, r ? ACROSS[r - 1][c] : 0) + edge(x + PW, y, 0, 1, PH, c < 2 ? DOWN[c][r] : 0)
-    + edge(x + PW, y + PH, -1, 0, PW, r < 2 ? -ACROSS[r][c] : 0) + edge(x, y + PH, 0, -1, PH, c ? -DOWN[c - 1][r] : 0) + "Z";
-});
-/** Where each piece lies on the table, away from its place in the card, and its turn in degrees. */
-const TABLE: [number, number, number][] = [[-158, 22, -18], [-12, -26, 9], [148, -8, 21], [-142, 38, 14], [10, 12, -11], [166, 6, -16], [-170, 24, 8], [-34, 48, -7], [140, 34, 13]];
+// The card is 90 by 120 mm: a frame with the words on it, and sixteen pieces inside, four across and four down. Here 3 units are 1 mm.
+// The cut is the one of public/puzzle/index.html: every inner edge has one round knob and is a little different from the others.
+const COLS = 4, ROWS = 4, COUNT = COLS * ROWS, WX = 18, WY = 18, PW = 58.5, PH = 61.5, colOf = (i: number) => i % COLS, rowOf = (i: number) => Math.floor(i / COLS);
+type Point = [number, number];
+const middle = (i: number): Point => [WX + (colOf(i) + 0.5) * PW, WY + (rowOf(i) + 0.5) * PH];
+const CARD_PIECES = (() => {
+  let seed = 20261229;
+  const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647, t = 0.095, m = (PW + PH) / 2, x = (c: number) => WX + c * PW, y = (r: number) => WY + r * PH;
+  const knob = (length: number): Point[] => {
+    const [a, b, c, d, e] = Array.from({ length: 5 }, () => (random() - 0.5) * 0.07), way = random() < 0.5 ? 1 : -1;
+    return ([[0, 0], [0.2, a], [0.5 + b + d, c - t], [0.5 - t + b, t + c], [0.5 - 2 * t + b - d, 3 * t + c], [0.5 + 2 * t + b - d, 3 * t + c], [0.5 + t + b, t + c], [0.5 + b + d, c - t], [0.8, e], [1, 0]] as Point[])
+      .map(([u, v], i) => [i ? (i > 8 ? length : length / 2 + (u - 0.5) * m) : 0, v * m * way]);
+  };
+  const flat: Record<string, Point[]> = {}, upright: Record<string, Point[]> = {};
+  for (let r = 1; r < ROWS; r++) for (let c = 0; c < COLS; c++) flat[`${r}-${c}`] = knob(PW).map(([u, v]) => [x(c) + u, y(r) + v]);
+  for (let c = 1; c < COLS; c++) for (let r = 0; r < ROWS; r++) upright[`${c}-${r}`] = knob(PH).map(([u, v]) => [x(c) + v, y(r) + u]);
+  const say = (points: Point[]) => points.map(([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`).join(" "), back = (points?: Point[]) => points && [...points].reverse();
+  return Array.from({ length: COUNT }, (_, i) => {
+    const c = colOf(i), r = rowOf(i), corners: Point[] = [[x(c), y(r)], [x(c + 1), y(r)], [x(c + 1), y(r + 1)], [x(c), y(r + 1)]];
+    const sides = [flat[`${r}-${c}`], upright[`${c + 1}-${r}`], back(flat[`${r + 1}-${c}`]), back(upright[`${c}-${r}`])];
+    return `M${say([corners[0]])}` + sides.map((side, n) => (side ? [1, 4, 7].map((k) => `C${say(side.slice(k, k + 3))}`).join("") : `L${say([corners[(n + 1) % 4]])}`)).join("") + "Z";
+  });
+})();
+/** Where each piece lies on the table, as the place of its middle, and its turn in degrees: two columns on each side of the card. */
+const SPREAD = (to: number, askew = (_: number) => 0): [number, number, number] => [[-140, -52, 322, 410][colOf(to)] + askew(4), 42 + rowOf(to) * 94 + askew(4), askew(14)];
+const TABLE = Array.from({ length: COUNT }, (_, i) => { const [x, y] = SPREAD((i * 7 + 5) % COUNT); return [x, y, ((i * 37) % 27) - 13] as [number, number, number]; });
 
 /** A new mix every time: each piece goes to the place of another one, a little askew. */
 const mixed = (): typeof TABLE => {
-  const at = TABLE.map((_, i) => i), askew = (n: number) => Math.round((Math.random() - 0.5) * 2 * n);
-  do { for (let i = 8; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [at[i], at[j]] = [at[j], at[i]]; } } while (at.some((to, i) => to === i));
-  return at.map((to, i) => [TABLE[to][0] + ((to % 3) - (i % 3)) * PW + askew(10), TABLE[to][1] + (Math.floor(to / 3) - Math.floor(i / 3)) * PH + askew(12), askew(26)]);
+  const at = TABLE.map((_, i) => i);
+  for (let i = COUNT - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [at[i], at[j]] = [at[j], at[i]]; }
+  return at.map((to) => SPREAD(to, (n) => Math.round((Math.random() - 0.5) * 2 * n)));
 };
 
+/** The way to the room where a class or a family plays the same words. In the top bar, and under it on a phone. */
+const Together = ({ lang }: { lang: Lang }) => (
+  <a className={s.together} href={CLASS_PAGE[lang]}><span>{["red", "blue"].map((color) => <img key={color} src={`/home/friend-${color}.webp?v=2`} alt="" width={280} height={285} />)}</span>{CLASS_CARD[lang]}</a>
+);
+
+/** What is printed on the card: the picture runs over the frame, the word and its names in Vietnamese, Japanese and Korean stand below it. */
+const PaperArt = () => (
+  <>
+    <rect width="270" height="360" fill="#ffd95c" />
+    <image href={card("giraffe")} x="-6" y="0" width="282" height="282" />
+    <text x="135" y="326" textAnchor="middle" fontSize="44" className={s.stampText} fill="#2b1608">giraffe</text>
+    <g className={s.cardNames} textAnchor="middle" fontSize="15.6" fill="#0f4f73"><text x="66" y="349" lang="vi">hươu cao cổ</text><text x="157" y="349" lang="ja">キリン</text><text x="219" y="349" lang="ko">기린</text></g>
+  </>
+);
+
 function PaperCard({ copy }: { copy: Copy }) {
-  const [home, setHome] = useState<number[]>([4]);
+  const [home, setHome] = useState<number[]>([5]);
   const [table, seen] = useSeen<HTMLDivElement>(0.6);
   const [spots, setSpots] = useState(TABLE);
   const shown = useRef(false);
-  const whole = home.length === 9;
+  const whole = home.length === COUNT;
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   // The first time it is on screen, the card comes together by itself, without sound.
   useEffect(() => {
     if (!seen || shown.current || isCalm()) return;
     shown.current = true;
-    timers.current = ORDER.slice(1).map((i, n) => setTimeout(() => setHome((old) => (old.includes(i) ? old : [...old, i])), 700 + n * 330));
+    timers.current = TABLE.map((_, i) => (i * 5 + 10) % COUNT).filter((i) => i !== 5).map((i, n) => setTimeout(() => setHome((old) => (old.includes(i) ? old : [...old, i])), 700 + n * 220));
   }, [seen]);
   const place = (i: number) => {
     shown.current = true;
     if (home.includes(i)) return;
-    tone(360 + home.length * 45, 370 + home.length * 45, 0.18, 0.1);
+    tone(360 + home.length * 28, 370 + home.length * 28, 0.18, 0.1);
     const next = [...home, i];
     setHome(next);
-    if (next.length === 9) say(14, "giraffe", true);
+    if (next.length === COUNT) say(14, "giraffe", true);
   };
   const all = () => {
     timers.current.forEach(clearTimeout);
     shown.current = true;
     if (whole) { setSpots(mixed()); return setHome([]); }
-    const rest = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((i) => !home.includes(i));
+    const rest = TABLE.map((_, i) => i).filter((i) => !home.includes(i));
     say(14, "giraffe", true);
-    timers.current = rest.map((i, n) => setTimeout(() => { tone(360 + n * 45, 370 + n * 45, 0.1, 0.08); setHome((old) => (old.includes(i) ? old : [...old, i])); }, isCalm() ? 0 : n * 130));
+    timers.current = rest.map((i, n) => setTimeout(() => { tone(360 + n * 28, 370 + n * 28, 0.1, 0.08); setHome((old) => (old.includes(i) ? old : [...old, i])); }, isCalm() ? 0 : n * 90));
   };
   // Pieces that are in place are drawn first, so loose ones lie on top.
-  const order = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort((a, b) => Number(home.includes(b)) - Number(home.includes(a)));
+  const order = TABLE.map((_, i) => i).sort((a, b) => Number(home.includes(b)) - Number(home.includes(a)));
   return (
     <div className={s.table} ref={table}>
-      <svg viewBox="-190 -50 680 490" className={whole ? s.wholeCard : ""} role="group" aria-label={copy.paperTitle}>
-        <rect x="-4" y="-4" width="308" height="398" rx="22" className={s.place} />
-        <clipPath id="card-shape"><rect width="300" height="390" rx="18" /></clipPath>
+      <svg viewBox="-192 -22 654 416" className={whole ? s.wholeCard : ""} role="group" aria-label={copy.paperTitle}>
+        <clipPath id="card-shape"><rect width="270" height="360" rx="15" /></clipPath>
+        <clipPath id="card-window"><rect x={WX} y={WY} width="234" height="246" rx="9" /></clipPath>
+        <rect y="7" width="270" height="360" rx="15" fill="#126a96" opacity=".28" />
+        <g clipPath="url(#card-shape)"><PaperArt /></g>
+        <rect x={WX} y={WY} width="234" height="246" rx="9" fill="#fff3e4" />
+        <g fill="none" stroke="#dcb98f" strokeWidth="1.2" strokeDasharray="4 3.5">{CARD_PIECES.map((d) => <path key={d} d={d} clipPath="url(#card-window)" />)}</g>
         {order.map((i) => {
-          const [dx, dy, turn] = spots[i], set = home.includes(i);
+          const [x, y, turn] = spots[i], set = home.includes(i), [cx, cy] = middle(i);
           return (
-            <g key={i} className={`${s.cardPiece} ${set ? s.set : ""}`} style={{ transform: set ? "none" : `translate(${dx}px,${dy}px) rotate(${turn}deg)`, transformOrigin: `${(i % 3) * PW + PW / 2}px ${Math.floor(i / 3) * PH + PH / 2}px` }} onClick={() => place(i)}>
+            <g key={i} className={`${s.cardPiece} ${set ? s.set : ""}`} style={{ transform: set ? "none" : `translate(${x - cx}px,${y - cy}px) rotate(${turn}deg)`, transformOrigin: `${cx}px ${cy}px` }} onClick={() => place(i)}>
               <clipPath id={`card-${i}`}><path d={CARD_PIECES[i]} /></clipPath>
-              <g clipPath={`url(#card-${i})`}><g clipPath="url(#card-shape)">
-                <rect width="300" height="390" fill="#fff" />
-                <image href={card("giraffe")} x="10" y="10" width="280" height="280" />
-                <text x="150" y="340" textAnchor="middle" fontSize="50" className={s.stampText} fill="#2b1608">giraffe</text>
-                {/* The name in Vietnamese, Japanese and Korean, as on the printed card. */}
-                <g className={s.cardNames} textAnchor="middle" fontSize="18.5" fill="#0f6da0"><text x="78" y="373" lang="vi">hươu cao cổ</text><text x="177" y="373" lang="ja">キリン</text><text x="243" y="373" lang="ko">기린</text></g>
-              </g></g>
+              <g clipPath={`url(#card-${i})`}><g clipPath="url(#card-window)"><PaperArt /></g></g>
               <path d={CARD_PIECES[i]} className={s.cardCut} />
             </g>
           );
@@ -566,21 +591,68 @@ function Sea({ lang }: { lang?: Lang }) {
   );
 }
 
-/** A short film of the real game, over its still picture. It plays only while it is on screen. */
-function Clip({ id }: { id: string }) {
-  const [frame, seen] = useSeen<HTMLDivElement>(0.6);
+/** One mini game: a short film of the real game over its still picture. The film plays when it is its turn, or under the pointer, where the game also pops up. */
+function MiniGame({ id, name, text, href, turn, twin }: { id: string; name: string; text: string; href: string; turn: boolean; twin?: boolean }) {
+  const [frame, seen] = useSeen<HTMLSpanElement>(0.6);
   const film = useRef<HTMLVideoElement>(null);
-  const [rolling, setRolling] = useState(false);
+  const [rolling, setRolling] = useState(false), [near, setNear] = useState(false);
   useEffect(() => {
     if (!film.current || isCalm()) return;
-    if (seen) film.current.play().catch(() => {});
+    if (seen && (turn || near)) film.current.play().catch(() => {});
     else film.current.pause();
-  }, [seen]);
+  }, [seen, turn, near]);
   return (
-    <div className={s.film} ref={frame}>
-      <img src={`/home/${id}.webp`} alt="" width={480} height={776} loading="lazy" />
-      <video ref={film} className={rolling ? s.rolling : ""} src={`/home/${id}.mp4`} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={() => setRolling(true)} />
-    </div>
+    <li aria-hidden={twin}>
+      {/* The link keeps its size, and what is in it pops up. So the pointer never loses it. */}
+      <a href={href} tabIndex={twin ? -1 : undefined} onPointerEnter={() => setNear(true)} onPointerLeave={() => setNear(false)} onFocus={() => setNear(true)} onBlur={() => setNear(false)}>
+        <span className={s.mini}>
+          <span className={s.film} ref={frame}>
+            <img src={`/home/${id}.webp`} alt="" width={480} height={776} loading="lazy" />
+            <video ref={film} className={rolling ? s.rolling : ""} src={`/home/${id}.mp4`} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} onPlaying={() => setRolling(true)} />
+          </span>
+          <b>{name}</b><small>{text}</small>
+        </span>
+      </a>
+    </li>
+  );
+}
+
+/** All twenty mini games in one row on a shelf. With a mouse the row glides by itself and waits under the pointer. Elsewhere it is a row to swipe. */
+function Games({ copy, href }: { copy: Copy; href: string }) {
+  const strip = useRef<HTMLUListElement>(null);
+  const [glide, setGlide] = useState(false);
+  // While the row glides, every fourth film plays, then the next ones: all at once are too much for the eye and for a small computer.
+  const [turn, setTurn] = useState(-1);
+  useEffect(() => {
+    const mouse = matchMedia("(hover: hover) and (min-width: 760px)"), set = () => setGlide(mouse.matches && !isCalm());
+    set(); mouse.addEventListener("change", set);
+    return () => mouse.removeEventListener("change", set);
+  }, []);
+  useEffect(() => {
+    if (!glide) return setTurn(-1);
+    setTurn(0);
+    const clock = setInterval(() => setTurn((n) => (n + 1) % 4), 5000);
+    return () => clearInterval(clock);
+  }, [glide]);
+  const slide = (by: number) => strip.current?.scrollBy({ left: by * strip.current.clientWidth * 0.8, behavior: isCalm() ? "auto" : "smooth" });
+  // Someone who goes from game to game with the keyboard gets a row that stands still.
+  const still = (e: React.FocusEvent) => { const el = e.target; if (!glide || !el.matches(":focus-visible")) return; setGlide(false); requestAnimationFrame(() => el.scrollIntoView({ inline: "center", block: "nearest" })); };
+  const row = (twin?: boolean) => SCREENS.map((id, i) => <MiniGame key={`${id}${twin ? "-2" : ""}`} id={id} name={copy.games[i][0]} text={copy.games[i][1]} href={href} turn={turn < 0 || i % 4 === turn} twin={twin} />);
+  return (
+    <section className={s.games}>
+      <div className={s.gamesTop}>
+        <div><h2>{copy.gamesTitle}</h2><p>{copy.gamesText}</p></div>
+        {!glide && (
+          <div className={s.arrows}>
+            <button type="button" onClick={() => slide(-1)} aria-label={copy.prev}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7l7 7" /></svg></button>
+            <button type="button" onClick={() => slide(1)} aria-label={copy.next}><svg viewBox="0 0 24 24"><path d="M9 5l7 7l-7 7" /></svg></button>
+          </div>
+        )}
+      </div>
+      <div className={s.shelf}>
+        <ul className={`${s.strip} ${glide ? s.glide : ""}`} ref={strip} aria-label={copy.gamesTitle} onFocus={still}>{row()}{glide && row(true)}</ul>
+      </div>
+    </section>
   );
 }
 
@@ -630,20 +702,24 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
     if (Object.values(HOME).includes(location.pathname)) history.replaceState(null, "", HOME[value]);
     try { localStorage.setItem("tingle-lang", value); } catch { /* Storage may be off. */ }
   };
-  const copy = COPY[lang], to = (path: string) => (lang === "en" ? path : `/${lang}${path}`), play = to("/map");
-  const strip = useRef<HTMLUListElement>(null) as RefObject<HTMLUListElement>;
-  const slide = (by: number) => strip.current?.scrollBy({ left: by * strip.current.clientWidth * 0.8, behavior: isCalm() ? "auto" : "smooth" });
+  const copy = COPY[lang], to = (path: string) => (lang === "en" ? path : `/${lang}${path}`), play = to("/play"), map = to("/map");
 
   return (
     <main className={s.page} lang={lang}>
       <StampDefs />
       <header className={s.header}>
         <a href={HOME[lang]} aria-label="Tingle"><img src="/tingle-logo.png" alt="Tingle" width={85} height={30} /></a>
+        <nav className={s.menu} aria-label="Tingle">
+          <a href={to("/cards")}><img src={card("panda")} alt="" width={400} height={400} />{copy.cards}</a>
+          <a href={to("/puzzle")}><img src={card("giraffe")} alt="" width={400} height={400} />{copy.paperLink}</a>
+          <Together lang={lang} />
+        </nav>
         <select value={lang} onChange={(e) => choose(e.target.value as Lang)} aria-label="Language">
           <option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option>
         </select>
         <a className={s.playSmall} href={play}>{copy.playShort}</a>
       </header>
+      <div className={s.band}><Together lang={lang} /></div>
 
       <Scene className={s.hero}>
         <Sky lang={lang} />
@@ -651,11 +727,14 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
           <div className={s.pitch}>
             <h1>{copy.title}</h1>
             <p className={s.slogan}>{copy.slogan}</p>
-            <p>{copy.lead}</p>
+            <p className={s.counts}>{copy.counts.split(" · ").map((x, i, all) => <span key={x}>{x}{i < all.length - 1 && " ·"} </span>)}</p>
             <div className={s.starts}>
               <a className={s.go} href={play}>{copy.play}</a>
+              <a className={`${s.go} ${s.toCards}`} href={to("/cards")}>{copy.cardsGo}</a>
               {motion !== "on" && <button type="button" className={s.motion} onClick={switchMotion}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500V19.500L20 12Z" /></svg>{copy.motionOn}</button>}
             </div>
+            <div className={s.playModes}><a href={play}>Free Play &amp; Growth</a><a href={map}>Tingle Map</a></div>
+            <p className={s.calm}>{copy.calm}</p>
           </div>
           <ul className={s.gains}>{copy.gains.map((gain) => <li key={gain}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#17935c" /><path d="M6.5 12.5l3.7 3.7l7.3-8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>{gain}</li>)}</ul>
           <Puzzle key={motion} copy={copy} lang={lang} />
@@ -663,6 +742,13 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
         <Sea lang={lang} />
         {motion === "on" && <button type="button" className={`${s.motion} ${s.pause}`} onClick={switchMotion}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H10V20H6ZM14 4H18V20H14Z" /></svg>{copy.motionOff}</button>}
       </Scene>
+
+      <section className={s.topics} id="cards">
+        <h2>{copy.topicsTitle}</h2>
+        <p>{copy.topicsText}</p>
+        <ul>{TOPICS.map((topic) => <li key={topic.id}><a href={`${to("/cards")}#${topic.id}`}><img src={card(topic.picture)} alt="" width={400} height={400} loading="lazy" />{topic.name[lang]}</a></li>)}</ul>
+        <a className={s.more} href={HUB[lang]}>{copy.topicsAll}</a>
+      </section>
 
       <section className={s.passport}>
         <div className={s.passportIn}>
@@ -674,28 +760,12 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
         </div>
       </section>
 
-      <section className={s.games}>
-        <div className={s.gamesTop}>
-          <div><h2>{copy.gamesTitle}</h2><p>{copy.gamesText}</p></div>
-          <div className={s.arrows}>
-            <button type="button" onClick={() => slide(-1)} aria-label={copy.prev}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7l7 7" /></svg></button>
-            <button type="button" onClick={() => slide(1)} aria-label={copy.next}><svg viewBox="0 0 24 24"><path d="M9 5l7 7l-7 7" /></svg></button>
-          </div>
-        </div>
-        <ul className={s.strip} ref={strip} tabIndex={0} aria-label={copy.gamesTitle}>
-          {SCREENS.map((id, i) => (
-            <li key={id}>
-              <Clip key={motion} id={id} />
-              <h3>{copy.games[i][0]}</h3><p>{copy.games[i][1]}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Games key={`games-${motion}`} copy={copy} href={map} />
 
       <section className={s.printed}>
         <div className={s.printedIn}>
           <PaperCard key={motion} copy={copy} />
-          <div><h2>{copy.paperTitle}</h2><p>{copy.paperText}</p><p><b>{copy.paperSoon}</b></p><a className={s.more} href={to("/puzzle")}>{copy.paperMore}</a></div>
+          <div><h2>{copy.paperTitle}</h2><p>{copy.paperText}</p><p><b>{copy.paperSoon}</b></p><a className={s.more} href={`${to("/puzzle")}#signup`}>{copy.paperMore}</a></div>
         </div>
       </section>
 
@@ -711,23 +781,21 @@ export default function Landing({ start = "en" }: { start?: Lang }) {
       <section className={s.parents}>
         <h2>{copy.parentsTitle}</h2>
         <dl>{copy.parents.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
-        <div className={s.quietLinks}><a className={s.quietLink} href={`${play}#parents`}>{copy.progress}</a><a className={s.quietLink} href={CLASS_PAGE[lang]}>{CLASS_LINK[lang]}</a><a className={s.quietLink} href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].title}</a></div>
+        <div className={s.quietLinks}><a className={s.quietLink} href={`${map}#parents`}>{copy.progress}</a><a className={s.quietLink} href={CLASS_PAGE[lang]}>{CLASS_LINK[lang]}</a><a className={s.quietLink} href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].title}</a></div>
       </section>
 
       <section className={s.topics}>
-        <h2>{copy.topicsTitle}</h2>
-        <ul>{TOPICS.map((topic) => <li key={topic.id}><a href={topicPath(lang, topic.id)}><img src={`/archive-images/v1/cards/${topic.picture}.webp`} alt="" width={400} height={400} loading="lazy" />{topic.name[lang]}</a></li>)}</ul>
         <Wish copy={copy} />
       </section>
 
       <Scene className={s.end}>
-        <Sea />
         <div className={s.endIn}>
           <Friend />
           <div><h2>{copy.endTitle}</h2><p>{copy.endText}</p><a className={s.go} href={play}>{copy.play}</a></div>
         </div>
         <footer className={s.footer}>
-          <a href={play}>Tingle Map</a><a href={to("/cards")}>{copy.cards}</a><a href={HUB[lang]}>{HUB_LINK[lang]}</a><a href={to("/puzzle")}>{copy.paperLink}</a><a href={CLASS_PAGE[lang]}>{CLASS_LINK[lang]}</a><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span>
+          <Sea />
+          <p className={s.floor}><a className={s.inMenu} href={to("/cards")}>{copy.cards}</a><a className={s.inMenu} href={to("/puzzle")}>{copy.paperLink}</a><a href={PRIVACY[lang]}>{PRIVACY_TEXT[lang].link}</a><span>© 2026 Tingle</span></p>
         </footer>
       </Scene>
     </main>

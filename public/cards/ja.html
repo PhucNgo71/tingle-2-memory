@@ -1,16 +1,34 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><title>子どもの英単語カード339枚：絵と音声つき | Tingle</title>
-<link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="テーマごとに集めた子ども向けの英単語カード339枚です。カードを押すと音声が流れ、意味が見られます。無料です。"><meta property="og:title" content="子どもの英単語カード339枚：絵と音声つき | Tingle"><meta property="og:locale" content="ja_JP"><meta property="og:description" content="テーマごとに集めた子ども向けの英単語カード339枚です。カードを押すと音声が流れ、意味が見られます。無料です。"><meta property="og:image" content="https://tingle.digital/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<html lang="ja"><head><meta charset="utf-8"><title>子どもの英単語カード1000枚以上：絵と音声つき | Tingle</title>
+<link rel="icon" href="/map/icon.png"><link rel="apple-touch-icon" href="/map/icon.png"><meta name="description" content="テーマごとに集めた子ども向けの英単語カード1000枚以上です。カードを押すと音声が流れ、意味が見られます。無料です。"><meta property="og:title" content="子どもの英単語カード1000枚以上：絵と音声つき | Tingle"><meta property="og:locale" content="ja_JP"><meta property="og:description" content="テーマごとに集めた子ども向けの英単語カード1000枚以上です。カードを押すと音声が流れ、意味が見られます。無料です。"><meta property="og:image" content="https://tingle.digital/map/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <script>(function(){var m;try{m=localStorage.getItem("tingle-motion")}catch(e){}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"soft":"on")})()</script>
 <link rel="canonical" href="https://tingle.digital/ja/cards"><link rel="alternate" hreflang="en" href="https://tingle.digital/cards"><link rel="alternate" hreflang="vi" href="https://tingle.digital/vi/cards"><link rel="alternate" hreflang="ko" href="https://tingle.digital/ko/cards"><link rel="alternate" hreflang="ja" href="https://tingle.digital/ja/cards"><link rel="alternate" hreflang="x-default" href="https://tingle.digital/cards">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/cards/page.css">
 <style>
-html{scroll-padding-top:122px}
-nav{position:sticky;top:56px;z-index:2;background:#dcf2fc}nav .in{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}nav a{flex:none;background:#fff;border-radius:99px;min-height:44px;padding:0 16px;display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:800;font-size:15px}nav a::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}nav a[aria-current]{background:var(--ink);color:#fff}
+html{scroll-padding-top:128px}
+/* The bar names the topic on the screen. Its button drops down every topic, by group: all at once on a wide screen, one group at a time on a phone. */
+#bar{position:sticky;top:56px;z-index:2;background:#dcf2fc}#bar .in{position:relative;padding:9px 0;display:flex;gap:10px}
+#pickt{display:flex;align-items:center;gap:10px;width:min(100%,400px);min-height:50px;background:#fff;border-radius:18px;padding:0 18px;font:600 19px/1.2 var(--disp);text-align:left;box-shadow:0 4px 0 #8cc6e2}#pickt small{font:800 14px Nunito,sans-serif;color:#4a6472;margin-left:auto;white-space:nowrap}
+#pickt::after,#dir summary::after{content:"";width:10px;height:10px;flex:none;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg);margin:-5px 3px 0 4px;transition:transform .2s}#pickt[aria-expanded=true]::after,#dir [open] summary::after{transform:rotate(-135deg);margin-top:5px}
+#dir{position:absolute;left:0;right:0;top:calc(100% - 2px);background:#fff;border-radius:24px;box-shadow:0 6px 0 #8cc6e2,0 24px 60px #0f4f7355;padding:6px 22px;overflow-y:auto;overscroll-behavior:contain}
+#dir details+details{border-top:2px solid #e6f4fb}#dir summary{display:flex;align-items:center;gap:12px;font:600 18px/1.2 var(--disp);list-style:none;cursor:pointer;min-height:58px}#dir summary::-webkit-details-marker{display:none}#dir summary:focus-visible{outline:3px solid var(--ink);outline-offset:-2px;border-radius:12px}#dir summary img{width:42px;height:42px;border-radius:12px;flex:none}
+#dir summary i{font:800 14px Nunito,sans-serif;margin-left:auto;background:#dcf2fc;border-radius:99px;padding:3px 11px}
+#dir nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 16px}#dir a{background:#e9f6fc;border-radius:99px;min-height:44px;padding:0 15px;display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-weight:800;font-size:15px;transition:background .15s}#dir a:hover{background:var(--sunny)}#dir a::before,#now::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}#dir a[aria-current]{background:var(--ink);color:#fff}#now{display:flex;align-items:center;gap:10px}
+@media(min-width:820px){#dir details{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start;padding:8px 0}#dir details::details-content{display:contents}#dir summary{pointer-events:none;min-height:42px}#dir summary i,#dir summary::after{display:none}#dir nav{padding:0;gap:7px}#dir a{min-height:38px;padding:0 13px}}
+@media(max-width:560px){#dir{padding:4px 14px}#pickt{width:100%}#pickt small{display:none}#pickt::after{margin-left:auto}}
 .topic{padding:14px 0 26px}.topic>h2{font-size:30px;line-height:1.1;margin:6px 0 2px}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+#find,#saved{flex:none;min-width:50px;height:50px;background:#fff;border-radius:18px;box-shadow:0 4px 0 #8cc6e2;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 13px}#saved[aria-pressed=true]{background:var(--sunny);box-shadow:0 4px 0 #c79a00}#saved b:empty{display:none}
+#search{display:flex;flex:1;max-width:520px;height:50px;background:#fff;border-radius:18px;box-shadow:0 4px 0 #8cc6e2}#q{flex:1;border:0;background:none;font:700 18px Nunito,sans-serif;color:inherit;padding:0 6px 0 18px;border-radius:18px;appearance:none}#q::-webkit-search-cancel-button{display:none}#q::placeholder{color:#4a6472;font-size:16px}#q:focus-visible{outline:3px solid var(--ink);outline-offset:3px}#unfind{background:none;width:50px;display:grid;place-items:center;padding:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.acts button,.back{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:99px;padding:0 17px 0 12px;font-size:16px;box-shadow:0 3px 0 #8cc6e2}.acts button:active{transform:translateY(2px);box-shadow:0 1px 0 #8cc6e2}.acts [data-do=play]{background:var(--sunny);box-shadow:0 3px 0 #c79a00}.acts .mix{padding:0 11px}.acts b{background:var(--navy);color:#fff;border-radius:99px;font:800 14px/22px Nunito,sans-serif;min-width:22px;padding:0 6px;text-align:center}.back{padding:0 20px;margin-top:14px}.empty{font-size:18px;padding:10px 0}
+/* The star stays on a saved card. The rest of the buttons come with the back of a card. */
+.slot{position:relative}.star,.again{position:absolute;top:-9px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #8cc6e2;display:grid;place-items:center;padding:0;visibility:hidden;z-index:1}.star{left:-9px}.again{right:-9px;background:var(--navy);color:#fff;box-shadow:0 0 0 3px #fff}
+.star[aria-pressed=true],[aria-expanded=true]~:is(.star,.again){visibility:visible}.star[aria-pressed=true]{box-shadow:0 0 0 3px #fff;background:var(--sunny)}.star[aria-pressed=true] path{fill:var(--ink)}
+.mixed .slot{animation:deal .4s cubic-bezier(.3,1.3,.5,1)}@keyframes deal{from{transform:scale(.86) rotate(-3deg)}}html:not([data-motion=on]) .mixed .slot{animation:none}
+@media(max-width:380px){.acts button{padding:0 13px 0 9px;font-size:15px;gap:5px}.acts .mix{padding:0 10px}}
 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:12px 0 6px}
-@media(max-width:900px){.row{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.row{grid-template-columns:repeat(2,1fr);gap:13px}.card{aspect-ratio:4/5}}
+@media(max-width:900px){.row{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.row{grid-template-columns:repeat(2,1fr);gap:16px}.card{aspect-ratio:4/5}}
 /* A card is the puzzle board of the game: a white frame on a blue base. */
 .card{position:relative;aspect-ratio:5/6;width:100%;padding:0;background:none;perspective:900px;text-align:center}
 .card>span{position:absolute;inset:0;border-radius:20px;background:#fff;box-shadow:0 6px 0 #8cc6e2;padding:8px;display:flex;flex-direction:column;backface-visibility:hidden;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
@@ -22,47 +40,193 @@ nav{position:sticky;top:56px;z-index:2;background:#dcf2fc}nav .in{display:flex;g
 .on .word::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--navy);margin-left:7px;vertical-align:2px;animation:p .7s infinite alternate}@keyframes p{to{transform:scale(1.5)}}
 .mine::after{content:"";position:absolute;right:-6px;top:-6px;width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:#17935c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 13l4 4l8-10'/%3E%3C/svg%3E") center/18px no-repeat}
 @media(max-width:560px){.only b{font-size:21px!important}.only i{font-size:16px!important}.word{font-size:18.5px}.card>span+span{padding:8px 9px;gap:4px}.card em{font-size:12.6px;line-height:1.32}.card b{font-size:19px}.card i{font-size:15px}}
+
+.pic .by-ai{position:absolute;right:3%;bottom:3%;width:clamp(20px,11%,22px);aspect-ratio:2;background:url(/cards/ai.svg) center/contain no-repeat;print-color-adjust:exact}
+.illustrated{container-type:inline-size}
+.illustrated b{font-size:clamp(15px,10.5cqw,21px);text-wrap:balance;line-height:1.12}
+.illustrated.long b{font-size:clamp(12.5px,8.6cqw,19px)}
+.illustrated .word{display:grid;place-items:center;height:calc(1.15em + 10px);line-height:1.05}
+.illustrated .word span{font-size:min(1em, var(--size, 1em));text-wrap:balance}
+.illustrated>span+span{gap:3px;padding:5px;overflow-wrap:anywhere}
+.illustrated em{font-size:clamp(11px,7.1cqw,14px);line-height:1.2}
+.illustrated i{font-size:clamp(12px,8.6cqw,16px)}
+.trip{color:#0f4f73;font:800 clamp(10px,6.7cqw,12px)/1.18 Nunito,system-ui,sans-serif;display:inline-flex;align-items:center;align-self:center;justify-content:center;gap:4px;padding:3px 5px;border-radius:12px;background:#def3fc;max-width:100%;text-wrap:balance}
+.trip svg{width:9px;height:12px;flex-shrink:0}
+@container(max-width:165px){.illustrated>span+span{gap:2px;padding:4px}.illustrated em{font-size:10.8px}.illustrated i{font-size:12px}.illustrated em+em{padding-top:3px}}
 </style></head><body>
 <header><div class="in"><a href="/" aria-label="Tingle"><img src="/tingle-logo.png" alt="Tingle" width="79" height="28"></a><select id="lang" aria-label="Help language"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="ko">한국어</option><option value="ja">日本語</option></select><a class="go" id="play" href="/map"></a></div></header>
-<div id="top"><div class="in"><h1 id="h">えいごの ことばカード</h1><p id="p">えと こえの ある えいごの ことば 339こを、テーマごとに あつめました。カードを タッチすると、よみあげて うらがえります。</p></div></div>
-<nav><div class="in" id="nav"></div></nav>
-<main class="in" id="all"></main>
+<div id="top"><div class="in"><h1 id="h">えいごの ことばカード</h1><p id="p">えと こえの ある えいごの ことば 1000こ いじょうを、テーマごとに あつめました。カードを タッチすると、よみあげて うらがえります。</p></div></div>
+<div id="bar"><div class="in"><button id="pickt" aria-expanded="false" aria-controls="dir"><span id="now"></span><small></small></button><form id="search" role="search" hidden><input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><button type="button" id="unfind"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></form><button id="find"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 10.500a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15L20 20"/></svg></button><button id="saved" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L14.600 9L20.600 9.700L16.200 13.900L17.300 19.900L12 17L6.700 19.900L7.800 13.900L3.400 9.700L9.400 9Z"/></svg><b></b></button><div id="dir" hidden></div></div></div>
+<main class="in"><div id="all"></div><div id="found" hidden></div></main>
 <footer><div class="in"><a id="home" href="/">Tingle</a><a id="map" href="/map">Tingle Map</a><a id="paper" href="/puzzle"></a><a id="priv" href="/privacy">Privacy</a><span>© 2026 Tingle</span></div></footer>
-<script src="/map/words.js"></script><script src="/cards/more.js"></script><script src="/map/topics.js"></script><script src="/map/lang.js"></script>
+<script src="/map/words.js?v=0c414273"></script><script src="/cards/more.js?v=83f28364"></script><script src="/map/topics.js?v=3994e248"></script><script src="/map/lang.js?v=5b9461c6"></script>
+<script src="/cards/illustrations.js?v=62ef9ef2"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 const UI={
- en:['English word cards','339 English words with pictures and voices. Tap a card to hear it and turn it over.','Play','A green tick marks the words you have built in the game.','Paper puzzles'],
- vi:['Thẻ từ vựng tiếng Anh','339 từ tiếng Anh có hình và giọng đọc, xếp theo chủ đề. Chạm vào thẻ để nghe và lật xem nghĩa.','Chơi','Dấu xanh là những từ bạn đã ghép được trong trò chơi.','Thẻ ghép hình bằng giấy'],
- ko:['영어 단어 카드','그림과 소리가 있는 영어 단어 339개를 주제별로 모았어요. 카드를 누르면 소리가 나고 뒤집혀요.','놀기','초록색 표시는 게임에서 만든 단어예요.','종이 퍼즐'],
- ja:['えいごの ことばカード','えと こえの ある えいごの ことば 339こを、テーマごとに あつめました。カードを タッチすると、よみあげて うらがえります。','あそぶ','みどりの しるしは、ゲームで つくった ことばです。','かみの パズル']};
+ en:['English word cards','1000+ English words with pictures and voices. Tap a card to hear it and turn it over.','Play','A green tick marks the words you have built in the game.','Paper puzzles'],
+ vi:['Thẻ từ vựng tiếng Anh','1000+ từ tiếng Anh có hình và giọng đọc, xếp theo chủ đề. Chạm vào thẻ để nghe và lật xem nghĩa.','Chơi','Dấu xanh là những từ bạn đã ghép được trong trò chơi.','Thẻ ghép hình bằng giấy'],
+ ko:['영어 단어 카드','그림과 소리가 있는 영어 단어 1000개 이상을 주제별로 모았어요. 카드를 누르면 소리가 나고 뒤집혀요.','놀기','초록색 표시는 게임에서 만든 단어예요.','종이 퍼즐'],
+ ja:['えいごの ことばカード','えと こえの ある えいごの ことば 1000こ いじょうを、テーマごとに あつめました。カードを タッチすると、よみあげて うらがえります。','あそぶ','みどりの しるしは、ゲームで つくった ことばです。','かみの パズル']};
 const HERE=location.pathname.match(/^\/(?:(vi|ko|ja)\/)?(map|cards|puzzle)$/); // Each language has an address of its own: /cards, /vi/cards and so on.
 let lang='en';{let k=HERE?.[1]??new URLSearchParams(location.search).get('lang');try{k??=localStorage.getItem('tingle-lang')}catch{}k??=(navigator.language||'en').slice(0,2);if(UI[k])lang=k}
-// Words built in the game by the child who is playing on this device.
-let got={};try{const k=JSON.parse(localStorage.getItem('tingle-kids-v1')||'null')?.now;got=JSON.parse(localStorage.getItem('tingle-daily-v1'+(k?'-'+k:''))||'{}').got||{}}catch{}
+// Words built in the game by the child who is playing on this device, and that child's wooden friend.
+let got={},kid='',friend={c:['','',''],wear:'',name:''};try{const all=JSON.parse(localStorage.getItem('tingle-kids-v1')||'null'),k=kid=all?.now,trip=JSON.parse(localStorage.getItem('tingle-daily-v1'+(k?'-'+k:''))||'{}'),me=all?.kids?.find(x=>x.id===k);got=trip.got||{};friend={c:me?.c||friend.c,wear:trip.wear||'',name:me?.f||''}}catch{}
 let n=0;const no={},info={};for(const l of LANDS)for(const c of l[2]){no[c[0]]=c[4]??++n;for(const[w,why]of c[3])info[w]=[c[0],why]}
 // The same cuts as the jigsaw in the game.
 const CUT=(()=>{const D=[[1,-1,1],[-1,1,-1]],A=[[-1,1,-1],[1,-1,1]],E=[[.38,0],[.44,.06],[.28,.24],[.5,.24],[.72,.24],[.56,.06],[.62,0],[1,0]];let d='';
  for(let i=0;i<2;i++)for(const up of[0,1]){const at=(a,b)=>up?`${((i+1)*33.33+b).toFixed(1)} ${a.toFixed(1)}`:`${a.toFixed(1)} ${((i+1)*33.33+b).toFixed(1)}`;d+='M'+at(0,0);
   for(let j=0;j<3;j++){const s=up?D[i][j]:A[i][j],q=E.map(([x,y])=>at((j+x)*33.33,y*33.33*s));d+=`L${q[0]}C${q[1]} ${q[2]} ${q[3]}C${q[4]} ${q[5]} ${q[6]}L${q[7]}`}}return d})();
+// Combine topics on this page only. Game progress and recorded clips use the original ids.
+const topics=TOPICS.slice(), extras=new Map();
+for(const {id,en,vi,ko,ja,color,words} of (typeof ILLUSTRATIONS==='undefined'?[]:ILLUSTRATIONS)){
+ if(!topics.some(t=>t[0]===id))topics.push([id,color,{en,vi,ko,ja},'']);
+ extras.set(id,words);
+}
+// The topics in groups, from /map/topics.js. A topic that is in no group yet goes to the last one by itself.
+const GROUPS=TOPIC_GROUPS.map(([w,name,ids])=>[w,name,ids.split(' ').map(k=>topics.find(t=>t[0]===k)).filter(Boolean)]);
+{const rest=topics.filter(t=>!GROUPS.some(g=>g[2].includes(t)));if(rest.length)GROUPS.push(['camera',{en:'More topics',vi:'Chủ đề khác',ko:'다른 주제',ja:'ほかの テーマ'},rest])}
+topics.splice(0,topics.length,...GROUPS.flatMap(g=>g[2]));
+const DIR={en:n=>`${n} topics`,vi:n=>`${n} chủ đề`,ko:n=>`주제 ${n}개`,ja:n=>`${n}テーマ`};
+const wide=matchMedia('(min-width:820px)');
+const artLabels={en:'AI-generated illustration',vi:'Tranh do AI tạo',ko:'AI로 만든 그림',ja:'AIで作成したイラスト'};
+function tripTag(w,lang){
+ const g=w.scene;if(!g)return '';
+ let country=g.country[lang];
+ if(g.countryCode==='AE'&&lang==='vi')country='UAE';
+ const place=g.place[lang],hint={vi:'Điểm đến gợi ý',en:'Suggested destination',ko:'추천 여행지',ja:'おすすめの場所'}[lang];
+ const label=place===country?place:place+' · '+country;
+ return '<small class="trip" title="'+hint+' — '+g.country[lang]+'" aria-label="'+hint+' — '+place+', '+g.country[lang]+'"><svg viewBox="0 0 16 20" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0a8 8 0 0 0-8 8q0 4 8 12 8-8 8-12A8 8 0 0 0 8 0Zm0 4.6a3.3 3.3 0 1 0 .01 6.6A3.3 3.3 0 1 0 8 4.6Z"/></svg><span>'+label+'</span></small>'
+}
+// Every card by its id, in the language of the page: k its topic, file its picture, lines the sentences on its back.
+const book=new Map();
+function fill(){
+ const L=LANG[lang];book.clear();
+ const add=c=>book.set(c.id,c);
+ for(const[k,,,words]of topics){
+  for(const w of words.split(' ').filter(Boolean))add({id:w,k,file:w,word:w,mean:L?.word[w][0]||'',lines:[info[w][1],...(L?[L.word[w][1].replace(/[[\]]/g,'')]:[])]});
+  for(const[f,w,...m]of MORE[k]||[])add({id:k+'/'+f,k,file:f,word:w,mean:L?m[['vi','ko','ja'].indexOf(lang)]:'',lines:[]});
+  for(const w of extras.get(k)||[])add({id:k+'/ai/'+w.id,k,file:'ai/'+w.id,word:w.en,mean:lang==='en'?'':w[lang],lines:[w.example,...(lang==='vi'?[w.example_vi]:[])],ai:true,trip:tripTag(w,lang)});
+ }
+}
+const idsOf=k=>k==='*'?my.star.filter(id=>book.has(id)):[...book.values()].filter(c=>c.k===k).map(c=>c.id);
+// What the child who is playing on this device saved: the cards with a star, and the words to look at again.
+const MY='tingle-cards-v1'+(kid?'-'+kid:'');let my={star:[],again:[]};try{const m=JSON.parse(localStorage.getItem(MY)||'{}');for(const k in my)if(Array.isArray(m[k]))my[k]=m[k]}catch{}
+const keep=()=>{try{localStorage.setItem(MY,JSON.stringify(my))}catch{}};
+const due=k=>{const ids=new Set(idsOf(k));return my.again.filter(id=>ids.has(id))};
+const DO={en:{learn:'Learn',play:'Play',build:'Sentences',review:'Review',mix:'Shuffle the cards',star:'Save {w}',unstar:'Remove {w} from saved cards',again:'Hear {w} again',find:'Find a word',hint:'Type a word in English',none:'There is no card for “{q}” yet.',n:'{n} cards found',saved:'Saved cards',nosaved:'Turn over a card and tap the star to save it here.',back:'All topics'},
+ vi:{learn:'Học',play:'Chơi',build:'Ghép câu',review:'Ôn lại',mix:'Xáo trộn thẻ',star:'Lưu từ {w}',unstar:'Bỏ lưu từ {w}',again:'Nghe lại từ {w}',find:'Tìm từ',hint:'Gõ từ tiếng Anh hoặc tiếng Việt',none:'Chưa có thẻ nào cho “{q}”.',n:'Tìm thấy {n} thẻ',saved:'Thẻ yêu thích',nosaved:'Lật một thẻ rồi chạm vào ngôi sao để lưu vào đây.',back:'Mọi chủ đề'},
+ ko:{learn:'배우기',play:'놀기',build:'문장 만들기',review:'복습',mix:'카드 섞기',star:'{w} 저장',unstar:'{w} 저장 취소',again:'{w} 다시 듣기',find:'단어 찾기',hint:'영어나 한국어로 입력하세요',none:'“{q}” 카드는 아직 없어요.',n:'카드 {n}개를 찾았어요',saved:'저장한 카드',nosaved:'카드를 뒤집고 별을 누르면 여기에 저장돼요.',back:'모든 주제'},
+ ja:{learn:'まなぶ',play:'あそぶ',build:'ぶんを つくる',review:'ふくしゅう',mix:'カードを まぜる',star:'{w} を ほぞん',unstar:'{w} の ほぞんを やめる',again:'{w} を もういちど きく',find:'ことばを さがす',hint:'えいごか にほんごで いれてね',none:'「{q}」の カードは まだ ありません。',n:'カードが {n}まい みつかりました',saved:'ほぞんした カード',nosaved:'カードを うらがえして、ほしを タッチすると ここに ほぞんされます。',back:'すべての テーマ'}};
+const say2=(k,o={})=>DO[lang][k].replace(/\{(\w)\}/g,(_,x)=>o[x]);
+const I={learn:'<path d="M4 5.500C7 4 10 4.500 12 6.500C14 4.500 17 4 20 5.500V18.500C17 17 14 17.500 12 19.500C10 17.500 7 17 4 18.500ZM12 6.500V19"/>',play:'<path d="M7 4.500V19.500L20 12Z" fill="currentColor"/>',review:'<path d="M5 12a7 7 0 1 1 2.200 5M5 18.500V13.500H10"/>',build:'<path d="M3 7.500H10V13H3ZM12.500 7.500H21V13H12.500ZM3 18.500H21"/>',mix:'<path d="M3 7H7C11 7 12 17 16 17H20M3 17H7C8.500 17 9.600 15.600 10.500 14M13 9.500C13.900 8 14.900 7 16 7H20M17.500 4L20.500 7L17.500 10M17.500 14L20.500 17L17.500 20"/>',star:'<path d="M12 3.500L14.600 9L20.600 9.700L16.200 13.900L17.300 19.900L12 17L6.700 19.900L7.800 13.900L3.400 9.700L9.400 9Z"/>',again:'<path d="M4 9.500V14.500H7.500L12 18.500V5.500L7.500 9.500ZM15.500 9A4.200 4.200 0 0 1 15.500 15M18 6.500A8 8 0 0 1 18 17.500"/>',find:'<path d="M4.500 10.500a6 6 0 1 0 12 0a6 6 0 1 0-12 0M15 15L20 20"/>',close:'<path d="M6 6L18 18M18 6L6 18"/>'};
+const icon=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+let at=-1;
+const label=word=>`<span style="--size:${word.length>=17?8:word.length>=14?9:word.length>=12?10:word.length>=10?12:14}cqw">${word}</span>`;
+function slot(id){
+ const c=book.get(id),{word,mean,ai}=c,on=my.star.includes(id),lines=c.lines.map(x=>`<em>${x}</em>`).join('')+(c.trip||'');
+ return `<div class="slot"><button class="card${ai?(word.length>12?' illustrated long':' illustrated'):''}${got[id]?' mine':''}" data-w="${id}" aria-expanded="false"><span><span class="pic"><img src="/archive-images/v1/cards/${c.file}.webp" alt="" width="400" height="400" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${CUT}"/></svg>${ai?`<span class="by-ai" role="img" aria-label="${artLabels[lang]}" title="${artLabels[lang]}"></span>`:''}</span><span class="word">${ai?label(word):word}</span></span><span aria-hidden="true"${lines?'':' class="only"'}><b>${word}</b>${mean?`<i>${mean}</i>`:''}${lines}</span></button>`
+  +`<button class="star" aria-pressed="${on}" aria-label="${say2(on?'unstar':'star',{w:word})}">${icon('star')}</button><button class="again" aria-label="${say2('again',{w:word})}">${icon('again')}</button></div>`;
+}
+const acts=(k,n=due(k).length)=>`<div class="acts" data-k="${k}">${['learn','play',...(idsOf(k).some(id=>book.get(id).lines[0])?['build']:[]),'review'].map(d=>`<button data-do="${d}">${icon(d)}${say2(d)}${d==='review'&&n?`<b>${n}</b>`:''}</button>`).join('')}<button data-do="mix" class="mix" aria-label="${say2('mix')}" title="${say2('mix')}">${icon('mix')}</button></div>`;
 function draw(){
- const L=LANG[lang],u=UI[lang],q=lang==='en'?'':'/'+lang,mine=Object.keys(got).length;document.documentElement.lang=lang;$('lang').value=lang;
+ const u=UI[lang],q=lang==='en'?'':'/'+lang,mine=Object.keys(got).length;document.documentElement.lang=lang;$('lang').value=lang;fill();
  $('h').textContent=u[0];$('p').textContent=u[1]+(mine?' '+u[3]:'');$('play').textContent=u[2];$('play').href=$('map').href=q+'/map';$('home').href=q||'/';$('priv').href=q+'/privacy';$('priv').textContent={en:'Privacy',vi:'Quyền riêng tư',ko:'개인정보',ja:'プライバシー'}[lang];$('paper').href=q+'/puzzle';$('paper').textContent=u[4];
- $('nav').innerHTML=TOPICS.map(([k,c,name])=>`<a href="#${k}" style="--c:${c}">${name[lang]}</a>`).join('');
- const card=(id,file,word,mean,lines)=>`<button class="card${got[id]?' mine':''}" data-w="${id}" aria-expanded="false"><span><span class="pic"><img src="/archive-images/v1/cards/${file}.webp" alt="" width="400" height="400" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${CUT}"/></svg></span><span class="word">${word}</span></span><span aria-hidden="true"${lines?'':' class="only"'}><b>${word}</b>${mean?`<i>${mean}</i>`:''}${lines||''}</span></button>`;
- $('all').innerHTML=TOPICS.map(([k,,name,words])=>`<section class="topic" id="${k}"><h2>${name[lang]}</h2><div class="row">${words.split(' ').filter(Boolean).map(w=>card(w,w,w,L&&L.word[w][0],`<em>${info[w][1]}</em>${L?`<em>${L.word[w][1].replace(/[[\]]/g,'')}</em>`:''}`)).join('')+(MORE[k]||[]).map(([f,w,...m])=>card(k+'/'+f,f,w,L&&m[['vi','ko','ja'].indexOf(lang)])).join('')}</div></section>`).join('');
- spy()}
+ $('dir').innerHTML=GROUPS.map(([w,name,list])=>`<details${wide.matches?' open':''}><summary${wide.matches?' tabindex="-1"':''}><img src="/archive-images/v1/cards/${w}.webp" alt="" width="400" height="400">${name[lang]}<i>${list.length}</i></summary><nav aria-label="${name[lang]}">${list.map(([k,c,n])=>`<a href="#${k}" style="--c:${c}">${n[lang]}</a>`).join('')}</nav></details>`).join('');$('pickt').lastChild.textContent=DIR[lang](topics.length);at=-1;
+ $('find').ariaLabel=$('find').title=$('q').ariaLabel=say2('find');$('q').placeholder=say2('hint');$('saved').ariaLabel=$('saved').title=say2('saved');$('unfind').ariaLabel=say2('back');
+ $('all').innerHTML=topics.map(([k,,name])=>`<section class="topic" id="${k}"><h2>${name[lang]}</h2>${acts(k)}<div class="row">${idsOf(k).map(slot).join('')}</div></section>`).join('');
+ stars();look();spy()}
+// ---- Saved cards and the search. Both stand in #found, in place of the topics. ----
+let view='';
+const plain=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').normalize('NFC');
+function stars(){$('saved').lastChild.textContent=idsOf('*').length||'';$('saved').ariaPressed=view==='saved'}
+function look(){
+ $('all').hidden=!!view;$('found').hidden=!view;$('pickt').hidden=$('find').hidden=view==='find';$('search').hidden=view!=='find';if(!view)return $('found').replaceChildren();
+ if(view==='saved'){const ids=idsOf('*');$('found').innerHTML=`<section class="topic"><h2>${say2('saved')}</h2>${ids.length?acts('*')+`<div class="row">${ids.map(slot).join('')}</div>`:`<p class="empty">${say2('nosaved')}</p>`}<p><button class="back">${say2('back')}</button></p></section>`;return}
+ const raw=$('q').value.trim(),q=plain(raw),rank=c=>{const w=plain(c.word),m=plain(c.mean);return w===q||m===q?0:w.startsWith(q)?1:m.startsWith(q)?2:w.includes(q)?3:m.includes(q)?4:9};
+ const hits=q?[...book.values()].map(c=>[rank(c),c.id]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,60):[];
+ $('found').innerHTML='<section class="topic"><p class="empty" role="status"></p><div class="row">'+hits.map(x=>slot(x[1])).join('')+'</div></section>';
+ $('found').querySelector('.empty').textContent=!q?'':hits.length?say2('n',{n:hits.length}):say2('none',{q:raw});
+}
+function show(v){view=view===v?'':v;drop(false);turn++;stopVoice();if(v!=='find')$('q').value='';stars();look();const top=$('top').offsetTop+$('top').offsetHeight-56;if(view&&scrollY>top)scrollTo({top,behavior:'instant'});if(view==='find')$('q').focus();else spy()}
 // Recorded voice: one file for each city, with the word and then its sentence.
 const player=new Audio(),packs={};let turn=0;
 const clip=b=>new Promise((ok,no)=>{player.onended=()=>ok();player.onerror=no;player.src='data:audio/mpeg;base64,'+b;player.play().catch(no)});
 const pack=u=>packs[u]??=fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).catch(e=>{delete packs[u];throw e});
-async function say(card){const me=++turn,id=card.dataset.w,[k,f]=id.split('/');player.pause();document.querySelector('.card.on')?.classList.remove('on');card.classList.add('on');
- try{const clips=f?[(await pack(`/cards/more-voice/${k}.json`))[f]]:(await pack(`/map/voice/${no[info[id][0]]}.json`))[id].slice(0,2);for(const c of clips){if(me!==turn)return;await clip(c)}}catch{}
- if(me===turn)card.classList.remove('on')}
-$('all').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const open=c.ariaExpanded!=='true';c.ariaExpanded=open;c.children[0].ariaHidden=open;c.children[1].ariaHidden=!open;if(open)say(c);else{turn++;player.pause();c.classList.remove('on')}};
-$('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));const y=scrollY;draw();scrollTo({top:y,behavior:'instant'})};
-const spy=()=>{const all=[...document.querySelectorAll('.topic')],i=Math.max(0,all.findLastIndex(x=>x.getBoundingClientRect().top<180));[...$('nav').children].forEach((a,j)=>{if(j===i&&!a.hasAttribute('aria-current')){a.setAttribute('aria-current','true');const b=$('nav');b.scrollTo({left:a.offsetLeft-b.offsetLeft-20,behavior:'smooth'})}else if(j!==i)a.removeAttribute('aria-current')})};
+// The new and original packs are cached separately, so an older pack stays valid.
+function stopVoice(){
+ player.pause();
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ document.querySelector('.card.on')?.classList.remove('on');
+}
+async function recordings(id){
+ const [topic,file,illustration]=id.split('/');
+ if(illustration)return [(await pack('/cards/more-voice/illustrated-'+topic+'.json'))[illustration]];
+ if(file)return [(await pack('/cards/more-voice/'+topic+'.json'))[file]];
+ const city=no[info[id][0]];
+ return (await pack('/map/voice/'+city+'.json'))[id].slice(0,2);
+}
+const QUIET='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA';let awake=false;
+// Says a word, and then its sentence if parts is 2, or the sentence alone if from is 1 too. True when it was not interrupted.
+async function speak(id,parts=1,from=0){
+ const me=++turn;stopVoice();
+ // The first sound starts inside the tap itself, so that a phone lets the later ones through.
+ if(!awake){awake=true;player.src=QUIET;player.play().catch(()=>{awake=false})}
+ try{for(const c of(await recordings(id)).slice(from,parts)){if(me!==turn)return false;if(!c)throw Error('Missing clip');await clip(c)}}
+ catch{
+  // An unavailable file or blocked audio should not leave a card silent.
+  if(me===turn&&window.speechSynthesis)await utter(from?book.get(id).lines[0]:book.get(id).word);
+ }
+ return me===turn;
+}
+// The device's own English voice, for sentences that have no recording. The best one it has, never one of the joke voices of a Mac.
+const VOICE=()=>{const good=v=>(/^en[-_]US/i.test(v.lang)?4:0)+(/natural|neural|premium|enhanced|siri/i.test(v.name)?3:0)+(/google us|samantha|\bava\b|jenny|aria|allison/i.test(v.name)?2:0)+(v.default?1:0)-(/albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grand|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox/i.test(v.name)?20:0);
+ return speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>good(b)-good(a))[0]};
+let speech;
+const utter=(text,word)=>new Promise(ok=>{try{const v=speech=new SpeechSynthesisUtterance(text),own=VOICE();v.lang='en-US';if(own){v.voice=own;v.lang=own.lang}v.rate=.86;v.onend=v.onerror=ok;v.onboundary=e=>{if(e.name!=='sentence')word?.(e.charIndex)};setTimeout(ok,2500+text.length*130);speechSynthesis.speak(v)}catch{ok()}});
+// word is called with the place of each word in the text as it is said, on devices that tell.
+async function tell(text,word){
+ const busy=window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending),me=++turn;stopVoice();if(!window.speechSynthesis)return true;
+ if(busy)await new Promise(r=>setTimeout(r,80)); // Some browsers drop a voice that starts in the same moment as another one stops.
+ if(me===turn)await utter(text,at=>{if(me===turn)word?.(at)});return me===turn;
+}
+// False only when the device has voices, and none of them speaks English.
+const canTell=()=>{if(!window.speechSynthesis)return false;const v=speechSynthesis.getVoices();return !v.length||v.some(x=>/^en/i.test(x.lang))};
+async function say(card){const p=speak(card.dataset.w,2);card.classList.add('on');if(await p)card.classList.remove('on')}
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function star(id){
+ const on=!my.star.includes(id);my.star=on?[...my.star,id]:my.star.filter(x=>x!==id);keep();stars();
+ for(const c of document.querySelectorAll(`.card[data-w="${id}"]`)){const b=c.nextElementSibling;b.ariaPressed=on;b.ariaLabel=say2(on?'unstar':'star',{w:book.get(id).word})}
+ return on;
+}
+// The window that shows one card after another, and the game with the cards: /cards/deck.js.
+window.Cards={book,my,keep,due,idsOf,star,speak,tell,canTell,mix,icon,hush(){turn++;stopVoice()},lang:()=>lang,friend,topic:k=>k==='*'?say2('saved'):topics.find(t=>t[0]===k)[2][lang],word:say2,
+ refresh(){for(const a of document.querySelectorAll('.acts')){const b=a.querySelector('[data-do=review]'),n=due(a.dataset.k).length;b.querySelector('b')?.remove();if(n)b.insertAdjacentHTML('beforeend',`<b>${n}</b>`)}if(view==='saved')look()}};
+const tap=e=>{
+ const a=e.target.closest('[data-do]');if(a){const k=a.parentNode.dataset.k;if(a.dataset.do!=='mix')return Deck.open(a.dataset.do,k);
+  const row=a.closest('.topic').querySelector('.row');turn++;stopVoice();row.append(...mix(row.children));row.classList.remove('mixed');void row.offsetWidth;row.classList.add('mixed');return}
+ if(e.target.closest('.back'))return show('saved');
+ const s=e.target.closest('.star');if(s)return star(s.previousElementSibling.dataset.w);
+ const g=e.target.closest('.again');if(g)return say(g.parentNode.firstChild);
+ const c=e.target.closest('.card');if(!c)return;const open=c.ariaExpanded!=='true';c.ariaExpanded=open;c.children[0].ariaHidden=open;c.children[1].ariaHidden=!open;if(open)say(c);else{turn++;stopVoice()}};
+$('all').onclick=$('found').onclick=tap;
+$('find').onclick=()=>show('find');$('unfind').onclick=()=>show('find');$('saved').onclick=()=>show('saved');
+$('q').oninput=look;$('search').onsubmit=e=>{e.preventDefault();$('q').blur()};$('q').onkeydown=e=>{if(e.key==='Escape'){show('find');$('find').focus()}};
+$('lang').onchange=e=>{drop(false);turn++;stopVoice();lang=e.target.value;try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));const y=scrollY;draw();scrollTo({top:y,behavior:'instant'})};
+const spy=()=>{if(view)return;const i=Math.max(0,[...document.querySelectorAll('.topic')].findLastIndex(x=>x.getBoundingClientRect().top<180));if(i===at)return;at=i;const[,c,name]=topics[i];$('now').textContent=name[lang];$('now').style.setProperty('--c',c);
+ [...$('dir').querySelectorAll('a')].forEach((a,j)=>j===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+// The list drops down over the cards, and closes with a choice, a tap beside it or Escape.
+const drop=on=>{const d=$('dir');d.hidden=!on;$('pickt').ariaExpanded=on;if(!on)return;const now=d.querySelector('[aria-current]');if(!wide.matches)for(const g of d.children)g.open=g.contains(now);
+ // The bar goes up under the header first, so that the list has the whole screen below it.
+ const top=$('top').offsetTop+$('top').offsetHeight-56;d.style.maxHeight=Math.max(200,innerHeight-56-$('bar').offsetHeight-14)+'px';if(scrollY<top)scrollTo({top});
+ if(now)d.scrollTop=now.closest('details').offsetTop-8};
+$('pickt').onclick=()=>drop($('dir').hidden);
+$('dir').onclick=e=>{const s=e.target.closest('summary');if(e.target.closest('a')){if(view)show(view);drop(false)}else if(s&&!wide.matches)for(const g of $('dir').children)if(g!==s.parentNode)g.open=false};
+document.addEventListener('click',e=>{if(!$('dir').hidden&&!$('bar').firstChild.contains(e.target))drop(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dir').hidden){drop(false);$('pickt').focus()}});
+addEventListener('resize',()=>{if(!$('dir').hidden)drop(true)});
+wide.onchange=()=>{drop(false);draw()};
 addEventListener('scroll',spy,{passive:true});draw();
 }
-</script></body></html>
+</script><script src="/cards/deck.js?v=b14daa0e"></script></body></html>
