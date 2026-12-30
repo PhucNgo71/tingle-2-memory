@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
       { source: `/${page}`, destination: `/${page}/index.html` },
       ...LANGS.map((lang) => ({ source: `/${lang}/${page}`, destination: `/${page}/${lang}.html` })),
     ]).concat([
+      // Both play modes use the Map game engine, profiles and recordings.
+      { source: "/play", destination: "/map/index.html" },
+      ...LANGS.map((lang) => ({ source: `/${lang}/play`, destination: `/map/${lang}.html` })),
       // The room is the game with room.js on top of it.
       { source: "/room", destination: "/map/index.html" },
       ...LANGS.map((lang) => ({ source: `/${lang}/room`, destination: `/map/${lang}.html` })),
@@ -40,11 +43,8 @@ const nextConfig: NextConfig = {
     ...(process.env.VERCEL_ENV === "production" ? [{
       source: "/:path*", has: [{ type: "host" as const, value: "(?<copy>.+)\\.vercel\\.app" }], destination: "https://tingle.digital/:path*", permanent: true,
     }] : []),
-    // There is one game, the map. The garden that had a page of its own on 30 December 2026 is a part of it.
-    { source: "/play", destination: "/map", permanent: false },
-    ...LANGS.map((lang) => ({ source: `/${lang}/play`, destination: `/${lang}/map`, permanent: false })),
     // Older links, such as printed class codes, still carry ?lang=.
-    ...[...PAGES, "room"].flatMap((page) => LANGS.map((lang) => ({
+    ...[...PAGES, "room", "play"].flatMap((page) => LANGS.map((lang) => ({
     source: `/${page}`, has: [{ type: "query" as const, key: "lang", value: lang }], destination: `/${lang}/${page}`, permanent: true,
   }))),
   ],
