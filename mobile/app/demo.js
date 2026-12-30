@@ -39,7 +39,7 @@ const all = LANDS.flatMap((l) => l[2]), words = cities.flatMap((c, i) => all.fin
   addEventListener("load", async () => {
     let want = JSON.parse(sessionStorage.scene ?? "null");
     if (!want) {
-      const [scene, lang] = ((await plug("get", { key: "scene" })).value ?? "").split("."); if (!SCENES[scene]) return; want = { scene, lang };
+      const [scene, lang] = (window.SCENE ?? (await plug("get", { key: "scene" })).value ?? "").split("."); if (!SCENES[scene]) return; want = { scene, lang };
       localStorage.clear(); sessionStorage.scene = JSON.stringify(want); child(want.lang); location.href = SCENES[want.scene][0]; if (SCENES[want.scene][0].startsWith("/index.html")) location.reload(); return;
     }
     try { await SCENES[want.scene][1](); } catch (e) { note(`scene ${want.scene}: ${e.message}`); }

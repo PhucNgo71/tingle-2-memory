@@ -6,6 +6,6 @@ The app holds the pages of the website (the map with its garden, word cards, puz
 - `build.mjs`: copies the pages from `public/` into `www/`. Edit the website, never `www/`.
 - `ios/`: the Xcode project.
 
-After a change: `npm ci && npm run build` (Node 24). GitHub builds the app for the simulator on every push to `mobile/` and puts pictures of it on the branch `ios-pictures`.
+After a change: `npm ci && npm run build` (Node 24). GitHub builds the app for the simulator on every push to `mobile/` and puts pictures of it on the branches `ios-pictures-phone` and `ios-pictures-pad`.
 
 Still to do before TestFlight: an Apple Developer membership, the team in Xcode's signing settings, and a signed build.

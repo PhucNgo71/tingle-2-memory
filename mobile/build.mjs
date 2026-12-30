@@ -16,16 +16,18 @@ mkdirSync(new URL("archive-images/v1/cards/ai/", to), { recursive: true });
 for (const p of pictures) cpSync(new URL(`archive-images/v1/cards/${p}.webp`, from), new URL(`archive-images/v1/cards/${p}.webp`, to));
 mkdirSync(new URL("home/", to));
 for (const f of ["tingle-logo.png", "tingle-adventure-friend.webp", "home/friend-red.webp", "home/friend-blue.webp"]) cpSync(new URL(f, from), new URL(f, to));
+// The test on GitHub writes the scene that it wants to see into scene.js.
+if (demo) writeFileSync(new URL("scene.js", to), "");
 for (const f of ["app.js", "app.css", ...(demo ? ["demo.js"] : [])]) cpSync(new URL(`./app/${f}`, import.meta.url), new URL(f, to));
 
-const head = `<script src="/app.js"></script>${demo ? '<script src="/demo.js"></script>' : ""}`;
+const head = `<script src="/app.js"></script>${demo ? '<script src="/scene.js"></script><script src="/demo.js"></script>' : ""}`;
 for (const page of ["map", "cards", "puzzle"]) {
   const f = new URL(`${page}/index.html`, to); let h = readFileSync(f, "utf8");
   h = h.replace(/<link rel="(canonical|alternate)"[^>]*>/g, "").replace(/<meta (name="(description|claude:search|twitter:card)"|property="og:[^"]*")[^>]*>\n?/g, "").replace(/width=device-width, ?initial-scale=1/, "width=device-width,initial-scale=1,viewport-fit=cover");
   if (!h.includes("viewport-fit=cover")) throw new Error(`${page}: no viewport`);
   writeFileSync(f, h.replace("<head>", `<head>${head}`).replace(/<\/head>/, '<link rel="stylesheet" href="/app.css"></head>'));
 }
-let home = readFileSync(new URL("./app/index.html", import.meta.url), "utf8").replace("%BOXES%", boxes).replace("%WORDS%", `${Math.floor(pictures.length / 100) * 100}+`); if (demo) home = home.replace("</body>", '<script src="/demo.js"></script></body>');
+let home = readFileSync(new URL("./app/index.html", import.meta.url), "utf8").replace("%BOXES%", boxes).replace("%WORDS%", `${Math.floor(pictures.length / 100) * 100}+`); if (demo) home = home.replace("</body>", '<script src="/scene.js"></script><script src="/demo.js"></script></body>');
 writeFileSync(new URL("index.html", to), home);
 const size = (u) => readdirSync(u, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(new URL(`${e.name}/`, u)) : readFileSync(new URL(e.name, u)).length), 0);
 // Every file that a page names has to be in the app, because the app works without a connection.
