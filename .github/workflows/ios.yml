@@ -50,7 +50,7 @@ jobs:
           ID=digital.tingle.app; APP=$(find build/Build/Products -name "App.app" -maxdepth 3 | head -1); mkdir -p shots; : > shots/report.txt
           pick() { xcrun simctl list devices available | grep -E "$1" | tail -1 | grep -oE "[0-9A-F-]{36}"; }
           # The app writes what it saw into its settings, which stand in its own folder.
-          report() { defaults read "$(xcrun simctl get_app_container "$id" $ID data)/Library/Preferences/$ID.plist" CapacitorStorage.report 2>/dev/null || true; }
+          report() { /usr/libexec/PlistBuddy -c "Print :CapacitorStorage.report" "$DATA/Library/Preferences/$ID.plist" 2>/dev/null || true; }
           case ${{ matrix.device }} in
             phone) kind="iPhone [0-9]+ Pro \("; scenes="home map game cards sentence puzzle closet garden gate";;
             pad) kind="iPad Pro 13|iPad Air 13"; scenes="home map game cards sentence puzzle closet garden";;
@@ -60,7 +60,7 @@ jobs:
           xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
           # The first start on a fresh simulator is slow, so it does not count.
           xcrun simctl install "$id" "$APP"; xcrun simctl launch "$id" $ID; sleep 30; xcrun simctl terminate "$id" $ID || true
-          WWW="$(xcrun simctl get_app_container "$id" $ID app)/public"; silent=0
+          WWW="$(xcrun simctl get_app_container "$id" $ID app)/public"; DATA="$(xcrun simctl get_app_container "$id" $ID data)"; silent=0
           for lang in en vi ko ja; do for scene in $scenes; do
             echo "window.SCENE='$scene.$lang'" > "$WWW/scene.js"; t=$SECONDS
             xcrun simctl launch "$id" $ID > /dev/null || true; said=""
