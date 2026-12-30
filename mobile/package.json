@@ -1,12 +1,14 @@
 {
-  "name": "tingle-ios",
+  "name": "tingle-app",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs && cap sync ios"
+    "build": "node build.mjs && cap sync ios",
+    "android": "node build.mjs --android && cap sync android"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.1",
     "@capacitor/core": "^9.2.1",
     "@capacitor/haptics": "^9.0.0",
     "@capacitor/ios": "^9.2.1",
