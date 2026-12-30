@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
       { source: `/${page}`, destination: `/${page}/index.html` },
       ...LANGS.map((lang) => ({ source: `/${lang}/${page}`, destination: `/${page}/${lang}.html` })),
     ]).concat([
+      // Free Play and Growth share one shell. Its language follows the address.
+      { source: "/play", destination: "/play/index.html" },
+      ...LANGS.map((lang) => ({ source: `/${lang}/play`, destination: "/play/index.html" })),
       // The room is the game with room.js on top of it.
       { source: "/room", destination: "/map/index.html" },
       ...LANGS.map((lang) => ({ source: `/${lang}/room`, destination: `/map/${lang}.html` })),

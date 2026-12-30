@@ -863,7 +863,7 @@ $('pts').onclick=()=>{board();$('rank').showModal();$('rank').scrollTop=0};$('ra
 $('rankadd').onclick=()=>{$('rank').close();sure=null;kidMake();$('kid').showModal();$('kid').scrollTop=0};
 $('kids').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,k=K.kids[i],a=b.dataset.a;
   if(a==='edit')return kidMake(k);if(a==='del'||a==='no'){sure=a==='del'?i:null;return kidList()}
-  if(a==='yes'){try{localStorage.removeItem(tripOf(k.id));localStorage.removeItem('tingle-boxes-v1'+(k.id&&'-'+k.id))}catch{}K.kids.splice(i,1);const mine=k.id===K.now;if(mine)K.now=K.kids[0]?.id??'';keepKids();sure=null;return mine?location.reload():kidList()}
+  if(a==='yes'){try{localStorage.removeItem(tripOf(k.id));localStorage.removeItem('tingle-boxes-v1'+(k.id&&'-'+k.id));localStorage.removeItem('tingle-garden-v1'+(k.id&&'-'+k.id))}catch{}K.kids.splice(i,1);const mine=k.id===K.now;if(mine)K.now=K.kids[0]?.id??'';keepKids();sure=null;return mine?location.reload():kidList()}
   if(k.id===K.now)return $('kid').close();K.now=k.id;keepKids();location.reload()};
 // ---- Voice ----
 // Recorded clips, one file per city: for each word [the word, its sentence, the sentence with the word left out].
@@ -945,7 +945,7 @@ if(HERE?.[2]==='room'){
   const due=S.ticket&&S.ticket.day<day()&&STOPS[S.done]?.city===S.ticket.to&&!S.run;if(S.ticket&&(due||STOPS[S.done]?.city!==S.ticket.to)){S.ticket=null;save()}
   toMap(due?S.done-1:undefined);if(due)hail(NEW.fly.replace('{c}',cityN(STOPS[S.done])))}
 showMe();if(location.hash==='#parents')report();
-{let fresh=!S.done&&!S.run&&!Object.keys(S.st).length;try{fresh&&=!localStorage.getItem(KIDS)}catch{fresh=false}if(fresh)openKid()}
+{let fresh=!S.done&&!S.run&&!Object.keys(S.st).length;try{fresh&&=!localStorage.getItem(KIDS)}catch{fresh=false}if(fresh||location.hash==='#profiles')openKid()}
 }
 }
 </script></body></html>
