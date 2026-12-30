@@ -12,6 +12,9 @@ concurrency:
 jobs:
   # The app as it would go to the App Store, only without a signature.
   release:
+    # One Mac at a time: GitHub gives up on a job that waits too long for one.
+    needs: pictures
+    if: ${{ !cancelled() }}
     runs-on: macos-26
     timeout-minutes: 30
     steps:
@@ -32,7 +35,7 @@ jobs:
   pictures:
     runs-on: macos-26
     timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { device: [phone, pad] } }
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { device: [phone, pad] } }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6

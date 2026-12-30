@@ -25,8 +25,9 @@ const all = LANDS.flatMap((l) => l[2]), words = cities.flatMap((c, i) => all.fin
       if (!t.run) { t.run = { stop: 6, lv: 1, games: ["jigsaw", "find"], step: 0, words: LANDS.flatMap((l) => l[2]).find((c) => c[0] === "Tokyo")[3].slice(0, 3).map((x) => x[0]), extra: [], marks: 2 }; localStorage.setItem("tingle-daily-v1", JSON.stringify(t)); sessionStorage.skipSeed = 1; location.reload(); return new Promise(() => {}); }
       await until(() => $("#go")?.offsetParent); $("#go").click(); await until(() => $$("#tray .block").length);
       const word = t.run.words[2]; for (const c of word.slice(0, -2)) { (await until(() => $$("#tray .block:not(.used)").find((b) => b.dataset.c === c))).click(); await wait(0.6); }
+      $("#hear").click(); await wait(2);
     }],
-    cards: ["/cards/index.html#animals", async () => {}],
+    cards: ["/cards/index.html#animals", async () => { await until(() => window.Cards ?? (typeof Cards !== "undefined" && Cards)); for (const w of ["turtle", "cow"]) { Cards.speak([...Cards.book.values()].find((c) => c.word === w).id); await wait(2); } }],
     sentence: ["/cards/index.html", async () => {
       Math.random = () => 0.42; (await until(() => $("#animals [data-do=build]"))).click(); await until(() => $("#deck .heap .wcard"));
       const s = $("#deck .scene .bigp img").getAttribute("src").replace("/archive-images/v1/cards/", "").replace(".webp", ""), text = [...Cards.book.values()].find((c) => c.file === s).lines[0];
