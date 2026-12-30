@@ -5,6 +5,8 @@ input { -webkit-user-select: text; user-select: text; }
 #party, #done { padding-bottom: max(16px, env(safe-area-inset-bottom)) !important; }
 footer { padding-bottom: max(26px, env(safe-area-inset-bottom)) !important; }
 #gate { border: 0; border-radius: 26px; padding: 24px; width: min(400px, calc(100vw - 32px)); color: #2b1608; background: #fff; text-align: center; font: 700 17px/1.4 Nunito, system-ui, sans-serif; }
+/* On a phone the keyboard takes the lower half, so the question stands at the top. */
+@media (max-width: 600px), (max-height: 600px) { #gate { margin-top: 18px; padding: 18px 20px; } #gate label { margin: 8px 0 4px; } #gate input { height: 52px; } }
 #gate::backdrop { background: #0b3a5599; }
 #gate h2 { margin: 0 0 6px; font-size: 27px; } #gate p { margin: 0; min-height: 24px; }
 #gate label { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 14px 0 8px; font: 600 34px/1 Fredoka, sans-serif; }
