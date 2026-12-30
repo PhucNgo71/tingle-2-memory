@@ -55,8 +55,8 @@ jobs:
           # The app writes what it saw into its settings, which stand in its own folder.
           report() { /usr/libexec/PlistBuddy -c "Print :CapacitorStorage.report" "$DATA/Library/Preferences/$ID.plist" 2>/dev/null || true; }
           case ${{ matrix.device }} in
-            phone) kind="iPhone [0-9]+ Pro \("; scenes="home map game cards sentence puzzle closet garden gate";;
-            pad) kind="iPad Pro 13|iPad Air 13"; scenes="home map game cards sentence puzzle closet garden";;
+            phone) kind="iPhone [0-9]+ Pro \("; scenes="home map game cards sentence puzzle closet modes free growth gate";;
+            pad) kind="iPad Pro 13|iPad Air 13"; scenes="home map game cards sentence puzzle closet modes free growth";;
           esac
           name=${{ matrix.device }}; id=$(pick "$kind"); xcrun simctl list devices available | grep "$id"
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null

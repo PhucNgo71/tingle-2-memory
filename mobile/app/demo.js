@@ -35,7 +35,9 @@ const all = LANDS.flatMap((l) => l[2]), words = cities.flatMap((c, i) => all.fin
     }],
     puzzle: ["/puzzle/index.html", async () => { await wait(3); $("#lid")?.offsetParent && $("#lid").click(); await wait(3); $("#mix").click(); await wait(3); }],
     closet: ["/map/index.html", async () => { (await until(() => $("#closeth"))).scrollIntoView(); $$("#things button")[0]?.click(); }],
-    garden: ["/map/index.html", async () => { (await until(() => $("#gardenh"))).scrollIntoView(); }],
+    modes: ["/map/index.html#play", async () => { await until(() => $("[data-open=cities]")); }],
+    free: ["/map/index.html#play", async () => { (await until(() => $("[data-open=cities]"))).click(); (await until(() => $("[data-city='6']"))).click(); await until(() => $("[data-game]")); }],
+    growth: ["/map/index.html#play", async () => { (await until(() => $("[data-open=growth]"))).click(); await until(() => $("[data-open=start]")); }],
   };
   addEventListener("load", async () => {
     let want = JSON.parse(sessionStorage.scene ?? "null");

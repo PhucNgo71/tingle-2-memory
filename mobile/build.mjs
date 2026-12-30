@@ -10,12 +10,14 @@ const words = LANDS.flatMap((l) => l[2].flatMap((c) => c[3].map((w) => w[0]))), 
 const offered = new Function(`return ${text("puzzle/index.html").match(/const PICK=(\[[^\]]*\])/)[1]}`)();
 const boxes = offered.length + LANDS.flatMap((l) => l[2]).filter((c) => !c[3].some((w) => offered.includes(w[0]))).length;
 
+// The menu for Free Play shows a picture of every game.
+const games = readdirSync(new URL("home/", from)).filter((f) => /\.webp$/.test(f) && !f.startsWith("friend-")).map((f) => f.slice(0, -5)); if (games.length !== 20) throw new Error(`${games.length} games`);
 const skip = /share\.jpg$|(vi|ko|ja)\.html$/;
 for (const dir of ["map", "cards", "puzzle"]) cpSync(new URL(dir, from), new URL(dir, to), { recursive: true, filter: (f) => !skip.test(f) });
 mkdirSync(new URL("archive-images/v1/cards/ai/", to), { recursive: true });
 for (const p of pictures) cpSync(new URL(`archive-images/v1/cards/${p}.webp`, from), new URL(`archive-images/v1/cards/${p}.webp`, to));
 mkdirSync(new URL("home/", to));
-for (const f of ["tingle-logo.png", "tingle-adventure-friend.webp", "home/friend-red.webp", "home/friend-blue.webp"]) cpSync(new URL(f, from), new URL(f, to));
+for (const f of ["tingle-logo.png", "tingle-adventure-friend.webp", "home/friend-red.webp", "home/friend-blue.webp", ...games.map((g) => `home/${g}.webp`)]) cpSync(new URL(f, from), new URL(f, to));
 // The test on GitHub writes the scene that it wants to see into scene.js.
 if (demo) writeFileSync(new URL("scene.js", to), "");
 for (const f of ["app.js", "app.css", ...(demo ? ["demo.js"] : [])]) cpSync(new URL(`./app/${f}`, import.meta.url), new URL(f, to));
@@ -27,7 +29,7 @@ for (const page of ["map", "cards", "puzzle"]) {
   if (!h.includes("viewport-fit=cover")) throw new Error(`${page}: no viewport`);
   writeFileSync(f, h.replace("<head>", `<head>${head}`).replace(/<\/head>/, '<link rel="stylesheet" href="/app.css"></head>'));
 }
-let home = readFileSync(new URL("./app/index.html", import.meta.url), "utf8").replace("%BOXES%", boxes).replace("%WORDS%", `${Math.floor(pictures.length / 100) * 100}+`); if (demo) home = home.replace("</body>", '<script src="/scene.js"></script><script src="/demo.js"></script></body>');
+let home = readFileSync(new URL("./app/index.html", import.meta.url), "utf8").replace("%BOXES%", boxes).replace("%WORDS%", `${Math.floor(pictures.length / 100) * 100}+`); if (demo) home = home.replace("</body>", '<script src="/map/words.js"></script><script src="/scene.js"></script><script src="/demo.js"></script></body>');
 writeFileSync(new URL("index.html", to), home);
 const size = (u) => readdirSync(u, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(new URL(`${e.name}/`, u)) : readFileSync(new URL(e.name, u)).length), 0);
 // Every file that a page names has to be in the app, because the app works without a connection.

@@ -1,0 +1,56 @@
+# Sends the app to TestFlight, for the owner's own testers only. It runs only when someone presses "Run workflow".
+# It needs four secrets that only the owner sets, in Settings > Secrets and variables > Actions:
+#   APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY (the whole text of the .p8 file).
+name: TestFlight
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: { group: testflight }
+jobs:
+  send:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 24 }
+      - name: Are the secrets there?
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          KEY: ${{ secrets.ASC_KEY }}
+        run: |
+          for n in TEAM KEY_ID ISSUER KEY; do [ -n "${!n}" ] || { echo "::error::The secret for $n is missing"; exit 1; }; done
+          mkdir -p "$RUNNER_TEMP/key" && printf '%s\n' "$KEY" > "$RUNNER_TEMP/key/AuthKey.p8" && chmod 600 "$RUNNER_TEMP/key/AuthKey.p8"
+          grep -q "BEGIN PRIVATE KEY" "$RUNNER_TEMP/key/AuthKey.p8" || { echo "::error::ASC_KEY is not the text of a .p8 file"; exit 1; }
+      - working-directory: mobile
+        run: npm ci && npm run build
+      - name: Archive
+        working-directory: mobile/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build/Tingle.xcarchive CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGNING_ALLOWED=NO archive | tee build.log | grep -E "error:|ARCHIVE" || (tail -60 build.log; exit 1)
+          test ! -e build/Tingle.xcarchive/Products/Applications/App.app/public/demo.js
+      - name: Sign and send
+        working-directory: mobile/ios/App
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          cat > options.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>testFlightInternalTestingOnly</key><true/>
+          </dict></plist>
+          PLIST
+          plutil -lint options.plist
+          xcodebuild -exportArchive -archivePath build/Tingle.xcarchive -exportPath build/out -exportOptionsPlist options.plist -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key/AuthKey.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/key"
