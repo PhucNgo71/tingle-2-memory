@@ -23,7 +23,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .mean{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;color:#7a5230}
 html:not([data-motion=on]) :is(*),html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after{animation:none!important;transition:none!important}
 .big{background:var(--ink);color:#fff;border-radius:99px;padding:0 34px;min-height:56px;font-size:19px}
-</style><link rel="stylesheet" href="/map/modes.css?v=fa16823f"></head><body><div id="app">
+</style><link rel="stylesheet" href="/map/modes.css?v=fa16823f"><link rel="stylesheet" href="/map/word-play.css?v=5cd57591"></head><body><div id="app">
 <style>
 header{background:#fff;display:flex;align-items:center;gap:10px;padding:6px max(16px,calc(50vw - 700px));position:sticky;top:0;z-index:3}
 #logo{display:flex;align-items:center;flex:none;min-height:44px;border-radius:10px}#logo img{height:28px;width:auto}#me{background:#dcf2fc;border-radius:99px;padding:0 16px 0 7px;display:flex;align-items:center;gap:7px}#me img{width:34px;height:35px}#me span{max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#me:hover{background:#c6eafa}@media(max-width:520px){#me{padding:0 5px}#me span{display:none}#lang{max-width:118px;padding:0 6px 0 11px;font-size:14px}}header h1{font-size:18px;margin-right:auto;padding-top:1px}header h1::before{content:"";display:inline-block;width:2.5px;height:17px;border-radius:2px;background:var(--sunny);transform:rotate(16deg);margin:0 10px 0 0;vertical-align:-3px}
@@ -268,7 +268,9 @@ html:not([data-motion=on]) :is(.fish,.bubbles) .block.used{visibility:hidden}
 
 
 </div>
-<script src="/map/modes.js?v=a1a847e4"></script><script src="/map/friend.js?v=36e91aef"></script><script src="/map/map.js?v=cbc86420"></script><script src="/map/sights.js?v=012f4d79"></script><script src="/map/words.js?v=0c414273"></script><script src="/map/topics.js?v=3994e248"></script><script src="/map/lang.js?v=5b9461c6"></script>
+<script src="/cards/more.js?v=83f28364"></script><script src="/cards/illustrations.js?v=62ef9ef2"></script>
+<script src="/map/vocabulary.js?v=4120e0eb"></script><script src="/map/word-play.js?v=612e8fac"></script>
+<script src="/map/modes.js?v=bd7acfa9"></script><script src="/map/friend.js?v=36e91aef"></script><script src="/map/map.js?v=cbc86420"></script><script src="/map/sights.js?v=012f4d79"></script><script src="/map/words.js?v=0c414273"></script><script src="/map/topics.js?v=3994e248"></script><script src="/map/lang.js?v=5b9461c6"></script>
 <script>
 {
 let clipNo=0;
@@ -366,9 +368,9 @@ const stand=p=>$('friend').setAttribute('transform',`translate(${p[0]} ${p[1]})`
 const look=x=>{const b=$('sea');b.scrollLeft=x*$('map').getBoundingClientRect().width/WORLD_W-b.clientWidth/2};
 function toMap(from){
   hush();drawPts();$('switch-mode').ariaLabel=$('switch-mode').lastElementChild.textContent=menu.label();$('pts').ariaLabel=BOARD[lang][6].replace('{n}',shownPts);  view('world');drawMap();
-  const n=WORDS.filter(hasWord);$('count').textContent=t('count',`${S.done} of ${END} cities`,{n:S.done,m:END});
-  $('shelfh').textContent=n.length?t('words',`Words I can build: ${n.length} of ${WORDS.length}`,{n:n.length,m:WORDS.length}):t('words0','Words you build will live here');
-  $('all').innerHTML=n.map(w=>`<button data-w="${w}" aria-label="Hear ${w}"><img src="${src(w)}" alt="" loading="lazy">${w}${mean(w)}<small>${cityN(cityOf(w))}</small></button>`).join('');
+  const n=vocab.ids.filter(hasWord);$('count').textContent=t('count',`${S.done} of ${END} cities`,{n:S.done,m:END});
+  $('shelfh').textContent=n.length?NEW.learned+' · '+n.length.toLocaleString(lang)+' / '+vocab.ids.length.toLocaleString(lang):t('words0','Words you build will live here');
+  $('all').innerHTML=n.map(vocab.shelf).join('');
   const who=kidNow()?.name;
   $('passh').textContent=S.done||Object.keys(S.st).length?who?t('kidpass',`${who}’s passport: ${S.done} of ${END} cities`,{n:S.done,m:END,k:who}):t('pass',`My passport: ${S.done} of ${END} cities`,{n:S.done,m:END}):t('pass0','My passport is ready for stamps');
   const stamped=STOPS.map((_,i)=>i).filter(i=>i<S.done||S.st[STOPS[i].city]);
@@ -908,7 +910,7 @@ function click(f){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=
 function thud(big){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(big?150:210,t);o.frequency.exponentialRampToValueAtTime(48,t+.14);g.gain.setValueAtTime(big?.55:.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.21)}catch{}}
 $('hear').onclick=()=>say(word,0);$('hear2').onclick=()=>hearAgain();
 $('home').onclick=()=>R?.free?menu.pickGame(R.stop):toMap();
-$('all').onclick=e=>{const b=e.target.closest('button');if(b)say(b.dataset.w,0,1)};
+$('all').onclick=e=>{const b=e.target.closest('button');if(b){const w=b.dataset.w;cityOf(w)?say(w,0,1):vocab.speak(vocab.book.get(w))}};
 addEventListener('keydown',e=>{if($('play').hidden||busy||G==='swap'||G==='wheel'||e.ctrlKey||e.metaKey||e.altKey||!/^[a-z]$/i.test(e.key))return;
   const c=e.key.toLowerCase(),r=right(),b=r?.dataset.c===c?r:pads().find(x=>x.dataset.c===c&&!x.classList.contains('used'));if(b)b.click()});
 $('lang').onchange=e=>{setLang(e.target.value);try{localStorage.setItem('tingle-lang',lang)}catch{}if(HERE)history.replaceState(null,'',(lang==='en'?'':'/'+lang)+'/'+HERE[2]+location.search.replace(/([?&])lang=\w+&?/,'$1').replace(/[?&]$/,''));ROOM?ROOM.draw():!$('modes').hidden?menu.redraw():toMap();showMe()};
@@ -937,10 +939,10 @@ function ticket(i){
 function hail(x){const h=el('div','',esc(x));h.id='hail';h.role='status';$('world').append(h);setTimeout(()=>h.remove(),6500)}
 // ---- For grown-ups: what the child has learned ----
 function report(){
-  const n=NEW,k=kidNow(),got=WORDS.filter(hasWord),kept=got.filter(w=>(S.w?.[w]?.[0]||0)>1),again=S.again.filter(w=>S.got[w]||S.w?.[w]),d=S.days||{},dow=(new Date().getDay()+6)%7;
+  const n=NEW,k=kidNow(),got=vocab.ids.filter(hasWord),kept=got.filter(w=>(S.w?.[w]?.[0]||0)>1),again=vocab.review().filter(w=>S.got[w]||S.w?.[w]),d=S.days||{},dow=(new Date().getDay()+6)%7;
   const weeks=[3,2,1,0].map(b=>{const r=[0,0,0];for(let j=0;j<7;j++){const back=dow-j+b*7,x=back<0?0:d[day(back)];if(x){r[0]+=x[0];r[1]+=x[1];r[2]++}}return r}),top=Math.max(1,...weeks.map(x=>x[0])),now=weeks[3];
   $('reph').textContent=n.title.replace('{k}',k?kidName(k):t('kidn','Friend 1',{n:1}));
-  const tile=(a,b,c)=>`<div><strong>${a}</strong><span>${b}</span></div>`,chip=w=>`<li><img src="${src(w)}" alt="" loading="lazy">${w}${mean(w)}</li>`;
+  const tile=(a,b,c)=>`<div><strong>${a}</strong><span>${b}</span></div>`,chip=w=>`<li>${vocab.summary(w)}</li>`;
   $('repb').innerHTML=`<div class="tiles">${tile(got.length,n.learned)}${tile(kept.length,n.kept)}${tile(`${S.done}<small>/${END}</small>`,n.cities)}</div><p class="note">${n.keptn}</p>
    <h3>${n.weeks}</h3><p class="note">${n.weekn}</p><div class="weeks">${weeks.map((x,i)=>`<div><b>${x[0]}</b><i style="height:${Math.max(3,x[0]/top*84)}px"${i===3?' class="on"':''}></i><span>${n.wk[i]}</span></div>`).join('')}</div><p>${n.days.replace('{n}',now[2]).replace('{r}',now[1])}</p>
    <h3>${n.review}</h3>${again.length?`<ul class="chips">${again.map(chip).join('')}</ul><p class="note">${n.reviewn}</p>`:`<p>${n.review0}</p>`}
@@ -951,7 +953,24 @@ function report(){
 const INVITE={en:['Do you know a family who would like this?','Invite them to play','The link is copied. Paste it into a message.','Tingle: learning new words in a new way. Free English word games for kids.'],vi:['Bạn biết gia đình nào sẽ thích trò chơi này không?','Mời họ cùng chơi','Đã chép link. Bạn dán vào tin nhắn nhé.','Tingle: học từ mới theo cách mới. Trò chơi tiếng Anh miễn phí cho bé.'],ko:['이 게임을 좋아할 가족이 있나요?','함께 놀자고 초대하기','링크를 복사했어요. 메시지에 붙여 넣으세요.','Tingle: 새로운 단어를 새로운 방법으로. 아이를 위한 무료 영어 단어 게임이에요.'],ja:['このゲームを気に入りそうなご家庭はありますか？','いっしょに遊ぼうと誘う','リンクをコピーしました。メッセージに貼り付けてください。','Tingle：新しい言葉を、新しい学び方で。子ども向けの無料英単語ゲームです。']};
 $('invite').querySelector('button').onclick=async()=>{const n=INVITE[lang],url='https://tingle.digital'+(lang==='en'?'/':'/'+lang),out=$('invite').lastChild;out.textContent='';if(navigator.share)try{return await navigator.share({title:'Tingle',text:n[3],url})}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(n[3]+' '+url);out.textContent=n[2]}catch{out.textContent=url}};
 $('grown').onclick=report;$('repx').onclick=()=>$('report').close();
+// Word recordings come from the same packs as the cards page. Map clips include a sentence.
+async function speakCard(c){
+  if(c.url.startsWith('/map/'))return say(c.id,0);
+  hush();const request=turn;
+  const get=cache=>fetch(c.url,{cache}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+  try{
+    const p=await (packs[c.url]??=get('default').then(p=>p[c.clip]?p:get('reload')).catch(e=>{delete packs[c.url];throw e}));
+    if(request!==turn)return;
+    if(!p[c.clip])throw Error('Missing recording');
+    await clip(p[c.clip]);
+  }catch{if(request===turn)await speak(c.word)}
+}
+const vocab=topicWords({
+  index:vocabularyIndex({topics:TOPICS,groups:TOPIC_GROUPS,more:MORE,illustrations:ILLUSTRATIONS,cityOf,translations:LANG}),
+  state:S,language:()=>lang,known:hasWord,save,learn,drawPts,play:speakCard,cityName:cityN,cityOf,esc
+});
 const menu=createPlayMenu({
+  vocab,save,esc,mix,countGame(){countMe();count('g')},
   root:$('modes'), state:S, stops:()=>STOPS, games:GAMES, levels:LEVELS,
   language:()=>lang, cityName:cityN, country:s=>LANG[lang]?.city[s.city][1]??s.country,
   gameName:nameOf, gameHint:g=>LANG[lang]?.game[g.id]?.[1]??g.how,

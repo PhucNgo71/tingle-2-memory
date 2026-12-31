@@ -1,5 +1,5 @@
 // One set of cities, games and player progress. This view only chooses what to play.
-function createPlayMenu({root, state, stops, games, levels, language, cityName, country, gameName,
+function createPlayMenu({vocab,save,esc,mix,countGame,root, state, stops, games, levels, language, cityName, country, gameName,
   gameHint, levelName, sight, picture, listen, recommended, enter, world, playFree, playRoute}) {
   const labels = {
     question:['How do you want to play today?', 'Hôm nay bé muốn chơi gì?', '오늘은 어떻게 놀까요?', 'きょうは どうやって あそぶ？'],
@@ -34,6 +34,7 @@ function createPlayMenu({root, state, stops, games, levels, language, cityName, 
     root.innerHTML=`<div class="mp-wrap">${html}</div>`
     root.querySelector('h2')?.focus({preventScroll:true})
   }
+  const vocabularyView=createWordPlay({root,v:vocab,lang:language,show,mix,save,esc,arrow,link,text,countGame})
   function menu() {
     const c=stops()[Math.min(state.done,stops().length-1)]
     const art=(isPath)=>`<span class="mp-art">
@@ -46,10 +47,11 @@ function createPlayMenu({root, state, stops, games, levels, language, cityName, 
       <span class="mp-caption"><span><b>${title}</b><span>${text(sub)}</span></span><i>${arrow}</i></span></button>`
     show('menu',`<h2 tabindex="-1">${text('question')}</h2>
       <div class="mp-duo">${choice('cities','Free Play','free') }${choice('growth','Growth','growth')}</div>
-      ${link('map',text('map'))}`)
+      <div class="mp-nav">${link('map',text('map'))}<button data-v="free" class="mp-link">${vocabularyView.total()}</button></div>`)
   }
   function cities() {
     show('cities',`<div class="mp-tag">Free Play</div><h2 tabindex="-1">${text('choose')}</h2>
+      ${vocabularyView.tabs(false)}
       ${row('menu','change')}
       <input type="search" autocomplete="off" placeholder="${text('search')}" aria-label="${text('search')}">
       <div class="mp-grid"></div>`)
@@ -91,6 +93,7 @@ function createPlayMenu({root, state, stops, games, levels, language, cityName, 
     const upcoming=review?[]:route.slice(i+1,i+4)
     show('growth',`<div class="mp-tag">Growth · ${text('growth')}</div>
       <h2 tabindex="-1">${cityName(c)}</h2>
+      ${vocabularyView.tabs(true)}
       <p>${country(c)} · ${text('stop')} ${i+1}/${route.length} · ${levelName(lv)}</p>
       <section class="mp-plan">
         <p>${text('hear')}</p>${cards(words)}
@@ -111,5 +114,5 @@ function createPlayMenu({root, state, stops, games, levels, language, cityName, 
     else if(d.hear)listen(d.hear)
     else if(d.game)playFree(selected,level,d.game)
   })
-  return {menu,growth,pickGame,redraw(){({menu,cities,games:pickGame,growth})[screen]()},label:()=>text('change'),gamesLabel:()=>text('another')}
+  return {menu,growth,pickGame,redraw(){({menu,cities,games:pickGame,growth,words:vocabularyView.redraw})[screen]()},label:()=>text('change'),gamesLabel:()=>text('another')}
 }
