@@ -14,7 +14,7 @@ function createWordPlay({root,v,lang,show,mix,save,esc,arrow,link,text,countGame
     practice:['Review','Ôn lại','복습','おさらい'],
     known:['Words learned','Từ đã học','배운 단어','まなんだ ことば'],
     discover:['Explore cards','Khám phá thẻ','카드 탐험','カードを みよう'],
-    hear:['Listen and choose','Nghe và chọn hình','듣고 그림 고르기','きいて えらぼう'],
+    hear:['Listen and choose','Nghe và chọn','듣고 고르기','きいて えらぼう'],
     spell:['Build the word','Ghép chữ','철자 맞추기','つづりを つくろう'],
     pair:['Match pairs','Ghép đôi','짝 맞추기','ペアさがし'],
     listen:['Listen again','Nghe lại','다시 듣기','もういちど きく'],
@@ -25,6 +25,7 @@ function createWordPlay({root,v,lang,show,mix,save,esc,arrow,link,text,countGame
     forward:['Next','Tiếp theo','다음','つぎへ'],
     back:['Back','Quay lại','뒤로','もどる'],
     card:['Card','Thẻ','카드','カード'],
+    draft:['New word · picture and recorded audio pending','Từ mới · đang bổ sung hình và bản thu âm','새 단어 · 그림과 녹음 준비 중','あたらしいことば・絵と録音は準備中'],
     complete:['All words learned!','Bé đã học hết kho từ!','모든 단어를 배웠어요!','ぜんぶ まなんだよ！']
   }
   const tr=k=>labels[k][['en','vi','ko','ja'].indexOf(lang())]
@@ -144,14 +145,14 @@ function createWordPlay({root,v,lang,show,mix,save,esc,arrow,link,text,countGame
     const c=current()
     let body=''
     if(game==='discover'){
-      body=`${btn('sound',v.art(c),'vw-bigpic')}${head(v.word(c))}<p class="vw-meaning">${v.meaning(c)}</p>
-      ${c.example?`<div class="vw-example" lang="en">${esc(c.example)}${lang()==='vi'&&c.exampleVi?`<small lang="vi">${esc(c.exampleVi)}</small>`:''}</div>`:''}
+      body=`${btn('sound',v.art(c),'vw-bigpic')}${head(v.word(c))}<p class="vw-meaning">${v.meaning(c)}</p>${c.pending?`<p class="vw-hint">${tr('draft')}</p>`: ''}
+      ${c.example?`<div class="vw-example" lang="en">${esc(c.example)}${lang()!=='en'&&(c.examples?.[lang()]||(lang()==='vi'&&c.exampleVi))?`<small lang="${lang()}">${esc(c.examples?.[lang()]||c.exampleVi)}</small>`:''}</div>`:''}
       <div class="vw-info">${repeat()}${primary('next',step<queue.length-1?tr('forward'):guided?tr('hear'):tr('finish'))}</div>`
     }else if(game==='hear'){
       body=`${head(tr('hear'))}${repeat()}
         <div class="vw-options">${options.map((x,i)=>btn('guess:'+i,v.art(x)+'<span class="vw-sr">'+tr('card')+' '+(i+1)+'</span>','vw-option')).join('')}</div>${foot()}`
     }else{
-      body=`${head(tr('spell'))}${btn('sound',v.art(c),'vw-smallpic')}
+      body=`${head(tr('spell'))}${btn('sound',v.art(c,false,'cue'),'vw-smallpic')}
         <p>${v.meaning(c)}</p><div class="vw-slots" lang="en"></div><div class="vw-keys"></div>${foot()}`
     }
     showView(`${header()}<section class="mp-plan vw-round">${body}</section>`)
