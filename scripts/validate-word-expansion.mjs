@@ -1,0 +1,52 @@
+import { readFileSync, existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+const root = new URL('../', import.meta.url);
+const read = (p) => JSON.parse(readFileSync(new URL(p,root),'utf8'));
+const baseline = read(existsSync(new URL('content/word-topics.json',root)) ? 'content/word-topics.json' : 'reference/word-topics-1005.json');
+const added = read('content/word-topics-expansion.json');
+const staged = read('staging/word-topics-2000/word-topics.json');
+const media = read('content/word-expansion-media.json');
+const totals = read('staging/word-topics-2000/word-totals.json');
+const normalize = s => s.normalize('NFKC').toLowerCase().trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+const old = baseline.flatMap(t => t.words);
+const all = staged.flatMap(t => t.words);
+const extra = added.flatMap(t=>t.words.map(w=>({topic:t.id,...w})));
+assert.equal(baseline.length,57);
+assert.equal(old.length,1005);
+assert.equal(extra.length,995);
+assert.equal(staged.length,57);
+assert.deepEqual(totals,{words:2000,topics:57});
+assert.equal(all.length,2000);
+assert.equal(new Set(all.map(w=>normalize(w.word))).size,2000);
+assert.equal(new Set(extra.map(w=>w.picture)).size,995);
+assert.equal(new Set(extra.map(w=>JSON.stringify(w.voice))).size,995);
+assert.equal(media.count,995);
+assert.equal(media.records.length,995);
+assert.equal(new Set(media.records.map(r=>r.id)).size,995);
+const byId = new Map(media.records.map(r=>[r.id,r]));
+for(const t of baseline){
+ const u=staged.find(x=>x.id===t.id);
+ assert.deepEqual(u.name,t.name);
+ assert.equal(u.color,t.color);
+ assert.deepEqual(u.words.slice(0,t.words.length),t.words);
+ assert.deepEqual(u.words.slice(t.words.length),added.find(x=>x.id===t.id)?.words??[]);
+}
+for(const w of extra){
+ for (const l of ['vi','ko','ja']) assert(w.meaning[l]?.trim(), w.word+': '+l);
+ for (const l of ['en','vi','ko','ja']) assert(w.sentence[l]?.trim(), w.word+': '+l);
+ assert(normalize(w.sentence.en).includes(normalize(w.word)));
+ assert(/[가-힣]/.test(w.meaning.ko)&&/[가-힣]/.test(w.sentence.ko),w.word+': Korean script');
+ assert(/[ぁ-ゟァ-ヿ一-龯]/.test(w.meaning.ja)&&/[ぁ-ゟァ-ヿ一-龯]/.test(w.sentence.ja),w.word+': Japanese script');
+ const r=byId.get(w.voice[1]);
+ assert(r,w.word+': missing media record');
+ assert.equal(r.word,w.word);
+ assert.equal(r.topic,w.topic);
+ assert.equal(r.imagePath,'/archive-images/v1/cards/'+w.picture+'.webp');
+ assert.equal(r.audioPack,w.voice[0]);
+ assert.equal(r.audioKey,w.voice[1]);
+ assert.equal(r.audioText,w.word);
+ assert.equal(r.exampleAudioText,w.sentence.en);
+ assert(['missing','reuse_candidate_review'].includes(r.imageStatus));
+ assert.equal(r.audioStatus,'missing');
+}
+console.log('PASS: 1,005 original records unchanged; 995 new records; 2,000 normalized unique headwords across 57 topics; meanings and localized examples complete; 995 media records matched.');

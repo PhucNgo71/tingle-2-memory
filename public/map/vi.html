@@ -23,7 +23,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .mean{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;color:#7a5230}
 html:not([data-motion=on]) :is(*),html:not([data-motion=on]) *::before,html:not([data-motion=on]) *::after{animation:none!important;transition:none!important}
 .big{background:var(--ink);color:#fff;border-radius:99px;padding:0 34px;min-height:56px;font-size:19px}
-</style><link rel="stylesheet" href="/map/modes.css?v=fa16823f"><link rel="stylesheet" href="/map/word-play.css?v=5cd57591"></head><body><div id="app">
+</style><link rel="stylesheet" href="/map/modes.css?v=fa16823f"><link rel="stylesheet" href="/map/word-play.css?v=692cf762"></head><body><div id="app">
 <style>
 header{background:#fff;display:flex;align-items:center;gap:10px;padding:6px max(16px,calc(50vw - 700px));position:sticky;top:0;z-index:3}
 #logo{display:flex;align-items:center;flex:none;min-height:44px;border-radius:10px}#logo img{height:28px;width:auto}#me{background:#dcf2fc;border-radius:99px;padding:0 16px 0 7px;display:flex;align-items:center;gap:7px}#me img{width:34px;height:35px}#me span{max-width:14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#me:hover{background:#c6eafa}@media(max-width:520px){#me{padding:0 5px}#me span{display:none}#lang{max-width:118px;padding:0 6px 0 11px;font-size:14px}}header h1{font-size:18px;margin-right:auto;padding-top:1px}header h1::before{content:"";display:inline-block;width:2.5px;height:17px;border-radius:2px;background:var(--sunny);transform:rotate(16deg);margin:0 10px 0 0;vertical-align:-3px}
@@ -269,7 +269,8 @@ html:not([data-motion=on]) :is(.fish,.bubbles) .block.used{visibility:hidden}
 
 </div>
 <script src="/cards/more.js?v=83f28364"></script><script src="/cards/illustrations.js?v=62ef9ef2"></script>
-<script src="/map/vocabulary.js?v=4120e0eb"></script><script src="/map/word-play.js?v=612e8fac"></script>
+<script src="/map/word-expansion.js?v=e551b762"></script>
+<script src="/map/vocabulary.js?v=a03e459d"></script><script src="/map/word-play.js?v=3c4aec48"></script>
 <script src="/map/modes.js?v=bd7acfa9"></script><script src="/map/friend.js?v=36e91aef"></script><script src="/map/map.js?v=cbc86420"></script><script src="/map/sights.js?v=012f4d79"></script><script src="/map/words.js?v=0c414273"></script><script src="/map/topics.js?v=3994e248"></script><script src="/map/lang.js?v=5b9461c6"></script>
 <script>
 {
@@ -956,6 +957,7 @@ $('grown').onclick=report;$('repx').onclick=()=>$('report').close();
 // Word recordings come from the same packs as the cards page. Map clips include a sentence.
 async function speakCard(c){
   if(c.url.startsWith('/map/'))return say(c.id,0);
+  if(c.pending){hush();return speak(c.word)}
   hush();const request=turn;
   const get=cache=>fetch(c.url,{cache}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
   try{
@@ -966,7 +968,7 @@ async function speakCard(c){
   }catch{if(request===turn)await speak(c.word)}
 }
 const vocab=topicWords({
-  index:vocabularyIndex({topics:TOPICS,groups:TOPIC_GROUPS,more:MORE,illustrations:ILLUSTRATIONS,cityOf,translations:LANG}),
+  index:vocabularyIndex({topics:TOPICS,groups:TOPIC_GROUPS,more:MORE,illustrations:ILLUSTRATIONS,cityOf,translations:LANG,expansion:WORD_EXPANSION}),
   state:S,language:()=>lang,known:hasWord,save,learn,drawPts,play:speakCard,cityName:cityN,cityOf,esc
 });
 const menu=createPlayMenu({

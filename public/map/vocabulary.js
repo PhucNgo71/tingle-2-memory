@@ -1,27 +1,29 @@
 // Use the same topic order, card IDs, illustrations and recordings as /cards.
 // City words retain their original keys so that both routes count them only once.
-function vocabularyIndex({topics,groups,more,illustrations,cityOf,translations}) {
+function vocabularyIndex({topics,groups,more,illustrations,cityOf,translations,expansion=[]}) {
   const names = new Map(topics.map(([id,,name,list])=>[id,{id,name,list}]))
   const drawn = new Map()
   for(const {id,en,vi,ko,ja,words} of illustrations){
     if(!names.has(id)) names.set(id,{id,name:{en,vi,ko,ja},list:''})
     drawn.set(id,words)
   }
+  const expanded=new Map(expansion.map(t=>[t.id,t.words]))
   const book=new Map(), sections=[], languages=['vi','ko','ja']
   for(const [group,[,groupName,keys]] of groups.entries()){
     for(const key of keys.split(' ')){
       const topic=names.get(key)
       if(!topic)continue
       const cards=[]
-      function add(id,word,file,meanings,url,clip,example='',exampleVi=''){
-        const c={id,word,file,meanings,url,clip,example,exampleVi,topic,ai:file.startsWith('ai/')}
+      function add(id,word,file,meanings,url,clip,example='',exampleVi='',examples={},pending=false){
+        const c={id,word,file,meanings,url,clip,example,exampleVi,examples,pending,topic,ai:file.startsWith('ai/')}
+        if(book.has(id))throw Error("Duplicate card ID: "+id)
         book.set(id,c)
         cards.push(c)
       }
       for(const w of topic.list.split(' ').filter(Boolean)){
         const city=cityOf(w)
         const meanings=Object.fromEntries(languages.map(l=>[l,translations[l].word[w][0]]))
-        add(w,w,w,meanings,`/map/voice/${city.no}.json`,w,city.why[w],translations.vi.word[w][1].replace(/[[\]]/g,''))
+        add(w,w,w,meanings,`/map/voice/${city.no}.json`,w,city.why[w],translations.vi.word[w][1].replace(/[[\]]/g,''),Object.fromEntries(languages.map(l=>[l,translations[l].word[w][1].replace(/[[\]]/g,'')])))
       }
       for(const [file,w,vi,ko,ja] of more[key]||[]){
         add(key+'/'+file,w,file,{vi,ko,ja},`/cards/more-voice/${key}.json`,file)
@@ -29,6 +31,9 @@ function vocabularyIndex({topics,groups,more,illustrations,cityOf,translations})
       for(const w of drawn.get(key)||[]){
         add(key+'/ai/'+w.id,w.en,'ai/'+w.id,{vi:w.vi,ko:w.ko,ja:w.ja},
           `/cards/more-voice/illustrated-${key}.json`,w.id,w.example,w.example_vi)
+      }
+      for(const w of expanded.get(key)||[]){
+        add(key+'/'+w.picture,w.word,w.picture,w.meaning,...w.voice,w.sentence.en,w.sentence.vi,w.sentence,true)
       }
       if(!cards.length)continue
       // Short words first. Balance the last two lessons to avoid a one-card quiz.
@@ -79,7 +84,11 @@ function topicWords({index,state,language,known,save,learn,drawPts,play,cityName
     save()
     drawPts()
   }
-  const art=(c,lazy=false)=>`<span class="vw-image${c.ai?' vw-ai':''}"><img ${lazy?'loading="lazy" ':''}src="/archive-images/v1/cards/${c.file}.webp" alt=""></span>`
+  // Draft cards have no reviewed illustration/recording yet. Use a legible text card;
+  // never request nonexistent media or imply that it is present.
+  const art=(c,lazy=false,kind='word')=>c.pending
+    ? `<span class="vw-image vw-text-card"><span>${kind==='cue'?(meaning(c)||esc(c.example.replace(new RegExp(c.word.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&'),'gi'),'___'))):word(c)}</span></span>`
+    :`<span class="vw-image${c.ai?' vw-ai':''}"><img ${lazy?'loading="lazy" ':''}src="/archive-images/v1/cards/${c.file}.webp" alt=""></span>`
   const summary=id=>{
     const c=book.get(id)
     return `${art(c,true)}${word(c)}<span class="mean">${meaning(c)}</span>`
