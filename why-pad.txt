@@ -1,0 +1,6 @@
+
+{
+  "CapacitorStorage.progress" => "{"tingle-daily-v1":"{\"got\":{\"pho\":1,\"lake\":1,\"turtle\":1,\"rice\":1,\"chair\":1,\"coconut\":1,\"sun\":1,\"shoes\":1,\"pig\":1,\"starfish\":1,\"durian\":1,\"otter\":1,\"crab\":1,\"city\":1,\"hornbill\":1,\"swan\":1,\"whale\":1,\"dolphin\":1,\"hat\":1,\"sky\":1
+  "CapacitorStorage.report" => "{"scene":"game","lang":"vi","asked":1,"quiet":{},"heard":1,"voices":0,"saved":4,"bad":["not loaded: [object SVGAnimatedString]","not loaded: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAAI6CAYAAAA5anIJAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAA
+}
+getpwuid_r did not find a match for uid 501
