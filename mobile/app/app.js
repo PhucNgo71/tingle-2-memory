@@ -1,7 +1,7 @@
-// Runs first on every page inside the iPhone and iPad app: links, the question for grown-ups, taps in the hand, and a spare copy of the progress.
+// Runs first on every page inside the app for iPhone, iPad and Android: links, the question for grown-ups, taps in the hand, and a spare copy of the progress.
 (() => {
   const root = document.documentElement, cap = window.Capacitor, native = (plugin, method, options) => cap?.nativePromise ? cap.nativePromise(plugin, method, options ?? {}).catch(() => {}) : Promise.resolve();
-  root.dataset.app = "ios";
+  const android = cap?.getPlatform?.() === "android"; root.dataset.app = android ? "android" : "ios";
   const TEXT = {
     en: ["For grown-ups", "Please answer to go on:", "Go on", "Back", "Not quite. Here is a new one."],
     vi: ["Dành cho phụ huynh", "Nhờ người lớn trả lời để vào tiếp:", "Vào tiếp", "Quay lại", "Chưa đúng. Thử câu mới nhé."],
@@ -19,7 +19,7 @@
     const sum = () => { a = 6 + Math.floor(Math.random() * 4); b = 6 + Math.floor(Math.random() * 4); d.querySelector("b").textContent = `${a} × ${b} =`; d.querySelector("input").value = ""; };
     const end = (ok) => { d.close(); d.remove(); done(ok); };
     d.querySelector("form").onsubmit = (e) => { e.preventDefault(); if (+d.querySelector("input").value === a * b) { open = Date.now() + 5 * 60e3; end(true); } else { d.querySelector("[role=status]").textContent = again; sum(); } };
-    d.querySelector("button").onclick = () => end(false); d.oncancel = () => done(false);
+    d.querySelector("button").onclick = () => end(false); d.oncancel = () => { done(false); setTimeout(() => d.remove()); };
     sum(); document.body.append(d); d.showModal(); d.querySelector("input").focus();
   });
   window.grownUp = grownUp;
@@ -35,6 +35,29 @@
     if (await grownUp()) window.open(m ? "https://tingle.digital" + u.pathname : u.href, "_blank");
   }, true);
 
+  if (android) {
+    // The web view of Android has no voice for sentences, so the voice of the device stands in for it.
+    let told = { ready: false, english: false }, now = null; const look = async (n = 0) => { told = (await native("Tingle", "voice")) ?? told; if (!told.ready && n < 40) setTimeout(look, 250, n + 1); }; look();
+    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; this.rate = 1; } };
+    const end = (u) => { if (!u || u.over) return; u.over = true; if (now === u) now = null; u.onend?.({ type: "end" }); };
+    Object.defineProperty(window, "speechSynthesis", { configurable: true, value: {
+      get speaking() { return !!now; }, pending: false,
+      getVoices: () => told.ready ? [{ name: "device", lang: told.english ? "en-US" : "none", default: true }] : [],
+      cancel() { if (now) { native("Tingle", "hush"); end(now); } },
+      speak(u) { end(now); now = u; cap.nativeCallback("Tingle", "speak", { text: u.text, rate: u.rate }, (x) => { if (u.over) return; if (x?.at !== undefined) u.onboundary?.({ name: "word", charIndex: x.at }); else end(u); }); },
+    } });
+
+    // The back button closes a window, then goes up one step, then to the first page, and leaves the app from there.
+    const seen = (q) => [...document.querySelectorAll(q)].find((x) => x.offsetParent);
+    document.addEventListener("backbutton", () => {
+      const d = [...document.querySelectorAll("dialog[open]")].pop();
+      if (d) { if (d.dispatchEvent(new Event("cancel", { cancelable: true })) && d.open) d.close(); return; }
+      // In the word lessons: from a game to its lesson, then to the lessons of the topic, then to all topics.
+      const first = seen("#modes .mp-duo"), up = first ? null : seen("#modes .vw-top [data-v=exit]") ?? seen("#modes [data-v=lessons]") ?? (seen("#modes .vw-tabs") ? null : seen("#modes [data-v=library]")) ?? seen("#modes .mp-nav button") ?? seen("header #home");
+      if (up) up.click(); else if (/^\/(index\.html)?$/.test(location.pathname)) native("Tingle", "leave"); else location.href = "/index.html";
+    });
+  }
+
   // Nothing is counted in the app.
   const ask = window.fetch.bind(window); window.fetch = (u, o) => String(u).startsWith("/api/") ? Promise.resolve(new Response(null, { status: 202 })) : ask(u, o);
 
@@ -42,7 +65,7 @@
     if (k === "joy") native("Haptics", "notification", { type: "SUCCESS" }); else if (k === "oops") native("Haptics", "impact", { style: "LIGHT" }); else if (k === "tick") native("Haptics", "impact", { style: "MEDIUM" });
   });
 
-  // iOS may clear the storage of web pages when the device is full. A copy of the progress is kept where apps keep their settings.
+  // The device may clear the storage of web pages when the device is full. A copy of the progress is kept where apps keep their settings.
   const mine = () => JSON.stringify(Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith("tingle")).map((k) => [k, localStorage[k]])));
   let kept = "";
   const keep = () => { try { const now = mine(); if (now !== "{}" && now !== kept) { kept = now; native("Preferences", "set", { key: "progress", value: now }); } } catch {} };

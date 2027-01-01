@@ -37,7 +37,7 @@
 .mp-caption span span{font-weight:800;font-size:17px;line-height:1.3;display:block;margin-top:4px}
 .mp-caption i,#modes .mp-start{display:inline-flex;justify-content:center;align-items:center;background:#ffda43;box-shadow:0 4px #e9a91b;color:#492f00;border-radius:40px}
 .mp-caption i{width:49px;height:49px;flex:none}
-.mp-caption svg,.mp-start svg,.mp-route>svg{width:25px;height:25px;flex:none}
+.mp-caption svg,.mp-start svg{width:25px;height:25px;flex:none}
 #modes .mp-start{gap:10px;padding:12px 30px;min-height:51px;font:700 22px/1.2 var(--disp)}
 #modes input{font:inherit;color:inherit;border:0;border-radius:20px;min-height:50px;padding:10px 20px;width:min(400px,100%);margin-bottom:24px;box-shadow:0 3px #acd5eb}
 .mp-grid,.mp-games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px 15px}
@@ -45,7 +45,7 @@
 .mp-grid svg{width:85px;height:80px;margin:auto}
 .mp-grid b,.mp-games b{font:700 21px/1.15 var(--disp);display:block}
 .mp-grid small,.mp-games small{display:block;font-weight:700;color:#45647c;font-size:14px;line-height:1.35;margin-top:3px}
-.mp-levels,.mp-cards,.mp-steps,.mp-route{display:flex;align-items:center;justify-content:center;gap:10px}
+.mp-levels,.mp-cards,.mp-steps{display:flex;align-items:center;justify-content:center;gap:10px}
 .mp-levels{flex-wrap:wrap}
 #modes .mp-levels button{padding:7px 17px;border:2px solid #7bbdde;border-radius:30px}
 #modes .mp-levels button[aria-pressed=true]{background:#0f567d;color:white;border-color:#0f567d}
@@ -60,15 +60,55 @@
 .mp-steps span{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:6px 14px 6px 7px;background:#e9f5ff}
 .mp-steps i{background:#fff;border-radius:50%;width:25px;height:25px;font-style:normal}
 .mp-steps .mp-now{background:#c9f2cf;color:#0c603b}
-.mp-route{max-width:500px;margin:0 auto 15px;font-size:15px}
-.mp-route span{flex:1;max-width:115px;overflow-wrap:anywhere}
-.mp-route span svg{height:55px;margin:auto}
-.mp-route>svg{color:#4c99b9;width:19px}
+/* Growth: how far the child has come, and the whole trip */
+#modes .mp-sum{display:block;width:min(660px,100%);margin:10px auto 22px;background:#fff;border-radius:24px;padding:30px 22px 12px;box-shadow:0 5px #a1d4e8}
+.mp-track{position:relative;display:block;height:14px;border-radius:9px;background:#d9effa;margin:0 18px}
+.mp-track>span{display:block;height:100%;min-width:14px;border-radius:9px;background:#2fb573}
+#modes .mp-track img{position:absolute;width:46px;max-width:none;bottom:2px;transform:translateX(-50%)}
+.mp-tally{display:flex;justify-content:space-around;gap:8px;margin-top:10px;font-weight:800;font-size:15px;line-height:1.25}
+.mp-tally span{flex:1}.mp-tally b{display:block;font:700 27px/1.1 var(--disp)}.mp-tally small{font-size:17px;color:#45647c}
+#modes #mp-journey{margin-top:26px;outline:0;font-size:30px;scroll-margin-top:76px}
+.mp-how{max-width:52ch;margin:0 auto 20px;text-wrap:balance}
+.mp-trail{list-style:none;margin:0;padding:22px 8px 10px;background:#fff;border-radius:30px;box-shadow:0 5px #a1d4e8;display:grid;--per:6;grid-template-columns:repeat(var(--per),minmax(0,1fr))}
+.mp-trail li{position:relative;--c:var(--c6);--r:var(--r6);--w:var(--w6);--h:var(--h6);grid-column:var(--c);grid-row:var(--r)}
+/* The road to the next city: sideways, or down at the end of a row */
+.mp-trail li::before{content:"";position:absolute;left:calc(50% - 4px + min(var(--w),0)*100%);top:34px;width:calc(8px + max(var(--w),-1*var(--w))*100%);height:calc(8px + var(--h)*100%);border-radius:4px;background:#d3eaf6}
+.mp-trail .mp-passed::before{background:#2fb573}
+.mp-trail .mp-end::before{display:none}
+#modes .mp-trail button{position:relative;display:block;width:100%;padding-bottom:20px}
+.mp-dot{position:relative;display:grid;place-items:center;width:76px;height:76px;margin:0 auto 5px;border-radius:50%;background:#eef7fc;border:5px solid #d3eaf6;transition:transform .2s}
+.mp-dot svg{width:60px;height:56px;margin-top:-6px;filter:grayscale(1);opacity:.42}
+.mp-been .mp-dot{background:#fff;border-color:#2fb573}.mp-here .mp-dot{background:#fff6cf;border-color:#ffc91f}
+.mp-been .mp-dot svg,.mp-here .mp-dot svg{filter:none;opacity:1}
+#modes .mp-dot img{position:absolute;width:46px;max-width:none;right:-22px;top:-20px}
+.mp-trail b{display:block;font:700 17px/1.15 var(--disp);overflow-wrap:anywhere}
+.mp-trail li:not(.mp-been,.mp-here) b{color:#45647c}
+.mp-trail small{display:block;font-weight:800;font-size:13px;line-height:1.3;color:#45647c}.mp-here small{color:#7a4d00}
+/* The road down goes behind the words */
+.mp-trail :is(b,small,.mp-stars){position:relative;width:fit-content;max-width:100%;margin:0 auto;padding:0 5px;background:#fff;border-radius:6px}
+.mp-stars{display:flex;justify-content:center;gap:2px}.mp-star{width:17px;height:17px;fill:#dbe7ee}.mp-star.mp-on{fill:#f5b400}
+#modes .mp-city{border:0;border-radius:30px;padding:22px 22px 28px;width:min(620px,calc(100vw - 28px));max-height:calc(100dvh - 40px);margin:auto;color:inherit;background:#fff;text-align:center;overflow:auto}
+.mp-city::backdrop{background:#0b4566a6}
+.mp-city>svg{width:110px;height:100px;margin:auto}.mp-city h3{margin:4px 0 0!important;font-size:32px!important}
+.mp-city h4{font:700 20px/1.2 var(--disp);margin:20px 0 0}.mp-city .mp-star{width:30px;height:30px}
+.mp-city .mp-steps{margin:12px 0 4px}.mp-city>.mp-start{margin-top:18px}
+.mp-not img{filter:grayscale(1);opacity:.4}
+#modes .mp-x{position:absolute;right:14px;top:14px;width:48px;height:48px;border-radius:50%;background:#e9f5ff;display:grid;place-items:center}.mp-x svg{width:22px;height:22px}
 .go #switch-mode{display:flex;align-items:center;justify-content:center;gap:6px;min-width:48px;flex:none;background:white;color:#0f4f73;box-shadow:0 5px #98d0eb;margin-left:10px;border-radius:38px;padding:0 16px}
 #switch-mode svg{width:23px;height:23px}
-@media(hover:hover){#modes .mp-choice:hover,#modes .mp-grid button:hover,#modes .mp-games button:hover{transform:translateY(-4px)}}
+@media(hover:hover){.mp-trail button:hover .mp-dot{transform:scale(1.08)}#modes .mp-choice:hover,#modes .mp-grid button:hover,#modes .mp-games button:hover{transform:translateY(-4px)}}
 @media(max-width:810px){.mp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mp-games{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-duo{gap:16px}.mp-caption{padding:13px 7px 10px}.mp-caption b{font-size:32px}.mp-caption span span{font-size:15px}.mp-caption i{width:41px;height:41px}}
+@media(max-width:900px){.mp-trail .mp-long{font-size:14px}}
 @media(max-width:640px){
+ .mp-trail{--per:4;padding:20px 4px 6px;border-radius:24px}
+ .mp-trail li{--c:var(--c4);--r:var(--r4);--w:var(--w4);--h:var(--h4)}
+ .mp-trail li::before{top:26px}
+ .mp-dot{width:60px;height:60px;border-width:4px}.mp-dot svg{width:47px;height:44px}
+ #modes .mp-dot img{width:38px;right:-14px;top:-18px}
+ .mp-trail b{font-size:14px;padding:0 2px;max-width:calc(100% + 6px);margin:0 -3px;width:auto;background:linear-gradient(#fff,#fff) center/calc(100% - 12px) 100% no-repeat}.mp-trail .mp-long{font-size:clamp(10px,3.15vw,14px)}.mp-trail small{font-size:12px}.mp-star{width:14px;height:14px}
+ #modes .mp-sum{padding:28px 10px 10px;margin:8px auto 14px}.mp-tally{font-size:13px}.mp-tally b{font-size:23px}.mp-tally small{font-size:15px}
+ #modes #mp-journey{font-size:26px}
+ #modes .mp-city{padding:18px 12px 24px}.mp-city .mp-cards{gap:5px}
  #modes{padding:22px 14px 35px}
  .mp-wrap:has(.mp-duo){padding-top:3px;max-width:430px}
  #modes h2{font-size:clamp(26px,7.25vw,33px)}
@@ -84,7 +124,6 @@
  .mp-games small{font-size:13px}
  .mp-games{gap:15px 10px}
  #modes .mp-levels button{padding:7px 12px;font-size:15px}
- .mp-route{font-size:13px;gap:4px}
  .mp-cards{gap:6px}
  #modes .mp-cards button{font-size:clamp(12px,3.4vw,15px)}
  #modes .mp-plan{padding:16px 12px 21px}

@@ -3,5 +3,14 @@
   "appName": "Tingle",
   "webDir": "www",
   "backgroundColor": "#dcf2fc",
-  "ios": { "contentInset": "never", "scrollEnabled": true, "allowsLinkPreview": false }
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    }
+  }
 }

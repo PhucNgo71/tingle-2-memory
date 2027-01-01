@@ -38,6 +38,19 @@ const all = LANDS.flatMap((l) => l[2]), words = cities.flatMap((c, i) => all.fin
     modes: ["/map/index.html#play", async () => { await until(() => $("[data-open=cities]")); }],
     free: ["/map/index.html#play", async () => { (await until(() => $("[data-open=cities]"))).click(); (await until(() => $("[data-city='6']"))).click(); await until(() => $("[data-game]")); }],
     growth: ["/map/index.html#play", async () => { (await until(() => $("[data-open=growth]"))).click(); await until(() => $("[data-open=start]")); }],
+    journey: ["/map/index.html#play", async () => { (await until(() => $("[data-open=growth]"))).click(); (await until(() => $(".mp-sum"))).click(); await wait(1); }],
+    city: ["/map/index.html#play", async () => { (await until(() => $("[data-open=growth]"))).click(); (await until(() => $("[data-stop='1']"))).click(); (await until(() => $(".mp-city[open] [data-hear]"))).click(); await wait(2); }],
+    topics: ["/map/index.html#play", async () => { (await until(() => $("[data-v=free]"))).click(); await until(() => $("[data-v='topic:3']")); }],
+    // One whole lesson: look at the cards, choose the right picture for each, and see the words counted.
+    lesson: ["/map/index.html#play", async () => { await lesson(); await until(() => $(".vw-friend")); const n = JSON.parse(localStorage["tingle-daily-v1"]), k = Object.keys(n.got).length; if (k < 29) note(`words known: ${k}`); }],
+    hear: ["/map/index.html#play", async () => { await lesson(true); }],
+  };
+  const lesson = async (stop) => {
+    (await until(() => $("[data-open=growth]"))).click(); (await until(() => $("[data-v=guide]"))).click(); (await until(() => $("[data-v=begin]"))).click();
+    for (let i = 0; i < 90 && !$(".vw-friend"); i++) {
+      await wait(0.7); const o = $$(".vw-option:not(.vw-wrong)"); if (o.length && stop) return wait(2);
+      if ($("[data-v=next]")) $("[data-v=next]").click(); else o[0]?.click();
+    }
   };
   addEventListener("load", async () => {
     let want = JSON.parse(sessionStorage.scene ?? "null");
@@ -46,7 +59,9 @@ const all = LANDS.flatMap((l) => l[2]), words = cities.flatMap((c, i) => all.fin
       localStorage.clear(); sessionStorage.scene = JSON.stringify(want); child(want.lang); location.href = SCENES[want.scene][0]; if (SCENES[want.scene][0].startsWith("/index.html")) location.reload(); return;
     }
     try { await SCENES[want.scene][1](); } catch (e) { note(`scene ${want.scene}: ${e.message}`); }
-    await wait(1.5);
+    // A slow test machine needs a while to draw the pictures that are in view.
+    const here = [...document.images].filter((i) => { const r = i.getBoundingClientRect(); return i.offsetParent && r.top < innerHeight && r.bottom > 0; });
+    await Promise.race([Promise.all(here.map((i) => i.decode().catch(() => {}))), wait(10)]); await wait(1.5);
     await plug("set", { key: "report", value: JSON.stringify({ ...want, asked, quiet, heard, voices: window.speechSynthesis?.getVoices().filter((v) => /^en/i.test(v.lang)).length ?? -1, saved: Object.keys(localStorage).length, bad }) });
     document.title = `done ${JSON.stringify({ heard, bad })}`;
   });

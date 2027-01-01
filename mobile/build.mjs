@@ -1,8 +1,8 @@
-// Puts the pages of the website into www/, the folder that goes into the app: node build.mjs && npx cap sync ios
+// Puts the pages of the website into www/, the folder that goes into the app: npm run build for iPhone and iPad, npm run android for Android
 // With --demo the app plays by itself, so that the pictures of a test on GitHub show every part.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 
-const from = new URL("../public/", import.meta.url), to = new URL("./www/", import.meta.url), demo = process.argv.includes("--demo");
+const from = new URL("../public/", import.meta.url), to = new URL("./www/", import.meta.url), demo = process.argv.includes("--demo"), android = process.argv.includes("--android");
 const text = (f) => readFileSync(new URL(f, from), "utf8");
 rmSync(to, { recursive: true, force: true }); mkdirSync(to);
 const { LANDS, MORE, ILLUSTRATIONS } = new Function(`${text("map/words.js")};${text("cards/more.js")};${text("cards/illustrations.js")};return {LANDS,MORE,ILLUSTRATIONS}`)();
@@ -25,11 +25,13 @@ for (const f of ["app.js", "app.css", ...(demo ? ["demo.js"] : [])]) cpSync(new 
 const head = `<script src="/app.js"></script>${demo ? '<script src="/scene.js"></script><script src="/demo.js"></script>' : ""}`;
 for (const page of ["map", "cards", "puzzle"]) {
   const f = new URL(`${page}/index.html`, to); let h = readFileSync(f, "utf8");
-  h = h.replace(/<link rel="(canonical|alternate)"[^>]*>/g, "").replace(/<meta (name="(description|claude:search|twitter:card)"|property="og:[^"]*")[^>]*>\n?/g, "").replace(/width=device-width, ?initial-scale=1/, "width=device-width,initial-scale=1,viewport-fit=cover");
-  if (!h.includes("viewport-fit=cover")) throw new Error(`${page}: no viewport`);
+  h = h.replace(/<link rel="(canonical|alternate)"[^>]*>/g, "").replace(/<meta (name="(description|claude:search|twitter:card)"|property="og:[^"]*")[^>]*>\n?/g, "").replace(/width=device-width, ?initial-scale=1/, `width=device-width,initial-scale=1${android ? "" : ",viewport-fit=cover"}`);
+  if (!/content="width=device-width,initial-scale=1(,viewport-fit=cover)?"/.test(h)) throw new Error(`${page}: no viewport`);
   writeFileSync(f, h.replace("<head>", `<head>${head}`).replace(/<\/head>/, '<link rel="stylesheet" href="/app.css"></head>'));
 }
 let home = readFileSync(new URL("./app/index.html", import.meta.url), "utf8").replace("%BOXES%", boxes).replace("%WORDS%", `${Math.floor(pictures.length / 100) * 100}+`); if (demo) home = home.replace("</body>", '<script src="/map/words.js"></script><script src="/scene.js"></script><script src="/demo.js"></script></body>');
+// On Android the app itself keeps the pages clear of the bars at the top and the bottom.
+if (android) home = home.replace(",viewport-fit=cover", "");
 writeFileSync(new URL("index.html", to), home);
 const size = (u) => readdirSync(u, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(new URL(`${e.name}/`, u)) : readFileSync(new URL(e.name, u)).length), 0);
 // Every file that a page names has to be in the app, because the app works without a connection.
