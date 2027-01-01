@@ -52,7 +52,8 @@
     document.addEventListener("backbutton", () => {
       const d = [...document.querySelectorAll("dialog[open]")].pop();
       if (d) { if (d.dispatchEvent(new Event("cancel", { cancelable: true })) && d.open) d.close(); return; }
-      const up = seen("#modes .mp-nav button") ?? seen("header #home");
+      // In the word lessons: from a game to its lesson, then to the lessons of the topic, then to all topics.
+      const first = seen("#modes .mp-duo"), up = first ? null : seen("#modes .vw-top [data-v=exit]") ?? seen("#modes [data-v=lessons]") ?? (seen("#modes .vw-tabs") ? null : seen("#modes [data-v=library]")) ?? seen("#modes .mp-nav button") ?? seen("header #home");
       if (up) up.click(); else if (/^\/(index\.html)?$/.test(location.pathname)) native("Tingle", "leave"); else location.href = "/index.html";
     });
   }
