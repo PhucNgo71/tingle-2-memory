@@ -55,9 +55,16 @@ const LOW=['Mumbai','Nairobi','Reykjavik'],icon=(city,tile)=>{const[x,y,w,h]=!ti
 // ---- Paint ----
 // The round button at BUTTON is a fourth part. It always has the color that was picked last.
 const BUTTON=[369,381.5,17.5];
-const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
+const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>Promise.resolve(i.decode?.()).catch(()=>{}).then(()=>ok(i));i.onerror=no;i.src=u});
+// Safari sometimes draws nothing from a picture that has only just arrived: only the hat of the friend was left. So look at what was drawn, and try again.
+async function pixels(u){
+  for(let n=0;n<12;n++){
+    const i=await load(u),c=document.createElement('canvas');c.width=560;c.height=570;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,560,570);
+    const p=x.getImageData(0,0,560,570),d=p.data;for(let k=0;k<d.length;k+=4)if(d[k]||d[k+1]||d[k+2])return p;
+    await new Promise(r=>setTimeout(r,100))}
+  throw Error('not drawn: '+u)}
 let art;
-const parts=()=>art??=Promise.all([load(WOOD),load('/map/friend-parts.webp')]).then(a=>a.map(i=>{const c=document.createElement('canvas');c.width=560;c.height=570;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,560,570);return x.getImageData(0,0,560,570)})).catch(e=>{art=null;throw e});
+const parts=()=>art??=Promise.all([pixels(WOOD),pixels('/map/friend-parts.webp')]).catch(e=>{art=null;throw e});
 // c: the colors of the body, the leaves, the hands and feet, and the button. wear: a city of WEAR, or nothing.
 async function paint(c,cv=document.createElement('canvas'),wear){
   const thing=WEAR[wear],over=thing&&await load(icon(wear)).catch(()=>null);
